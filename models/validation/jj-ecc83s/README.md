@@ -1,15 +1,21 @@
 # JJ ECC83S — provisional model validation case
 
-**Status:** fixture prepared; not simulated; model not validated; ECC83S is not selected for the preamplifier.
+**Status:** manufacturer-hosted datasheet checked; six reference conditions confirmed; fixture not simulated; model not validated; ECC83S is not selected for the preamplifier.
 
 ## Objective and scope
 
 Compare the Koren library's `JJ-ECC83S` triode subcircuit against the six resistance-coupled operating conditions published in the JJ ECC83S datasheet. This is a first DC check only. It does not validate AC gain, distortion, noise, microphonics, production spread, ageing or suitability in any Tube Amp Forge stage.
 
-## Sources and provenance
+## Primary manufacturer source — confirmed
 
-- JJ Electronic product page: https://www.jj-electronic.com/en/ecc83s-12ax7-7025
-- Datasheet copy used to transcribe the operating-condition table: https://www.r-type.org/pdfs/ecc83s.pdf. The PDF identifies JJ Electronic and carries the jj-electronic.com footer, but it is third-party hosted. Obtain and archive the current PDF directly from JJ before treating the transcription as controlled primary-source data.
+- JJ Electronic ECC83S product page: https://www.jj-electronic.com/en/ecc83s-12ax7-7025
+- PDF linked by the product page and hosted on JJ's own domain: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+- The manufacturer-hosted PDF was opened and its complete extracted text/graph descriptions inspected on 2026-11-29. The PDF itself does not show a document revision identifier or publication date in the extracted content; therefore this confirms the currently linked manufacturer document, not a separately identified datasheet revision.
+- The six operating-condition entries in the PDF match the project's existing transcription exactly. The earlier third-party PDF is no longer needed as the reference authority.
+- The PDF was inspected through the web document reader. A binary copy could not be retrieved into the repository workspace in this run, so no local PDF archive or PDF SHA-256 is claimed. Preserve the direct JJ URL as the primary source; archive the binary and record its SHA-256 when repository-side retrieval is available.
+
+## Model source and provenance
+
 - Koren source file: https://raw.githubusercontent.com/smalcolmbrown/Koren_Tubes/b54650c15166ca2fec7f7f1b906d89a1c2fbfe26/Koren_Tubes_25.cir
 - Immutable upstream commit: `b54650c15166ca2fec7f7f1b906d89a1c2fbfe26`
 - Upstream file Git blob SHA: `75f17b3a77f0b7cf6efec28ce12f81a0aa60402b`
@@ -25,16 +31,36 @@ Compare the Koren library's `JJ-ECC83S` triode subcircuit against the six resist
 
 The model comment calls the device “AKA 12AX7A 7025”. This is the model author's equivalence description, not independent proof of JJ production-specific accuracy.
 
-## Datasheet reference operating points
+## Confirmed datasheet operating conditions
 
-See `reference_operating_points.csv`. The table gives supply voltage, plate resistor, grid-leak resistor, cathode resistor and anode current for three operating conditions at each of 250 V and 400 V.
+The JJ-hosted PDF's “Operating Characteristics — Resistance-coupled amplifier cathode grid bias” table is arranged in six columns. Reading left to right, the exact entries are:
 
-Derived quantities use:
+| Case | Ub (V) | Ra (kΩ) | Rg (kΩ) | Rk (kΩ) | Ia (mA) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 250 | 47 | 150 | 1.2 | 1.18 |
+| 2 | 400 | 47 | 150 | 0.68 | 2.45 |
+| 3 | 250 | 100 | 330 | 1.5 | 0.86 |
+| 4 | 400 | 100 | 330 | 0.82 | 1.72 |
+| 5 | 250 | 220 | 680 | 2.7 | 0.48 |
+| 6 | 400 | 220 | 680 | 1.2 | 1.02 |
+
+**Result:** all six values in `reference_operating_points.csv` are confirmed against the JJ-hosted manufacturer PDF. No corrections to the six transcribed supply, resistor or anode-current values are required.
+
+Derived quantities in the CSV use:
 
 - `Va = Ub - Ia × Ra`
 - `Vk ≈ Ia × Rk`
 
-The cathode-voltage estimate assumes grid current is negligible at the listed negative-grid operating point. It is a derived check, not an additional datasheet value.
+| Case | Va derived (V) | Vk derived (V) |
+|---:|---:|---:|
+| 1 | 194.54 | 1.416 |
+| 2 | 284.85 | 1.666 |
+| 3 | 164.00 | 1.290 |
+| 4 | 228.00 | 1.4104 |
+| 5 | 144.40 | 1.296 |
+| 6 | 175.60 | 1.224 |
+
+The cathode-voltage estimate assumes negligible grid current at the listed negative-grid operating point. These are arithmetic derivations from the published table, not additional manufacturer-published voltages. They use the displayed anode-current precision; the datasheet gives no tolerance for these table values.
 
 ## Test fixture
 
@@ -44,19 +70,18 @@ The cathode-voltage estimate assumes grid current is negligible at the listed ne
 
 ## Acceptance criteria — intentionally open
 
-Do not invent a tolerance for the datasheet table. Before running comparisons:
+Before running comparisons:
 
-1. Obtain the controlled JJ PDF and confirm the table values/revision.
-2. Establish rounding/precision and any stated manufacturer tolerances.
-3. Define numerical acceptance criteria that account for the model's intended fit and datasheet value precision.
-4. Compare simulated anode current and node voltages at all six points.
-5. Separately digitize the plate-characteristic curves over a useful operating region and compare current-vs-voltage curves; a six-point operating table alone is insufficient to validate the model broadly.
+1. Record the datasheet's displayed precision (now confirmed) and determine whether JJ publishes additional tolerances or test conditions elsewhere.
+2. Define numerical acceptance criteria that account for the model's intended fit and datasheet value precision; do not invent a tolerance.
+3. Compare simulated anode current and node voltages at all six points.
+4. Separately digitize the plate-characteristic curves over a useful operating region and compare current-vs-voltage curves; a six-point operating table alone is insufficient to validate the model broadly.
 
 ## Known limitations
 
 - No LTspice simulation or electrical validation has been performed.
 - No graph data has yet been digitized.
-- The reference PDF is third-party hosted pending retrieval of the current manufacturer PDF.
+- The manufacturer-hosted PDF has no revision/date identifier visible in the inspected document text; its binary is not yet archived in this repository.
 - The Koren model's parameter fit, provenance and accuracy have not been independently audited beyond inspecting its subcircuit declaration.
 - The model does not establish real-tube noise, microphonics, production spread, ageing, heater-cathode leakage, warm-up or fault behavior.
 - This is not a circuit-stage design or component selection.
