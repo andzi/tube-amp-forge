@@ -24,7 +24,7 @@ These are manufacturer typical/limit data, not guarantees at the candidate opera
 
 ## 3. Option A — Legacy ECC83S direct-plate drive comparison
 
-This historical comparator used a 100 kΩ ECC83S plate resistor and a first-order source resistance of 38.5 kΩ (100 kΩ || 62.5 kΩ). It is not the current tube assignment; the present candidate uses an E88CC input gain stage. Re-synthesize the direct-drive alternative for the E88CC's actual source impedance before comparing it fairly. With a 5 pF plate-node capacitance assumption, 22 µF input coupling, 1 MΩ || 100 pF following grid, and 2.2 µF output coupling, the re-synthesized N1 network is:
+This historical comparator used a 100 kΩ ECC83S plate resistor and a first-order source resistance of 38.5 kΩ (100 kΩ || 62.5 kΩ). It is not the current tube assignment; the present candidate uses an E88CC input gain stage whose small-signal plate source resistance is estimated at approximately 35.1 kΩ. Re-synthesize the direct-drive alternative for this E88CC source impedance before comparing it fairly. With a 5 pF plate-node capacitance assumption, 22 µF input coupling, 1 MΩ || 100 pF following grid, and 2.2 µF output coupling, the re-synthesized N1 network is:
 
 | Component | Value |
 |---|---:|
