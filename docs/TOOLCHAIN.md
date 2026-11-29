@@ -8,7 +8,7 @@ Provide small, reviewable, reproducible tools that support project requirements 
 
 | Tool | Purpose | Status |
 |---|---|---|
-| SPICE Model Manager | Inventory model declarations, pin tokens, dependencies, checksums and structural diagnostics | Stage 1 implemented; electrical validation not implemented |
+| SPICE Model Manager | Inventory model declarations, pin tokens, dependencies, checksums and structural diagnostics | Stage 1 implemented; electrical validation fixtures scaffolded, no model validated |
 | SPICE Runner | Execute controlled LTspice jobs and archive simulator version, netlist, directives, logs and raw data | Proposed |
 | SPICE Regression | Compare simulation outputs with explicit numerical acceptance criteria and baselines | Proposed |
 | Design Calculator | Reusable, unit-aware calculations for tube stages, B+ supplies, heaters and RIAA networks | Proposed |
@@ -26,9 +26,11 @@ See the tool README at ../tools/spice-model-manager/README.md. Stage 1 is a stan
 - Validation fixtures and datasheet comparisons belong under models/validation/.
 - Do not use a model in design sign-off until its pin mapping and intended operating region have been reviewed against relevant manufacturer data.
 
-### Next engineering increment
+### Electrical validation fixture scaffold
 
-Build model-specific validation fixtures only after selecting candidate models and collecting exact manufacturer datasheet curves/tables. Each fixture must record subcircuit name and pin order, test circuit, bias conditions, simulator/version, analysis directives, expected data source and comparison method. Keep electrical model validation separate from parser tests.
+The validation package contract is defined in `models/validation/README.md`, with a machine-readable blank template in `models/validation/fixture.template.json`. This is documentation/scaffolding only: it does not select a tube, vendor a third-party model, run LTspice, or validate electrical behavior.
+
+The next model-specific step is blocked until a candidate tube/model is explicitly selected and its immutable source revision, license/use conditions, exact manufacturer datasheet curves and intended operating region are available. Each fixture must record subcircuit name and pin order, test circuit, bias conditions, simulator/version, analysis directives, reference-data provenance, comparison method and quantitative acceptance criteria. Keep electrical model validation separate from parser unit tests.
 
 ## Reproducibility rules
 
