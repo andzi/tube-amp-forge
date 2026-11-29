@@ -1,6 +1,6 @@
 # G4 Output-Stage Architecture Comparison — Preliminary
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Engineering comparison and proposal; no output topology approved  
 **Gate:** G4 outputs (preliminary analysis)  
 **Date:** 2026-11-29
