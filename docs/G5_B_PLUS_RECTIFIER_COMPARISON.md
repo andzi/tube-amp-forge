@@ -164,8 +164,8 @@ The transformer must be selected only after the actual circuit load is known. Re
 
 ## 9. Preliminary recommendation and unresolved decisions
 
-- If the 6E5 target rail is supplied by a passive branch and the total B+ load remains within the EZ81's valid datasheet envelope, retain the **JJ EZ81** as the lower-heater-burden candidate.
-- If the optional 0D3/VR150 target regulator is adopted with the current 240–350 V B+ scenario, carry the **JJ GZ34S** as the leading rectifier candidate because the upper B+ load estimate is approximately 155 mA and leaves inadequate margin with the EZ81.
+- If the 6E5 target rail is supplied by a passive branch and the final XLR driver current is near the lower end of its 5–13 mA/triode envelope, the **JJ EZ81** may remain a lower-heater-burden candidate, but it is not the conservative choice.
+- Carry the **JJ GZ34S** as the leading rectifier candidate for the current 5–13 mA/triode XLR driver envelope. If the optional 0D3/VR150 target regulator is also adopted with the 240–350 V B+ scenario, the upper B+ load estimate rises to approximately 182 mA.
 - Keep both candidates open until the actual transformer, first capacitor, effective series resistance, B+ envelope and complete tube operating points are calculated.
 - Do not select the 5Y3S unless a lower-current, higher-drop supply is justified by the final B+ operating point.
 - Use one tube rectifier initially, with separate filtered phono, line/output and 6E5 branches. A dedicated phono transformer/rectifier remains an alternative to be decided after ripple/noise calculations.
@@ -185,7 +185,7 @@ The transformer must be selected only after the actual circuit load is known. Re
 
 ## 11. Interaction with the optional 0D3 / VR150 indicator regulator
 
-The G3 6E5 analysis now evaluates a 150 V 0D3/VR150 target/plate regulator. Under the explicitly assumed 240–350 V upstream B+ range and 6.0 kΩ series resistor, the indicator branch draws approximately 15.1–36.7 mA from the main B+ source (6E5 load plus regulator current). This raises the provisional total B+ current from approximately 107–131 mA (unregulated target branch) to approximately 112.7–158.3 mA.
+The G3 6E5 analysis now evaluates a 150 V 0D3/VR150 target/plate regulator. Under the explicitly assumed 240–350 V upstream B+ range and 6.0 kΩ series resistor, the indicator branch draws approximately 15.1–36.7 mA from the main B+ source (6E5 load plus regulator current). This raises the provisional total B+ current from approximately 107–155 mA (unregulated target branch) to approximately 112.7–182.3 mA.
 
 Consequences:
 - With the 0D3 branch, the upper estimated load exceeds the EZ81's 150 mA capacitor-input example at 2×350 V and leaves only about 1.7 mA below its 160 mA example at 2×250 V. That is not a robust design margin.
