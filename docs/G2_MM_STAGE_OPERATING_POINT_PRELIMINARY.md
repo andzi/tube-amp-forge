@@ -13,7 +13,7 @@ Relevant requirements: PH-001 (RIAA), PH-002 (MM loading), PH-005 (filtered phon
 
 ## 2. Confirmed inputs and assumptions
 
-- MM input: 47 kΩ with proposed 100 pF total cartridge loading. The 100 pF is treated as **total**, including preamplifier input capacitance, wiring and cartridge cable.
+- MM input: 47 kΩ // proposed 100 pF at the preamplifier input connector. The total cartridge capacitance also includes tonearm wiring and interconnect cable; for the Ortofon 2M Red example, approximately 50–200 pF external cable/arm capacitance would bring the total into its 150–300 pF recommendation.
 - Representative cartridge: Ortofon 2M Red, 5.5 mV RMS at 1 kHz and 5 cm/s.
 - Provisional net line-stage gain: +10 dB, measured at the output connector with tone flat and volume maximum.
 - Required phono gain for 2.00 V system output: approximately 41.2 dB at 1 kHz.
@@ -38,7 +38,7 @@ The preferred candidate therefore uses an E88CC common-cathode input triode at a
 C_{in}approx3.7+2.3(1+19.1)approx49.9\,pF
 ]
 
-This leaves approximately 50 pF for cable, socket and wiring if the total load is to remain at 100 pF. This is a tight budget, not a guarantee; actual tube capacitance and cable capacitance must be measured/controlled. A cascode input stage remains an alternative if more input-capacitance margin is needed.
+This leaves approximately 50 pF for socket, internal wiring and connector capacitance if the preamplifier itself is to remain at or below 100 pF. External tonearm/cable capacitance is additional and must be specified for the cartridge. This is a first-order estimate, not a guarantee; actual tube capacitance and wiring must be measured. A cascode input stage remains an alternative if more internal input-capacitance margin is needed.
 
 ## 4. Proposed signal path
 
@@ -202,7 +202,7 @@ The 180 V follower rail and 250 V gain rails are distinct candidate domains. The
 - Check E88CC follower plate dissipation at high mains, tube spread and no-load conditions.
 - Confirm the 470 µF cathode bypass capacitor's leakage, ripple current and failure behavior.
 - Keep the MM input and E88CC input grid wiring away from rectifier charging loops, mains transformer flux, relays and Bluetooth RF.
-- Verify total MM input capacitance with the actual tube, socket, wiring and intended cartridge cable. The 50 pF cable budget is a design constraint, not a default cable assumption.
+- Verify preamplifier input capacitance with the actual tube, socket, wiring and connector; target no more than 100 pF at the input connector. Add the actual tonearm/interconnect cable capacitance when checking total cartridge loading.
 - Run the full `simulation/phono/mm_phono_candidate.cir` in LTspice using the curated models. Verify operating points, gain, RIAA response, overload, grid current, clipping recovery and supply sensitivity.
 - Run tolerance analysis including tube-model variation, resistor/capacitor tolerances, input cable capacitance, cartridge source resistance and output load.
 - Measure input capacitance, RIAA response, noise, hum and overload on a safely constructed prototype under competent supervision.
