@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.7  
+**Revision:** 0.8  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -46,7 +46,7 @@ For a phono source:
 V_{out}=V_{cartridge}\,A_{phono}\,A_{line}
 \]
 
-The calculations below assume unity selector gain, tone DIRECT/bypass, and the provisional maximum-volume factor of unity. Real attenuator insertion loss, loading, RIAA response and output-stage gain must be incorporated in the circuit-level design.
+The simple source/cartridge arithmetic below uses unity selector gain and an idealized unity maximum-volume factor only as a comparison reference. The integrated candidate is different: its 50 kΩ T-pad has approximately 6.02 dB insertion loss at maximum setting, and the current connector-gain estimates include that loss, the approximately 6 dB flat tone-network loss (or matched DIRECT reference pad), and the proposed RCA/XLR output-stage corrections. Do not combine the unity-factor arithmetic with the integrated connector-gain figures. See `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` for the reconciled candidate calculation.
 
 ## 4. LINE source scenarios
 
@@ -199,3 +199,10 @@ The G4 output-stage analysis now provides a first-order gain estimate for each d
 The XLR estimate uses a 5.5:1 transformer ratio, a 10 kΩ differential load and a simplified feedback factor of 0.25–0.5. It is an analytical screen only. The output stage must be modeled with the actual transformer winding connections, tube bias, feedback network and load before the pad is selected.
 
 This is preferable to assuming that the XLR transformer stage is unity gain open-loop. The common line-stage gain can remain the same for both output modes while the XLR input pad compensates the transformer driver's closed-loop gain. The output-mode relay can select the appropriate path and pad together. No new approved requirement or output topology decision is created by this proposal.
+
+
+## 11. Integrated line-stage reconciliation
+
+The integrated candidate's maximum-volume T-pad insertion loss is approximately 6.02 dB, not unity. Its nominal connector gain includes the T-pad loss, approximately 6 dB tone-flat loss (or matched DIRECT reference pad), the ECC83S gain/follower block and the proposed output-stage correction. The resulting current estimates are +9.36 dB RCA and +9.98 dB XLR. These are analytical proposals, not measured performance. See `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, revision 0.1.
+
+**Revision 0.8 correction:** Clarified that idealized unity-volume arithmetic in the source-level examples is not the integrated candidate's maximum-volume insertion factor.
