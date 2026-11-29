@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.15  
+**Revision:** 0.16  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -330,7 +330,7 @@ The current candidate architecture includes a tube buffer after the volume ladde
 
 ## 13. Integrated line-stage and power reconciliation
 
-Revision 0.4 of `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` reconciles the ECC83S line-stage candidate, maximum-volume T-pad loss, passive tone/DIRECT reference-pad loss, output-stage gain corrections, candidate tube allocation, nominal heater loads and partial B+ branch powers. It clarifies that the +22 dB ECC83S active block can coexist with the +6 to +12 dB connector-to-connector requirement because the candidate passive/attenuator losses reduce net gain to approximately +10 dB before output-stage correction.
+Revision 0.5 of `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` reconciles the ECC83S line-stage candidate, maximum-volume T-pad loss, passive tone/DIRECT reference-pad loss, output-stage gain corrections, candidate tube allocation, nominal heater loads and partial B+ branch powers. It clarifies that the +22 dB ECC83S active block can coexist with the +6 to +12 dB connector-to-connector requirement because the candidate passive/attenuator losses reduce net gain to approximately +10 dB before output-stage correction.
 
 The same note identifies the unresolved rail-by-rail B+ budget, heater winding ratings/margins, volume/RCA operating points, output-stage alternatives and integrated 50 kHz loading analysis. All values remain preliminary analytical estimates; G1 remains OPEN.
 
@@ -345,3 +345,6 @@ The same note identifies the unresolved rail-by-rail B+ budget, heater winding r
 
 
 **Revision 0.15:** Reconciled the revision-history line in Section 10 with the current document revision.
+
+
+**Revision 0.16:** Integrated the preliminary ECC99 RCA follower operating point into the power-domain schedule; unresolved B+ current is now limited to the volume-buffer and indicator branches.
