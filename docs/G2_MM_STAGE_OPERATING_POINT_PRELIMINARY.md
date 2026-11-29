@@ -1,0 +1,220 @@
+# G2 MM Phono — Preliminary Input, RIAA and Output Stage Operating Point
+
+**Revision:** 0.1  
+**Status:** Proposed operating-point set for simulation; not approved or frozen  
+**Gate:** G2 phono  
+**Date:** 2026-11-29
+
+## 1. Objective and requirements
+
+Integrate the MM input loading, low-impedance RIAA network, gain allocation and tube operating points into one internally consistent candidate.
+
+Relevant requirements: PH-001 (RIAA), PH-002 (MM loading), PH-005 (filtered phono supply), IN-002 (MM input), SYS-002 (tube-based main audio path), PERF-011/012 (line gain and 2 V RMS S/N reference).
+
+## 2. Confirmed inputs and assumptions
+
+- MM input: 47 kΩ with proposed 100 pF total cartridge loading. The 100 pF is treated as **total**, including preamplifier input capacitance, wiring and cartridge cable.
+- Representative cartridge: Ortofon 2M Red, 5.5 mV RMS at 1 kHz and 5 cm/s.
+- Provisional net line-stage gain: +10 dB, measured at the output connector with tone flat and volume maximum.
+- Required phono gain for 2.00 V system output: approximately 41.2 dB at 1 kHz.
+- Buffered N1 passive RIAA network: R1 10.2 kΩ, R2 806 Ω, C1 293 nF, C2 100 nF, 22 µF input coupling, 2.2 µF output coupling.
+- The RIAA network is driven by an E88CC cathode follower with approximately 90 Ω source impedance and loaded by the post-RIAA ECC83S grid. The linear network model uses 170 pF for that grid input, representing a first-order Miller/interelectrode capacitance estimate.
+- Heater reference of 80 V and the stated B+ rails are proposals; heater-cathode transients and single-fault conditions remain open.
+
+## 3. Why the first-stage tube changes from ECC83S to E88CC
+
+A high-gain ECC83S common-cathode input stage is not a good fit for a 100 pF **total** MM load. At approximately 35.1 dB voltage gain (about 56.9 V/V), its 2.4 pF grid-plate capacitance is Miller-multiplied:
+
+[
+C_{in}approx C_{gk}+C_{gp}(1+|A_v|)
+=2.3+2.4(1+56.9)approx 141\,pF
+]
+
+That already exceeds the proposed 100 pF total before cable and wiring capacitance are added.
+
+The preferred candidate therefore uses an E88CC common-cathode input triode at approximately 25.6 dB gain. Using the source Koren model's 3.7 pF grid-cathode and 2.3 pF grid-plate capacitances:
+
+[
+C_{in}approx3.7+2.3(1+19.1)approx49.9\,pF
+]
+
+This leaves approximately 50 pF for cable, socket and wiring if the total load is to remain at 100 pF. This is a tight budget, not a guarantee; actual tube capacitance and cable capacitance must be measured/controlled. A cascode input stage remains an alternative if more input-capacitance margin is needed.
+
+## 4. Proposed signal path
+
+Per channel:
+
+1. MM RCA input, nominal 49.9 kΩ shunt load, with cable/wiring capacitance budget.
+2. JJ E88CC first triode, common-cathode input gain stage.
+3. JJ E88CC second triode, cathode follower driving the passive N1 RIAA network.
+4. Full three-time-constant passive N1 RIAA network.
+5. JJ ECC83S first triode, post-RIAA common-cathode gain stage.
+6. JJ ECC83S second triode, final cathode follower to the line-level source selector.
+
+This uses one E88CC and one ECC83S per channel, the same phono tube count as the prior proposal but with the input and buffer functions reassigned. The low-impedance RIAA drive remains preferred over direct ECC83S plate drive.
+
+## 5. Koren model provenance and point validation
+
+The project now contains a curated subset of the CC0 Koren model library:
+- `simulation/models/JJ_Triodes_Koren.lib`
+- `simulation/models/LICENSE_CC0.txt`
+- `simulation/models/README.md`
+- `analysis/models/validate_jj_koren_models.py`
+
+Source library: https://github.com/smalcolmbrown/Koren_Tubes  
+The parameters are third-party Koren fits using JJ datasheet information, not JJ-supplied or JJ-endorsed models. The source file blob SHA is recorded in the model README.
+
+Analytical Koren-equation check against JJ published typical points:
+
+| Tube | Parameter | Model | JJ typical | Difference |
+|---|---|---:|---:|---:|
+| ECC83S | Ia at 250 V, −2 V | 1.261 mA | 1.200 mA | +5.1% |
+| ECC83S | gm | 1.660 mA/V | 1.600 mA/V | +3.8% |
+| ECC83S | rp | 57.85 kΩ | 62.5 kΩ | −7.4% |
+| E88CC | Ia at 90 V, −1.3 V | 13.23 mA | 15.0 mA | −11.8% |
+| E88CC | gm | 11.44 mA/V | 12.5 mA/V | −8.5% |
+| E88CC | rp | 3.07 kΩ | 2.60 kΩ | +18.1% |
+| ECC99 | Ia at 150 V, −4 V | 17.21 mA | 18.0 mA | −4.4% |
+| ECC99 | gm | 9.52 mA/V | 9.50 mA/V | +0.2% |
+| ECC99 | rp | 2.38 kΩ | 2.30 kΩ | +3.4% |
+
+The E88CC model mismatch is material. Its predictions are suitable for initial topology screening only; verify the model against the actual JJ plate curves before relying on exact operating points or input capacitance.
+
+## 6. Candidate DC operating points
+
+All points below are Koren-model analytical solutions, not measured tube points.
+
+### E88CC input gain triode
+
+| Parameter | Candidate |
+|---|---:|
+| B+ | 250 V |
+| Plate resistor | 100 kΩ |
+| Cathode resistor | 1.5 kΩ, unbypassed |
+| Ia | 1.647 mA |
+| Plate voltage | 85.27 V |
+| Cathode voltage | 2.47 V |
+| Plate-to-cathode voltage | 82.80 V |
+| gm | 4.381 mA/V |
+| rp | 6.95 kΩ |
+| Plate dissipation | 0.136 W |
+| Small-signal gain at 1 kHz | 25.62 dB |
+| Output resistance estimate | 33.9 kΩ |
+| Miller input capacitance estimate | 49.9 pF |
+
+### E88CC interstage cathode follower
+
+| Parameter | Candidate |
+|---|---:|
+| Plate rail | 180 V |
+| Grid DC reference | 80 V |
+| Cathode resistor | 6.8 kΩ |
+| Ia | 12.007 mA |
+| Cathode voltage | 81.65 V |
+| Vgk | −1.65 V |
+| Plate-to-cathode voltage | 98.35 V |
+| gm | 11.143 mA/V |
+| rp | 3.13 kΩ |
+| Plate dissipation | 1.181 W |
+| Cathode resistor dissipation | 0.980 W |
+| Output resistance estimate | 89.7 Ω |
+
+The 1.181 W plate dissipation is below the JJ E88CC 1.5 W per-triode limit by approximately 0.32 W. A 3 W cathode resistor is only a preliminary rating class; thermal derating and startup must be checked.
+
+### ECC83S post-RIAA gain triode
+
+| Parameter | Candidate |
+|---|---:|
+| B+ | 250 V |
+| Plate resistor | 180 kΩ |
+| Cathode resistor | 1.5 kΩ |
+| Cathode bypass | 470 µF |
+| Ia | 0.702 mA |
+| Plate voltage | 123.58 V |
+| Cathode voltage | 1.05 V |
+| Plate-to-cathode voltage | 122.53 V |
+| gm | 1.418 mA/V |
+| rp | 68.62 kΩ |
+| Plate dissipation | 0.086 W |
+| Small-signal gain at 1 kHz | 36.54 dB |
+
+The 470 µF bypass capacitor gives a calculated stage gain variation of less than 0.01 dB from 10 Hz to 50 kHz in the first-order small-signal model. The actual tube model and layout parasitics must be checked in LTspice.
+
+### ECC83S final cathode follower
+
+| Parameter | Candidate |
+|---|---:|
+| Plate rail | 250 V |
+| Grid DC reference | 80 V |
+| Cathode resistor | 40.2 kΩ |
+| Load | 100 kΩ |
+| Ia | 2.009 mA |
+| Cathode voltage | 80.76 V |
+| Vgk | −0.765 V |
+| Plate-to-cathode voltage | 169.24 V |
+| gm | 1.999 mA/V |
+| rp | 49.0 kΩ |
+| Plate dissipation | 0.340 W |
+| Cathode resistor dissipation | 0.162 W |
+| Output resistance estimate | 500 Ω |
+| Gain into 100 kΩ | −0.236 dB |
+
+The 80 V heater reference gives nominal heater-cathode differences of approximately +77.5 V for the E88CC input triode, −1.65 V for its follower, +79 V for the ECC83S gain triode and −0.76 V for its follower. These are within the cited nominal tube limits, but startup/shutdown and single-fault conditions remain mandatory.
+
+## 7. Integrated 1 kHz gain budget
+
+The first-order loaded gains are:
+
+| Block | Gain |
+|---|---:|
+| E88CC input gain stage | +25.62 dB |
+| E88CC interstage follower into RIAA input | −0.42 dB |
+| Buffered N1 RIAA network (absolute 1 kHz transfer) | −20.15 dB |
+| ECC83S post-RIAA gain stage | +36.54 dB |
+| ECC83S final follower into 100 kΩ | −0.24 dB |
+| **Net MM phono gain** | **+41.35 dB** |
+
+At 5.5 mV RMS cartridge output:
+- Calculated phono output: approximately 0.642 V RMS.
+- With the provisional +10 dB line-stage gain: approximately **2.03 V RMS** at the system output.
+
+This is close to the 2.00 V RMS S/N reference and demonstrates a coherent gain allocation. It is not a clipping/headroom result.
+
+The RIAA network linear calculation uses the estimated 170 pF ECC83S grid capacitance. With that load, its 1 kHz absolute transfer is −20.152 dB and the maximum normalized RIAA error is approximately 0.0372 dB from 10 Hz–50 kHz. The updated 5,000-trial tolerance study is in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`.
+
+## 8. Preliminary phono B+ and heater load
+
+Per stereo pair:
+- E88CC input triodes: approximately 3.29 mA.
+- E88CC interstage followers: approximately 24.01 mA.
+- ECC83S post-RIAA gain triodes: approximately 1.40 mA.
+- ECC83S final followers: approximately 4.02 mA.
+- **Total phono B+ current: approximately 32.73 mA stereo.**
+
+The two E88CC and two ECC83S heaters draw 4 × 0.30 A = 1.20 A at 6.3 V, or 7.56 VA. This heater load is unchanged from the prior one-ECC83/one-E88CC-per-channel candidate.
+
+The 180 V follower rail and 250 V gain rails are distinct candidate domains. The total B+ power must be calculated by rail, including dropping-resistor and filter losses; do not multiply the summed current by a single nominal voltage and call it transformer power.
+
+## 9. Safety and verification
+
+- The candidate includes 250 V and 180 V DC rails and an 80 V elevated heater/grid reference. These are hazardous voltage domains.
+- Check heater-cathode limits at cold start, warm-up, shutdown, open heater, loss of B+ and loss of the 80 V reference.
+- Check E88CC follower plate dissipation at high mains, tube spread and no-load conditions.
+- Confirm the 470 µF cathode bypass capacitor's leakage, ripple current and failure behavior.
+- Keep the MM input and E88CC input grid wiring away from rectifier charging loops, mains transformer flux, relays and Bluetooth RF.
+- Verify total MM input capacitance with the actual tube, socket, wiring and intended cartridge cable. The 50 pF cable budget is a design constraint, not a default cable assumption.
+- Run the full `simulation/phono/mm_phono_candidate.cir` in LTspice using the curated models. Verify operating points, gain, RIAA response, overload, grid current, clipping recovery and supply sensitivity.
+- Run tolerance analysis including tube-model variation, resistor/capacitor tolerances, input cable capacitance, cartridge source resistance and output load.
+- Measure input capacitance, RIAA response, noise, hum and overload on a safely constructed prototype under competent supervision.
+
+No LTspice simulation, physical measurement or qualified safety review has been performed.
+
+## 10. Sources
+
+- JJ Electronic ECC83S datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+- JJ Electronic E88CC datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/e88cc.pdf
+- Analog Devices, Walt Jung, *Op Amp Applications Handbook*, Section 6-1, Figure 6-9 (passive N1 RIAA network reference): https://www.analog.com/media/en/training-seminars/design-handbooks/Op-Amp-Applications/Section6.pdf
+- Norman Koren triode model source: https://www.normankoren.com/Audio/Tubemodspice_article.html
+- Curated JJ Koren model source and CC0 license: https://github.com/smalcolmbrown/Koren_Tubes
+
+**Evidence classification:** DC operating points, small-signal gains, Miller capacitance and gain budget are analytical Koren-model calculations. The passive RIAA network is an analytical linear-network calculation. No LTspice run, nonlinear transient simulation, physical measurement or gate approval is claimed.
