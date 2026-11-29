@@ -44,7 +44,7 @@ This leaves approximately 50 pF for socket, internal wiring and connector capaci
 
 Per channel:
 
-1. MM RCA input, nominal 49.9 kΩ shunt load, with cable/wiring capacitance budget.
+1. MM RCA input, nominal 49.3 kΩ shunt load, with cable/wiring capacitance budget.
 2. JJ E88CC first triode, common-cathode input gain stage.
 3. JJ E88CC second triode, cathode follower driving the passive N1 RIAA network.
 4. Full three-time-constant passive N1 RIAA network.
