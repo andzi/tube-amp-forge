@@ -11,7 +11,7 @@ Nominal interface:
   input coupling: 22 uF
   N1: R1=10.2k, R2=806 ohm, C1=293 nF, C2=100 nF
   output coupling: 2.2 uF
-  following grid: 1 Megohm || 100 pF
+  following grid: 1 Megohm || 170 pF
 
 Monte Carlo distributions are explicit in monte_carlo(). The study does not
 vary a nonlinear tube model, aging, microphonics, noise, hum, or layout
@@ -30,7 +30,7 @@ C_SOURCE_NOM = 10e-12
 C_INPUT_NOM = 22e-6
 C_OUTPUT_NOM = 2.2e-6
 R_GRID_NOM = 1e6
-C_GRID_NOM = 100e-12
+C_GRID_NOM = 170e-12
 FREQ = np.sort(np.unique(np.r_[np.logspace(1, np.log10(50e3), 501), 1000.0]))
 W = 2.0 * np.pi * FREQ
 S = 1j * W
