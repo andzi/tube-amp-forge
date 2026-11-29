@@ -325,3 +325,20 @@ The ECC99 cathode node is approximately 100 V DC in this candidate. A shorted ou
 - Consideration of two series capacitors or another independent fault-limiting measure if the single-capacitor failure analysis requires it.
 
 Do not treat the coupling capacitor alone as the DC-fault protection system. This is an open G4/G6 safety item.
+
+
+### Refined ECC99 loaded gain/output-impedance estimate
+
+For the illustrative 18 mA point, a 5.6 kΩ cathode resistor gives approximately 101 V cathode DC. With a 10 kΩ output load, the AC cathode load is \(5.6k\parallel10k=3.59k\Omega\). Using \(\mu=22\) and \(r_p=2.3k\Omega\):
+
+\[
+A_v\approx\frac{22\times3.59k}{2.3k+23\times3.59k}=0.931
+\]
+
+This is approximately −0.62 dB. A first-order loaded source-impedance estimate is:
+
+\[
+Z_o\approx\frac{1}{g_m+1/r_p+1/R_k+1/R_L}\approx98\,\Omega
+\]
+
+Adding the 100 µF coupling capacitor's 79.6 Ω reactance at 20 Hz gives approximately 126 Ω magnitude, below 150 Ω in this simplified model. These estimates use typical tube parameters and must be replaced by a complete AC/transient model and measurement.
