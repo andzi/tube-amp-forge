@@ -194,7 +194,7 @@ The updated G3 indicator analysis uses a provisional 240–350 V upstream B+ ran
 - With the 6E5 load disconnected, regulator current is 39.37 mA, below the 40 mA maximum for the nominal string; detailed resistor tolerance/fault analysis remains required.
 - Maximum total series-string dissipation: (350 − 144.5)² / 5.22 kΩ = **8.09 W**, approximately 4.05 W per resistor.
 
-The branch current is 16.19–39.37 mA and includes both 6E5 load and regulator current. The revised base B+ estimate of 119–159 mA already includes approximately 9.38–9.48 mA for the unregulated indicator load. Replacing that allowance with the regulated branch gives a screening total of approximately **125.7–188.9 mA**. Do not add the entire branch current on top of the existing 6E5 load.
+The branch current is 16.19–39.37 mA and includes both 6E5 load and regulator current. The revised base B+ estimate of 120–160 mA already includes approximately 9.38–9.48 mA for the unregulated indicator load. Replacing that allowance with the regulated branch gives a screening total of approximately **126.6–189.8 mA**. Do not add the entire branch current on top of the existing 6E5 load.
 
 Consequences:
 - The GZ34S remains the leading rectifier candidate. The 189.8 mA upper screening estimate is below its 250 mA capacitor-input examples, but transformer/filter conditions, startup and rectifier RMS current remain to be established.
