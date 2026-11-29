@@ -204,7 +204,7 @@ A 6.0 kΩ series resistor gives, using a conservative 148–152 V regulator outp
 - At 350 V B+ and 1.8 mA indicator load, using 148 V output: approximately 31.87 mA through the 0D3.
 - Maximum series-resistor dissipation in this assumed range is \((350-148)^2/6.0k\approx6.80\,W\).
 
-This is within the stated 0D3 current range under the assumed B+ and load envelope. The indicator branch would draw approximately 14.7–33.7 mA from the main B+ source, including the regulator current. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 6.2 kΩ / 6.45 W as a final component specification.
+This is within the stated 0D3 current range under the assumed B+ and load envelope. The indicator branch would draw approximately 14.7–33.7 mA from the main B+ source, including the regulator current. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 6.0 kΩ / 6.80 W as a final component specification.
 
 ### Reliability limitation
 
