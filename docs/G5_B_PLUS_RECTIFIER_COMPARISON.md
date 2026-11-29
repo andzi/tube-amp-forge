@@ -164,8 +164,9 @@ The transformer must be selected only after the actual circuit load is known. Re
 
 ## 9. Preliminary recommendation and unresolved decisions
 
-- Use the **JJ EZ81** as the first rectifier candidate for detailed power-budget calculations, conditional on total B+ load and actual secondary/filter conditions remaining within its datasheet.
-- Keep the **JJ GZ34S** as the higher-current alternative.
+- If the 6E5 target rail is supplied by a passive branch and the total B+ load remains within the EZ81's valid datasheet envelope, retain the **JJ EZ81** as the lower-heater-burden candidate.
+- If the optional 0D3/VR150 target regulator is adopted with the current 240–350 V B+ scenario, carry the **JJ GZ34S** as the leading rectifier candidate because the upper B+ load estimate is approximately 155 mA and leaves inadequate margin with the EZ81.
+- Keep both candidates open until the actual transformer, first capacitor, effective series resistance, B+ envelope and complete tube operating points are calculated.
 - Do not select the 5Y3S unless a lower-current, higher-drop supply is justified by the final B+ operating point.
 - Use one tube rectifier initially, with separate filtered phono, line/output and 6E5 branches. A dedicated phono transformer/rectifier remains an alternative to be decided after ripple/noise calculations.
 - Do not select transformer VA, secondary voltage, first capacitor or choke until the complete tube complement and operating points are established.
