@@ -23,9 +23,9 @@
 | OUT-004 | Separate RCA and XLR tube stages | Preferred first architecture | Confirmed preference | Architecture comparison |
 | OUT-005 | No headphone output | Excluded | Confirmed | Scope review |
 | PERF-001 | Frequency response | 10 Hz–50 kHz, +0/−0.5 dB at 1 V RMS output into 10 kΩ | User-approved target; measurement reference frequency / sweep details to define | Swept response |
-| PERF-002 | THD at 1 kHz | ≤0.01% at 1 V RMS output into 10 kΩ | User-approved target; nominal mains after warm-up; stated 22 Hz–22 kHz bandwidth | THD analyzer measurement |
-| PERF-003 | THD at 20 Hz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; approved test bandwidth 10 Hz–200 kHz | THD measurement with 10 Hz–200 kHz analyzer bandwidth and documented harmonic integration |
-| PERF-004 | THD at 20 kHz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; approved test bandwidth 10 Hz–200 kHz | THD measurement with 10 Hz–200 kHz analyzer bandwidth and documented harmonic integration |
+| PERF-002 | THD at 1 kHz | ≤0.01% at 1 V RMS output into 10 kΩ | User-approved target; nominal mains after warm-up; 10 Hz–200 kHz harmonic-THD bandwidth | Standard analyzer THD function; harmonics 2–10 within bandwidth |
+| PERF-003 | THD at 20 Hz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; 10 Hz–200 kHz harmonic-THD bandwidth | Standard analyzer THD function; harmonics 2–10 within bandwidth |
+| PERF-004 | THD at 20 kHz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; 10 Hz–200 kHz harmonic-THD bandwidth | Standard analyzer THD function; harmonics 2–10 within bandwidth |
 | PERF-005 | Maximum output | ≥5 V RMS at 1 kHz into 10 kΩ at ≤0.1% THD | User-approved target; nominal mains after warm-up | Output/headroom and THD measurement |
 | PERF-006 | Signal-to-noise ratio | ≥95 dB A-weighted, referred to 2 V RMS output; inputs shorted; volume maximum | User-approved target; analyzer/integration details to define | A-weighted noise measurement |
 | PERF-007 | Output impedance | ≤150 Ω from 20 Hz to 20 kHz | User-approved target | Output impedance vs frequency |
@@ -34,8 +34,9 @@
 | PERF-010 | Line input impedance | ≥47 kΩ per line input; 100 kΩ preferred | User-approved target; clarify whether requirement applies over full audio band during detailed interface design | Input impedance measurement |
 | PERF-011 | Line-stage gain | 6–12 dB; exact value selected against source levels and power-amplifier sensitivity | User-approved target range; exact gain remains an architecture decision | Gain measurement / system gain budget |
 | PERF-012 | Original nominal output reference | 2 V RMS nominal output | Retained as the S/N reference level; not an additional output-level limit | Measurement reference |
-| PERF-013 | THD measurement stimulus and conditions | 1 kHz sine unless otherwise stated; stated output/load; nominal mains after warm-up | User-approved general conditions; edge-frequency bandwidth conflict recorded above | Test procedure review |
-| PERF-014 | THD measurement bandwidth | Frequency-specific: 22 Hz–22 kHz at 1 kHz; 10 Hz–200 kHz at 20 Hz and 20 kHz | User-approved test method; harmonic-integration settings and analyzer implementation must be documented | Test-procedure review and analyzer configuration record |
+| PERF-013 | THD measurement stimulus and conditions | 1 kHz sine unless otherwise stated; stated output/load; nominal mains after warm-up | User-approved general conditions; record analyzer model, stimulus, output, load and measured channel | Test procedure and per-result record review |
+| PERF-014 | Harmonic-THD measurement bandwidth and integration | 10 Hz–200 kHz at 20 Hz, 1 kHz and 20 kHz; standard analyzer THD function; harmonic orders 2–10 where each lies within bandwidth | User-approved method; analyzer model and per-result conditions must be recorded | Analyzer configuration and per-result record review |
+| PERF-015 | Separate audio-band THD+N characterization | At 1 kHz, 1 V RMS output into 10 kΩ; 22 Hz–22 kHz bandwidth; report separately from harmonic THD | User-approved characterization metric; not an acceptance test for 20 Hz or 20 kHz harmonic THD | Separate THD+N measurement report |
 | PH-001 | RIAA time constants | 3180/318/75 µs | Confirmed | Calculation, AC sim, measured RIAA error |
 | PH-002 | MM load | 47 kΩ // proposed 100 pF | 47 kΩ/100 pF detail requires approval | Input load verification |
 | PH-003 | MC load | proposed selectable 40–500 Ω; ~100 Ω candidate | Proposed | User decision and load verification |
@@ -53,7 +54,7 @@
 
 ## Open requirements requiring user approval / clarification
 
-1. Define and document the THD analyzer's harmonic-integration method, filter characteristics, residual/noise treatment and analyzer configuration within the approved frequency-specific bandwidths.
+1. Select the analyzer/instrument model and document its standard THD algorithm, effective filter response/roll-off, residual/noise treatment, and any limits affecting harmonics near 200 kHz. The approved harmonic-THD bandwidth is 10 Hz–200 kHz at all three test frequencies; include harmonic orders 2–10 only where each lies within that bandwidth. Record the analyzer model, harmonic range, bandwidth, stimulus frequency, output level, load impedance and measured channel with every result.
 2. Define detailed S/N analyzer settings/integration bandwidth and the crosstalk drive/termination convention.
 3. Define channel-balance operating-range endpoints and measurement frequencies.
 4. Select exact line-stage gain within the approved 6–12 dB range using source levels and power-amplifier sensitivity.
