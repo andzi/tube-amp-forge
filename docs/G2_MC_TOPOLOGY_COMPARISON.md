@@ -3,7 +3,7 @@
 **Revision:** 0.4  
 **Status:** Engineering comparison; proposal only  
 **Gate:** G2 phono (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:46:21+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
