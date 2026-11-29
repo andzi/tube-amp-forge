@@ -127,3 +127,10 @@ No SPICE simulation, physical measurement or safety review has been performed.
 - RCA 6E5 sheet, 1944: https://rtellason.com/tubedata/6E5.PDF
 
 **Evidence classification:** Heater currents and H-K limits are sourced manufacturer data. Domain partition and AC/DC recommendation are engineering judgment. No winding design, simulation or measurement is complete.
+
+
+## 10. Rectifier heater alternative
+
+The heater budget in Sections 2 and 6 uses the JJ EZ81: a separate isolated 6.3 V / 1.0 A winding (6.3 VA). With the updated line-volume buffer complement, the total nominal heater load is approximately 39.06 VA. If the GZ34S is selected instead, its heater is 5.0 V / 1.9 A (9.5 VA) and requires a separate 5 V winding; the corresponding total becomes approximately 42.26 VA.
+
+The 5 V GZ34 winding must not be shared with 6.3 V audio heaters. Rectifier heater winding isolation, regulation, startup and thermal design remain separate from the audio heater domains.
