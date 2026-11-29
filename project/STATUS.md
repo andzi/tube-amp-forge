@@ -45,7 +45,7 @@
 - [x] Drafted preliminary system signal-routing architecture, interface schedule, sourced source/amplifier scenarios, conditional gain arithmetic and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.7.
 - [x] Calculated the known dual-6E5 heater load (3.78 VA nominal) and typical indicator B+ load from RCA data; this is only a partial power budget.
 - [x] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements. Preliminary cases and gain calculations are in `docs/G1_SOURCE_AND_GAIN_BUDGET.md`.
-- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget. The integrated line-stage/power reconciliation is documented in `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.3; connector gain is analytically estimated at +9.36 dB RCA / +9.98 dB XLR, but the complete source-by-source overload/headroom budget remains open.
+- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget. The integrated line-stage/power reconciliation is documented in `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.8; connector gain is analytically estimated at +9.36 dB RCA / +9.98 dB XLR, but the complete source-by-source overload/headroom budget remains open.
 - [x] Shortlist candidate tube functions and produce a preliminary heater/B+ load envelope; MM phono operating points are analytically estimated. Tube types and operating points remain proposals, not approved selections.
 - [ ] Complete architecture alternatives and submit material choices for explicit approval.
 
@@ -136,3 +136,11 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Reconciled the architecture revision-history line; `docs/G1_SYSTEM_ARCHITECTURE.md` is revision 0.20.
+
+
+## G1 document reference and timestamp correction — 2026-11-30T01:14:45+02:00
+
+- [x] Corrected the active G1 gain/headroom checklist to reference integrated reconciliation revision 0.8 (not 0.3).
+- [x] Corrected `docs/G1_SOURCE_AND_GAIN_BUDGET.md` Section 11 to reference integrated reconciliation revision 0.8; source/gain budget is now revision 0.12.
+- [x] Confirmed `docs/G1_SYSTEM_ARCHITECTURE.md` Section 13 references integrated reconciliation revision 0.8; architecture is now revision 0.21.
+- [x] Recorded the full local timestamp in ISO 8601 format with UTC offset: **2026-11-30T01:14:45+02:00** (Vilnius, UTC+02:00).
