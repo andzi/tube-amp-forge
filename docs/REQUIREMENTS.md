@@ -1,16 +1,18 @@
 # Requirements and Verification Matrix
 
-**Baseline:** original Lithuanian master prompt + English Deep Research review  
-**Status convention:** Confirmed = explicitly in source prompt; Proposed = research suggestion; TBD = requires closure; Verified = evidence reviewed and accepted.
+**Baseline:** original Lithuanian master prompt + English Deep Research review + user-confirmed interface decisions (2026-11-29)  
+**Status convention:** Confirmed = explicitly in source prompt or confirmed by user; Proposed = research suggestion; TBD = requires closure; Verified = evidence reviewed and accepted.
 
 | ID | Requirement | Baseline / value | Status | Verification evidence |
 |---|---|---|---|---|
 | SYS-001 | Stereo, two independent channels | 2 channels | Confirmed | Schematic review; channel tests |
 | SYS-002 | Main analog signal path is tube-based | Tube audio stages; semiconductors allowed in auxiliary functions | Confirmed | Architecture and BOM review |
-| IN-001 | LINE inputs | Count and connector arrangement TBD | Confirmed category / TBD detail | Interface schedule |
+| IN-001 | LINE inputs | Two stereo RCA LINE inputs | Confirmed | Interface schedule; connector and switching inspection |
 | IN-002 | PHONO MM | Built-in MM stage | Confirmed | Gain, loading, RIAA, noise, overload tests |
 | IN-003 | PHONO MC | Built-in MC stage | Confirmed | Gain, loading, RIAA, noise, overload tests |
-| IN-004 | Bluetooth | Built-in Bluetooth source | Confirmed | Module spec, codec and audio tests |
+| IN-004 | Bluetooth | Independent, separately selectable built-in Bluetooth source | Confirmed | Module spec, source-selection and audio tests |
+| IN-005 | Balanced XLR inputs | Not required | Confirmed exclusion | Scope/interface review |
+| IN-006 | Input selection | Manual source selection using relays | Confirmed | Control schematic, relay contact review and switching tests |
 | CTRL-001 | Manual and remote stereo volume | Remote adjusts volume only | Confirmed | Control and tracking tests |
 | CTRL-002 | Volume architecture | Motorized pot vs relay attenuator | TBD | Comparative analysis and user decision |
 | CTRL-003 | Tone controls | Passive bass/treble plus physical DIRECT bypass | Confirmed | Frequency response and bypass-path review |
@@ -50,10 +52,9 @@
 2. Whether the original THD ≤0.01% target is mandatory across all output levels or at a defined nominal point.
 3. MM capacitance and MC loading range.
 4. Cartridge sensitivity range and resulting MM/MC gain targets.
-5. LINE input count and connector types.
-6. Output loading and whether 10 kΩ is the only required load.
-7. Whether proposed performance targets from Deep Research are adopted.
-8. Market/jurisdiction and product conformity route.
-9. Whether separate PHONO rectifier or transformer is justified after analysis.
+5. Output loading and whether 10 kΩ is the only required load.
+6. Whether proposed performance targets from Deep Research are adopted.
+7. Market/jurisdiction and product conformity route.
+8. Whether separate PHONO rectifier or transformer is justified after analysis.
 
 Do not mark any requirement Verified without the linked evidence and review record.
