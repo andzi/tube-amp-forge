@@ -1,0 +1,259 @@
+# G1 System Architecture — Preliminary Engineering Baseline
+
+**Revision:** 0.1  
+**Date:** 2026-11-29  
+**Status:** Engineering proposal for review; G1 OPEN  
+**Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
+**Purpose:** Develop the system-level signal, control and power architecture without selecting tube types, operating points, detailed circuits or safety-critical construction parameters.
+
+> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. No circuit calculation beyond the stated gain arithmetic, SPICE simulation, physical measurement or qualified safety review is claimed.
+
+## 1. Objective and applicable requirements
+
+Develop a coherent two-channel architecture capable of meeting the approved functional and line-stage performance requirements while preserving later-gate design freedom.
+
+Primary requirements:
+- SYS-001/002: stereo; primarily tube analog audio path; auxiliary semiconductors permitted.
+- IN-001…IN-007: two stereo RCA LINE inputs, MM, MC, separately selectable Bluetooth, manual relay source selection, LINE input impedance at least 47 kΩ (100 kΩ preferred), no XLR inputs.
+- CTRL-001…CTRL-003: common manual/remote stereo volume (remote volume only); passive bass/treble with physical DIRECT bypass.
+- IND-001: two 6E5 indicators, one per channel.
+- OUT-001…OUT-010: stereo RCA and true-balanced XLR outputs, selectable operation, tube-only active audio output stages, power-amplifier compatibility, and the other output constraints in the approved baseline.
+- PERF-001…PERF-015: approved line-stage performance and measurement definitions.
+- PH-001…PH-005, PSU-001/002, SAFE-001…SAFE-004, EMC-001, SIM-001, DATA-001: phono, power, safety, EMC and traceability requirements.
+
+## 2. Proposed signal architecture
+
+### 2.1 Functional signal flow
+
+```text
+RCA LINE 1 L/R ──────────────────────────────┐
+RCA LINE 2 L/R ──────────────────────────────┤
+MM INPUT ──> MM RIAA / GAIN ─────────────────┤
+MC INPUT ──> MC FRONT END ─> RIAA / GAIN ───┤
+                                             ├─> MANUAL RELAY SOURCE SELECT
+BLUETOOTH RECEIVER ─> ANALOG LINE OUTPUT ────┘
+                                                        │
+                                                        v
+                                           COMMON STEREO VOLUME
+                                           (manual + remote)
+                                                        │
+                                                        v
+                                           PASSIVE TONE NETWORK
+                                           + PHYSICAL DIRECT BYPASS
+                                                        │
+                                  ┌─────────────────────┴────────────────────┐
+                                  │ OUTPUT-MODE RELAY (break-before-make)     │
+                                  └─────────────────────┬────────────────────┘
+                                                        │
+                                   ┌────────────────────┴───────────────────┐
+                                   │                                        │
+                                   v                                        v
+                         RCA TUBE OUTPUT STAGE                    XLR TRUE-BALANCED
+                         (single-ended)                           TUBE / TRANSFORMER
+                                   │                                        │
+                                   └────────────────────┬───────────────────┘
+                                                        │
+                                           OUTPUT MUTE / FAULT CONTROL
+                                                        │
+                                         RCA L/R OR XLR L/R CONNECTORS
+                                         (only selected output connected)
+
+     POST-TONE, HIGH-IMPEDANCE STEREO SENSE ─> L/R LEVEL DETECTORS ─> 6E5 L/R
+     (isolated so indicators cannot materially load the audio path)
+```
+
+This routing is a proposed functional architecture. It deliberately keeps the MM/MC gain and RIAA functions ahead of the common line-level source selector, and keeps the Bluetooth receiver's analog output at line level. If the eventual MC implementation uses a step-up transformer, its secondary will feed the selected RIAA/gain arrangement; if it uses active MC gain, the active front end and RIAA network will be designed as a matched subsystem at G2.
+
+### 2.2 Routing recommendations and rationale
+
+1. **Dedicated phono front ends before source selection.** MM and MC require different loading/noise/gain treatment. Their outputs should be brought to compatible line-level interfaces before joining the line selector. The MC-to-MM/SUT arrangement remains an option, not a selection.
+2. **One common stereo volume control after source selection.** This satisfies the common manual/remote volume intent and avoids separate source-dependent volume controls. The exact motorized-potentiometer versus relay attenuator choice remains open for G3.
+3. **Passive tone network after volume, with a physical relay or switch bypass.** This follows the current functional block intent. DIRECT must remove the tone network from the signal path, not merely set its controls to nominal flat. Switching transient and contact behavior require design review.
+4. **Select the output mode before the output stages.** A break-before-make relay routes the common signal to either the dedicated RCA stage or the XLR stage. This is the preferred implementation of selectable, non-simultaneous outputs: it avoids having the unselected output stage continuously loading the common signal node. Verify mute timing and relay sequencing before adopting a circuit.
+5. **Keep the RCA and XLR stages distinct as the starting architecture.** This respects OUT-004/D-003 while retaining the required comparison against shared-stage derivation. The XLR implementation must provide two equal-and-opposite driven legs or a suitable transformer secondary; impedance-balanced wiring is not acceptable.
+6. **Place the output mute after the output stages, close to the output connectors.** This is a functional proposal to isolate startup/shutdown and detected faults from connected power amplifiers. The mute must default to a safe state on loss of control power; contact arrangement, DC detection thresholds, fault response and failure modes remain to be designed under G4/G6.
+7. **Sense the audio for the two 6E5 indicators after the tone/DIRECT point.** This makes the indication track the selected program and tone setting rather than an upstream signal that may differ from the delivered output. Use a high-impedance, isolated detector interface; do not connect a rectifier/detector directly to a sensitive high-impedance audio node without loading/noise analysis. Exact detector law, calibration, attack/release and dimming remain G3 tasks.
+
+The order of the volume and tone blocks is a system-level proposal. The detailed G3 gain/noise analysis may recommend a different ordering if it better satisfies the approved performance, but the physical DIRECT function and common stereo volume requirement must remain intact.
+
+## 3. Preliminary interface schedule
+
+| Interface | Baseline / design treatment | Status and next action |
+|---|---|---|
+| LINE 1, LINE 2 | Stereo RCA; input impedance ≥47 kΩ, 100 kΩ preferred | Approved. Design for the requirement and verify over the eventual specified band. |
+| MM input | Dedicated phono input; RIAA 3180/318/75 µs; 47 kΩ // proposed 100 pF | 47 kΩ and RIAA are baseline; capacitance remains proposed pending G2. |
+| MC input | Dedicated phono input; candidate selectable 40–500 Ω, ~100 Ω candidate | Proposal only. Define cartridge source impedance/output envelope and approve loading in G2. |
+| Bluetooth | Receiver module with analog stereo line-level output into source selector | Functional requirement approved; module output level, output impedance, codec, grounding and isolation to be specified at G1/G2. |
+| Volume interface | One common stereo attenuator, manual and remote | Requirement approved; implementation open. Establish attenuation law, range, channel tracking and mute behavior at G3. |
+| Tone interface | Passive bass/treble network; physical DIRECT bypass | Requirement approved; insertion loss and control range to be calculated at G3. |
+| RCA output | Stereo unbalanced; PERF-007 ≤150 Ω from 20 Hz–20 kHz | Approved target. 10 kΩ is a specified performance-test load; minimum real-world operating load still needs explicit interface definition. |
+| XLR output | Stereo true-balanced; pins 2–3 differential; ≥5 V RMS max target at 1 kHz/10 kΩ/≤0.1% THD | Approved function and test definition. Per-leg voltage, phase symmetry, common mode, CMRR and output impedances require G4 definition. |
+| Power-amplifier load | Tube or solid-state power amplifiers | Functional intent approved; no universal input impedance/capacitance/cable envelope supplied. Design and verify at 10 kΩ test load plus separately justified representative loads. |
+| 6E5 indicators | One per channel; signal level indication | Feature approved. Signal reference, calibration, ballistics, detector loading and supply remain G3. |
+
+**Important distinction:** The 10 kΩ load in PERF-001…PERF-005 is a mandatory stated performance condition. It is not, by itself, an explicit declaration that 10 kΩ is the minimum permissible operating load for every real power amplifier. The architecture should be evaluated at 10 kΩ, but the compatibility envelope must also consider actual power-amplifier input resistance, capacitance and cable capacitance. No cable length or capacitance is assumed here.
+
+## 4. Gain budget — system-level constraints
+
+### 4.1 Approved constraints
+
+- Line-stage gain must be selected within 6–12 dB (PERF-011).
+- 2 V RMS is the S/N reference output level, not a mandatory nominal input or fixed operating output (PERF-012).
+- Maximum output is at least 5 V RMS at 1 kHz into 10 kΩ at no more than 0.1% THD (PERF-005).
+- Frequency response and THD acceptance levels are specified at 1 V RMS output into 10 kΩ (PERF-001…PERF-004).
+- Exact source output ranges and power-amplifier sensitivities are not specified in the approved baseline.
+
+### 4.2 Gain arithmetic
+
+Voltage gain is:
+[
+A_v=10^{G_{dB}/20}
+]
+
+At the approved gain limits:
+- 6 dB: (A_v=1.995) (approximately 2.00).
+- 12 dB: (A_v=3.981) (approximately 3.98).
+
+For an illustrative 2.00 V RMS line-source input at maximum volume, before any tone-network loss:
+- At 6 dB, ideal output = (2.00	imes1.995=3.99 mathrm{V RMS}).
+- At 12 dB, ideal output = (2.00	imes3.981=7.96 mathrm{V RMS}).
+
+The gain required to produce 5.00 V RMS from 2.00 V RMS is:
+[
+G_{dB}=20log_{10}(5/2)=7.96 mathrm{dB}
+]
+
+Thus, **if** a source can deliver 2.00 V RMS and the selected line path has no net insertion loss at the relevant setting, a gain of at least 7.96 dB is required to reach 5.00 V RMS. This is a conditional calculation, not a selected gain. A passive tone network may introduce insertion loss; the actual line-stage gain definition and measurement point must account for it.
+
+### 4.3 System gain model
+
+For each source, the maximum-volume output can be represented as:
+[
+V_{out}=V_{source}cdot A_{phono}cdot A_{selector}cdot A_{volume}cdot A_{tone}cdot A_{output}
+]
+
+For LINE and Bluetooth sources, (A_{phono}=1). For MM/MC, the phono gain and RIAA network are included in (A_{phono}). At maximum volume, the attenuator's insertion factor is not assumed to be exactly unity until its topology is selected. (A_{tone}) includes tone-network insertion loss or bypass loss. Output-stage gain is to be designed with the required load and headroom.
+
+A complete source-by-source gain budget cannot yet be closed because source-level envelopes, phono cartridge output ranges, tone-network insertion loss and amplifier sensitivity are not yet established. These are engineering tasks, not reasons to ask the user to calculate anything.
+
+### 4.4 Recommendation
+
+Do not select a single gain value from the 6–12 dB range yet. Carry **approximately 8 dB as the first analytical candidate** for comparison because it is the calculated gain needed to convert an illustrative 2 V RMS line source to 5 V RMS before tone-network loss. Evaluate 8 dB against the lowest expected source level, the highest source level, tone-control insertion loss, volume-control usable range, noise and clipping margin. If the passive tone network requires additional make-up gain, include it explicitly rather than hiding it in an assumed gain figure.
+
+Power-amplifier sensitivity affects the system's preferred operating range and volume-control usage, but does not change the preamplifier's standalone PERF-005 output requirement. Use representative amplifier sensitivities as an analysis set in G1/G4; do not invent one universal value.
+
+## 5. Preliminary power-domain architecture
+
+### 5.1 Functional domains
+
+| Domain | Loads / functions | Preliminary treatment |
+|---|---|---|
+| Mains primary | Inlet, switch, fuse, transformer primary, protective-earth bond | Physically segregated; protection and single-fault design under G6 with qualified review. |
+| Isolated B+ secondary and rectifier | Tube rectifier and reservoir/filter network | Tube rectifier is mandatory. Calculate from actual tube-stage current and rectifier datasheet; do not select transformer voltage or reservoir capacitance yet. |
+| PHONO B+ branch | MM/MC low-noise stages | Dedicated filtered branch required; compare shared rectifier plus filtering against separate rectifier/transformer at G2/G5. |
+| LINE / output B+ branches | Line gain, RCA stage, XLR stage | Separate filtering/decoupling from phono; exact rail count/voltage/current depends on topology and selected tubes. |
+| Heater supply | All audio tubes, rectifier heater, two 6E5 indicators | AC/DC, winding arrangement, current, reference/elevation and heater-to-cathode limits remain open. Budget every heater from exact datasheets after tube candidates are shortlisted. |
+| Low-voltage control | Relay coils, remote receiver, logic, mute/fault detection | Separate regulated/filtered domain; avoid sharing noisy return paths with phono. Voltage and current depend on chosen relays/control hardware. |
+| Bluetooth/digital | RF receiver, codec and digital circuitry | Separate filtered supply and physical/RF segregation from phono and high-impedance analog nodes. |
+| Indicator auxiliary | 6E5 target/grid drive, detector and any dimming/control | Determine actual tube electrode supply and detector method from selected 6E5 datasheet and circuit; isolate detector from audio. Do not assume its current is negligible. |
+
+### 5.2 Power budget method
+
+No defensible numeric transformer VA or B+ current can be stated before the tube topology and operating points exist. The controlled budget shall be calculated as:
+
+[
+I_{B+,total}=sum I_{B+,stage} + I_{rectifier auxiliaries}
+]
+
+[
+P_{B+,DC}approx V_{B+}cdot I_{B+,total}
+]
+
+[
+I_{heater,rail}=sum I_{heater,tube}
+quad	ext{(for tubes connected to the same heater winding/configuration)}
+]
+
+[
+P_{heater}=sum (V_{heater}cdot I_{heater})
+]
+
+For AC heater windings, transformer VA must use the winding RMS voltage/current and actual connection, not simply the DC heater power sum. Rectifier heater demand is a separate winding/load requirement where applicable. Transformer rating must then account for rectifier conduction waveform, regulation, temperature rise, startup, mains tolerance and manufacturer conditions. The B+ secondary RMS current is not equal to B+ DC load current; it must be derived for the selected rectifier/filter topology.
+
+The two 6E5 heaters, audio-tube heaters, rectifier heater, B+ current, relay/control loads and Bluetooth loads must all be included. Reserve margin must be justified from actual transformer data and thermal conditions rather than an arbitrary percentage.
+
+### 5.3 Preliminary recommendation
+
+Use a domain-separated architecture with:
+- tube-rectified B+ as required;
+- a separately filtered low-noise PHONO branch;
+- separately decoupled line/output branches;
+- heater supply design evaluated independently from B+;
+- isolated/filtered low-voltage control and Bluetooth supplies;
+- a dedicated, low-noise indicator/detector interface whose return currents do not flow through sensitive phono input returns.
+
+This is a partitioning recommendation only. It does not imply a separate transformer or rectifier for every branch.
+
+## 6. Architecture alternatives and trade-offs
+
+| Decision area | Candidate paths | Preliminary recommendation / disposition |
+|---|---|---|
+| Source selection | Relay selector at line-level outputs of source-specific front ends; alternative switching before phono stages | Prefer line-level selection after MM/MC gain/RIAA so each phono input receives its own appropriate loading and low-noise front end. Check contact noise, grounding and crosstalk. |
+| Volume | Motorized precision potentiometer; relay-switched resistor attenuator | Keep open for G3. Compare channel tracking over range, attenuation law, contact/noise behavior, remote mechanics, switching transients, reliability and cost. |
+| Tone | Passive network permanently in path; true physical bypass | True bypass is mandatory. Use a relay or mechanically reliable switch with defined default state; compare parasitics and switching transients. |
+| Output mode | Parallel-fed stages; relay-select before output stages | Prefer relay selection before the two dedicated output stages, subject to mute sequencing and loading analysis. |
+| RCA | Dedicated single-ended tube buffer; shared-stage derivation | Dedicated stage is the preferred starting point under OUT-004/D-003; complete the mandated G4 comparison before selecting. |
+| XLR | Dedicated differential tube stage; single-ended tube voltage stage plus active tube phase splitter; transformer-balanced | Compare all three at G4. Must meet true-balanced definition and differential 5 V RMS requirement. |
+| B+ distribution | One rectifier with multiple filtered branches; separate PHONO rectifier/supply | Start with one tube rectifier and carefully isolated/filtered branches; evaluate separate PHONO supply based on ripple/coupling and transformer loading. |
+| Heaters | AC; DC; hybrid by stage | No selection. Compare hum, heater-to-cathode limits, heat, complexity and transformer burden using actual tube candidates. |
+
+## 7. Safety, reliability and EMC constraints carried into architecture
+
+- Protective earth bonds directly to chassis by a qualified, standards-compliant construction; it is never lifted to address hum.
+- Mains primary, isolated secondary, B+, heater, low-voltage control, digital/RF and low-level phono regions require deliberate physical and electrical segregation.
+- B+ reservoir and filter capacitors can retain lethal energy after power-off. Bleeders are not proof of discharge; service requires an approved discharge procedure and voltage verification with correctly rated equipment.
+- Evaluate credible single faults: open/short bleeder, failed regulator/rectifier, relay welded/open, loss of control power, output DC fault, heater-to-cathode fault and transformer insulation failure.
+- Output muting must fail safe and must not rely solely on software.
+- Do not set creepage/clearance values in this architecture document. They must come from the applicable standard and actual working/transient voltage, pollution degree, material group, altitude, insulation class and construction, with qualified review.
+- Keep the phono input and first gain stage physically remote from mains transformer fields, rectifier charging pulses, relay coils and Bluetooth RF/digital circuitry. Final grounding and shielding are physical-layout tasks; a schematic star-ground symbol is not sufficient.
+
+## 8. G1 work plan and verification criteria
+
+| Work item | Analysis / deliverable | G1 exit evidence |
+|---|---|---|
+| Functional routing | Final block diagram and relay/control states | Every approved source, control, indicator and output represented; DIRECT and output selection behavior defined. |
+| Interface schedule | Input/output levels, impedances, load cases and unresolved envelopes | Approved values distinguished from assumptions; test load not confused with minimum operating load. |
+| Gain budget | Source-level scenarios, phono gain envelopes, tone insertion loss, volume attenuation, output swing and amplifier sensitivity | Calculated headroom/noise cases for all source classes; exact line gain recommendation with margins or explicit evidence-based unresolved dependency. |
+| Power budget | Tube-count candidates, B+ current, heater current/VA, low-voltage loads, startup and thermal margin | Datasheet-based load schedule and transformer/rectifier requirements, with unknowns visible. |
+| Architecture decision set | Alternatives, trade-offs, safety and reliability implications | Recommendations documented; user approval captured for material topology decisions before they become approved. |
+
+Verification sequence:
+1. Review the functional diagram against every SYS/IN/CTRL/IND/OUT requirement.
+2. Reconcile all interface values against the approved requirements matrix.
+3. Independently recalculate gain arithmetic and check maximum/minimum source scenarios.
+4. Once candidate tubes/topologies exist, calculate B+ and heater loads from primary datasheets; cross-check rectifier limits and transformer regulation.
+5. Define later SPICE analyses for gain, headroom, response, distortion, ripple/startup and load stability. Do not report simulation results until actually run with preserved model provenance.
+6. Submit proposed material architecture decisions for explicit user approval; do not mark G1 passed until the workflow's complete exit evidence is reviewed and approved.
+
+## 9. Open dependencies and limitations
+
+- Source output level ranges for LINE and Bluetooth are not numerically specified.
+- Cartridge output, source impedance and cartridge capacitance envelopes are not specified; MM capacitance and MC load are not approved.
+- Exact phono gain/noise/headroom and MC topology belong to G2.
+- Tone-network insertion loss and volume-control attenuation law are not yet calculated.
+- Exact line gain remains within 6–12 dB and must be justified against real source and amplifier sensitivity cases.
+- 10 kΩ is the approved performance test load; the minimum operating load and cable capacitance envelope remain to be explicitly defined.
+- Output stage topologies, XLR per-leg/differential output impedance, CMRR and load stability belong to G4.
+- No tube types, operating points, B+ voltage, transformer ratings, reservoir capacitor, heater method or power budget totals have been selected.
+- Applicable product safety jurisdiction and qualified review route remain open.
+- No LTspice simulation, physical measurement, safety review or hardware work has been performed for this document.
+
+## 10. Files and evidence
+
+**Created:** `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.1.
+
+**Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
+
+**Verification performed:** Requirements and approved decisions were cross-checked while drafting. Gain conversion arithmetic is analytical. No external datasheet values are used to select components in this preliminary system architecture. No SPICE simulation, physical measurement or safety assessment is claimed.
+
+**Next work:** Complete source/load scenario research and the candidate-based gain/power calculations, then update the system diagram/interface budget and propose architecture decisions. G1 remains OPEN.
