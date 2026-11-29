@@ -115,3 +115,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Reconciled the current B+ branch-current envelope in integrated note revision 0.4: 14.392 mA on the 250 V candidate domain, 24.014 mA on the 180 V candidate domain, 20–52 mA on the 270 V XLR candidate domain, and 61.38–69.48 mA still unresolved across volume, RCA and indicator branches. Rail-by-rail DC power and transformer sizing remain open.
+
+
+- [x] Reconciled architecture/source-gain document revision references after the integrated power note advanced to revision 0.4; `docs/G1_SYSTEM_ARCHITECTURE.md` is now revision 0.15 and `docs/G1_SOURCE_AND_GAIN_BUDGET.md` is revision 0.10.
