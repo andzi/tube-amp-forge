@@ -24,8 +24,8 @@
 | OUT-005 | No headphone output | Excluded | Confirmed | Scope review |
 | PERF-001 | Frequency response | 10 Hz–50 kHz, +0/−0.5 dB at 1 V RMS output into 10 kΩ | User-approved target; measurement reference frequency / sweep details to define | Swept response |
 | PERF-002 | THD at 1 kHz | ≤0.01% at 1 V RMS output into 10 kΩ | User-approved target; nominal mains after warm-up; stated 22 Hz–22 kHz bandwidth | THD analyzer measurement |
-| PERF-003 | THD at 20 Hz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; stated 22 Hz–22 kHz bandwidth is incompatible with a 20 Hz fundamental; test method unresolved | THD measurement with suitable bandwidth |
-| PERF-004 | THD at 20 kHz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; stated 22 Hz–22 kHz bandwidth excludes harmonics above 22 kHz; test method unresolved | THD measurement with suitable bandwidth |
+| PERF-003 | THD at 20 Hz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; approved test bandwidth 10 Hz–200 kHz | THD measurement with 10 Hz–200 kHz analyzer bandwidth and documented harmonic integration |
+| PERF-004 | THD at 20 kHz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; approved test bandwidth 10 Hz–200 kHz | THD measurement with 10 Hz–200 kHz analyzer bandwidth and documented harmonic integration |
 | PERF-005 | Maximum output | ≥5 V RMS at 1 kHz into 10 kΩ at ≤0.1% THD | User-approved target; nominal mains after warm-up | Output/headroom and THD measurement |
 | PERF-006 | Signal-to-noise ratio | ≥95 dB A-weighted, referred to 2 V RMS output; inputs shorted; volume maximum | User-approved target; analyzer/integration details to define | A-weighted noise measurement |
 | PERF-007 | Output impedance | ≤150 Ω from 20 Hz to 20 kHz | User-approved target | Output impedance vs frequency |
@@ -35,7 +35,7 @@
 | PERF-011 | Line-stage gain | 6–12 dB; exact value selected against source levels and power-amplifier sensitivity | User-approved target range; exact gain remains an architecture decision | Gain measurement / system gain budget |
 | PERF-012 | Original nominal output reference | 2 V RMS nominal output | Retained as the S/N reference level; not an additional output-level limit | Measurement reference |
 | PERF-013 | THD measurement stimulus and conditions | 1 kHz sine unless otherwise stated; stated output/load; nominal mains after warm-up | User-approved general conditions; edge-frequency bandwidth conflict recorded above | Test procedure review |
-| PERF-014 | THD measurement bandwidth | 22 Hz–22 kHz | User-stated condition; cannot validly measure 20 Hz fundamental or 20 kHz harmonic distortion as written; correction required before test procedure approval | Test-method clarification |
+| PERF-014 | THD measurement bandwidth | Frequency-specific: 22 Hz–22 kHz at 1 kHz; 10 Hz–200 kHz at 20 Hz and 20 kHz | User-approved test method; harmonic-integration settings and analyzer implementation must be documented | Test-procedure review and analyzer configuration record |
 | PH-001 | RIAA time constants | 3180/318/75 µs | Confirmed | Calculation, AC sim, measured RIAA error |
 | PH-002 | MM load | 47 kΩ // proposed 100 pF | 47 kΩ/100 pF detail requires approval | Input load verification |
 | PH-003 | MC load | proposed selectable 40–500 Ω; ~100 Ω candidate | Proposed | User decision and load verification |
@@ -53,7 +53,7 @@
 
 ## Open requirements requiring user approval / clarification
 
-1. Resolve the THD analyzer bandwidth for the 20 Hz and 20 kHz limits; the stated 22 Hz–22 kHz bandwidth cannot measure the 20 Hz fundamental or the higher harmonics needed for 20 kHz THD.
+1. Define and document the THD analyzer's harmonic-integration method, filter characteristics, residual/noise treatment and analyzer configuration within the approved frequency-specific bandwidths.
 2. Define detailed S/N analyzer settings/integration bandwidth and the crosstalk drive/termination convention.
 3. Define channel-balance operating-range endpoints and measurement frequencies.
 4. Select exact line-stage gain within the approved 6–12 dB range using source levels and power-amplifier sensitivity.
