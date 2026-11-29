@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -299,3 +299,22 @@ Verification sequence:
 **Sources reviewed:** IEC 61938:2018 (catalog extract; obtain the licensed applicable edition for normative use); Audiolab 3000CD published specifications; Rotel RB-1552MKII official specification sheet; McIntosh MXA60 and MA/MAC6700 owner's manuals; RCA 6E5 datasheet extract from the RCA Receiving Tube Manual. The relevant published values and limitations are identified in Sections 4.2 and 5.2. No audio-stage tube type has been selected.
 
 **Next work:** Complete candidate-based gain and power calculations, then update the system diagram/interface budget and propose architecture decisions. G1 remains OPEN.
+
+
+## 12. Linked detailed working notes
+
+The following documents expand the preliminary architecture. They are engineering proposals/analyses and do not close their respective gates:
+- Source and gain budget: docs/G1_SOURCE_AND_GAIN_BUDGET.md
+- Candidate tube complement and heater/B+ envelope: docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md
+- MM phono topology and gain: docs/G2_MM_PHONO_STAGE_ANALYSIS.md
+- MC SUT versus active tube topology: docs/G2_MC_TOPOLOGY_COMPARISON.md
+- Passive RIAA network synthesis: docs/G2_RIAA_NETWORK_SYNTHESIS.md
+- Relay volume attenuator: docs/G3_VOLUME_CONTROL_COMPARISON.md
+- Passive tone network and DIRECT gain matching: docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md
+- Dual 6E5 detector and calibration: docs/G3_6E5_INDICATOR_ANALYSIS.md
+- RCA/XLR output topology comparison: docs/G4_OUTPUT_STAGE_COMPARISON.md
+- B+ rectifier and power domains: docs/G5_B_PLUS_RECTIFIER_COMPARISON.md
+- Heater supply: docs/G5_HEATER_SUPPLY_ANALYSIS.md
+- Safety architecture and hazard register: docs/G6_SAFETY_ARCHITECTURE_AND_HAZARD_REGISTER.md
+
+The current candidate architecture includes a tube buffer after the volume ladder and before the passive tone network. This adds two E88CC sections/tubes to the provisional tube complement (one per channel) and is reflected in the updated preliminary heater/B+ envelope. The line gain budget must include the candidate 6.02 dB maximum-volume T-pad insertion loss and the tone-network loss, with separate RCA/XLR output-stage gain corrections.
