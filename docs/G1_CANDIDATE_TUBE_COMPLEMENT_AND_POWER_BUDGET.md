@@ -1,6 +1,6 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 0.9  
+**Revision:** 1.0  
 **Status:** Candidate architecture for analysis only; no tube type or operating point approved  
 **Gate:** G1 system architecture / G5 power sizing dependency  
 **Date:** 2026-11-29
@@ -81,7 +81,7 @@ The following currents are explicit design assumptions for load-envelope screeni
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
 | **Preliminary total** | — | **119.8–159.9 mA** |
 
-A simple single-rail equivalent at 245 V is 29.4–39.2 W DC, but this is **not the actual total DC power**: the phono E88CC candidate uses a 180 V rail, the XLR transformer driver uses a 270 V center-tap rail, and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+A simple single-rail equivalent at 245 V is 29.4–39.2 W DC, but this is **not the actual total DC power**: the MM E88CC input-gain triodes use a 250 V candidate rail while their RIAA cathode followers use a separate 180 V rail; the XLR transformer driver uses a 270 V center-tap rail; and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -146,3 +146,6 @@ A preliminary MM phono LTspice-compatible netlist exists, but no LTspice/SPICE s
 **Evidence classification:** Heater figures and tube limits are sourced manufacturer data. Heater totals, B+ currents and DC power are analytical calculations from explicitly stated assumptions. Candidate topology and operating currents are engineering proposals only.
 
 
+
+
+**Revision 1.0 clarification (2026-11-30):** Clarified that the MM E88CC input-gain triodes and RIAA cathode followers use separate candidate rails (250 V and 180 V respectively). The 27.31 mA stereo E88CC MM current must be split by function for rail-by-rail DC power calculations.
