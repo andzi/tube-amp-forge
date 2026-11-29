@@ -30,7 +30,7 @@ All of the above are proposals from preliminary engineering notes, not approved 
 | MM phono gain | JJ ECC83S | 2 | One dual-triode per channel; two gain sections with split passive RIAA |
 | Phono output buffer | JJ E88CC | 2 | One tube per channel; final section/buffer arrangement TBD |
 | Volume-control output buffer | JJ E88CC | 2 | One tube per channel; 50 kΩ attenuator termination and low-impedance drive to passive tone network |
-| Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; fixed-gain tube stage, with a matched 6 dB reference pad in DIRECT |
+| Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; common-cathode gain stage plus cathode follower, with a matched 6 dB reference pad in DIRECT |
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
 | XLR output driver | JJ E88CC | 2 | One dual-triode per channel in push-pull transformer drive; LL1970 candidate |
 | Level indicators | RCA 6E5 | 2 | One per channel |
