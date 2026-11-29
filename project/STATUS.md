@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-11-29  
-**Overall phase:** Requirements reconciliation and architecture definition  
-**Gate:** G0 not yet passed (master prompt approved; technical requirements closure remains open)  
+**Overall phase:** System architecture (G1)  
+**Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** No circuit design, simulation, prototype, or measurement is claimed by this repository initialization.
 
 ## Completed in repository baseline
@@ -23,13 +23,13 @@
 - [x] Corrected G0 definition to match `docs/ARCHITECTURE_AND_WORKFLOW.md`: approved requirements matrix and measurement definitions.
 - [x] Reconciled OUT-001 with PERF-007; historical ≤300 Ω target is superseded by ≤150 Ω from 20 Hz to 20 kHz.
 - [x] Final consistency review of master prompt, requirements matrix, decisions and consolidated baseline (including dual 6E5 indicator and superseded output-impedance target).
-- [ ] User review and explicit approval of the requirements baseline.
+- [x] User explicitly approved `docs/FINAL_REQUIREMENTS.md` revision 0.4 as the project requirements baseline on 2026-11-29 (approval time not recorded); approval recorded as D-021.
 
-**Gate state: OPEN.** Document drafting and repository commits are not G0 approval. Remaining subsystem details are tracked under their appropriate later gates below; they are not blanket G0 blockers.
+**Gate state: PASSED.** G0 consistency review was complete before approval. G0 closure is a requirements-governance milestone only; it does not mean circuit design, simulation, measurement, safety review or hardware construction has occurred.
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.**
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
