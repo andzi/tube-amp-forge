@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.6; standards/manufacturer interface scenarios, conditional gain arithmetic, and the known dual-6E5 heater/typical B+ loads are documented. Audio-stage tube complement, total power budget and material architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.6; standards/manufacturer interface scenarios, conditional gain arithmetic, dual-6E5 loads, candidate tube complement and revised 139–179 mA base B+ estimate are documented. Audio-stage tube operating points, complete power/transformer budget and material architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -52,19 +52,20 @@
 ## Preliminary cross-gate engineering notes (not gate approvals)
 
 - [x] G1 source/gain note revision 0.4 created and verified.
-- [x] G2 MM phono topology/gain note revision 0.2 created and verified; passive RIAA insertion loss and Ortofon cartridge capacitance/source-noise constraints added.
+- [x] G2 MM phono topology/gain note revision 0.4 created and verified; buffered low-impedance N1 network and dual-use E88CC buffer are the preferred proposal.
 - [x] G2 MC SUT/active-stage comparison revision 0.2 created and verified; source-resistance noise baseline and passive-RIAA gain recovery added.
-- [x] G2 passive RIAA network synthesis study revision 0.1 created and verified; conventional split topology and unverified reference values documented.
+- [x] G2 passive RIAA network synthesis study revision 0.3 created and verified; includes direct-plate and buffered low-impedance N1 candidates. The buffered N1 is preferred provisionally; no LTspice run or physical RIAA measurement is claimed.
 - [x] G3 passive tone-control analysis revision 0.3 created and verified; restricted-range passive topology with approximately 6 dB flat loss is the leading proposal.
 - [x] G4 output-stage comparison revision 0.6 created and verified; LL1970 feedback and output-impedance estimate added.
-- [x] G5 B+ rectifier comparison revision 0.3 created and verified; 0D3 target-regulator current impact and conditional GZ34 preference added.
+- [x] G5 B+ rectifier comparison revision 0.4 created and verified; revised 139–179 mA base load and provisional 145–203 mA 0D3-branch screening estimate recorded. GZ34S is the leading rectifier candidate, not selected.
 - [x] G3 volume-control comparison revision 0.3 created and verified; 50 kΩ binary T-pad values and a 200,000-trial resistor-tolerance calculation added.
 - [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.
 - [x] G3 passive tone-control analysis revision 0.4 corrected the inconsistent DIRECT-mode gain allocation: +22.02 dB active gain with a matched 6 dB reference pad, or +16.02 dB with no pad and a switched lower-gain condition. This is a documentation correction, not a design approval.
 - [x] G2 MM analysis revision 0.3 reconciled the provisional 2M Red gain calculation with the impedance-aware N1 RIAA candidate: 20.504 dB network loss and approximately 61.7 dB aggregate active tube gain at 1 kHz for the stated source/load model.
+- [x] G2 MM interstage-buffer comparison revision 0.1 created and verified; a low-impedance E88CC-driven N1 network is preferred over direct ECC83S plate drive based on source-impedance sensitivity. Nominal analytical insertion loss is 20.148 dB; 5,000-trial linear-network tolerance study is documented with varied parameters and omissions.
 - [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.
 - [x] G3 dual-6E5 detector/pickoff/calibration analysis revision 0.4 created and verified; includes an optional 0D3/VR150 150 V target-rail regulator and a conditional 5.6 kΩ sizing example.
-- [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.5 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–155 mA base estimate, or 112.7–182.3 mA if the optional 0D3/VR150 target regulator is used; all tube types/operating points remain proposals.
+- [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.6 created and verified; uses both E88CC triodes per channel for the MM interstage RIAA driver and final phono buffer. Heater estimate remains 39.1 VA with EZ81 (42.3 VA with GZ34S); revised base B+ estimate is 139–179 mA, or approximately 145–203 mA with the provisional 0D3 branch. All tube types/operating points remain proposals.
 - [x] G5 tube-rectifier screening and power-domain comparison revision 0.1 created and verified; EZ81 is the leading candidate only if the final load fits its datasheet conditions.
 - [x] G5 heater AC/DC and reference analysis revision 0.2 created and verified; winding partition and heater elevations remain open.
 - [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.
