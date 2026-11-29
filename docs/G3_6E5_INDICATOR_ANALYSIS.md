@@ -1,6 +1,6 @@
 # G3 Dual 6E5 Channel-Level Indicators — Preliminary Design
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Engineering proposal; detector law and calibration not approved  
 **Gate:** G3 indicators (preliminary analysis)  
 **Date:** 2026-11-29
@@ -185,32 +185,46 @@ Do not freeze the detector law, attack/release, calibration voltage, target supp
 A 0D3 / VR150 cold-cathode gas regulator is a candidate for a stable target/plate supply to the two 6E5s:
 - Nominal regulated voltage: 150 V.
 - Operating current: 5–40 mA.
-- Minimum anode supply voltage to ensure starting: 185 V; approximate starting voltage 160 V.
-- Nominal operating voltage: 150 V; Tung-Sol specifies 4 V regulation over 5–40 mA (2 V over 5–30 mA).
+- Minimum DC anode supply voltage to ensure starting: 185 V; approximate starting voltage 160 V.
+- Tung-Sol nominal operating voltage: 150 V; 4 V regulation over 5–40 mA (2 V over 5–30 mA). The published absolute voltage tolerance and load regulation are separate specifications.
 
 A 150 V target rail is within the RCA 6E5's 125–250 V target range. The 1944 RCA data indicates a grid-control span of approximately 0 to −4 V at 125 V and 0 to −7.5 V at 250 V; at 150 V the actual required detector range must be calibrated from the tube characteristic rather than linearly interpolated.
 
-### Illustrative series-resistor sizing (not a selected circuit)
+### Updated series-resistor sizing candidate
 
-Assume, solely for screening:
-- Main B+ branch varies from 240 V to 350 V.
-- Total two-indicator load current is provisionally 1.8–9.5 mA (a planning envelope from published RCA typical target and triode current examples; 9.5 mA is not a guaranteed maximum because RCA notes wide target-current variation).
-- 0D3 current must remain at or above 5 mA and below 40 mA.
+Use the following planning envelope pending selection of the exact 6E5 revision and confirmation of its target/plate current at 150 V:
+- Upstream B+: 240–350 V.
+- 0D3 output-voltage envelope: 144.5–155.5 V (150 V nominal, ±5.5 V absolute tolerance used for screening).
+- Total two-indicator load: 1.8–9.5 mA. The 9.5 mA endpoint is a conservative planning value assembled from published RCA typical examples, not a guaranteed maximum.
+- 0D3 continuous current: 5–40 mA.
 
-A 5.6 kΩ series resistor gives, using a conservative 144.5–155.5 V regulator-output envelope based on the published 150 V ±5.5 V regulation figure; the Tung-Sol datasheet separately lists 4 V regulation over 5–40 mA. The absolute tube-to-tube voltage spread must be verified for the selected regulator.
-- At 240 V B+ and 9.5 mA indicator load, using 155.5 V output: series current \((240-155.5)/5.6k=15.09\,mA\), leaving approximately 5.59 mA through the 0D3.
-- At 240 V B+ and 1.8 mA indicator load, using 155.5 V output: approximately 13.29 mA through the 0D3.
-- At 350 V B+ and 9.5 mA indicator load, using 144.5 V output: series current \((350-144.5)/5.6k=36.70\,mA\), leaving approximately 27.20 mA through the 0D3.
-- At 350 V B+ and 1.8 mA indicator load, using 144.5 V output: approximately 34.90 mA through the 0D3.
-- Maximum series-resistor dissipation in this assumed range is \((350-144.5)^2/5.6k\approx7.54\,W\).
+A candidate series string is **2 × 2.61 kΩ, 1%, 10 W**, giving 5.22 kΩ total. The resistor string is not a final component selection; working-voltage rating, thermal derating, spacing and ventilation must be verified.
 
-This is within the stated 0D3 current range under the assumed B+ and load envelope. The indicator branch would draw approximately 15.1–36.7 mA from the main B+ source, including the regulator current. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 5.6 kΩ / 7.54 W as a final component specification.
+Worst-case current checks:
+
+- Minimum regulator current: B+ 240 V, regulator output 155.5 V, indicator load 9.5 mA:
+  `I_branch = (240 − 155.5) / 5.22 kΩ = 16.19 mA`.
+  `I_0D3 = 16.19 − 9.5 = 6.69 mA`, above the 5 mA minimum.
+- Maximum regulator current with the assumed minimum indicator load: B+ 350 V, regulator output 144.5 V, indicator load 1.8 mA:
+  `I_branch = (350 − 144.5) / 5.22 kΩ = 39.37 mA`.
+  `I_0D3 = 39.37 − 1.8 = 37.57 mA`, below the 40 mA maximum.
+- With the indicator load disconnected, the regulator current would be 39.37 mA, still below 40 mA for the nominal 5.22 kΩ string. The 1% minimum-resistance case must also be checked in the detailed fault analysis.
+- Maximum total series-string dissipation: `(350 − 144.5)^2 / 5.22 kΩ = 8.09 W`, approximately 4.05 W per resistor.
+- At the low-B+ endpoint, total string dissipation is approximately 1.37 W.
+
+The branch current is 16.19–39.37 mA and includes both 6E5 load current and 0D3 current. It must not be added on top of the existing 6E5 load when calculating the total B+ budget; replace the unregulated indicator-load allowance with this branch current.
+
+### Interaction with the revised preamplifier B+ budget
+
+The revised base B+ estimate is 139–179 mA and already includes approximately 9.4 mA for the unregulated 6E5 planning load. Replacing that allowance with the 16.19–39.37 mA regulated branch gives a screening total of approximately **146–209 mA**. This is DC load current only, not transformer VA, rectifier RMS current or a completed power budget.
+
+The 0D3 current must be recalculated from the actual 6E5 load at 150 V, including tube variation. The 185 V minimum starting-supply condition, cold start at low mains, startup loading, regulator current at all tolerances, output overvoltage, open/short faults and resistor-string failure modes require review. The 0D3 gas-discharge noise also requires local decoupling and a physical noise-coupling check.
 
 ### Reliability limitation
 
-If the 0D3 fails open or is removed, the target rail may rise toward the upstream B+ and exceed the 6E5's 250 V maximum. The regulator's base interlock feature may interrupt the circuit when the tube is removed, but it does not prove protection against every internal failure. Add a separately analyzed overvoltage clamp/disconnect or ensure the upstream B+ cannot exceed the 6E5 limit under any single fault. The regulator's gas-discharge noise also requires local decoupling and a physical noise-coupling check.
+If the 0D3 fails open or is removed, the target rail may rise toward the upstream B+ and exceed the 6E5's 250 V maximum. The regulator's base interlock feature may interrupt the circuit when the tube is removed, but it does not prove protection against every internal failure. Add a separately analyzed overvoltage clamp/disconnect or ensure the upstream B+ cannot exceed the 6E5 limit under any single fault.
 
-**Preliminary recommendation:** evaluate the 0D3/VR150 as the preferred target-rail regulator candidate because it provides a stable 150 V supply within the 6E5 target-voltage range without adding heater load. Do not select it until the main B+ range and single-fault protection are defined.
+**Preliminary recommendation:** retain the 0D3/VR150 as the preferred target-rail regulator candidate, with a 5.22 kΩ series string as the next calculation candidate. Do not select it until the main B+ envelope, exact 6E5 load at 150 V and single-fault protection are defined.
 
 
 ## 13. Concrete detector scaling proposal
