@@ -13,18 +13,31 @@
 - [x] Established engineering rules, workflow, decision register and status tracking.
 - [x] Created initial repository documentation.
 
-## In progress / next
+## G0 — Requirements closure
 
 - [x] User approved revised master prompt on 2026-11-29.
-- [x] Captured output-stage clarifications in D-020: tube-only audio output stages, differential XLR voltage reference (pins 2–3), amplifier compatibility intent, and permission (not mandate) for global negative feedback.
-- [ ] Compare and recommend RCA dedicated-buffer versus shared-stage implementation; no topology selected yet.
-- [ ] Define representative power-amplifier input/cable loads and XLR per-leg/differential impedance definitions.
-- [ ] User review/closure of remaining technical requirements.
-- [ ] Confirm numeric performance test conditions and whether research proposals are adopted.
-- [ ] Confirm phono MM capacitance and MC load/gain requirements.
-- [ ] Confirm market/jurisdiction for safety assessment.
-- [ ] Close remaining system interfaces and approve G0.
-- [ ] Produce system block diagram and gain/power budget for G1.
+- [x] Captured output-stage constraints and interface intent in D-020.
+- [x] User-approved line-stage numerical targets recorded in D-017.
+- [x] Unified harmonic-THD method and separate THD+N characterization recorded in D-019.
+- [x] Consolidated requirements into `docs/FINAL_REQUIREMENTS.md`.
+- [x] Corrected G0 definition to match `docs/ARCHITECTURE_AND_WORKFLOW.md`: approved requirements matrix and measurement definitions.
+- [x] Reconciled OUT-001 with PERF-007; historical ≤300 Ω target is superseded by ≤150 Ω from 20 Hz to 20 kHz.
+- [ ] Final consistency review of master prompt, requirements matrix, decisions and consolidated baseline.
+- [ ] User review and explicit approval of the requirements baseline.
+
+**Gate state: OPEN.** Document drafting and repository commits are not G0 approval. Remaining subsystem details are tracked under their appropriate later gates below; they are not blanket G0 blockers.
+
+## Downstream work (not G0 exit criteria)
+
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget.
+- [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
+- [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
+- [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
+- [ ] G4: define XLR per-leg/differential output impedance, balance and CMRR; compare/recommend RCA and XLR topologies.
+- [ ] G3: compare motorized potentiometer and relay-switched resistor attenuator; select exact line gain using system gain budget.
+- [ ] G5: compare AC/DC heater supplies and complete B+ / heater calculations.
+- [ ] G6: identify safety jurisdiction and complete qualified safety/EMC review before safety-critical design freeze.
+- [ ] Verification planning: select analyzer and finalize detailed S/N, crosstalk, channel-balance and THD analyzer settings before physical acceptance testing.
 
 ## Output-stage engineering queue
 
