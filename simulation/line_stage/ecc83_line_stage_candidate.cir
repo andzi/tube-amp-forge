@@ -1,0 +1,34 @@
+* Tube Amp Forge — ECC83S line gain and output buffer candidate
+* LTspice-compatible netlist; not yet run.
+* This file models the ECC83S gain/follower block only.
+* The passive tone network, volume ladder and dedicated RCA/XLR output stages
+* are not included. The 90 ohm source is a first-order tone-buffer source model.
+.include "../models/JJ_Triodes_Koren.lib"
+*
+.param RLOAD=50k
+VBPH BPH 0 250
+VREF VREF 0 80
+*
+VLINE SRC 0 AC 1
+Rsource SRC IN 90
+Cinput IN G1 22u
+Rgrid1 G1 0 1Meg
+*
+* ECC83S common-cathode gain stage.
+Rplate1 BPH P1 47k
+Rk1 K1 0 2.26k
+XU1 P1 G1 K1 JJ-ECC83S
+*
+* ECC83S cathode follower.
+Ccouple P1 G2 22u
+Rgrid2 G2 VREF 1Meg
+Rk2 K2 0 40.2k
+XU2 BPH G2 K2 JJ-ECC83S
+Cout K2 OUT 22u
+Rload OUT 0 {RLOAD}
+*
+.step param RLOAD list 50k 100k 1Meg
+.op
+.ac dec 200 10 50k
+.save V(IN) V(OUT) V(P1) V(K1) V(K2)
+.end
