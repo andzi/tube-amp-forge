@@ -1,6 +1,6 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 0.7  
+**Revision:** 0.8  
 **Status:** Candidate architecture for analysis only; no tube type or operating point approved  
 **Gate:** G1 system architecture / G5 power sizing dependency  
 **Date:** 2026-11-29
@@ -12,7 +12,7 @@ Develop a coherent candidate tube-function allocation and preliminary heater/B+ 
 ## 2. Candidate system architecture used for this estimate
 
 This candidate combines the current preliminary recommendations:
-- MM phono: two ECC83S voltage-gain stages per channel, a low-impedance passive N1 RIAA network driven by an E88CC interstage cathode follower, and the second E88CC triode as the final phono buffer.
+- MM phono: E88CC input gain triode, second E88CC triode as low-impedance N1 RIAA cathode follower, ECC83S post-RIAA gain triode and second ECC83S triode as final phono cathode follower.
 - Volume: 50 kΩ matched T-pad relay ladder, terminated by a dedicated tube buffer before the passive tone network.
 - MC phono: one dual-ratio 1:16 / 1:32 SUT per channel feeding the MM/RIAA stage (G2 proposal).
 - LINE/tone: common volume control, passive tone network, tube gain-recovery stage; DIRECT mode switches to the lower tube gain condition so output level remains matched.
@@ -27,8 +27,8 @@ All of the above are proposals from preliminary engineering notes, not approved 
 
 | Function | Candidate tube | Quantity | Candidate use |
 |---|---|---:|---|
-| MM phono gain | JJ ECC83S | 2 | One dual-triode per channel; two gain sections with buffered low-impedance N1 passive RIAA between them |
-| Phono interstage/RIAA and output buffers | JJ E88CC | 2 | Both triodes per tube used: one interstage cathode follower drives the low-impedance N1 RIAA network; the second triode is the final phono output buffer |
+| MM input gain and RIAA driver | JJ E88CC | 2 | One dual-triode per channel; first triode is the common-cathode MM input gain stage, second is the low-impedance N1 RIAA cathode follower |
+| MM post-RIAA gain and output buffer | JJ ECC83S | 2 | One dual-triode per channel; first triode is the post-RIAA gain stage, second is the final phono cathode follower |
 | Volume-control output buffer | JJ E88CC | 2 | One tube per channel; 50 kΩ attenuator termination and low-impedance drive to passive tone network |
 | Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; common-cathode gain stage plus cathode follower, with a matched 6 dB reference pad in DIRECT |
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
@@ -73,15 +73,15 @@ The following currents are explicit design assumptions for load-envelope screeni
 
 | Function | Assumed current basis | Stereo B+ current |
 |---|---|---:|
-| ECC83S MM + line stages | 4 tubes × 2 sections × 1.2 mA/section | 9.6 mA |
-| E88CC phono buffers | 2 tubes × 2 active sections × 12 mA (candidate) | 48 mA |
+| ECC83S MM + line stages | MM: 2 tubes × (0.70 + 2.01) mA; line: 2 tubes × 2 sections × 1.2 mA | 10.22 mA |
+| E88CC MM input/RIAA stages | 2 tubes × (1.65 mA input triode + 12.01 mA follower) | 27.31 mA |
 | E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
 | E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–13 mA/section | 20–52 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **139.0–179.1 mA** |
+| **Preliminary total** | — | **118.9–159.0 mA** |
 
-A simple single-rail equivalent at 245 V is 34.1–43.9 W DC, but this is **not the actual total DC power**: the phono E88CC candidate uses a 180 V rail, the XLR transformer driver uses a 270 V center-tap rail, and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+A simple single-rail equivalent at 245 V is 29.1–39.0 W DC, but this is **not the actual total DC power**: the phono E88CC candidate uses a 180 V rail, the XLR transformer driver uses a 270 V center-tap rail, and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -89,14 +89,14 @@ JJ's EZ81 datasheet gives capacitor-input examples of:
 - 160 mA DC at 2×250 V AC, 50 µF reservoir, 2×150 Ω effective series resistance, 245 V DC output;
 - 150 mA at 2×350 V AC, 50 µF, 2×230 Ω, 352 V DC.
 
-The revised 139–179 mA load fits below the 150–160 mA EZ81 examples only at the lower end and exceeds both at the upper end; no robust margin is demonstrated. Carry the GZ34S as the leading rectifier candidate. The GZ34S 250 mA examples offer more current headroom, subject to the actual transformer/filter conditions. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
+The revised 119–159 mA load is below the 150–160 mA EZ81 examples only at the lower end; the upper end is close to 160 mA and has essentially no margin. No robust EZ81 margin is demonstrated. Carry the GZ34S as the leading rectifier candidate. The GZ34S 250 mA examples offer more current headroom, subject to the actual transformer/filter conditions. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
 
 The GZ34S remains the alternative if the final operating points raise total B+ current or if the required rail voltage/filter topology cannot be supported by the EZ81 within its datasheet conditions.
 
 ## 6. Operating-point constraints that can change the estimate
 
 1. **ECC83S:** the typical 1.2 mA point is a gain-stage reference only. Gain, noise, plate voltage, plate resistor and RIAA loading must be calculated.
-2. **E88CC:** 15 mA at 90 V is the datasheet typical point, but it is not automatically suitable for a cathode follower at a high B+ rail. Plate dissipation is limited to 1.5 W per triode, cathode current to 20 mA and heater-cathode voltage is polarity-dependent (120 V / 60 V in the JJ data). The 12 mA per-section phono-buffer current is a candidate assumption for both E88CC triodes per channel; the 8–12 mA volume-buffer current remains an exploratory assumption for one active section per tube. The 5–13 mA/section XLR driver range is also exploratory. For the E88CC XLR driver, the actual anode-to-cathode voltage must be kept within its 220 V limit and plate dissipation within 1.5 W; at 7 mA, anode-to-cathode voltage must be no more than about 214 V to stay below 1.5 W.
+2. **E88CC:** 15 mA at 90 V is the datasheet typical point, but it is not automatically suitable for a cathode follower at a high B+ rail. Plate dissipation is limited to 1.5 W per triode, cathode current to 20 mA and heater-cathode voltage is polarity-dependent (120 V / 60 V in the JJ data). The MM E88CC candidate uses approximately 1.65 mA in its input-gain triode and 12.01 mA in its RIAA follower; the 8–12 mA volume-buffer current remains an exploratory assumption for one active section per tube. The 5–13 mA/section XLR driver range is also exploratory. For the E88CC XLR driver, the actual anode-to-cathode voltage must be kept within its 220 V limit and plate dissipation within 1.5 W; at 7 mA, anode-to-cathode voltage must be no more than about 214 V to stay below 1.5 W.
 3. **ECC99:** typical 150 V / 18 mA / 9.5 mA/V, with 3.5 W plate dissipation per triode and 200 V heater-cathode limit. A 150 V anode-to-cathode drop at 18 mA corresponds to 2.7 W, below the 3.5 W limit; actual follower bias and dissipation must be calculated from the final circuit.
 4. **6E5:** target current differs among RCA data revisions; 4.5 mA per tube is a conservative published typical planning value, not a guaranteed maximum.
 5. **Output mode:** both RCA and XLR output stages are assumed to remain powered even though only one output mode is selected. This avoids warm-up delay and mode-dependent tube aging; if a power-down scheme is later considered, startup and mute behavior must be reviewed.
@@ -108,14 +108,14 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - tube-only active audio output stages;
 - a dedicated RCA tube buffer;
 - a true-balanced XLR transformer secondary driven by a tube push-pull stage;
-- passive split-RIAA MM phono;
+- an E88CC MM input stage and low-impedance N1 RIAA driver, followed by ECC83S gain and output buffering;
 - SUT-based MC gain;
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum remains approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The revised base B+ current estimate is 139–179 mA, excluding the optional 0D3/VR150 target-regulator branch. This makes the GZ34S the leading rectifier candidate; EZ81 is not supported across the full estimated load range. For an optional 0D3/VR150 branch using a provisional 6.0 kΩ series resistor and 240–350 V upstream B+, branch current is 15.0–33.3 mA. Replacing the earlier 9.4 mA 6E5 planning load with that branch current gives a screening total of approximately 145–203 mA. This is not a transformer rating; the actual 6E5 load at 150 V, regulator current, startup and resistor-string thermal/voltage ratings must be checked. These values are early screening estimates, not a completed power budget.
+The preliminary heater sum remains approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The revised base B+ current estimate is 119–159 mA, excluding the optional 0D3/VR150 target-regulator branch. This makes the GZ34S the leading rectifier candidate; EZ81 is not supported across the full estimated load range. For an optional 0D3/VR150 branch using the current 5.22 kΩ (2 × 2.61 kΩ) series string and 240–350 V upstream B+, branch current is 16.19–39.37 mA. Replacing the 9.38–9.48 mA unregulated 6E5 planning load with that branch current gives a screening total of approximately 125.7–188.9 mA. This is not a transformer rating; the actual 6E5 load at 150 V, regulator current, startup and resistor-string thermal/voltage ratings must be checked. These values are early screening estimates, not a completed power budget.
 
-**Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
+**Do not approve or freeze this tube complement.** The MM phono operating points are now documented as an analytical candidate, but still require LTspice and datasheet-curve validation. The active XLR alternative, actual RCA buffer, volume buffer, line/tone gain recovery, B+ voltage, heater references and indicator supply remain open.
 
 ## 8. Required next calculations
 
@@ -129,7 +129,7 @@ The preliminary heater sum remains approximately 39.1 VA with EZ81 (42.3 VA with
 - Compare EZ81 and GZ34 rectifier/filter conditions using the actual transformer secondary and first capacitor.
 - Calculate transformer VA from rectifier waveform and winding RMS current, not from DC output current alone.
 
-No schematic, SPICE simulation, physical measurement or safety review has been completed.
+A preliminary MM phono LTspice-compatible netlist exists, but no LTspice/SPICE simulation, complete system schematic, physical measurement or qualified safety review has been completed.
 
 ## 9. Sources
 
