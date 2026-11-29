@@ -12,7 +12,8 @@ Develop a coherent candidate tube-function allocation and preliminary heater/B+ 
 ## 2. Candidate system architecture used for this estimate
 
 This candidate combines the current preliminary recommendations:
-- MM phono: two ECC83S voltage-gain stages per channel, split passive RIAA between them, followed by a tube buffer.\n- Volume: 50 kΩ matched T-pad relay ladder, terminated by a dedicated tube buffer before the passive tone network.
+- MM phono: two ECC83S voltage-gain stages per channel, split passive RIAA between them, followed by a tube buffer.
+- Volume: 50 kΩ matched T-pad relay ladder, terminated by a dedicated tube buffer before the passive tone network.
 - MC phono: one dual-ratio 1:16 / 1:32 SUT per channel feeding the MM/RIAA stage (G2 proposal).
 - LINE/tone: common volume control, passive tone network, tube gain-recovery stage; DIRECT mode switches to the lower tube gain condition so output level remains matched.
 - RCA: dedicated single-ended tube output buffer.
@@ -37,7 +38,7 @@ All of the above are proposals from preliminary engineering notes, not approved 
 | MC step-up | Lundahl LL1941 | 2 | One transformer per channel; 1:16 / 1:32 ratio selection |
 | XLR output transformer | Lundahl LL1970 | 2 | One transformer per channel; push-pull ECC88 drive |
 
-This allocation does not include any optional additional line buffer, separate active MC head amplifier, separate phono rectifier or standby tube.
+This allocation does not include a separate active MC head amplifier, separate phono rectifier or standby tube; any additional gain/buffer section would increase the tube and power budget.
 
 ## 4. Heater current budget
 
@@ -87,7 +88,7 @@ JJ's EZ81 datasheet gives capacitor-input examples of:
 - 160 mA DC at 2×250 V AC, 50 µF reservoir, 2×150 Ω effective series resistance, 245 V DC output;
 - 150 mA at 2×350 V AC, 50 µF, 2×230 Ω, 352 V DC.
 
-The provisional 91–111 mA load lies below those example currents, but that does not prove a valid design. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
+The provisional 107–135 mA load lies below those example currents, but the upper estimate leaves only about 15 mA below the 150 mA capacitor-input example and does not provide a verified design margin. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
 
 The GZ34S remains the alternative if the final operating points raise total B+ current or if the required rail voltage/filter topology cannot be supported by the EZ81 within its datasheet conditions.
 
