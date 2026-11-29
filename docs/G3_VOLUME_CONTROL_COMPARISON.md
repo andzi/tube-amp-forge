@@ -1,6 +1,6 @@
 # G3 Volume Control — Comparison and Preliminary Recommendation
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Engineering proposal; not approved or frozen  
 **Gate:** G3 line/control/tone (preliminary analysis)  
 **Date:** 2026-11-29
