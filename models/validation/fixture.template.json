@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "template_not_validated",
+  "model": {
+    "source_id": null,
+    "source_url": null,
+    "immutable_revision": null,
+    "retrieved_on": null,
+    "license_review": "not_reviewed",
+    "file_path": null,
+    "sha256": null,
+    "subcircuit_name": null,
+    "pin_order": [],
+    "dependencies": []
+  },
+  "manufacturer_reference": {
+    "manufacturer": null,
+    "device_type": null,
+    "datasheet_title": null,
+    "document_revision": null,
+    "publication_date": null,
+    "source_url": null,
+    "reference_data": [
+      {
+        "curve_or_table_id": null,
+        "page": null,
+        "conditions": {},
+        "data_file": null,
+        "data_units": {},
+        "digitization_method": null,
+        "estimated_digitization_uncertainty": null
+      }
+    ]
+  },
+  "test_fixture": {
+    "schematic_path": null,
+    "netlist_path": null,
+    "simulator": null,
+    "simulator_version": null,
+    "directives": [],
+    "options": {},
+    "temperature_c": null,
+    "operating_region": null
+  },
+  "comparison": {
+    "method": "to_be_defined_before_results",
+    "metrics": [],
+    "acceptance_criteria": {},
+    "script_path": null,
+    "results_path": null,
+    "plots": [],
+    "log_path": null,
+    "raw_data_path": null
+  },
+  "limitations": [],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "decision": "not_reviewed",
+    "notes": null
+  }
+}
