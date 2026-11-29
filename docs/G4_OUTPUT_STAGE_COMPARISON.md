@@ -313,3 +313,15 @@ A 100 µF output coupling capacitor into 10 kΩ has:
 The 100 µF capacitor must be rated for the actual DC bias, ripple and fault voltage; a 250 V rating is only an illustrative minimum based on the 100 V nominal cathode node, not a final component selection. The mute relay and detector sense point belong after this capacitor.
 
 This screen assumes the ECC99 typical transconductance remains representative at the chosen bias and ignores frequency-dependent tube parameters, coupling-capacitor ESR/ESL, relay resistance, cable capacitance and tube spread. Verify THD, output impedance and low-frequency response with a complete circuit model and physical prototype.
+
+
+### RCA output coupling-capacitor single-fault requirement
+
+The ECC99 cathode node is approximately 100 V DC in this candidate. A shorted output coupling capacitor could expose the RCA connector to that DC voltage. The output-stage design must therefore include:
+- DC monitoring at the connector side of the coupling capacitor.
+- A normally-open/fail-safe output mute relay after the capacitor.
+- A defined trip threshold, response time and latched/retry behavior.
+- Analysis of capacitor short, leakage, open-circuit and dielectric-breakdown faults.
+- Consideration of two series capacitors or another independent fault-limiting measure if the single-capacitor failure analysis requires it.
+
+Do not treat the coupling capacitor alone as the DC-fault protection system. This is an open G4/G6 safety item.
