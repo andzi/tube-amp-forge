@@ -133,3 +133,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Added the conditional complete tube-load B+ schedule to integrated reconciliation revision 0.8: 250 V domain 59.772–59.872 mA, 180 V domain 48.028 mA, 270 V XLR domain 20–52 mA; total 127.8–159.9 mA with the proposed 12.007 mA/channel volume buffer and unregulated 250 V 6E5 case. Calculated tube-load rail power is 28.99–37.65 W before PSU losses. Optional 0D3 branch is separate.
+
+
+- [x] Reconciled the architecture revision-history line; `docs/G1_SYSTEM_ARCHITECTURE.md` is revision 0.20.
