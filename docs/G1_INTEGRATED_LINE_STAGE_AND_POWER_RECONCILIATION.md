@@ -1,0 +1,226 @@
+# G1 Integrated Line-Stage and Power Reconciliation
+
+**Revision:** 0.1  
+**Date:** 2026-11-30  
+**Status:** Preliminary analytical reconciliation; proposals only  
+**Gate:** G1 system architecture (OPEN)  
+**Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
+
+## 1. Objective and affected requirements
+
+Reconcile the current line-stage operating-point candidate, source/gain budget, candidate tube complement, output-stage proposal and heater/B+ studies into one auditable screening note.
+
+Relevant requirements include PERF-001 (10 Hz–50 kHz response), PERF-002…004 (THD), PERF-005 (at least 5 V RMS output under its stated test condition), PERF-006/012 (S/N), PERF-007 (output impedance), PERF-011 (6–12 dB line-stage gain), IN-007 (LINE input impedance), OUT-001…010, PSU-001/002 and SAFE-001…004.
+
+## 2. Evidence and source documents
+
+Repository inputs reconciled:
+- `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md`, rev 0.2.
+- `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, rev 0.7.
+- `docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md`, rev 0.9.
+- `docs/G1_SYSTEM_ARCHITECTURE.md`, rev 0.10.
+- `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md`, rev 0.5.
+- `docs/G4_OUTPUT_STAGE_COMPARISON.md`, rev 0.8.
+- `docs/G5_HEATER_SUPPLY_ANALYSIS.md`, rev 0.2.
+- `docs/G5_B_PLUS_RECTIFIER_COMPARISON.md`, rev 0.7.
+- `project/DECISIONS.md` and `project/STATUS.md`.
+
+Manufacturer sources recorded in those notes:
+- JJ Electronic ECC83S, E88CC, ECC99 and EZ81 datasheets.
+- RCA 6E5 receiving-tube data (1944 sheet; later RCA manual values differ).
+- Lundahl LL1970 datasheet and line-output application information.
+
+This is a reconciliation of existing analytical work, not independent manufacturer-curve validation. Datasheet revisions and exact tube production variants must be confirmed before design freeze.
+
+## 3. Candidate tube allocation and current envelope
+
+The current candidate allocation is 14 audio/indicator tubes plus one B+ rectifier (15 glass devices total with one rectifier). It remains a proposal.
+
+| Function | Candidate complement | Quantity | Stereo B+ current basis |
+|---|---|---:|---:|
+| MM input gain + RIAA follower | E88CC | 2 | 2 × (1.65 + 12.01) mA = 27.32 mA |
+| MM post-RIAA gain + output follower | ECC83S | 2 | 2 × (0.702 + 2.009) mA = 5.422 mA |
+| Volume-control buffers | E88CC | 2 | 16–24 mA (8–12 mA per tube; exploratory) |
+| LINE/tone gain + cathode follower | ECC83S | 2 | 2 × (0.829 + 2.009) mA = 5.676 mA |
+| RCA output buffers | ECC99 | 2 | 36 mA (18 mA per tube; exploratory) |
+| XLR push-pull driver | E88CC | 2 | 20–52 mA (two sections per tube, 5–13 mA/section; exploratory) |
+| 6E5 indicators | 6E5 | 2 | 9.38–9.48 mA planning estimate |
+| **Total** |  | **15 including rectifier** | **119.8–159.9 mA** |
+
+The 5.676 mA stereo line-stage current is already included in the ECC83S MM-plus-line subtotal of approximately 11.10 mA. It must not be added again to the 119.8–159.9 mA system estimate.
+
+The total is a screening sum of branch DC currents, not a complete rail-by-rail power budget. It includes exploratory current assumptions for the volume buffer, RCA stage and XLR stage. It excludes load margin for tube spread, ageing, mains tolerance, component tolerances and startup.
+
+### 3.1 Line-stage operating point
+
+Per channel, the preliminary ECC83S candidate is:
+- Common-cathode gain triode: (I_a=0.829\,\text{mA}), (V_{pk}=209.18\,\text{V}), (P_a=0.173\,\text{W}), model-derived small-signal gain +22.274 dB.
+- Cathode follower: (I_a=2.009\,\text{mA}), (V_{pk}=169.235\,\text{V}), (P_a=0.340\,\text{W}), cathode-resistor dissipation 0.162 W, model-derived gain −0.279 dB into the 50 kΩ stress load.
+- Stereo line-stage B+ current: (2(0.829+2.009)=5.676\,\text{mA}\approx5.68\,\text{mA}).
+- Heater load: 0.60 A at 6.3 V, or 3.78 VA.
+
+The 50 kΩ load is a conservative stress case in the line-stage note; the G4 candidate interface is 1 MΩ nominal and at least 100 kΩ minimum, neither approved. The operating point and gain are Koren-model analytical results, not a validated SPICE or physical result.
+
+## 4. Integrated LINE gain and headroom reconciliation
+
+### 4.1 Gain accounting
+
+The current candidate gain accounting is:
+
+| Block | Gain |
+|---|---:|
+| ECC83S common-cathode stage | +22.274 dB |
+| ECC83S cathode follower | −0.279 dB |
+| **Active line block** | **+21.995 dB** |
+| 50 kΩ T-pad at maximum setting | −6.02 dB |
+| Passive tone network, flat | approximately −6.00 dB |
+| **Before dedicated output stage** | **+9.975 dB** |
+
+The DIRECT path is intended to remove the tone network and insert a matched approximately 6 dB reference pad. Therefore, the proposed flat-tone and DIRECT paths have the same nominal gain accounting:
+
+[
+G_{net}=21.995-6.02-6.00=+9.975\,\text{dB}
+]
+
+This resolves the apparent conflict between the +22 dB active block and PERF-011: PERF-011 applies to connector-to-connector net line gain, not the internal gain of the ECC83S stage. It does not prove that the actual circuit achieves the calculated net gain; pad impedance, loading, relay parasitics and the actual tone network must be included.
+
+The output-stage corrections currently proposed in G4 are:
+- RCA: approximately −0.62 dB, giving approximately +9.36 dB connector gain.
+- XLR: closed-loop transformer-driver gain is proposed to be offset by a mode-specific input pad, for approximately 0 dB net output-stage correction; connector gain approximately +9.98 dB.
+
+These remain G4 proposals. The XLR feedback/pad combination has not been simulated or measured.
+
+### 4.2 Representative LINE levels
+
+| LINE input | RCA output estimate (+9.36 dB) | XLR differential output estimate (+9.98 dB) |
+|---:|---:|---:|
+| 0.50 V RMS | 1.47 V RMS | 1.58 V RMS |
+| 2.00 V RMS | 5.88 V RMS | 6.32 V RMS |
+| 2.10 V RMS | 6.17 V RMS | 6.64 V RMS |
+
+These are linear gain estimates at maximum volume and nominally flat/DIRECT gain match. The 2.0–2.1 V input case is a useful high-source stress scenario, not an approved universal source maximum. The volume control must provide usable attenuation; the design must separately establish overload margin at each internal node.
+
+PERF-005 requires at least 5 V RMS at 1 kHz into 10 kΩ at no more than 0.1% THD. The gain table alone does not establish that the RCA or XLR stage can deliver this level at the required distortion. For true-balanced XLR, 5 V RMS is differential between pins 2 and 3; ideal symmetrical drive corresponds to 2.5 V RMS per leg relative to the reference, before common-mode and load details.
+
+### 4.3 Source/gain note correction required
+
+The current rev 0.7 source/gain note says its arithmetic assumes a unity maximum-volume factor, while the integrated candidate uses a 50 kΩ T-pad with approximately 6.02 dB insertion loss at maximum setting. Those statements describe different cases and should be explicitly distinguished in the next source/gain revision. This note uses the integrated −6.02 dB T-pad loss, not a unity maximum-volume factor.
+
+## 5. Frequency-response loading risk
+
+The ECC83S gain-stage input is estimated at 35.9 pF Miller capacitance in parallel with a 1 MΩ grid return. The resulting magnitude of the parallel input impedance is approximately:
+- 0.31 MΩ at 10 kHz;
+- 0.18 MΩ at 20 kHz;
+- 0.081 MΩ at 50 kHz.
+
+This is a model-dependent estimate. It is not a full transfer-function calculation of the passive tone network. Existing G3 analysis reports materially greater flat-position deviation when the network is loaded by 100 kΩ rather than 1 MΩ. The actual frequency-dependent source impedance, tone-network transfer, DIRECT path, wiring capacitance and tube input capacitance must be simulated together to demonstrate PERF-001 (+0/−0.5 dB, 10 Hz–50 kHz). No such integrated simulation has been run.
+
+## 6. Heater load and winding partition
+
+The nominal heater load from the candidate complement is:
+
+| Domain | Tube allocation | Current at 6.3 V | Nominal VA |
+|---|---|---:|---:|
+| Phono | 2 ECC83S + 2 E88CC | 1.20 A | 7.56 VA |
+| Line/tone + volume buffers | 2 ECC83S + 2 E88CC | 1.20 A | 7.56 VA |
+| Output | 2 ECC99 + 2 E88CC | 2.20 A | 13.86 VA |
+| Indicators | 2 × 6E5 | 0.60 A | 3.78 VA |
+| **Audio + indicator total** | **14 tubes** | **5.20 A** | **32.76 VA** |
+
+Rectifier alternative:
+- EZ81: separate isolated 6.3 V / 1.0 A winding = 6.30 VA; combined nominal heater sum 39.06 VA.
+- GZ34S: separate isolated 5.0 V / 1.9 A winding = 9.50 VA; combined nominal heater sum 42.26 VA.
+
+The rectifier heater must remain on its own suitably insulated winding; do not share the GZ34S 5 V winding with 6.3 V audio heaters or casually share the EZ81 winding with low-voltage audio heaters because the rectifier cathode is at B+ potential.
+
+These are nominal load sums, not transformer ratings. No allowance has yet been added for winding regulation, transformer temperature rise, cold-start behavior, rectifier/regulator waveform, heater-voltage tolerance or design margin. The proposed partition is not a finalized winding schedule. Heater reference/elevation must be checked separately for each tube family and polarity, including E88CC's asymmetric heater-cathode limits and the 6E5 limit.
+
+## 7. B+ power-domain reconciliation
+
+The current documents identify different candidate domains, including approximately 180 V for the MM E88CC phono buffer domain, 250 V for the ECC83S line stage, and a 270 V center-tap supply label in the LL1970/E88CC XLR candidate. Other rails, including the volume-buffer, RCA output and indicator supplies, are not fully specified.
+
+Some partial branch powers can be calculated from the documented candidate assumptions:
+
+| Candidate branch | Voltage/current basis | Partial DC power |
+|---|---:|---:|
+| MM E88CC gain/follower | 180 V × 27.31 mA | 4.92 W |
+| ECC83S line stage | 250 V × 5.676 mA | 1.42 W |
+| XLR E88CC driver | 270 V × 20–52 mA | 5.40–14.04 W |
+| **Subtotal of these branches only** | — | **11.74–20.38 W** |
+
+The subtotal excludes the ECC83S MM branch, volume buffer, RCA stage, indicators, any optional 0D3 regulator, filter/dropper losses and rectifier/transformer losses. The XLR 270 V value is an architecture label, not a finalized per-triode anode-to-cathode voltage; E88CC plate dissipation and heater-cathode limits must be checked in the actual push-pull bias circuit.
+
+Do not convert the 119.8–159.9 mA mixed-rail current sum into a claimed total DC power by multiplying it by one nominal rail voltage. The existing 245 V equivalent (29.4–39.2 W) is only a rough current-screen illustration and is not the actual system DC power. The actual calculation must be:
+
+[
+P_{B+,DC}=\sum_i V_{rail,i} I_{rail,i}
+]
+
+with each branch's actual rail voltage and current, then separately add resistor, regulator and other losses. Transformer VA must be derived from winding RMS currents and rectifier/filter waveforms, not from DC output current alone.
+
+### 7.1 Rectifier screen
+
+The current load envelope is 119.8–159.9 mA before margin. The JJ EZ81 datasheet examples cited in the rectifier note include 150–160 mA capacitor-input operation only under specified transformer voltage, reservoir capacitance and effective series resistance. The upper end of the present estimate therefore has no demonstrated margin against those examples. The GZ34S examples offer more current capability but require a separate 5 V / 1.9 A heater winding and may produce excessive B+ if the transformer is not designed for the load.
+
+**No rectifier is selected.** Final selection requires actual transformer secondary voltage/regulation/resistance, filter topology, first-capacitor value, effective series resistance, charging peak current, PIV, startup/no-load B+, loaded ripple and thermal calculations against the exact manufacturer datasheet conditions.
+
+## 8. Safety and reliability implications
+
+- All B+ rails and stored capacitor energy are potentially lethal. Require a competent person, appropriately rated equipment, an approved discharge procedure and voltage verification before service. Bleeders do not prove discharge.
+- Protective earth must remain bonded to chassis; never disconnect PE to cure hum.
+- Heater elevations must be checked against each tube's heater-cathode voltage rating at cold start, warm-up, shutdown and relevant single faults.
+- The rectifier heater winding requires insulation for its actual cathode working voltage and the applicable standard/design conditions.
+- Review single faults including open/shorted filter capacitors, failed bleeders, failed regulator/series resistors, rectifier faults, heater-to-cathode faults and transformer insulation faults.
+- Do not set creepage/clearance values generically; derive them from the applicable standard and actual construction conditions with qualified review.
+
+## 9. Options and current recommendations (not approvals)
+
+1. Retain the current 50 kΩ T-pad + restricted-range passive tone + ECC83S gain/follower chain as a candidate, because the documented nominal gain accounting lands near +10 dB connector-to-connector.
+2. Keep the dedicated RCA tube buffer and both active-differential and LL1970 transformer XLR implementations in comparison. The present candidate tube complement uses the LL1970 push-pull E88CC option only for its screening current budget; it does not eliminate the active differential alternative.
+3. Carry the GZ34S as the higher-current rectifier candidate while retaining EZ81 only if the final rail/current design fits its exact datasheet conditions with adequate margin.
+4. Retain separate heater domains as a planning partition, but do not choose AC/DC or finalize transformer windings until heater-cathode and hum/noise calculations are complete.
+5. Do not add the optional 0D3/VR150 branch to the base current budget unless its 150 V target-rail need, branch current, regulator current and resistor dissipation are established.
+
+## 10. Verification plan and G1 exit evidence
+
+Required next engineering work:
+1. Complete per-triode operating-point tables for every tube section, including (V_a), (V_k), (V_{ak}), (I_a), (P_a), grid bias, heater-cathode voltage and resistor dissipation.
+2. Resolve volume-buffer and RCA operating points and actual rail voltages; calculate each branch's current and DC power.
+3. Reconcile the MM ECC83S current/rail and 6E5 target/plate supply with the actual G2/G3 circuits.
+4. Calculate full transformer winding RMS currents, VA, regulation and temperature rise for each heater and B+ winding.
+5. Compare rectifier/filter cases using the actual transformer, first capacitor, effective series resistance, peak current, PIV, startup and no-load/high-mains voltage.
+6. Build a single loaded small-signal model from LINE selector through volume, tone/DIRECT, ECC83S line stage and each output stage. Include source/load impedances, relay parasitics, tube input capacitance and cable capacitance.
+7. Run AC, transient, distortion/headroom and tolerance analyses only after the complete candidate circuits and validated model limitations are documented. Preserve netlists, model provenance, simulator version, logs and raw data.
+8. Resolve the 150 Ω XLR output-impedance definition (per leg or differential), load/cable envelope and minimum operating load.
+9. Obtain explicit user approval for material architecture choices before recording any D-ID as Approved.
+
+No LTspice simulation, physical measurement, hardware work or qualified safety review has been performed by this reconciliation.
+
+## 11. Open decisions and limitations
+
+- Exact net line gain within the approved 6–12 dB range remains open; +9.36 dB RCA / +9.98 dB XLR are current analytical proposals.
+- The 50 kΩ T-pad maximum-setting insertion loss and DIRECT reference-pad matching must be verified with actual impedances and component tolerances.
+- Passive tone network values, loading, control range and upper-band response remain proposals.
+- LINE/Bluetooth maximum source levels and the normal operating load/cable envelope remain incomplete.
+- RCA buffer and volume-buffer operating points and rail voltages are not yet established.
+- Active differential XLR versus LL1970 transformer XLR remains open; feedback and pad values are not validated.
+- XLR output impedance interpretation remains open.
+- Heater AC/DC topology, winding partition, heater references and transformer rating remain open.
+- B+ rail schedule, transformer, rectifier, filter and optional 0D3 branch remain open.
+- Tube variation, ageing, noise and startup are not represented fully in the current screening figures.
+
+## 12. Files and verification performed
+
+**Created:** `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, revision 0.1.
+
+**Inputs read:** the eight working notes listed in Section 2, plus the decision register and project status.
+
+**Arithmetic cross-checks performed in this note:**
+- Stereo line-stage current: (2(0.829+2.009)=5.676\,\text{mA}).
+- Heater total: (5.20\,\text{A}\times6.3\,\text{V}=32.76\,\text{VA}).
+- Rectifier heater totals: 32.76 + 6.30 = 39.06 VA (EZ81); 32.76 + 9.50 = 42.26 VA (GZ34S).
+- Net line gain: 21.995 − 6.02 − 6.00 = 9.975 dB before output-stage correction.
+- Partial branch power subtotal: 4.92 + 1.42 + (5.40–14.04) = 11.74–20.38 W.
+- Tube allocation count: 4 ECC83S + 6 E88CC + 2 ECC99 + 2 6E5 + 1 rectifier = 15 glass devices.
+
+**Not performed:** LTspice/SPICE simulation, physical measurement, transformer sizing, component selection, qualified safety review or gate approval.
