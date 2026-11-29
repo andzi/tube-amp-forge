@@ -127,3 +127,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Added a candidate E88CC volume-buffer point to integrated reconciliation revision 0.6: 180 V, 12.007 mA per channel, approximately 1.181 W plate dissipation and 89.7 Ω model-derived output resistance. Conditional stereo branch load is 24.014 mA / 4.323 W; this remains a proposal and requires integrated loading, tube-model and H-K verification.
+
+
+- [x] Corrected the B+ current case distinction in integrated reconciliation revision 0.7 and 6E5 analysis revision 0.7: 119.8–159.9 mA applies to the 8–12 mA/channel volume-buffer range; fixing the proposed buffer at 12.007 mA/channel gives 127.8–159.9 mA. With the optional regulated 6E5 branch, the corresponding ranges are 126.6–189.8 mA and 134.5–189.9 mA respectively.
