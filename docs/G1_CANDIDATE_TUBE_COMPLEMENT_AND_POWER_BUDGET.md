@@ -77,11 +77,11 @@ The following currents are explicit design assumptions for load-envelope screeni
 | E88CC phono buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
-| E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–7 mA/section | 20–28 mA |
+| E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–13 mA/section | 20–52 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **107.0–131.1 mA** |
+| **Preliminary total** | — | **107.0–155.1 mA** |
 
-At a nominal 245 V B+ this current range corresponds to approximately 26.2–32.1 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+At a nominal 245 V B+ this current range corresponds to approximately 26.2–38.0 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -89,7 +89,7 @@ JJ's EZ81 datasheet gives capacitor-input examples of:
 - 160 mA DC at 2×250 V AC, 50 µF reservoir, 2×150 Ω effective series resistance, 245 V DC output;
 - 150 mA at 2×350 V AC, 50 µF, 2×230 Ω, 352 V DC.
 
-The provisional 107–131 mA load lies below those example currents; at the upper estimate it leaves about 29 mA below the 160 mA EZ81 capacitor-input example at 2×250 V, or about 19 mA below the 150 mA example at 2×350 V. These are not verified design margins; transformer regulation, mains tolerance, tube variation and startup remain unaccounted for. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
+The provisional 107–155 mA load may exceed the 150 mA EZ81 example and leaves only about 5 mA below the 160 mA example at 2×250 V. That is not a robust design margin; transformer regulation, mains tolerance, tube variation and startup remain unaccounted for. Carry the GZ34S as the leading rectifier candidate until the XLR driver current and complete B+ load are calculated. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
 
 The GZ34S remains the alternative if the final operating points raise total B+ current or if the required rail voltage/filter topology cannot be supported by the EZ81 within its datasheet conditions.
 
@@ -113,7 +113,7 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum is approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The illustrative B+ current range is 107–131 mA without a 0D3 regulator, or 112.7–158.3 mA with the optional 0D3 target regulator under its assumed B+ envelope. These values are useful for early transformer/rectifier screening but are not a completed power budget.
+The preliminary heater sum is approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The illustrative B+ current range is 107–155 mA without a 0D3 regulator. With the optional 0D3 target regulator, the indicator branch is approximately 15.1–36.7 mA under the assumed 240–350 V B+ envelope, giving a preliminary total of approximately 112.7–182.3 mA. The 0D3 scenario strongly favors the GZ34S. These values are useful for early transformer/rectifier screening but are not a completed power budget.
 
 **Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
 
