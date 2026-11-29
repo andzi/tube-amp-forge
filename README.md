@@ -27,6 +27,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 16. [G3 dual 6E5 indicator analysis](docs/G3_6E5_INDICATOR_ANALYSIS.md)
 17. [G1 candidate tube complement and power budget](docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md)
 18. [G5 B+ rectifier comparison](docs/G5_B_PLUS_RECTIFIER_COMPARISON.md)
+19. [G5 heater supply analysis](docs/G5_HEATER_SUPPLY_ANALYSIS.md)
 
 ## Repository principles
 
