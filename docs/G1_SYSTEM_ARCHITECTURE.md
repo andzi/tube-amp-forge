@@ -1,12 +1,12 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture without selecting tube types, operating points, detailed circuits or safety-critical construction parameters.
 
-> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. No circuit calculation beyond the stated gain arithmetic, SPICE simulation, physical measurement or qualified safety review is claimed.
+> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. Analytical arithmetic is limited to the gain examples and the two fixed 6E5 heater/typical-current loads. No SPICE simulation, physical measurement or qualified safety review is claimed.
 
 ## 1. Objective and applicable requirements
 
@@ -170,7 +170,17 @@ Power-amplifier sensitivity affects the system's preferred operating range and v
 
 ### 5.2 Power budget method
 
-No defensible numeric transformer VA or B+ current can be stated before the tube topology and operating points exist. The controlled budget shall be calculated as:
+No complete transformer VA or total B+ current can be stated before the audio-tube topology and operating points exist. However, the two user-required 6E5 indicators create a known preliminary load. The RCA 6E5 data reproduced in the RCA Receiving Tube Manual specifies 6.3 V at 0.30 A per heater and typical target current of approximately 4.5 mA per tube at the listed 100 V, 200 V and 250 V plate/target operating conditions; typical triode plate current at zero grid voltage is 0.19–0.24 mA per tube. These are typical operating data, not a complete worst-case power design. [RCA 6E5 datasheet extract, RCA Receiving Tube Manual](https://www.jogis-roehrenbude.de/Roehren-Geschichtliches/Mag_Augen/Mag_Augen2/6E5-RCA.pdf).
+
+**Known two-indicator load (analytical arithmetic from the cited RCA typical data):**
+- Heater rail: 2 × 6.3 V × 0.30 A = **0.60 A at 6.3 V**, or **3.78 VA** nominal heater load.
+- Target supply: 2 × 4.5 mA = **9.0 mA** typical total at the selected target voltage.
+- Triode plate supply: 2 × (0.19–0.24 mA) = **0.38–0.48 mA** typical total at the stated zero-grid condition.
+- At a 250 V target/plate supply, the typical combined indicator B+ current is approximately **9.38–9.48 mA**, corresponding to approximately **2.35–2.37 W** DC. At 100 V, the corresponding typical power is approximately **0.94 W**. Actual supply current, resistor dissipation and target voltage must be recalculated for the final indicator circuit and selected tube data.
+
+The 6E5 target voltage must remain within its datasheet limits; the RCA data specifies a maximum of 250 V and a minimum target voltage of 90 V. The target supply is not merely a negligible control load. Heater-to-cathode limits and the relative elevation of the heater supply must also be checked for the chosen wiring/reference arrangement. The indicators therefore need to be included explicitly in both the heater winding and B+ budget.
+
+The controlled total power budget shall then be calculated as:
 
 [
 I_{B+,total}=sum I_{B+,stage} + I_{rectifier auxiliaries}
@@ -261,12 +271,12 @@ Verification sequence:
 
 ## 10. Files and evidence
 
-**Created:** `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.1.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.3.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
 **Verification performed:** Requirements and approved decisions were cross-checked while drafting. Gain conversion arithmetic is analytical. External standards/manufacturer product documents were reviewed for representative source/load cases; they do not select a component or amend an approved requirement. No SPICE simulation, physical measurement or safety assessment is claimed.
 
-**Sources reviewed for interface scenarios:** IEC 61938:2018 (catalog extract; obtain the licensed applicable edition for normative use); Audiolab 3000CD published specifications; Rotel RB-1552MKII official specification sheet; McIntosh MXA60 and MA/MAC6700 owner's manuals. The exact revisions/editions and the relevant published values are identified in Section 4.2. No tube datasheets have yet been used because no tube type is selected.
+**Sources reviewed:** IEC 61938:2018 (catalog extract; obtain the licensed applicable edition for normative use); Audiolab 3000CD published specifications; Rotel RB-1552MKII official specification sheet; McIntosh MXA60 and MA/MAC6700 owner's manuals; RCA 6E5 datasheet extract from the RCA Receiving Tube Manual. The relevant published values and limitations are identified in Sections 4.2 and 5.2. No audio-stage tube type has been selected.
 
 **Next work:** Complete candidate-based gain and power calculations, then update the system diagram/interface budget and propose architecture decisions. G1 remains OPEN.
