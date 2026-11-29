@@ -142,6 +142,6 @@ The G3 candidate 50 kΩ binary T-pad ladder introduces a fixed 6.02 dB attenuati
 
 If the 10 dB connector-to-connector line gain candidate is retained:
 - DIRECT mode requires approximately +16.02 dB active tube gain after the maximum-volume attenuator, before output-stage gain corrections.
-- Tone-flat mode, using the provisional 20 dB provisional passive tone-network loss, requires approximately +36.02 dB active tube gain after the maximum-volume attenuator, before output-stage gain corrections.
+- Tone-flat mode, using the provisional 6 dB provisional passive tone-network loss, requires approximately +22.02 dB active tube gain after the maximum-volume attenuator, before output-stage gain corrections.
 
 The 10 dB net gain examples in Section 4 remain valid as connector-to-connector arithmetic; they do not imply that the active tube gain block itself is 10 dB. The final gain must be separately reconciled for RCA and XLR output-stage transfer functions, tone/DIRECT mode, volume network, selector loading and source impedance. If a different volume topology is selected, recalculate these figures.
