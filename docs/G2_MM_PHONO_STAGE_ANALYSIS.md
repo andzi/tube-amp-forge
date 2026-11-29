@@ -57,7 +57,7 @@ For the 5.5 mV Ortofon 2M Red reference output:
 G_{MM}=20\log_{10}(0.6325/0.0055)=41.2\,dB
 \]
 
-Thus, **approximately 41 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.
+Thus, **approximately 41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.\n\n### Passive-network gain recovery\nA conventional split passive RIAA implementation can impose approximately 20 dB insertion loss in its 3180/318 µs shelving section; the 75 µs low-pass section adds approximately 0.9 dB attenuation at 1 kHz when treated as a first-order pole at 2122 Hz. This is a reference topology result, not a universal loss figure; actual loading and tube-stage impedances change it. For this provisional case, the two tube voltage-gain stages would therefore need about **62.1 dB aggregate gain at 1 kHz** before the unity-gain output buffer: 41.2 dB net required + approximately 20.9 dB passive-network loss. Two stages averaging roughly 31 dB each are a plausible starting point, but their actual gain and headroom must be calculated from the selected circuit.\n\nThe reference split arrangement places the 3180/318 µs shelving network between gain stages and the 75 µs low-pass section before the final buffer. It is attractive because the high-frequency pole can also reduce out-of-band noise before the output buffer. The exact component network must be synthesized with the real tube-stage source/load impedances and Miller capacitance.
 
 For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the phono output, or approximately 49.2 dB gain from 5.5 mV. This is 8 dB above the 2 V reference case. It does not by itself establish the required groove-velocity overload margin; the maximum cartridge output and record velocity envelope must be defined and checked separately.
 
@@ -71,7 +71,7 @@ Per channel:
 3. Second tube voltage-gain stage.
 4. Tube output buffer to isolate the phono network from the line-level source selector and common volume control.
 
-A practical first candidate family for the voltage-gain stages is JJ ECC83S / 12AX7. Its manufacturer datasheet gives a typical point of 250 V anode, −2 V grid, 1.2 mA anode current, 1.6 mA/V transconductance, 62.5 kΩ plate resistance and μ=100. These are typical datasheet conditions, not selected operating points. The relatively high plate resistance means that the RIAA network and following load must be designed around the actual source impedance; the tube cannot be assumed to be a low-impedance driver.
+A practical first candidate family for the two voltage-gain stages is JJ ECC83S / 12AX7. Its manufacturer datasheet gives a typical point of 250 V anode, −2 V grid, 1.2 mA anode current, 1.6 mA/V transconductance, 62.5 kΩ plate resistance and μ=100. These are typical datasheet conditions, not selected operating points. The relatively high plate resistance means that the RIAA network and following load must be designed around the actual source impedance; the tube cannot be assumed to be a low-impedance driver. A separate JJ E88CC / 6922 is the candidate final buffer, with one active section per channel or a parallel-section arrangement to be evaluated; its actual cathode-follower operating point must respect plate dissipation and heater-cathode limits.
 
 A JJ E88CC / 6922 is a candidate for the output buffer. The manufacturer gives a typical point of 90 V, −1.3 V, 15 mA, 12.5 mA/V and 2.6 kΩ, with a 6.3 V / 0.30 A heater. A cathode follower's first-order output impedance estimate at that transconductance is about 80 Ω, but the actual stage value depends on topology, bias, loading, tube spread and frequency. It must be calculated and verified; it is not a guaranteed value.
 
@@ -157,7 +157,7 @@ No SPICE simulation, physical measurement or safety review has been performed fo
 
 - JJ Electronic ECC83S manufacturer datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
 - JJ Electronic E88CC manufacturer datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/e88cc.pdf
-- Ortofon 2M Red official specifications: https://ortofon.com/products/2m-red
+- Ortofon 2M Red official specifications: https://ortofon.com/products/2m-red\n- John Broskie, “Phono Preamps at Last” (split passive RIAA insertion-loss discussion and tube-stage topology; the article notes its displayed designs were not tested in hardware or SPICE): https://www.tubecad.com/2007/09/blog0118.htm
 - IEC 60098:2020 record/reproduction characteristic background: https://standards.iteh.ai/catalog/standards/clc/a07ea2e9-9f5d-4943-86c6-99764f103a6f/en-iec-60098-2020
 
 **Evidence classification:** Tube and cartridge values are sourced manufacturer data. Gain and heater figures are analytical calculations. Topology and tube choices are proposals. No simulation or measurement is claimed.
