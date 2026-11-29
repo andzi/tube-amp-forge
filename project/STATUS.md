@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-29  
+**Last updated:** 2026-11-30  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.8; standards/manufacturer interface scenarios, conditional gain arithmetic, dual-6E5 loads, candidate tube complement, preliminary MM/line operating points and revised 120–160 mA base B+ estimate are documented. Complete output-stage integration, rail-by-rail power/transformer budget and material architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal documented in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.11; standards/manufacturer interface scenarios, conditional gain arithmetic, dual-6E5 loads, candidate tube complement, preliminary MM/line operating points and revised 120–160 mA base B+ estimate are documented. Complete output-stage integration, rail-by-rail power/transformer budget and material architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -45,7 +45,7 @@
 - [x] Drafted preliminary system signal-routing architecture, interface schedule, sourced source/amplifier scenarios, conditional gain arithmetic and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.7.
 - [x] Calculated the known dual-6E5 heater load (3.78 VA nominal) and typical indicator B+ load from RCA data; this is only a partial power budget.
 - [x] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements. Preliminary cases and gain calculations are in `docs/G1_SOURCE_AND_GAIN_BUDGET.md`.
-- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget.
+- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget. The integrated line-stage/power reconciliation is documented in `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.1; connector gain is analytically estimated at +9.36 dB RCA / +9.98 dB XLR, but the complete source-by-source overload/headroom budget remains open.
 - [x] Shortlist candidate tube functions and produce a preliminary heater/B+ load envelope; MM phono operating points are analytically estimated. Tube types and operating points remain proposals, not approved selections.
 - [ ] Complete architecture alternatives and submit material choices for explicit approval.
 
@@ -91,3 +91,15 @@ These are preliminary analytical documents only. No subsystem gate is passed, no
 A task is marked complete only when its output exists, is linked, and has been reviewed. Do not mark simulation, measurement, safety assessment, hardware build, backup, or certification complete without direct evidence.
 
 - [x] G3 volume-control comparison revision 0.4 adds a maximum-volume thermal-noise estimate for the fixed 50 kΩ/50 kΩ pad: approximately 16.6 µV RCA and 17.8 µV XLR at the output from that pad alone. This is not a full S/N result.
+
+## G1 integrated reconciliation update — 2026-11-30
+
+- [x] Created `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.1; reconciles the current +21.995 dB active line block with the 6.02 dB maximum-volume T-pad loss, approximately 6 dB tone/DIRECT reference-pad loss and proposed output-stage corrections.
+- [x] Corrected `docs/G1_SOURCE_AND_GAIN_BUDGET.md` to distinguish idealized unity-volume arithmetic from the integrated candidate's −6.02 dB maximum-volume T-pad insertion loss (revision 0.8).
+- [x] Updated `docs/G1_SYSTEM_ARCHITECTURE.md` to revision 0.11 and linked the integrated reconciliation note.
+- [ ] Complete per-rail B+ current/DC power and transformer RMS VA schedule; several rail voltages and operating points remain unspecified.
+- [ ] Complete heater winding schedule, regulation/margin and heater-to-cathode fault analysis.
+- [ ] Integrate the complete source-to-output loaded AC/headroom model and compare the XLR output-stage alternatives.
+- [ ] Review the reconciliation and approve or reject material architecture proposals explicitly.
+
+This update is documentation and analytical arithmetic only. No SPICE simulation, physical measurement, transformer sizing, qualified safety review or gate approval has occurred. G1 remains OPEN.
