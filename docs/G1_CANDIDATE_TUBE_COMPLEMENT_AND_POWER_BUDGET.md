@@ -1,6 +1,6 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Status:** Candidate architecture for analysis only; no tube type or operating point approved  
 **Gate:** G1 system architecture / G5 power sizing dependency  
 **Date:** 2026-11-29
@@ -73,15 +73,15 @@ The following currents are explicit design assumptions for load-envelope screeni
 
 | Function | Assumed current basis | Stereo B+ current |
 |---|---|---:|
-| ECC83S MM + line stages | MM: 2 tubes × (0.70 + 2.01) mA; line: 2 tubes × 2 sections × 1.2 mA | 10.22 mA |
+| ECC83S MM + line stages | MM: 2 tubes × (0.702 + 2.009) mA; line: 2 tubes × (0.829 + 2.009) mA | 11.10 mA |
 | E88CC MM input/RIAA stages | 2 tubes × (1.65 mA input triode + 12.01 mA follower) | 27.31 mA |
 | E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
 | E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–13 mA/section | 20–52 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **118.9–159.0 mA** |
+| **Preliminary total** | — | **119.8–159.9 mA** |
 
-A simple single-rail equivalent at 245 V is 29.1–39.0 W DC, but this is **not the actual total DC power**: the phono E88CC candidate uses a 180 V rail, the XLR transformer driver uses a 270 V center-tap rail, and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+A simple single-rail equivalent at 245 V is 29.4–39.2 W DC, but this is **not the actual total DC power**: the phono E88CC candidate uses a 180 V rail, the XLR transformer driver uses a 270 V center-tap rail, and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -89,7 +89,7 @@ JJ's EZ81 datasheet gives capacitor-input examples of:
 - 160 mA DC at 2×250 V AC, 50 µF reservoir, 2×150 Ω effective series resistance, 245 V DC output;
 - 150 mA at 2×350 V AC, 50 µF, 2×230 Ω, 352 V DC.
 
-The revised 119–159 mA load is below the 150–160 mA EZ81 examples only at the lower end; the upper end is close to 160 mA and has essentially no margin. No robust EZ81 margin is demonstrated. Carry the GZ34S as the leading rectifier candidate. The GZ34S 250 mA examples offer more current headroom, subject to the actual transformer/filter conditions. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
+The revised 120–160 mA load is below the 150–160 mA EZ81 examples only at the lower end; the upper end is at the 160 mA example limit and has essentially no margin. No robust EZ81 margin is demonstrated. Carry the GZ34S as the leading rectifier candidate. The GZ34S 250 mA examples offer more current headroom, subject to the actual transformer/filter conditions. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
 
 The GZ34S remains the alternative if the final operating points raise total B+ current or if the required rail voltage/filter topology cannot be supported by the EZ81 within its datasheet conditions.
 
@@ -113,9 +113,9 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum remains approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The revised base B+ current estimate is 119–159 mA, excluding the optional 0D3/VR150 target-regulator branch. This makes the GZ34S the leading rectifier candidate; EZ81 is not supported across the full estimated load range. For an optional 0D3/VR150 branch using the current 5.22 kΩ (2 × 2.61 kΩ) series string and 240–350 V upstream B+, branch current is 16.19–39.37 mA. Replacing the 9.38–9.48 mA unregulated 6E5 planning load with that branch current gives a screening total of approximately 125.7–188.9 mA. This is not a transformer rating; the actual 6E5 load at 150 V, regulator current, startup and resistor-string thermal/voltage ratings must be checked. These values are early screening estimates, not a completed power budget.
+The preliminary heater sum remains approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The revised base B+ current estimate is 120–160 mA, excluding the optional 0D3/VR150 target-regulator branch. This makes the GZ34S the leading rectifier candidate; EZ81 is not supported across the full estimated load range. For an optional 0D3/VR150 branch using the current 5.22 kΩ (2 × 2.61 kΩ) series string and 240–350 V upstream B+, branch current is 16.19–39.37 mA. Replacing the 9.38–9.48 mA unregulated 6E5 planning load with that branch current gives a screening total of approximately 126.6–189.8 mA. This is not a transformer rating; the actual 6E5 load at 150 V, regulator current, startup and resistor-string thermal/voltage ratings must be checked. These values are early screening estimates, not a completed power budget.
 
-**Do not approve or freeze this tube complement.** The MM phono operating points are now documented as an analytical candidate, but still require LTspice and datasheet-curve validation. The active XLR alternative, actual RCA buffer, volume buffer, line/tone gain recovery, B+ voltage, heater references and indicator supply remain open.
+**Do not approve or freeze this tube complement.** The MM phono and line-stage operating points are now documented as analytical candidates, but still require LTspice and datasheet-curve validation. The active XLR alternative, actual RCA buffer, volume buffer, line/tone gain recovery, B+ voltage, heater references and indicator supply remain open.
 
 ## 8. Required next calculations
 
