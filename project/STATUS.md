@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.**
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.1; source/load scenario research, candidate-based gain/power budgets and architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -39,6 +39,14 @@
 - [ ] G5: compare AC/DC heater supplies and complete B+ / heater calculations.
 - [ ] G6: identify safety jurisdiction and complete qualified safety/EMC review before safety-critical design freeze.
 - [ ] Verification planning: select analyzer and finalize detailed S/N, crosstalk, channel-balance and THD analyzer settings before physical acceptance testing.
+
+## G1 architecture work log
+
+- [x] Drafted preliminary system signal-routing architecture, interface schedule, conditional gain arithmetic, and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.1.
+- [ ] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements.
+- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget.
+- [ ] Shortlist candidate tube functions and calculate B+/heater loads from exact manufacturer datasheets; no tube type or operating point selected yet.
+- [ ] Complete architecture alternatives and submit material choices for explicit approval.
 
 ## Output-stage engineering queue
 
