@@ -1,6 +1,6 @@
 # G3 Dual 6E5 Channel-Level Indicators — Preliminary Design
 
-**Revision:** 0.5  
+**Revision:** 0.6  
 **Status:** Engineering proposal; detector law and calibration not approved  
 **Gate:** G3 indicators (preliminary analysis)  
 **Date:** 2026-11-29
@@ -216,7 +216,7 @@ The branch current is 16.19–39.37 mA and includes both 6E5 load current and 0D
 
 ### Interaction with the revised preamplifier B+ budget
 
-The revised base B+ estimate is 139–179 mA and already includes approximately 9.4 mA for the unregulated 6E5 planning load. Replacing that allowance with the 16.19–39.37 mA regulated branch gives a screening total of approximately **146–209 mA**. This is DC load current only, not transformer VA, rectifier RMS current or a completed power budget.
+The current G1 candidate tube-complement estimate is **119.8–159.9 mA** and already includes approximately 9.38–9.48 mA for the unregulated 6E5 planning load. Replacing that allowance with the 16.19–39.37 mA regulated branch gives a screening total of approximately **126.6–189.8 mA**. This is DC load current only, not transformer VA, rectifier RMS current or a completed power budget. The earlier 139–179 mA / 146–209 mA figures in this section were based on a superseded system load estimate and are withdrawn.
 
 The 0D3 current must be recalculated from the actual 6E5 load at 150 V, including tube variation. The 185 V minimum starting-supply condition, cold start at low mains, startup loading, regulator current at all tolerances, output overvoltage, open/short faults and resistor-string failure modes require review. The 0D3 gas-discharge noise also requires local decoupling and a physical noise-coupling check.
 
@@ -262,3 +262,6 @@ These are initial visual-response values, not a VU or broadcast peak-meter stand
 - Verify that the 1 MΩ detector load does not measurably degrade output impedance, crosstalk or XLR balance.
 
 The 5 V RMS full-scale reference is a proposal to align the indicators with PERF-005's connector-level output capability. It does not create a new performance requirement or imply that the 6E5 is a calibrated measurement instrument.
+
+
+**Revision 0.6 correction (2026-11-30):** Reconciled the optional 0D3 branch against the current G1 candidate tube-complement budget (119.8–159.9 mA base). The current regulated-branch screening total is 126.6–189.8 mA after replacing, not adding to, the unregulated 6E5 allowance. Superseded 139–179 mA / 146–209 mA system-current figures are withdrawn. The regulator remains optional and unapproved.
