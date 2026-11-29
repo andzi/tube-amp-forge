@@ -209,3 +209,21 @@ No SPICE simulation, physical measurement or safety review has been performed fo
 - Lundahl line-output transformer range and drive recommendations: https://www.lundahltransformers.com/line-output/
 
 **Evidence classification:** Datasheet values are sourced. Voltage/current calculations are analytical. Architecture recommendations are engineering judgment and remain proposals. No simulation or measurement is claimed.
+
+
+## 12. LL1970 manufacturer guidance and data discrepancy
+
+The current Lundahl LL1970 datasheet states:
+- It is designed for ECC88 push-pull drive.
+- It can be connected for 5.5:1 or 11:1 operation and includes a tertiary feedback winding.
+- Primary DCR is 660 Ω per winding; secondary DCR is 18 Ω per winding; tertiary DCR is 55 Ω.
+- Maximum input before saturation with primaries in series is 90 V RMS at 50 Hz, corresponding to 16 V RMS output.
+- Isolation is listed as 4 kV primary-to-secondary and 2 kV winding-to-core.
+
+The Lundahl line-output product page table labels the LL1970's 90 V primary level as a maximum at 30 Hz, while the datasheet says 90 V RMS at 50 Hz. This is a manufacturer-source discrepancy. Obtain clarification from Lundahl before using the value for a low-frequency saturation margin. Until clarified, do not claim a guaranteed 20 Hz or 30 Hz level.
+
+For the balanced 1+1 secondary connection, the datasheet's 5.5:1 ratio is the relevant first-order ratio. A 5.00 V RMS differential output would require approximately 27.5 V RMS primary signal (ideal ratio arithmetic). At 1 V RMS differential output, the primary signal is approximately 5.5 V RMS. The latter is the relevant amplitude for the 10 Hz–50 kHz small-signal frequency-response requirement; the 5 V output requirement is specified at 1 kHz. These calculations do not prove transformer bandwidth or distortion.
+
+Lundahl's line-output application page explicitly recommends low-output-impedance drive and mixed-feedback circuitry to obtain low distortion and low line output impedance. The LL1970's tertiary winding makes feedback a candidate, but loop gain/phase, winding polarity, stability, overload recovery and output impedance must be calculated and simulated. The transformer is not assumed to meet PERF-007 open-loop.
+
+The LL1970 datasheet schematic shows a B+ 270 V label for its ECC88 push-pull application. This is not permission to apply 270 V directly across an E88CC anode-cathode path. The actual E88CC anode-to-cathode voltage, dissipation and heater-cathode voltage must be derived from the complete bias circuit and checked against the JJ datasheet limits. The listed transformer isolation voltage is not, by itself, a product-safety working-voltage or certification claim.
