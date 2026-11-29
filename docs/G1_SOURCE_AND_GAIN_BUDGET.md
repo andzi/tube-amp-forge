@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -50,13 +50,13 @@ The calculations below assume unity selector gain, tone DIRECT/bypass, and the p
 
 ## 4. LINE source scenarios
 
-At 10 dB net line gain, \(A_v=3.162\).
+For ideal 10 dB net line gain, \(A_v=3.162\). The current integrated candidate is approximately +9.36 dB RCA and +9.98 dB XLR at the connectors.
 
-| Source level | Ideal output | Interpretation |
-|---:|---:|---|
-| 0.50 V RMS | 1.58 V RMS | Near the 1.5 V RCA sensitivity example; below 2.5 V XLR sensitivity example |
-| 2.00 V RMS | 6.32 V RMS | Exceeds the 5 V minimum-output target if the stage has the required headroom |
-| 2.10 V RMS | 6.64 V RMS | Same conclusion; higher-level source requires usable volume attenuation |
+| LINE input | RCA output (+9.36 dB) | XLR output (+9.98 dB) |
+|---:|---:|---:|
+| 0.50 V RMS | 1.47 V RMS | 1.58 V RMS |
+| 2.00 V RMS | 5.88 V RMS | 6.32 V RMS |
+| 2.10 V RMS | 6.17 V RMS | 6.64 V RMS |
 
 For comparison:
 - 6 dB gives 1.995× voltage gain: 0.50 V → 1.00 V; 2.00 V → 3.99 V.
@@ -83,7 +83,7 @@ G_{phono}=20\log_{10}(2.00/V_{cartridge})-10\text{ dB}
 
 These figures are nominal reference-signal gain arithmetic only. They are not overload or noise design values. Cartridge output varies with groove velocity and recording content; the design must allow peak groove signals above the 5 cm/s reference without clipping, and must calculate equivalent input noise using cartridge source resistance/impedance, input network, tube noise, hum and bandwidth. MM/MC gain selection belongs to G2.
 
-The current G2 MM candidate provides approximately **41.35 dB net phono gain** at 1 kHz, so the 5.5 mV 2M Red reference produces approximately 0.642 V RMS at the phono output and 2.03 V RMS after the provisional +10 dB line stage. This is an analytical candidate, not an approved gain or a measured result. The revised SUT-fed MC output-level cases are in `docs/G2_MC_TOPOLOGY_COMPARISON.md`.
+The current G2 MM candidate provides approximately **41.35 dB net phono gain** at 1 kHz, so the 5.5 mV 2M Red reference produces approximately 0.642 V RMS at the phono output. With the current line-stage/output-stage candidates, the expected connector levels are approximately **1.89 V RMS RCA** and **2.03 V RMS XLR**. These are analytical candidates, not approved gains or measured results. The revised SUT-fed MC output-level cases are in `docs/G2_MC_TOPOLOGY_COMPARISON.md`.
 
 ### MC SUT implication (illustrative only)
 
@@ -124,7 +124,7 @@ Verification plan:
 - The line gain is still open within the approved 6–12 dB range.
 - Tone insertion loss, volume law and maximum-volume insertion factor remain uncalculated.
 - Amplifier sensitivity examples do not define the entire market.
-- No tube operating point, topology, component value, SPICE result or physical measurement is established by this note.
+- Preliminary MM and line-stage operating points and LTspice-compatible netlists now exist in the repository, but no SPICE simulation or physical measurement has been performed. All component values and topologies remain proposals.
 
 ## 10. Sources
 
@@ -151,45 +151,41 @@ The 10 dB net gain examples in Section 4 remain valid as connector-to-connector 
 
 ## 12. High-level source and tone-boost operating envelope
 
-With the provisional 10 dB net line gain at maximum volume:
-- A 2.1 V RMS source produces approximately 6.64 V RMS at the output with tone controls flat.
-- With approximately +6 dB maximum tone boost, the arithmetic output demand could approach 13.25 V RMS.
-- To keep the output at or below 5 V RMS, the volume control would need at least 2.46 dB attenuation with flat tone, or approximately 8.46 dB attenuation at maximum boost.
+With the current connector-gain candidates at maximum volume:
+- A 2.1 V RMS source produces approximately 6.17 V RMS RCA and 6.64 V RMS XLR with tone controls flat.
+- With approximately +6 dB maximum tone boost, the arithmetic output demand could approach 12.3 V RMS RCA and 13.25 V RMS XLR.
+- To keep the output at or below 5 V RMS, the volume control would need at least approximately 1.83 dB RCA / 2.46 dB XLR attenuation with flat tone, or 7.83 dB RCA / 8.46 dB XLR attenuation at maximum boost.
 
 The relay ladder provides 0.5 dB steps, so these attenuation settings are available. This is not an additional maximum-output requirement: PERF-005 specifies a minimum capability of 5 V RMS at 1 kHz, not a 5 V ceiling. It does identify the need to verify clipping/headroom for high-level sources at high volume and tone boost. The final output stages must be checked at the required 5 V condition and at representative higher-level operating points; the transformer-coupled XLR stage's low-frequency saturation envelope is a separate constraint.
 
 
 ## 13. Candidate line-stage gain distribution
 
-A practical tube allocation for the provisional 10 dB connector-to-connector line gain is one ECC83S per channel after the tone/DIRECT network:
-1. First triode: common-cathode voltage-gain stage.
-2. Second triode: cathode-follower buffer.
-3. A passive output pad sets the net gain presented to the RCA/XLR output stages.
+The current detailed candidate is documented in `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md` and `simulation/line_stage/ecc83_line_stage_candidate.cir`. It uses one JJ ECC83S per channel:
+1. First triode: common-cathode voltage-gain stage, 250 V B+, 47 kΩ plate resistor and 2.26 kΩ unbypassed cathode resistor.
+2. Second triode: cathode follower, 250 V plate, 80 V grid reference and 40.2 kΩ cathode resistor.
+3. The follower drives the selected dedicated RCA or XLR tube output stage. A 50 kΩ load is used as a conservative stress case; G4 proposes 1 MΩ nominal and ≥100 kΩ minimum input impedance, subject to the actual topology.
 
-An illustrative first-triode calculation uses the JJ ECC83S typical parameters at 250 V / −2 V / 1.2 mA: \(\mu=100\), \(r_p=62.5\,k\Omega\), \(g_m=1.6\,mS\). With a 100 kΩ anode resistor, 1.5 kΩ unbypassed cathode resistor and approximately 1 MΩ following load, the small-signal gain estimate is:
+Koren-model analytical estimates:
+- Gain-stage current 0.829 mA; plate 211.05 V; cathode 1.873 V; plate dissipation 0.173 W.
+- Gain-stage voltage gain +22.274 dB into 1 MΩ; estimated Miller input capacitance 35.9 pF.
+- Follower current 2.009 mA; cathode 80.765 V; plate dissipation 0.340 W; output resistance approximately 500 Ω.
+- Follower gain −0.279 dB into the 50 kΩ stress load.
+- Combined active line block: approximately **+21.995 dB**.
 
-\[
-A_v\approx\frac{\mu R_L}{r_p+R_L+(\mu+1)R_k}
-=\frac{100\times90.9k}{62.5k+90.9k+151.5k}
-\approx29.8
-\]
-
-This is approximately 29.5 dB. At 1.2 mA, the DC cathode voltage is approximately 1.8 V and the plate voltage is approximately 130 V from a 250 V B+ rail; the resulting plate dissipation is approximately 0.15 W. These are first-order calculations from typical datasheet parameters, not a load-line solution.
-
-A second ECC83 section can be configured as a cathode follower at approximately 1.2 mA with a 10 kΩ cathode resistor (about 12 V cathode DC). With the proposed output-pad load, a first-order follower gain is about 0.93 (−0.65 dB), with output impedance on the order of 0.6 kΩ. A coupling capacitor is required to block the cathode DC from the pad/output-stage grid.
-
-A simple series resistor of approximately 59 kΩ feeding a 50 kΩ output-stage input termination gives about 6.8 dB attenuation from the cathode follower (including its approximate source impedance). The resulting line-gain-block net gain is approximately:
+The 50 kΩ volume T-pad has 6.02 dB maximum-setting insertion loss. The passive tone network has approximately 6 dB flat insertion loss. Therefore the gain before the dedicated output stage is approximately:
 
 \[
-29.5-0.65-6.8\approx22.1\,dB
+21.995-6.02-6.00=+9.975\,dB
 \]
 
-This is close to the required 22.02 dB net line block gain for the 10 dB system target after the 6.02 dB volume ladder and 6 dB tone-flat loss. The direct path uses a matched 6 dB reference pad in place of the tone network, leaving the tube gain unchanged.
+Applying the current output-stage corrections:
+- RCA ECC99 output stage: approximately −0.62 dB, giving approximately **+9.36 dB RCA connector gain**.
+- XLR E88CC/LL1970 stage: proposed feedback gain and mode-specific input pad give approximately 0 dB net output-stage correction, giving approximately **+9.98 dB XLR connector gain**.
 
-The refined RCA ECC99 loaded cathode-follower estimate is approximately −0.62 dB, giving about +9.38 dB connector gain from the +10 dB common line block. The LL1970/E88CC XLR stage has a first-order open-loop differential gain estimate of +15.4 dB. A simplified tertiary-feedback screen gives +3.5 to +7.5 dB closed-loop gain, with an estimated 64–102 Ω differential output impedance; a mode-specific input pad of approximately −3.5 to −7.5 dB would bring the complete XLR output stage near unity gain. The feedback factor and pad are not selected; winding polarity, feedback topology, loop stability and actual tube operating point remain to be verified in G4.
+The 35.9 pF line-stage input capacitance appears in parallel with the 1 MΩ grid return. This makes the passive tone-network load frequency-dependent and must be included in the G3 response simulation; see `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md`. The current model predicts the effective load approaches 81 kΩ at 50 kHz, which is an open PERF-001 integration risk.
 
-This is a candidate gain distribution only. Verify the actual ECC83S DC operating points, cathode-follower gain/source impedance, coupling-capacitor response, output-pad loading, tube spread and overload recovery in the complete schematic and SPICE model.
-
+The preliminary line-stage B+ current is approximately 2.84 mA per channel (5.68 mA stereo); heater load is 0.60 A at 6.3 V (3.78 VA stereo). These are analytical estimates, not measured values. The output-stage input impedance, actual tone network, DIRECT reference pad, tube spread and complete loaded gain must be verified before selecting component values.
 
 ## 14. Output-stage gain correction — current integrated candidate
 
