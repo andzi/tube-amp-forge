@@ -16,7 +16,7 @@ C1 RIAA_MID 0 293n
 * Coupling to the second ECC83S grid:
 Cout RIAA_OUT GRID 2.2u
 Rgrid GRID 0 1Meg
-Cgrid GRID 0 100p
+Cgrid GRID 0 170p
 *
 .ac dec 200 10 50k
 .save V(GRID)
