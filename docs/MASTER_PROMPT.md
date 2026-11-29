@@ -47,13 +47,18 @@ P0 never authorizes compromising P1. A lower cost or simpler circuit must not re
 
 Design a stereo preamplifier with two independent audio channels and a primarily tube-based analog signal path.
 
-### Inputs
+### Inputs and source selection
 
-Required source categories:
-- LINE (determine the number and connector arrangement during requirements closure).
-- PHONO MM.
-- PHONO MC.
-- Bluetooth audio.
+Confirmed input sources and selection behavior:
+- Two stereo RCA LINE inputs.
+- PHONO MM input.
+- PHONO MC input.
+- Bluetooth audio as an independent, separately selectable source.
+- No balanced XLR inputs are required.
+- Input/source selection is manual.
+- Use relays for input signal selection.
+
+The exact front-panel control implementation and relay-control circuitry remain architecture details. Assess relay contact material/rating, signal-level suitability, channel isolation, grounding, switching transients, mute sequencing, control-power failure state, and serviceability. Do not infer remote input selection: remote control is limited to volume only.
 
 The digital/Bluetooth module may use semiconductors. Isolate, filter, shield, and physically segregate its RF/digital circuitry and power from sensitive analog stages. Treat codec, sample-rate, firmware, and module selection as an implementation decision.
 
