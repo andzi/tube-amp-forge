@@ -114,34 +114,34 @@ The approved input/output requirements remain controlling. Manufacturer and stan
 
 ### 4.3 Gain arithmetic
 
-Voltage gain is:
-[
-A_v=10^{G_{dB}/20}
-]
+Voltage gain is Av = 10^(GdB/20).
 
 At the approved gain limits:
-- 6 dB: (A_v=1.995) (approximately 2.00).
-- 12 dB: (A_v=3.981) (approximately 3.98).
+- 6 dB: Av = 1.995 (approximately 2.00).
+- 12 dB: Av = 3.981 (approximately 3.98).
 
-For an illustrative 2.00 V RMS line-source input at maximum volume, before any tone-network loss:
-- At 6 dB, ideal output = (2.00	imes1.995=3.99 mathrm{V RMS}).
-- At 12 dB, ideal output = (2.00	imes3.981=7.96 mathrm{V RMS}).
+Illustrative output levels at maximum volume, before tone-network loss:
+
+| Source level | 6 dB net gain | 10 dB net gain | 12 dB net gain |
+|---:|---:|---:|---:|
+| 0.50 V RMS | 1.00 V RMS | 1.58 V RMS | 1.99 V RMS |
+| 2.00 V RMS | 3.99 V RMS | 6.32 V RMS | 7.96 V RMS |
+| 2.10 V RMS | 4.19 V RMS | 6.64 V RMS | 8.36 V RMS |
+
+These are ideal voltage-gain calculations. They exclude tone-network insertion loss, attenuator loss, source-impedance interaction, output loading and clipping/headroom limits.
 
 The gain required to produce 5.00 V RMS from 2.00 V RMS is:
-[
-G_{dB}=20log_{10}(5/2)=7.96 mathrm{dB}
-]
+GdB = 20 × log10(5.00 / 2.00) = 7.96 dB.
 
-Thus, **if** a source can deliver 2.00 V RMS and the selected line path has no net insertion loss at the relevant setting, a gain of at least 7.96 dB is required to reach 5.00 V RMS. This is a conditional calculation, not a selected gain. A passive tone network may introduce insertion loss; the actual line-stage gain definition and measurement point must account for it.
+Thus, if a source can deliver 2.00 V RMS and the selected line path has no net insertion loss at the relevant setting, a gain of at least 7.96 dB is required to reach 5.00 V RMS. This is a conditional calculation, not a selected gain. A passive tone network may introduce insertion loss; the actual line-stage gain definition and measurement point must account for it.
 
 ### 4.4 System gain model
 
 For each source, the maximum-volume output can be represented as:
-[
-V_{out}=V_{source}cdot A_{phono}cdot A_{selector}cdot A_{volume}cdot A_{tone}cdot A_{output}
-]
 
-For LINE and Bluetooth sources, (A_{phono}=1). For MM/MC, the phono gain and RIAA network are included in (A_{phono}). At maximum volume, the attenuator's insertion factor is not assumed to be exactly unity until its topology is selected. (A_{tone}) includes tone-network insertion loss or bypass loss. Output-stage gain is to be designed with the required load and headroom.
+Vout = Vsource × Aphono × Aselector × Avolume × Atone × Aoutput
+
+For LINE and Bluetooth sources, Aphono = 1. For MM/MC, the phono gain and RIAA network are included in Aphono. At maximum volume, the attenuator's insertion factor is not assumed to be exactly unity until its topology is selected. Atone includes tone-network insertion loss or bypass loss. Output-stage gain is to be designed with the required load and headroom.
 
 A complete source-by-source gain budget cannot yet be closed because source-level envelopes, phono cartridge output ranges, tone-network insertion loss and amplifier sensitivity are not yet established. These are engineering tasks, not reasons to ask the user to calculate anything.
 
