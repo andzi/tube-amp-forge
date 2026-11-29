@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.4; standards/manufacturer interface scenarios, conditional gain arithmetic, and the known dual-6E5 heater/typical B+ loads are documented. Audio-stage tube complement, total power budget and material architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.6; standards/manufacturer interface scenarios, conditional gain arithmetic, and the known dual-6E5 heater/typical B+ loads are documented. Audio-stage tube complement, total power budget and material architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
