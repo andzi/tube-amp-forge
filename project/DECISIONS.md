@@ -1,0 +1,34 @@
+# Decision Register
+
+**Rule:** proposals are not approved decisions. Add new entries; do not silently rewrite history.
+
+| ID | Topic | Current state | Rationale / next action |
+|---|---|---|---|
+| D-001 | Primary analog signal path | Confirmed: tube-based | Preserve original requirement; auxiliary semiconductor circuits permitted |
+| D-002 | Stereo architecture | Confirmed: two channels | Keep channel symmetry and crosstalk visible in design |
+| D-003 | Output stage strategy | Preferred: separate tube RCA and XLR stages | Compare against shared-buffer architecture later |
+| D-004 | True-balanced XLR | Confirmed function; implementation open | Compare active differential and transformer-coupled; impedance-balanced alone is insufficient |
+| D-005 | B+ rectification | Confirmed: vacuum-tube rectifier | Choose only after load/transformer/rectifier calculations |
+| D-006 | Tone controls | Confirmed: passive bass/treble with physical DIRECT bypass | Calculate insertion loss and gain compensation |
+| D-007 | Remote controls | Confirmed: remote adjusts volume only | Do not add remote input/tone/gain functions without approval |
+| D-008 | Volume implementation | Open | Compare motorized potentiometer and relay attenuator |
+| D-009 | MC topology | Open | Compare SUT and active low-noise stage |
+| D-010 | Heater supply | Open | Compare AC/DC and reference/elevation |
+| D-011 | PHONO supply | Open | Compare shared rectifier with dedicated filtering vs separate supply |
+| D-012 | Bluetooth module/codec | Open | Select module and codec after interface/noise requirements |
+| D-013 | Safety conformity route | Open | Identify sales/use jurisdiction and qualified assessment path |
+| D-014 | Numerical performance proposal set | Not approved | Resolve conflicts/conditions with user before baseline freeze |
+
+## Decision record template
+
+For each new decision include:
+- ID and date
+- Decision statement
+- Status: Proposed / Approved / Rejected / Superseded
+- Context and requirement IDs
+- Options considered
+- Quantitative evidence and sources
+- Safety/performance/cost implications
+- Reversibility and affected documents
+- User approval evidence
+- Supersedes / superseded by
