@@ -53,7 +53,8 @@
 - [x] G3 dual-6E5 detector/pickoff/calibration analysis revision 0.1 created and verified; RCA target-current revision spread and 90 V heater-cathode limit are documented.
 - [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.1 created and verified; all tube types/operating points remain proposals.
 - [x] G5 tube-rectifier screening and power-domain comparison revision 0.1 created and verified; EZ81 is the leading candidate only if the final load fits its datasheet conditions.
-- [x] G5 heater AC/DC and reference analysis revision 0.1 created and verified; winding partition and heater elevations remain open.\n\nThese are preliminary analytical documents only. No subsystem gate is passed, no material architecture decision is approved, and no circuit simulation or physical measurement has been performed.\n\n## Output-stage engineering queue
+- [x] G5 heater AC/DC and reference analysis revision 0.1 created and verified; winding partition and heater elevations remain open.
+- [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.\n\nThese are preliminary analytical documents only. No subsystem gate is passed, no material architecture decision is approved, and no circuit simulation or physical measurement has been performed.\n\n## Output-stage engineering queue
 
 - [ ] Compare tube-only active differential XLR implementations: dedicated differential tube stage versus single-ended voltage stage plus active tube phase splitter.
 - [ ] Compare active differential tube XLR against transformer-balanced XLR, retaining D-004's required alternatives.
