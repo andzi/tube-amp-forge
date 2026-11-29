@@ -19,7 +19,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 8. [Research notes and source register](docs/RESEARCH_NOTES.md)
 9. [G1 system architecture proposal](docs/G1_SYSTEM_ARCHITECTURE.md)
 10. [G1 source and gain budget](docs/G1_SOURCE_AND_GAIN_BUDGET.md)
-12. [G1 remaining-work integrated review](docs/G1_REMAINING_WORK_REVIEW.md)
+11. [G1 remaining-work integrated review](docs/G1_REMAINING_WORK_REVIEW.md)
 12. [G2 MM phono analysis](docs/G2_MM_PHONO_STAGE_ANALYSIS.md)
 13. [G2 MC topology comparison](docs/G2_MC_TOPOLOGY_COMPARISON.md)
 14. [G3 volume-control comparison](docs/G3_VOLUME_CONTROL_COMPARISON.md)
