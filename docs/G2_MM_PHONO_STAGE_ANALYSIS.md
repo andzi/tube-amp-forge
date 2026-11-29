@@ -21,10 +21,10 @@ Relevant requirements: PH-001, PH-002, PH-005, IN-002, SYS-001/002, EMC-001, PSU
 - MM input loading and RIAA implementation details remain engineering work.
 
 ### Provisional comparison case
-- Ortofon 2M Red: 5.5 mV output at 1 kHz, 5 cm/s.
+- Ortofon 2M Red: 5.5 mV output at 1 kHz, 5 cm/s; 1.3 kΩ DC coil resistance; 700 mH internal inductance; recommended load 47 kΩ and total load capacitance 150–300 pF.
 - Provisional line-stage gain: 10 dB net, leading candidate only.
 - Reference system output: 2.00 V RMS (used for S/N reference, not a mandated nominal output).
-- Provisional MM load for analysis: 47 kΩ in parallel with 100 pF. The total capacitance must include arm wiring, interconnect cable and input circuitry; 100 pF is not approved.
+- Provisional MM load for analysis: 47 kΩ in parallel with 100 pF. The total capacitance must include arm wiring, interconnect cable and input circuitry; 100 pF at the preamp connector is not the total cartridge load. For the 2M Red example, the remaining tonearm/cable capacitance would need to contribute approximately 50–200 pF to reach Ortofon's 150–300 pF recommendation. This must be measured/declared for the intended cable/arm population.
 
 ## 3. RIAA transfer function
 
@@ -123,6 +123,8 @@ C_{total}=C_{input}+C_{cable}+C_{tonearm}+C_{wiring}
 The MM input connector should be designed so that the selected cartridge sees a defined resistive and capacitive load. Any switchable capacitance should be implemented with short, low-parasitic wiring and a clearly documented total capacitance. A high-impedance input grid node must be protected against RF ingress and hum without adding excessive capacitance or noise.
 
 ## 8. Noise, overload and power-supply requirements
+
+For the 2M Red's 1.3 kΩ DC coil resistance, the ideal resistor thermal-noise density at 293 K is approximately 4.59 nV/√Hz; integrated over a flat 20 kHz rectangular bandwidth this is approximately 0.649 µV RMS. The 5.5 mV reference output is therefore about 78.6 dB above this simplified source-resistance noise. This is only a baseline calculation: the actual cartridge impedance is inductive, the phono stage applies RIAA weighting, and the final noise bandwidth is not a flat 20 kHz rectangle. The first tube's input-referred noise and hum should be comfortably below the source-noise contribution, and must be calculated with the actual cartridge impedance model.
 
 - First-stage input-referred noise is likely to dominate the MM stage; calculate resistor thermal noise and tube noise at the actual source impedance and bandwidth.
 - Use the exact cartridge source resistance/inductance model for the chosen cartridge population. A 5.5 mV example alone does not define the lowest-output MM cartridge.
