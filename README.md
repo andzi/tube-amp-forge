@@ -17,6 +17,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 6. [Decision register](project/DECISIONS.md)
 7. [Project status](project/STATUS.md)
 8. [Research notes and source register](docs/RESEARCH_NOTES.md)
+9. [Engineering toolchain](docs/TOOLCHAIN.md)
+10. [SPICE Model Manager](tools/spice-model-manager/README.md)
 
 ## Repository principles
 

@@ -1,0 +1,49 @@
+* Tube Amp Forge — JJ ECC83S datasheet operating-point comparison
+* PRELIMINARY FIXTURE; NOT RUN. LTspice compatibility and convergence unverified.
+* Reference conditions confirmed against JJ-hosted ECC83S datasheet:
+* https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+* Product page linking the PDF:
+* https://www.jj-electronic.com/en/ecc83s-12ax7-7025
+* All six table entries match reference_operating_points.csv.
+* Supply/load values are datasheet resistance-coupled operating conditions.
+* All six cases are independent. Tube subcircuit pins: Plate, Grid, Cathode.
+.include "jj_ecc83s_koren_extract.cir"
+
+Vb1 b1 0 DC 250
+Ra1 b1 p1 47k
+Rg1 g1 0 150k
+Rk1 c1 0 1.2k
+XU1 p1 g1 c1 JJ-ECC83S
+
+Vb2 b2 0 DC 400
+Ra2 b2 p2 47k
+Rg2 g2 0 150k
+Rk2 c2 0 680
+XU2 p2 g2 c2 JJ-ECC83S
+
+Vb3 b3 0 DC 250
+Ra3 b3 p3 100k
+Rg3 g3 0 330k
+Rk3 c3 0 1.5k
+XU3 p3 g3 c3 JJ-ECC83S
+
+Vb4 b4 0 DC 400
+Ra4 b4 p4 100k
+Rg4 g4 0 330k
+Rk4 c4 0 820
+XU4 p4 g4 c4 JJ-ECC83S
+
+Vb5 b5 0 DC 250
+Ra5 b5 p5 220k
+Rg5 g5 0 680k
+Rk5 c5 0 2.7k
+XU5 p5 g5 c5 JJ-ECC83S
+
+Vb6 b6 0 DC 400
+Ra6 b6 p6 220k
+Rg6 g6 0 680k
+Rk6 c6 0 1.2k
+XU6 p6 g6 c6 JJ-ECC83S
+
+.op
+.end

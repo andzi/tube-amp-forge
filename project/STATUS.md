@@ -12,6 +12,7 @@
 - [x] Separated confirmed requirements from research proposals and open decisions.
 - [x] Established engineering rules, workflow, decision register and status tracking.
 - [x] Created initial repository documentation.
+- [x] Added Stage 1 static SPICE model inventory utility and unit tests (9 tests passing; no third-party model files vendored).
 
 ## In progress / next
 
@@ -22,6 +23,11 @@
 - [ ] Confirm market/jurisdiction for safety assessment.
 - [ ] Close remaining system interfaces and approve G0.
 - [ ] Produce system block diagram and gain/power budget for G1.
+- [x] Added a provisional JJ ECC83S model extract, six-point datasheet reference table and DC operating-point netlist; fixture is not run and model is not validated. ECC83S remains a test candidate only, not a design selection.
+- [ ] Review PR #1 and approve/close Stage 1 tooling increment.
+- [ ] Obtain the current JJ ECC83S datasheet directly from the manufacturer and verify the transcribed reference table.
+- [ ] Run the six-point DC fixture with a recorded LTspice version, inspect convergence and compare results against predeclared acceptance criteria.
+- [ ] Digitize and compare plate-characteristic curves before claiming model validation.
 
 ## Evidence policy
 

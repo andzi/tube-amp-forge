@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "koren-tubes-25",
+      "description": "Legacy community SPICE/LTspice vacuum-tube model library based on Norman Koren model work; upstream README says development ended June 2025 and was superseded by SuusiTubes.Net",
+      "repository_url": "https://github.com/smalcolmbrown/Koren_Tubes",
+      "source_path": "Koren_Tubes_25.cir",
+      "upstream_ref": "main",
+      "immutable_revision": "b54650c15166ca2fec7f7f1b906d89a1c2fbfe26",
+      "upstream_file_git_blob_sha": "75f17b3a77f0b7cf6efec28ce12f81a0aa60402b",
+      "upstream_file_size_bytes": 90728,
+      "reviewed_on": "2026-11-29",
+      "retrieved_on": "2026-11-29",
+      "license_status": "CC0-1.0-Universal (repository LICENSE at pinned revision)",
+      "vendored": false,
+      "derived_extract": {
+        "path": "models/local/jj_ecc83s_koren_extract.cir",
+        "sha256": null,
+        "contents": "Verbatim extraction of TRIODE and JJ-ECC83S subcircuits only; unrelated library content omitted",
+        "license": "CC0-1.0-Universal",
+        "status": "provisional_validation_candidate"
+      },
+      "project_status": "provisional_model_validation_fixture_prepared_not_run",
+      "notes": "Pinned upstream source and license were inspected. The legacy library is not vendored in full. Only the two required subcircuits were extracted verbatim to avoid copying unrelated sections, including separately attributed third-party material. The JJ-hosted ECC83S datasheet now confirms all six operating-condition table entries in the validation CSV. No LTspice run or model validation has occurred."
+    },
+    {
+      "id": "jj-electronic-ecc83s-datasheet",
+      "description": "JJ Electronic manufacturer-hosted ECC83S datasheet linked from the current product page; six resistance-coupled operating conditions inspected and confirmed",
+      "manufacturer_product_page": "https://www.jj-electronic.com/en/ecc83s-12ax7-7025",
+      "document_url": "https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf",
+      "retrieved_on": "2026-11-29",
+      "document_revision": null,
+      "document_date": null,
+      "binary_archived_in_repository": false,
+      "sha256": null,
+      "verification": "Manufacturer-hosted PDF opened and inspected through web document reader; all six Ub/Ra/Rg/Rk/Ia entries match reference_operating_points.csv",
+      "status": "primary_source_confirmed_binary_archive_pending",
+      "notes": "No revision/date identifier was visible in the inspected document text. Binary download into the repository workspace was unavailable during this task; no local archive or checksum is claimed."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Python tool tests
+
+on:
+  push:
+    branches:
+      - main
+      - "tools/**"
+    paths:
+      - "tools/spice-model-manager/**"
+      - ".github/workflows/python-tool-tests.yml"
+  pull_request:
+    paths:
+      - "tools/spice-model-manager/**"
+      - ".github/workflows/python-tool-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  spice-model-manager:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: python -m compileall -q tools/spice-model-manager
+      - name: Unit tests
+        run: python -m unittest discover -s tools/spice-model-manager/tests -v
