@@ -3,7 +3,7 @@
 **Revision:** 0.1  
 **Status:** Preliminary safety architecture; NOT a qualified safety review  
 **Gate:** G6 safety/EMC (OPEN)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:52:01+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
