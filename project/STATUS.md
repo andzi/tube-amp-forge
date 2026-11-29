@@ -109,3 +109,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Reconciled the optional 0D3/VR150 indicator supply against the current G1 base B+ load: G3 indicator analysis revision 0.6 withdraws stale 139–179 mA / 146–209 mA figures and records 119.8–159.9 mA base / 126.6–189.8 mA with the optional regulated branch. The regulator remains unapproved.
+
+
+- [x] Clarified the candidate tube-complement power note to revision 1.0: the MM E88CC input-gain triodes use the 250 V candidate rail and the RIAA cathode followers use the separate 180 V rail. The stereo E88CC MM current is split by function for correct DC power accounting.
