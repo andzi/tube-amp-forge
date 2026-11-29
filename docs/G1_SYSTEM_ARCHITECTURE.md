@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.19  
+**Revision:** 0.20  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -295,7 +295,7 @@ Verification sequence:
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.15.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.20.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
@@ -357,3 +357,6 @@ The same note identifies the unresolved rail-by-rail B+ budget, heater winding r
 
 
 **Revision 0.19:** Added a conditional complete tube-load B+ rail schedule for the unregulated 250 V 6E5 case, including the 28.99–37.65 W rail-load power estimate before PSU losses.
+
+
+**Revision 0.20:** Reconciled the Section 10 document revision-history line with the current architecture revision.
