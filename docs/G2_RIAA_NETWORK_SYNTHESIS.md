@@ -3,7 +3,7 @@
 **Revision:** 0.3  
 **Status:** Preliminary network study; no RIAA circuit or values approved  
 **Gate:** G2 phono  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:54:08+02:00 (initial Git commit)
 
 ## 1. Objective
 
