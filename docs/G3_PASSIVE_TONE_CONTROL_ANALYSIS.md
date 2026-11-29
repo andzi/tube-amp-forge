@@ -1,6 +1,6 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
 **Date:** 2026-11-29
@@ -216,3 +216,30 @@ The earlier wording that listed +16.02 dB as the DIRECT active gain while also r
 6. Measure frequency response, channel tracking, THD, noise and switching transients on a prototype.
 
 No circuit-level simulation or physical measurement has been performed for this candidate.
+
+
+## 14. Integration with the preliminary ECC83S line-stage input
+
+The current line-stage candidate in `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md` uses an ECC83S common-cathode gain stage with an estimated Miller/input capacitance of approximately 35.9 pF at its candidate gain, and a 1 MΩ grid-return resistor. The tone network therefore does **not** see a purely resistive 1 MΩ load.
+
+The first-order load is:
+
+\[
+Z_{load}(f)=\left(\frac{1}{1\,M\Omega}+j2\pi f\cdot35.9\,pF\right)^{-1}
+\]
+
+Approximate magnitudes:
+- 1 kHz: 0.82 MΩ
+- 10 kHz: 0.31 MΩ
+- 20 kHz: 0.18 MΩ
+- 50 kHz: 0.081 MΩ
+
+ESP reports that its Figure 3 flat-position deviation is approximately 0.03 dB with a 1 MΩ load, increasing to about 0.3 dB with a 100 kΩ load. The candidate line-stage load approaches 81 kΩ at 50 kHz, so the 1 MΩ response statement cannot be applied directly. The actual flat-position response may be materially worse at the upper end of the required 10 Hz–50 kHz band.
+
+This is an integration risk for PERF-001 and for tone-flat/DIRECT gain matching. Do not claim that the current tone-network candidate meets the line-stage response requirement until the full network is re-simulated with:
+- E88CC volume-buffer source impedance and output capacitance;
+- the actual bass/treble potentiometer positions and component values;
+- the 1 MΩ || 35.9 pF ECC83S input load, preferably using the full tube model rather than a fixed capacitor;
+- the DIRECT reference pad and its actual source/load terminations.
+
+If the resulting response error consumes too much of the ±0.5 dB line-stage allowance, revise the line-stage input capacitance/gain distribution or select a different passive network. The 35.9 pF value is a model estimate, not a measured input capacitance.
