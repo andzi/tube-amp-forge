@@ -1,12 +1,12 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.7  
+**Revision:** 0.8  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
-**Purpose:** Develop the system-level signal, control and power architecture without selecting tube types, operating points, detailed circuits or safety-critical construction parameters.
+**Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
 
-> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. Analytical work now includes source/gain cases, candidate heater/B+ envelopes and 6E5 load reconciliation. No SPICE simulation, physical measurement or qualified safety review is claimed.
+> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. Analytical work now includes source/gain cases, preliminary MM phono and line-stage operating points, candidate heater/B+ envelopes, 6E5 load reconciliation and an initial model-provenance set. No SPICE simulation, physical measurement or qualified safety review is claimed.
 
 ## 1. Objective and applicable requirements
 
@@ -80,7 +80,7 @@ This routing is a proposed functional architecture. It deliberately keeps the MM
 2. **One common stereo volume control after source selection.** The leading implementation candidate is a 50 kΩ matched T-pad relay ladder with manual encoder and remote control. It provides 0.5 dB steps and a modeled resistor-tolerance tracking error well below 0.5 dB. Its fixed 6.02 dB maximum-setting loss and 50 kΩ output termination are part of the gain/interface budget; the ladder remains a proposal.
 3. **A tube buffer after the volume control.** The T-pad ladder is designed around a 50 kΩ source and load termination. A tube buffer with a 50 kΩ input termination isolates the ladder and provides a low-impedance drive for the passive tone network. The exact tube and operating point remain open.
 4. **Passive tone network after the buffer, with physical DIRECT bypass.** DIRECT must remove the tone network from the signal path, not merely set its controls to nominal flat. The DIRECT path should bypass the tone network and insert a matched 6 dB reference pad in its place, keeping downstream tube gain fixed; mute sequencing is required. If impedance matching cannot be maintained, relay-switched tube gain is the fallback.
-5. **A tube line-gain/recovery block after the tone network.** The provisional 10 dB connector-to-connector line gain, the 6.02 dB maximum-volume attenuator loss and approximately 6 dB provisional passive tone-network loss imply about +22.02 dB active tube gain in both tone-flat and DIRECT modes, with the matched 6 dB reference pad in DIRECT, before output-stage gain corrections. These are analytical proposals and must be reconciled separately for RCA and XLR.
+5. **A tube line-gain/recovery block after the tone network.** The current ECC83S line-stage candidate provides +21.995 dB active gain, followed by the 6.02 dB maximum-volume T-pad loss and approximately 6 dB flat tone-network loss. This gives +9.975 dB before dedicated output-stage corrections in both tone-flat and DIRECT modes; the matched 6 dB reference pad is inserted in DIRECT. The resulting connector gain is approximately +9.36 dB RCA and +9.98 dB XLR under the current G4 gain assumptions. These are analytical proposals and must be reconciled separately for RCA and XLR.
 6. **Select the output mode before the output stages.** A break-before-make relay routes the common signal to either the dedicated RCA stage or the XLR stage. This avoids having the unselected output stage continuously loading the common signal node. Verify mute timing and relay sequencing before adopting a circuit.
 7. **Coordinate output-stage gain with the common line block.** The RCA ECC99 follower is provisionally about −0.62 dB. The LL1970/E88CC XLR stage is estimated at +3.5 to +7.5 dB closed-loop with a tertiary-feedback connection; a mode-specific input pad of −3.5 to −7.5 dB is a candidate to bring the XLR path near unity. This is not a selected circuit; exact feedback factor, pad and stability require G4 analysis.
 8. **Keep the RCA and XLR stages distinct as the starting architecture.** This respects OUT-004/D-003 while retaining the required comparison against shared-stage derivation. The XLR implementation must provide two equal-and-opposite driven legs or a suitable transformer secondary; impedance-balanced wiring is not acceptable.
@@ -94,7 +94,7 @@ This revised ordering is still a proposal. It adds a tube volume buffer to termi
 | Interface | Baseline / design treatment | Status and next action |
 |---|---|---|
 | LINE 1, LINE 2 | Stereo RCA; input impedance ≥47 kΩ, 100 kΩ preferred | Approved. Design for the requirement and verify over the eventual specified band. |
-| MM input | Dedicated phono input; RIAA 3180/318/75 µs; 47 kΩ // proposed 100 pF | 47 kΩ and RIAA are baseline; capacitance remains proposed pending G2. |
+| MM input | Dedicated phono input; RIAA 3180/318/75 µs; 47 kΩ // proposed 100 pF at preamp connector | 47 kΩ and RIAA are baseline; 100 pF remains proposed. E88CC input-gain candidate estimates about 50 pF Miller capacitance; wiring/socket must fit within the 100 pF connector budget. Cable/tonearm capacitance is additional. |
 | MC input | Dedicated phono input; candidate selectable 40–500 Ω, ~100 Ω candidate | Proposal only. Define cartridge source impedance/output envelope and approve loading in G2. |
 | Bluetooth | Receiver module with analog stereo line-level output into source selector | Functional requirement approved; module output level, output impedance, codec, grounding and isolation to be specified at G1/G2. |
 | Volume interface | One common stereo attenuator, manual and remote | Requirement approved; implementation open. Establish attenuation law, range, channel tracking and mute behavior at G3. |
@@ -133,13 +133,13 @@ At the approved gain limits:
 - 6 dB: Av = 1.995 (approximately 2.00).
 - 12 dB: Av = 3.981 (approximately 3.98).
 
-Illustrative output levels at maximum volume, before tone-network loss:
+Illustrative output levels at maximum volume, using the current connector-gain candidates and tone-flat/direct reference conditions:
 
-| Source level | 6 dB net gain | 10 dB net gain | 12 dB net gain |
-|---:|---:|---:|---:|
-| 0.50 V RMS | 1.00 V RMS | 1.58 V RMS | 1.99 V RMS |
-| 2.00 V RMS | 3.99 V RMS | 6.32 V RMS | 7.96 V RMS |
-| 2.10 V RMS | 4.19 V RMS | 6.64 V RMS | 8.36 V RMS |
+| LINE input | RCA output (+9.36 dB) | XLR output (+9.98 dB) |
+|---:|---:|---:|
+| 0.50 V RMS | 1.47 V RMS | 1.58 V RMS |
+| 2.00 V RMS | 5.88 V RMS | 6.32 V RMS |
+| 2.10 V RMS | 6.17 V RMS | 6.64 V RMS |
 
 These are ideal voltage-gain calculations. They exclude tone-network insertion loss, attenuator loss, source-impedance interaction, output loading and clipping/headroom limits.
 
@@ -156,15 +156,15 @@ Vout = Vsource × Aphono × Aselector × Avolume × Atone × Aoutput
 
 For LINE and Bluetooth sources, Aphono = 1. For MM/MC, the phono gain and RIAA network are included in Aphono. The current 50 kΩ T-pad candidate has approximately 6.02 dB insertion loss even at maximum volume; this remains a proposal. Atone includes tone-network insertion loss or the matched DIRECT reference-pad loss. Aoutput includes the selected RCA/XLR stage and any XLR mode-specific gain pad.
 
-Representative line-source levels, MM/MC cartridge outputs, amplifier sensitivity examples and candidate phono gain budgets are now documented. The low-impedance RIAA network and output-stage gain corrections have preliminary analytical candidates, but the passive tone-network insertion loss, exact tube operating points and complete loaded gain budget remain open engineering work.
+Representative line-source levels, MM/MC cartridge outputs, amplifier sensitivity examples and candidate phono gain budgets are documented. The MM candidate gives 41.35 dB net phono gain at 1 kHz for the 2M Red reference. The low-impedance RIAA network, passive tone insertion loss, volume attenuation, line-stage operating point and output-stage gain corrections now have preliminary analytical candidates; they still require integrated LTspice and measured verification.
 
 ### 4.5 Recommendation
 
-Carry **10 dB net line gain as the leading analytical candidate**, not as an approved selection. It produces approximately 1.58 V RMS at the output connector from a 0.50 V RMS source and 6.32 V RMS from a 2.00 V RMS source, with tone flat and maximum volume, after the candidate tone-network and output-stage gain corrections. This is a more balanced starting point than 6 dB (which yields only 3.99 V from a 2 V source) or 12 dB (which yields 7.96 V and may create unnecessary output level with common digital sources). The 10 dB candidate has about 2.0 dB ideal voltage margin above the 5 V output target from a 2 V source; that margin must be reassessed after output loading, tolerances, mode-specific gain correction and tube headroom are included.
+Carry approximately **+9.4 dB RCA / +10.0 dB XLR connector gain as the leading analytical candidate**, not as an approved selection. It produces approximately 1.47 V RMS RCA / 1.58 V RMS XLR from a 0.50 V RMS source and 5.88 V RMS RCA / 6.32 V RMS XLR from a 2.00 V RMS source, with tone flat and maximum volume, using the current line-stage and output-stage candidates. This is a more balanced starting point than 6 dB (which yields only 3.99 V from a 2 V source) or 12 dB (which yields 7.96 V and may create unnecessary output level with common digital sources). The 10 dB candidate has about 2.0 dB ideal voltage margin above the 5 V output target from a 2 V source; that margin must be reassessed after output loading, tolerances, mode-specific gain correction and tube headroom are included.
 
 A 0.50 V source with 10 dB gain produces only about 1.58 V RMS. This may not reach rated output into an amplifier requiring 2.5 V sensitivity; a 12 dB option produces about 1.99 V RMS but still does not cover every such case. Therefore the final gain choice must be checked against the selected source and amplifier compatibility envelope. The volume control must safely accommodate higher-level sources and prevent unintended overdrive in normal use.
 
-Power-amplifier sensitivity affects the system's preferred operating range and volume-control usage, but does not change the preamplifier's standalone PERF-005 output requirement. Use the cited 0.25–2.5 V sensitivity examples as a comparison set, not as a claim that all amplifiers lie within that range. The line gain must be finalized only after tone insertion loss and the volume-control law are known.
+Power-amplifier sensitivity affects the system's preferred operating range and volume-control usage, but does not change the preamplifier's standalone PERF-005 output requirement. Use the cited 0.25–2.5 V sensitivity examples as a comparison set, not as a claim that all amplifiers lie within that range. The current tone insertion loss and volume-control law have preliminary values, but connector gain must be finalized only after integrated loading, tube variation and output-stage simulation are complete.
 
 ## 5. Preliminary power-domain architecture
 
@@ -174,8 +174,8 @@ Power-amplifier sensitivity affects the system's preferred operating range and v
 |---|---|---|
 | Mains primary | Inlet, switch, fuse, transformer primary, protective-earth bond | Physically segregated; protection and single-fault design under G6 with qualified review. |
 | Isolated B+ secondary and rectifier | Tube rectifier and reservoir/filter network | Tube rectifier is mandatory. Calculate from actual tube-stage current and rectifier datasheet; do not select transformer voltage or reservoir capacitance yet. |
-| PHONO B+ branch | MM/MC low-noise stages | Dedicated filtered branch required; compare shared rectifier plus filtering against separate rectifier/transformer at G2/G5. |
-| LINE / output B+ branches | Line gain, RCA stage, XLR stage | Separate filtering/decoupling from phono; exact rail count/voltage/current depends on topology and selected tubes. |
+| PHONO B+ branch | E88CC MM input gain/RIAA follower and ECC83S post-RIAA gain/output follower; MC SUT or active front end | Dedicated filtered branch required. Candidate rails are 250 V and 180 V; compare shared rectifier plus filtering against separate rectifier/transformer at G2/G5. |
+| LINE / output B+ branches | ECC83S line gain/follower, ECC99 RCA stage, E88CC XLR stage | Separate filtering/decoupling from phono. Candidate line rail is 250 V; output-stage rails remain topology-dependent. |
 | Heater supply | All audio tubes, rectifier heater, two 6E5 indicators | AC/DC, winding arrangement, current, reference/elevation and heater-to-cathode limits remain open. Budget every heater from exact datasheets after tube candidates are shortlisted. |
 | Low-voltage control | Relay coils, remote receiver, logic, mute/fault detection | Separate regulated/filtered domain; avoid sharing noisy return paths with phono. Voltage and current depend on chosen relays/control hardware. |
 | Bluetooth/digital | RF receiver, codec and digital circuitry | Separate filtered supply and physical/RF segregation from phono and high-impedance analog nodes. |
@@ -222,6 +222,8 @@ P_{heater}=sum (V_{heater}cdot I_{heater})
 For AC heater windings, transformer VA must use the winding RMS voltage/current and actual connection, not simply the DC heater power sum. Rectifier heater demand is a separate winding/load requirement where applicable. Transformer rating must then account for rectifier conduction waveform, regulation, temperature rise, startup, mains tolerance and manufacturer conditions. The B+ secondary RMS current is not equal to B+ DC load current; it must be derived for the selected rectifier/filter topology.
 
 The two 6E5 heaters, audio-tube heaters, rectifier heater, B+ current, relay/control loads and Bluetooth loads must all be included. Reserve margin must be justified from actual transformer data and thermal conditions rather than an arbitrary percentage.
+
+Using the current candidate tube complement and the preliminary MM/line operating points, the base audio/indicator B+ load is approximately **120–160 mA**. The optional 0D3/VR150 target-regulator branch raises the screening range to approximately **127–190 mA**. The preliminary heater winding burden is approximately **39.1 VA with an EZ81** or **42.3 VA with a GZ34S**, including the two 6E5 heaters and candidate audio tubes. These are load-envelope estimates, not transformer ratings or proof that either rectifier/filter combination is acceptable. The exact rail-by-rail load, rectifier RMS current, startup and thermal design remain to be calculated.
 
 ### 5.3 Preliminary recommendation
 
@@ -280,26 +282,26 @@ Verification sequence:
 
 - Source output level ranges for LINE and Bluetooth are not numerically specified.
 - Cartridge output, source impedance and cartridge capacitance envelopes are not specified; MM capacitance and MC load are not approved.
-- Exact phono gain/noise/headroom and MC topology belong to G2.
-- Tone-network insertion loss and volume-control attenuation law are not yet calculated.
+- The MM phono gain/operating-point candidate is documented; its noise, input capacitance, overload/headroom and RIAA response still require simulation/measurement. MC SUT versus active topology remains a G2 proposal.
+- The tone network has a provisional 6 dB flat insertion loss and the 50 kΩ T-pad has a provisional 6.02 dB maximum-setting loss; final topology, loading and switching verification remain G3 work.
 - Exact line gain remains within 6–12 dB and must be justified against real source and amplifier sensitivity cases.
 - 10 kΩ is the approved performance test load; the minimum operating load and cable capacitance envelope remain to be explicitly defined.
 - Output stage topologies, XLR per-leg/differential output impedance, CMRR and load stability belong to G4.
-- No tube types, operating points, B+ voltage, transformer ratings, reservoir capacitor, heater method or power budget totals have been selected.
+- Candidate tube types and operating points now exist for MM phono and line stages, with a provisional tube complement and B+/heater envelope. None are approved or frozen. Transformer ratings, rectifier/filter design, reservoir capacitor, heater method and final per-rail power budget remain open.
 - Applicable product safety jurisdiction and qualified review route remain open.
 - No LTspice simulation, physical measurement, safety review or hardware work has been performed for this document.
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.3.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.8.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
 **Verification performed:** Requirements and approved decisions were cross-checked while drafting. Gain conversion arithmetic is analytical. External standards/manufacturer product documents were reviewed for representative source/load cases; they do not select a component or amend an approved requirement. No SPICE simulation, physical measurement or safety assessment is claimed.
 
-**Sources reviewed:** IEC 61938:2018 (catalog extract; obtain the licensed applicable edition for normative use); Audiolab 3000CD published specifications; Rotel RB-1552MKII official specification sheet; McIntosh MXA60 and MA/MAC6700 owner's manuals; RCA 6E5 datasheet extract from the RCA Receiving Tube Manual. The relevant published values and limitations are identified in Sections 4.2 and 5.2. No audio-stage tube type has been selected.
+**Sources reviewed:** IEC 61938:2018 (catalog extract; obtain the licensed applicable edition for normative use); Audiolab 3000CD published specifications; Rotel RB-1552MKII official specification sheet; McIntosh MXA60 and MA/MAC6700 owner's manuals; RCA 6E5 datasheet extract from the RCA Receiving Tube Manual. The relevant published values and limitations are identified in Sections 4.2 and 5.2. Candidate audio-stage tube types and operating points are documented for MM phono and line stages, but none have been approved or frozen.
 
-**Next work:** Complete candidate-based gain and power calculations, then update the system diagram/interface budget and propose architecture decisions. G1 remains OPEN.
+**Next work:** Reconcile the current candidate phono, line, volume/tone and output-stage blocks into one loaded system model; close remaining source/load and power-domain interfaces; then submit the G1 architecture package for explicit review and approval. G1 remains OPEN.
 
 
 ## 12. Linked detailed working notes
@@ -307,6 +309,8 @@ Verification sequence:
 The following documents expand the preliminary architecture. They are engineering proposals/analyses and do not close their respective gates:
 - Source and gain budget: docs/G1_SOURCE_AND_GAIN_BUDGET.md
 - Candidate tube complement and heater/B+ envelope: docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md
+- Preliminary line-stage operating point: docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md
+- Preliminary MM integrated operating point: docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md
 - MM phono topology and gain: docs/G2_MM_PHONO_STAGE_ANALYSIS.md
 - MC SUT versus active tube topology: docs/G2_MC_TOPOLOGY_COMPARISON.md
 - Passive RIAA network synthesis: docs/G2_RIAA_NETWORK_SYNTHESIS.md
@@ -318,4 +322,4 @@ The following documents expand the preliminary architecture. They are engineerin
 - Heater supply: docs/G5_HEATER_SUPPLY_ANALYSIS.md
 - Safety architecture and hazard register: docs/G6_SAFETY_ARCHITECTURE_AND_HAZARD_REGISTER.md
 
-The current candidate architecture includes a tube buffer after the volume ladder and before the passive tone network. This adds two E88CC sections/tubes to the provisional tube complement (one per channel) and is reflected in the updated preliminary heater/B+ envelope. The line gain budget must include the candidate 6.02 dB maximum-volume T-pad insertion loss and the tone-network loss, with separate RCA/XLR output-stage gain corrections.
+The current candidate architecture includes a tube buffer after the volume ladder and before the passive tone network. The MM phono candidate uses one E88CC and one ECC83S per channel; the line stage uses one ECC83S per channel. The line gain budget includes the 6.02 dB maximum-volume T-pad insertion loss, approximately 6 dB tone-network loss, and separate RCA/XLR output-stage gain corrections. The preliminary tube complement and B+/heater envelope reflect these candidate functions.
