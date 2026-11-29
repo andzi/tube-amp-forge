@@ -219,22 +219,27 @@ No tube type, operating point, output topology, rectifier, transformer, heater m
 
 ## 9. Gate status and acceptance of this baseline
 
-**G0 — Requirements baseline: OPEN.**
+**G0 — Requirements closure: OPEN.**
 
-This document consolidates approved requirements but does not close the open definitions in Section 5 or the phono definitions in Section 4. It does not authorize architecture freeze or claim that all requirements are sufficiently quantified for final circuit design.
+The repository workflow defines G0 exit evidence as: **“Approved requirements matrix and measurement definitions.”** This is the controlling G0 definition. This consolidated document does not add extra G0 exit criteria.
 
-G0 may be proposed for approval only after:
+G0 is a requirements-governance gate, not a circuit-design freeze. It closes when:
 
-1. All requirements have an unambiguous status and acceptance/verification method appropriate to their nature.
-2. Open interface and test-method definitions that materially affect design are resolved or explicitly accepted as controlled assumptions by the user.
-3. Phono input/loading/gain requirements are sufficiently defined for architecture and noise/headroom budgeting.
-4. The intended safety jurisdiction and qualified review route are identified, or the user explicitly accepts a documented hold point before any safety-critical design is frozen.
-5. The consolidated baseline is reviewed and explicitly approved by the user.
+1. The requirements matrix is internally consistent with the approved decisions and this consolidated baseline; conflicts and superseded values are clearly resolved.
+2. Every requirement has an explicit status (confirmed/approved, proposed, excluded, or TBD) and a traceable verification approach appropriate to that requirement.
+3. Every measurable acceptance target has its acceptance value, operating conditions and measurement method defined sufficiently to make the requirement testable. Instrument selection or detailed test-procedure settings may remain controlled TBDs where they do not invalidate the stated method; they must remain visible and be closed before the relevant verification activity.
+4. Unresolved design choices, interface details and dependencies are explicitly recorded with their responsible later gate. They are not silently promoted to requirements or used to block G0 merely because engineering work remains.
+5. The user reviews and explicitly approves the requirements baseline.
 
-Later gates remain subject to the staged workflow in the master prompt. No gate passes merely because a document or simulation artifact exists.
+**Not G0 exit conditions:** selecting phono cartridge/loading/gain details (G2); selecting output topology and completing power-amplifier load/interface analysis (G4); completing power-supply design (G5); identifying and completing the qualified safety/EMC review (G6); or completing circuit calculations, simulations or measurements. These remain mandatory work at their appropriate stages. Safety-critical design must not be frozen or construction undertaken before the applicable safety work and qualified review.
+
+**Current disposition:** G0 remains OPEN pending consistency review of the controlled requirements documents and the user's explicit approval. Drafting or committing this document is not gate approval and is not evidence that any design target has been achieved.
+
+Later gates remain subject to the staged workflow in [Architecture and Development Workflow](ARCHITECTURE_AND_WORKFLOW.md). No gate passes merely because a document or simulation artifact exists.
 
 ## 10. Change history
 
 | Revision | Date | Change |
 |---|---|---|
 | 0.1 | 2026-11-29 | Initial consolidated review draft based on current repository requirements and approved decisions through D-020. G0 explicitly remains open. |
+| 0.2 | 2026-11-29 | Corrected G0 exit criteria to match the repository workflow: approved requirements matrix and measurement definitions. Reclassified downstream engineering work as later-gate dependencies, not additional G0 criteria. |
