@@ -165,7 +165,7 @@ The transformer must be selected only after the actual circuit load is known. Re
 ## 9. Preliminary recommendation and unresolved decisions
 
 - If the 6E5 target rail is supplied by a passive branch and the final XLR driver current is near the lower end of its 5–13 mA/triode envelope, the **JJ EZ81** may remain a lower-heater-burden candidate, but it is not the conservative choice.
-- Carry the **JJ GZ34S** as the leading rectifier candidate for the revised 139–179 mA base B+ load. If the optional 0D3/VR150 branch is adopted, a preliminary 6 kΩ series-resistor scenario raises the total B+ load to approximately 145–203 mA; this is only a screening estimate and must be recalculated with the final 6E5 load and branch conditions.
+- Carry the **JJ GZ34S** as the leading rectifier candidate for the revised 139–179 mA base B+ load. If the optional 0D3/VR150 branch is adopted, the current 5.22 kΩ (2 × 2.61 kΩ) series-string scenario raises the total B+ load to approximately 146–209 mA; this is only a screening estimate and must be recalculated with the final 6E5 load and branch conditions.
 - Keep both candidates open until the actual transformer, first capacitor, effective series resistance, B+ envelope and complete tube operating points are calculated.
 - Do not select the 5Y3S unless a lower-current, higher-drop supply is justified by the final B+ operating point.
 - Use one tube rectifier initially, with separate filtered phono, line/output and 6E5 branches. A dedicated phono transformer/rectifier remains an alternative to be decided after ripple/noise calculations.
