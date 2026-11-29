@@ -56,7 +56,7 @@ The stage is deliberately unbypassed to set gain and reduce sensitivity to catho
 | Plate rail | 250 V |
 | Grid DC reference | 80 V |
 | Cathode resistor | 40.2 kΩ |
-| Load | 50 kΩ output-stage input |
+| Load | 50 kΩ resistive stress case at output-stage input |
 | Ia | 2.009 mA |
 | Cathode voltage | 80.765 V |
 | Vgk | −0.765 V |
@@ -68,7 +68,7 @@ The stage is deliberately unbypassed to set gain and reduce sensitivity to catho
 | Output resistance estimate | 500 Ω |
 | Gain into 50 kΩ | −0.279 dB |
 
-A 1 W cathode resistor is a preliminary rating class, subject to thermal derating and fault review. The output-stage input load must be confirmed at G4.
+A 1 W cathode resistor is a preliminary rating class, subject to thermal derating and fault review. The actual output-stage input impedance must be confirmed at G4; the 50 kΩ case is retained as a conservative stress test.
 
 ## 6. Integrated line gain
 
