@@ -130,3 +130,70 @@ No SPICE simulation or physical measurement has been performed for this note.
 - Douglas Self, *Small Signal Audio Design*, volume and balance controls discussion (secondary technical reference): https://user.faktiskt.io/rikkitikkitavi/SELF/Small%20Signal%20Audio%20Design%20%282010%29.pdf
 
 **Evidence classification:** manufacturer/catalog data and published implementation examples are cited; the recommendation is engineering judgment. No prototype, simulation or measurement is claimed.
+
+
+## 9. Candidate network synthesis — 50 kΩ matched T-pad binary ladder
+
+A concrete candidate is a cascade of seven matched T attenuator sections with binary-weighted attenuation values 0.5, 1, 2, 4, 8, 16 and 32 dB. The selected combination produces 128 positions from 0 to 63.5 dB in 0.5 dB increments.
+
+For a matched T-pad with characteristic impedance \(Z_0\) and voltage ratio \(k=10^{-A/20}\), the two equal series resistors and centre shunt resistor are:
+
+\[
+R_s=Z_0\frac{1-k}{1+k}
+\qquad
+R_p=\frac{2Z_0k}{1-k^2}
+\]
+
+For \(Z_0=50\,k\Omega\), the ideal values are:
+
+| Inserted attenuation | Each series resistor \(R_s\) | Centre shunt resistor \(R_p\) |
+|---:|---:|---:|
+| 0.5 dB | 1.439 kΩ | 868.1 kΩ |
+| 1 dB | 2.875 kΩ | 433.3 kΩ |
+| 2 dB | 5.731 kΩ | 215.2 kΩ |
+| 4 dB | 11.314 kΩ | 104.8 kΩ |
+| 8 dB | 21.525 kΩ | 47.31 kΩ |
+| 16 dB | 36.319 kΩ | 16.257 kΩ |
+| 32 dB | 47.550 kΩ | 2.513 kΩ |
+
+### Source/load termination
+
+A matched T-pad requires 50 kΩ source and load terminations. The proposed interface is:
+- A fixed 50 kΩ series resistor between the low-impedance source selector output and the first T-pad.
+- A 50 kΩ termination at the input of the following tube buffer.
+- The fixed resistor plus the buffer's 50 kΩ input termination creates the required 50 kΩ Thevenin source and 50 kΩ load for the T-pad cascade.
+- The source selector sees approximately 100 kΩ, excluding the source's own impedance.
+
+This means the volume control has a **fixed 6.02 dB insertion loss at its maximum setting**, plus 0–63.5 dB variable attenuation. Total connector-to-buffer attenuation is approximately 6.02–69.52 dB, before source-impedance and buffer-gain corrections. The fixed loss is intentional in this candidate and must be included in the system gain budget.
+
+A DPDT signal relay per pad can select either the matched T section or a bypass path, isolating the unused pad branch. This gives 7 relays per channel (14 total), plus a separate fail-safe mute/disconnect function. Final contact topology and relay part must be selected from a specific low-level signal relay datasheet.
+
+### Channel-tracking tolerance calculation
+
+A reproducible Python tolerance calculation was run for 200,000 trials:
+- Seven T-pad sections per channel.
+- Three resistors per pad (two equal series arms and one shunt resistor).
+- Each resistor independently varied uniformly over ±0.1%.
+- Ideal relay contacts and ideal 50 kΩ source/load terminations.
+- No temperature coefficient, ageing, contact resistance, parasitic capacitance, wiring or tube variation included.
+
+The resulting absolute left/right attenuation difference was:
+- Median: 0.0077 dB.
+- 95th percentile: 0.0220 dB.
+- 99th percentile: 0.0285 dB.
+- 99.9th percentile: 0.0355 dB.
+- Largest value observed in the 200,000 trials: 0.0495 dB.
+
+This is a numerical tolerance study of the ideal resistor network, not an LTspice simulation or physical measurement. It indicates that 0.1% resistors provide ample nominal tracking margin against the 0.5 dB requirement in this model. Real relay/contact and parasitic effects still require circuit analysis and prototype measurement.
+
+### Gain-budget consequence
+
+If this exact attenuator is used, the maximum-volume setting is not unity gain; it is approximately −6.02 dB. For the provisional 10 dB connector-to-connector line gain target:
+- DIRECT mode requires approximately +16.02 dB active tube gain after the volume control (before output-stage gain corrections).
+- Tone-flat mode with approximately 20.9 dB passive tone-network loss requires approximately +36.92 dB active tube gain after the volume control (before output-stage gain corrections).
+
+This is a material dependency between G3 volume, G3 tone and G1 gain allocation. The 10 dB value remains a net gain candidate; it is not changed by this note. Exact gain must be recalculated separately for RCA and XLR once the final output-stage transfer functions are known.
+
+## 10. Recommendation update
+
+Carry the 50 kΩ binary T-pad ladder as a concrete implementation candidate alongside the broader relay-attenuator recommendation. It offers 0.5 dB resolution, 63.5 dB variable attenuation and a modeled resistor-tolerance tracking error far below 0.5 dB. Its fixed 6.02 dB maximum-setting loss is manageable but must be included in gain/headroom calculations. Do not approve the topology or component values until the source selector, phono buffer, tone buffer and line-stage impedances are finalized.
