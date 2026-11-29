@@ -51,6 +51,16 @@ class ModelManagerTests(unittest.TestCase):
     def test_sha256(self):
         self.write("a.lib",".MODEL D1 D\n")
         self.assertEqual(len(inventory(self.root)["files"][0]["sha256"]),64)
+    def test_jj_ecc83s_project_extract_inventory(self):
+        repo_root=Path(__file__).resolve().parents[3]
+        model_path=repo_root/"models/local/jj_ecc83s_koren_extract.cir"
+        self.assertTrue(model_path.is_file())
+        parsed=parse_file(model_path,repo_root)
+        names={d.name:d.pins for d in parsed.subcircuits}
+        self.assertEqual(names["TRIODE"],["1","2","3"])
+        self.assertEqual(names["JJ-ECC83S"],["1","2","3"])
+        self.assertFalse(parsed.diagnostics)
+
     def test_markdown_disclaimer(self):
         self.write("a.lib",".SUBCKT X A B\n.ENDS X\n")
         self.assertIn("does not execute SPICE or validate electrical accuracy",markdown(inventory(self.root)))
