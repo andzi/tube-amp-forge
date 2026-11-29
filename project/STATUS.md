@@ -22,7 +22,7 @@
 - [x] Consolidated requirements into `docs/FINAL_REQUIREMENTS.md`.
 - [x] Corrected G0 definition to match `docs/ARCHITECTURE_AND_WORKFLOW.md`: approved requirements matrix and measurement definitions.
 - [x] Reconciled OUT-001 with PERF-007; historical ≤300 Ω target is superseded by ≤150 Ω from 20 Hz to 20 kHz.
-- [ ] Final consistency review of master prompt, requirements matrix, decisions and consolidated baseline.
+- [x] Final consistency review of master prompt, requirements matrix, decisions and consolidated baseline (including dual 6E5 indicator and superseded output-impedance target).
 - [ ] User review and explicit approval of the requirements baseline.
 
 **Gate state: OPEN.** Document drafting and repository commits are not G0 approval. Remaining subsystem details are tracked under their appropriate later gates below; they are not blanket G0 blockers.
@@ -35,6 +35,7 @@
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
 - [ ] G4: define XLR per-leg/differential output impedance, balance and CMRR; compare/recommend RCA and XLR topologies.
 - [ ] G3: compare motorized potentiometer and relay-switched resistor attenuator; select exact line gain using system gain budget.
+- [ ] G3: engineer dual 6E5 channel indicators (detector, calibration, response, loading/isolation and supply).
 - [ ] G5: compare AC/DC heater supplies and complete B+ / heater calculations.
 - [ ] G6: identify safety jurisdiction and complete qualified safety/EMC review before safety-critical design freeze.
 - [ ] Verification planning: select analyzer and finalize detailed S/N, crosstalk, channel-balance and THD analyzer settings before physical acceptance testing.
