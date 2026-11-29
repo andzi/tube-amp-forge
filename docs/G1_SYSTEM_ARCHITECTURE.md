@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -284,6 +284,7 @@ Verification sequence:
 - Cartridge output, source impedance and cartridge capacitance envelopes are not specified; MM capacitance and MC load are not approved.
 - The MM phono gain/operating-point candidate is documented; its noise, input capacitance, overload/headroom and RIAA response still require simulation/measurement. MC SUT versus active topology remains a G2 proposal.
 - The tone network has a provisional 6 dB flat insertion loss and the 50 kΩ T-pad has a provisional 6.02 dB maximum-setting loss; final topology, loading and switching verification remain G3 work.
+- The ECC83S line-stage gain input is estimated at 35.9 pF Miller capacitance in parallel with 1 MΩ, so the passive tone network's effective load falls to about 81 kΩ at 50 kHz. This may consume a significant part of PERF-001's 0.5 dB allowance; the integrated network must be re-simulated with the actual tube input model.
 - Exact line gain remains within 6–12 dB and must be justified against real source and amplifier sensitivity cases.
 - 10 kΩ is the approved performance test load; the minimum operating load and cable capacitance envelope remain to be explicitly defined.
 - Output stage topologies, XLR per-leg/differential output impedance, CMRR and load stability belong to G4.
