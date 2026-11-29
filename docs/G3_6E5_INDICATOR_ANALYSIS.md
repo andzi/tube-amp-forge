@@ -192,7 +192,7 @@ A 150 V target rail is within the RCA 6E5's 125–250 V target range. The 1944 R
 
 Assume, solely for screening:
 - Main B+ branch varies from 240 V to 350 V.
-- Total two-indicator load current is 1.8–9.5 mA (the range from published RCA target and triode current examples).
+- Total two-indicator load current is provisionally 1.8–9.5 mA (a planning envelope from published RCA typical target and triode current examples; 9.5 mA is not a guaranteed maximum because RCA notes wide target-current variation).
 - 0D3 current must remain at or above 5 mA and below 40 mA.
 
 A 6.2 kΩ series resistor gives:
