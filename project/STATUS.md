@@ -118,3 +118,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Reconciled architecture/source-gain document revision references after the integrated power note advanced to revision 0.4; `docs/G1_SYSTEM_ARCHITECTURE.md` is now revision 0.15 and `docs/G1_SOURCE_AND_GAIN_BUDGET.md` is revision 0.10.
+
+
+- [x] Extended `docs/G1_SOURCE_AND_GAIN_BUDGET.md` to revision 0.11 with connector-level MM/MC reference outputs using the current RCA/XLR gain corrections. The Ortofon 1:32 SUT case predicts 1.869 V RMS at the phono output and requires explicit pre-volume overload/headroom verification; MC/SUT selection remains open.
