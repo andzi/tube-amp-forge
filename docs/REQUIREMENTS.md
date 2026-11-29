@@ -22,6 +22,11 @@
 | OUT-003 | RCA/XLR selection | Simultaneous operation not required | Confirmed | Switching and transient tests |
 | OUT-004 | Separate RCA and XLR tube stages | Preferred first architecture | Confirmed preference | Architecture comparison |
 | OUT-005 | No headphone output | Excluded | Confirmed | Scope review |
+| OUT-006 | Output-stage active devices | Tube-only audio output stages; semiconductors remain permissible for auxiliary functions | User-confirmed constraint | Schematic and BOM review |
+| OUT-007 | Power-amplifier compatibility | RCA and XLR outputs shall be suitable for connection to tube-based or solid-state power amplifiers | User-confirmed functional requirement; electrical load envelope to be established | Interface/load analysis and verification with defined representative loads |
+| OUT-008 | RCA implementation | Compare dedicated single-ended tube buffer against derivation from a shared output stage; engineering assistant to recommend | Open engineering selection; no topology approved | Gain, loading, distortion, noise, impedance, headroom and interaction comparison |
+| OUT-009 | XLR output level reference | XLR output voltage is measured differentially between pins 2 and 3 | User-confirmed definition | Differential and per-leg voltage measurement |
+| OUT-010 | Output-stage feedback | Global negative feedback is permitted but not required | User-confirmed design freedom; topology TBD | Stability, distortion, output impedance, noise and overload comparison |
 | PERF-001 | Frequency response | 10 Hz–50 kHz, +0/−0.5 dB at 1 V RMS output into 10 kΩ | User-approved target; measurement reference frequency / sweep details to define | Swept response |
 | PERF-002 | THD at 1 kHz | ≤0.01% at 1 V RMS output into 10 kΩ | User-approved target; nominal mains after warm-up; 10 Hz–200 kHz harmonic-THD bandwidth | Standard analyzer THD function; harmonics 2–10 within bandwidth |
 | PERF-003 | THD at 20 Hz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; 10 Hz–200 kHz harmonic-THD bandwidth | Standard analyzer THD function; harmonics 2–10 within bandwidth |
@@ -63,6 +68,8 @@
 7. Cartridge sensitivity range and resulting MM/MC gain targets.
 8. Market/jurisdiction and product conformity route.
 9. Whether separate PHONO rectifier or transformer is justified after analysis.
+10. Define representative power-amplifier input resistance/capacitance and cable-load envelope for output compatibility; do not infer this from the phrase “tube-based or solid-state”.
+11. Define XLR per-leg output impedance, differential output impedance and balance/CMRR acceptance separately. PERF-007 remains the approved overall output-impedance target (≤150 Ω, 20 Hz–20 kHz), but the user has not approved interpreting it as a per-leg limit.
 
 The line-preamplifier performance targets in PERF-001 through PERF-014 are user-approved design targets, not verified product performance. Do not mark them Verified without evidence.
 
