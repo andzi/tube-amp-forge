@@ -3,7 +3,7 @@
 **Revision:** 0.7  
 **Status:** Engineering proposal; detector law and calibration not approved  
 **Gate:** G3 indicators (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:48:26+02:00 (initial Git commit)T22:48:26+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
@@ -264,7 +264,7 @@ These are initial visual-response values, not a VU or broadcast peak-meter stand
 The 5 V RMS full-scale reference is a proposal to align the indicators with PERF-005's connector-level output capability. It does not create a new performance requirement or imply that the 6E5 is a calibrated measurement instrument.
 
 
-**Revision 0.6 correction (2026-11-30):** Reconciled the optional 0D3 branch against the current G1 candidate tube-complement budget (119.8–159.9 mA base). The current regulated-branch screening total is 126.6–189.8 mA after replacing, not adding to, the unregulated 6E5 allowance. Superseded 139–179 mA / 146–209 mA system-current figures are withdrawn. The regulator remains optional and unapproved.
+**Revision 0.6 correction (2026-11-30T01:03:35+02:00; Git commit timestamp):** Reconciled the optional 0D3 branch against the current G1 candidate tube-complement budget (119.8–159.9 mA base). The current regulated-branch screening total is 126.6–189.8 mA after replacing, not adding to, the unregulated 6E5 allowance. Superseded 139–179 mA / 146–209 mA system-current figures are withdrawn. The regulator remains optional and unapproved.
 
 
-**Revision 0.7 clarification (2026-11-30):** Added the separate system-current case when the proposed E88CC volume buffer is fixed at 12.007 mA per channel. The previously documented 126.6–189.8 mA regulated-indicator range remains valid only for the broader 8–12 mA/channel volume-buffer assumption; the 12.007 mA/channel candidate gives 134.5–189.9 mA. Neither regulator nor volume-buffer operating point is approved.
+**Revision 0.7 clarification (2026-11-30T01:07:44+02:00; Git commit timestamp):** Added the separate system-current case when the proposed E88CC volume buffer is fixed at 12.007 mA per channel. The previously documented 126.6–189.8 mA regulated-indicator range remains valid only for the broader 8–12 mA/channel volume-buffer assumption; the 12.007 mA/channel candidate gives 134.5–189.9 mA. Neither regulator nor volume-buffer operating point is approved.
