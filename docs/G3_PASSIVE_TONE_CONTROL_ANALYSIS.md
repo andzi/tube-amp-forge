@@ -3,7 +3,7 @@
 **Revision:** 0.5  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:44:46+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
