@@ -32,3 +32,6 @@ For each new decision include:
 - Reversibility and affected documents
 - User approval evidence
 - Supersedes / superseded by
+
+
+| D-015 | Revised master prompt | Approved by user on 2026-11-29 | Approval covers the revised English master prompt as the project working baseline; it does not automatically approve open numerical targets, loading values, jurisdiction or implementation choices. |
