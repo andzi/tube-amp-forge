@@ -22,9 +22,9 @@ Affected requirements: PH-001, PH-002, PH-005, IN-002, SYS-002, PSU-001/002, EMC
 
 These are manufacturer typical/limit data, not guarantees at the candidate operating points below.
 
-## 3. Option A — Drive RIAA directly from the ECC83S plate
+## 3. Option A — Legacy ECC83S direct-plate drive comparison
 
-The first candidate used a 100 kΩ ECC83S plate resistor and a first-order source resistance of 38.5 kΩ (100 kΩ || 62.5 kΩ). With a 5 pF plate-node capacitance assumption, 22 µF input coupling, 1 MΩ || 100 pF following grid, and 2.2 µF output coupling, the re-synthesized N1 network is:
+This historical comparator used a 100 kΩ ECC83S plate resistor and a first-order source resistance of 38.5 kΩ (100 kΩ || 62.5 kΩ). It is not the current tube assignment; the present candidate uses an E88CC input gain stage. Re-synthesize the direct-drive alternative for the E88CC's actual source impedance before comparing it fairly. With a 5 pF plate-node capacitance assumption, 22 µF input coupling, 1 MΩ || 100 pF following grid, and 2.2 µF output coupling, the re-synthesized N1 network is:
 
 | Component | Value |
 |---|---:|
@@ -41,15 +41,15 @@ However, this topology is sensitive to the ECC83S plate-source impedance. A 5,00
 
 **Disposition:** Retain as a lower-tube-current alternative, but do not prefer it unless the actual ECC83S source impedance is controlled, measured/selected or the RIAA network is trimmed for the installed tube.
 
-## 4. Option B — E88CC interstage cathode follower driving a low-impedance N1 network
+## 4. Option B — E88CC input gain and interstage follower driving a low-impedance N1 network
 
-Use one E88CC triode per channel as an interstage cathode follower between the first ECC83S gain section and the RIAA network. Use the second triode in the same E88CC envelope as the final phono output buffer after the second ECC83S gain section. This uses both triodes of the existing one-E88CC-per-channel phono allocation; it does not add a tube or heater load, but it increases B+ current.
+Use the first E88CC triode as the MM input common-cathode gain stage and the second E88CC triode as the cathode follower driving the RIAA network. After the RIAA network, use the two ECC83S triodes as the post-RIAA voltage-gain stage and final phono output cathode follower. This retains one E88CC and one ECC83S per channel.
 
 The low-impedance RIAA source model is:
-- E88CC cathode-follower output resistance: 90 Ω (first-order estimate from gm ≈ 11 mA/V at the proposed 12 mA operating current).
-- Source-node capacitance: 10 pF (assumption).
+- E88CC cathode-follower output resistance: approximately 90 Ω at the candidate 12 mA operating point.
+- Source-node capacitance: 10 pF first-order assumption for the linear network model.
 - Input coupling: 22 µF.
-- Following grid: 1 MΩ || 100 pF.
+- Following grid: 1 MΩ || approximately 170 pF. The 170 pF is an estimate of the post-RIAA ECC83S grid's Miller/interelectrode capacitance, not the MM input capacitance.
 - Output coupling: 2.2 µF.
 
 Re-synthesized N1 values:
@@ -62,7 +62,7 @@ Re-synthesized N1 values:
 | C2 | 100 nF |
 
 Analytical nominal result with the estimated 170 pF ECC83S grid capacitance:
-- 1 kHz insertion loss: **20.152 dB**.
+- 1 kHz absolute insertion loss: **20.152 dB**.
 - Maximum normalized error from 10 Hz–50 kHz: **0.0372 dB**.
 
 This is close to the Analog Devices N1 reference network (Figure 6-9) but re-synthesized for the stated source/load and coupling-capacitor model. It is not a direct copy of the reference values.
@@ -75,7 +75,7 @@ The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 
 - source capacitance 10 pF ±5 pF;
 - 22 µF and 2.2 µF coupling capacitors ±5%;
 - 1 MΩ grid return ±1%;
-- 170 pF grid capacitance ±20%, representing the ECC83S post-RIAA stage input capacitance estimate.
+- 170 pF post-RIAA grid capacitance ±20%.
 
 | RIAA R/C tolerance | P50 worst error | P90 | P95 | P99 | P99.9 | Maximum |
 |---|---:|---:|---:|---:|---:|---:|
@@ -83,25 +83,18 @@ The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 
 | 0.1% R / 1% C | 0.0521 dB | 0.0787 dB | 0.0850 dB | 0.0950 dB | 0.1027 dB | 0.1068 dB |
 | 1% R / 1% C | 0.0670 dB | 0.1162 dB | 0.1303 dB | 0.1528 dB | 0.1783 dB | 0.1904 dB |
 
-This study indicates that the low-impedance drive substantially reduces sensitivity to tube/source impedance variation. If a future engineering target of ±0.1 dB is adopted, 0.1% resistors and 0.1% matched/selected capacitors are the safer starting point; 1% capacitors are borderline in this model. No RIAA error limit has yet been approved, so these results do not constitute a requirement pass.
+This study indicates that the low-impedance drive substantially reduces sensitivity to source-impedance variation. If a future engineering target of ±0.1 dB is adopted, 0.1% resistors and 0.1% matched/selected capacitors are the safer starting point; 1% capacitors are borderline in this model. No RIAA error limit has yet been approved, so these results do not constitute a requirement pass.
 
-### Candidate E88CC operating point (not load-line verified)
+### Candidate tube operating points
 
-A plausible initial bias target for both E88CC sections is:
-- B+ plate rail: 180 V.
-- Plate-to-cathode voltage: approximately 99 V.
-- Cathode: approximately 81 V.
-- Grid DC reference: approximately 79 V (Vgk ≈ −2 V).
-- Cathode current: approximately 12 mA per section.
-- Cathode resistor to ground: approximately 6.75 kΩ.
-- Heater reference: approximately 80 V, giving about 1 V heater-to-cathode difference at the nominal point.
+The integrated candidate operating points are in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md`. Key values:
+- E88CC input triode: 250 V B+, 100 kΩ plate resistor, 1.5 kΩ unbypassed cathode; approximately 1.65 mA and 25.6 dB gain.
+- E88CC RIAA follower: 180 V plate, 80 V grid reference, 6.8 kΩ cathode resistor; approximately 12.0 mA, 81.65 V cathode and 90 Ω output resistance.
+- ECC83S post-RIAA gain triode: 250 V B+, 180 kΩ plate resistor, 1.5 kΩ cathode with 470 µF bypass; approximately 36.5 dB gain.
+- ECC83S final follower: 250 V plate, 80 V grid reference, 40.2 kΩ cathode resistor; approximately 2.0 mA and 500 Ω output resistance.
 
-First-order checks:
-- Plate dissipation: 99 V × 12 mA = **1.19 W per triode**, below the JJ 1.5 W limit by about 0.31 W.
-- Cathode resistor dissipation: 81² / 6.75 kΩ = **0.97 W**; a suitably derated resistor of at least 3 W is a preliminary class, not a final selection.
-- Output resistance estimate: 1/gm ≈ 1/0.011 S ≈ **91 Ω**.
+The third-party E88CC Koren model has a material mismatch against the JJ typical plate-resistance point. These operating points are analytical model estimates, not load-line verification or measured tube data.
 
-The 12 mA / 99 V / −2 V point and gm estimate are extrapolations from the JJ E88CC datasheet curves, not a published typical point. The final point must be established from the actual load line/model and verified against plate dissipation, cathode current, heater-cathode stress, grid current and startup conditions. The 80 V heater reference and 79 V grid-bias reference are architectural assumptions requiring a low-noise bias supply and single-fault review.
 
 ## 5. Integrated gain and power consequences
 
