@@ -6,7 +6,7 @@
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture without selecting tube types, operating points, detailed circuits or safety-critical construction parameters.
 
-> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. Analytical arithmetic is limited to the gain examples and the two fixed 6E5 heater/typical-current loads. No SPICE simulation, physical measurement or qualified safety review is claimed.
+> This document is a preliminary architecture proposal, not an approved circuit design. The functional routing and recommendations below are engineering proposals unless explicitly identified as requirements. Analytical work now includes source/gain cases, candidate heater/B+ envelopes and 6E5 load reconciliation. No SPICE simulation, physical measurement or qualified safety review is claimed.
 
 ## 1. Objective and applicable requirements
 
@@ -36,10 +36,19 @@ BLUETOOTH RECEIVER ─> ANALOG LINE OUTPUT ────┘
                                                         v
                                            COMMON STEREO VOLUME
                                            (manual + remote)
+                                           [50 kΩ T-pad candidate]
+                                                        │
+                                                        v
+                                           TUBE VOLUME BUFFER
+                                           (50 kΩ termination)
                                                         │
                                                         v
                                            PASSIVE TONE NETWORK
                                            + PHYSICAL DIRECT BYPASS
+                                                        │
+                                                        v
+                                           TUBE LINE GAIN / RECOVERY
+                                           (gain switched for DIRECT)
                                                         │
                                   ┌─────────────────────┴────────────────────┐
                                   │ OUTPUT-MODE RELAY (break-before-make)     │
@@ -58,7 +67,8 @@ BLUETOOTH RECEIVER ─> ANALOG LINE OUTPUT ────┘
                                          RCA L/R OR XLR L/R CONNECTORS
                                          (only selected output connected)
 
-     POST-TONE, HIGH-IMPEDANCE STEREO SENSE ─> L/R LEVEL DETECTORS ─> 6E5 L/R
+     POST-SELECTED-OUTPUT-STAGE SENSE ─> L/R DETECTORS ─> 6E5 L/R
+     (RCA single-ended / XLR differential, high impedance)
      (isolated so indicators cannot materially load the audio path)
 ```
 
@@ -67,14 +77,16 @@ This routing is a proposed functional architecture. It deliberately keeps the MM
 ### 2.2 Routing recommendations and rationale
 
 1. **Dedicated phono front ends before source selection.** MM and MC require different loading/noise/gain treatment. Their outputs should be brought to compatible line-level interfaces before joining the line selector. The MC-to-MM/SUT arrangement remains an option, not a selection.
-2. **One common stereo volume control after source selection.** This satisfies the common manual/remote volume intent and avoids separate source-dependent volume controls. The exact motorized-potentiometer versus relay attenuator choice remains open for G3.
-3. **Passive tone network after volume, with a physical relay or switch bypass.** This follows the current functional block intent. DIRECT must remove the tone network from the signal path, not merely set its controls to nominal flat. Switching transient and contact behavior require design review.
-4. **Select the output mode before the output stages.** A break-before-make relay routes the common signal to either the dedicated RCA stage or the XLR stage. This is the preferred implementation of selectable, non-simultaneous outputs: it avoids having the unselected output stage continuously loading the common signal node. Verify mute timing and relay sequencing before adopting a circuit.
-5. **Keep the RCA and XLR stages distinct as the starting architecture.** This respects OUT-004/D-003 while retaining the required comparison against shared-stage derivation. The XLR implementation must provide two equal-and-opposite driven legs or a suitable transformer secondary; impedance-balanced wiring is not acceptable.
-6. **Place the output mute after the output stages, close to the output connectors.** This is a functional proposal to isolate startup/shutdown and detected faults from connected power amplifiers. The mute must default to a safe state on loss of control power; contact arrangement, DC detection thresholds, fault response and failure modes remain to be designed under G4/G6.
-7. **Sense the audio for the two 6E5 indicators after the tone/DIRECT point.** This makes the indication track the selected program and tone setting rather than an upstream signal that may differ from the delivered output. Use a high-impedance, isolated detector interface; do not connect a rectifier/detector directly to a sensitive high-impedance audio node without loading/noise analysis. Exact detector law, calibration, attack/release and dimming remain G3 tasks.
+2. **One common stereo volume control after source selection.** The leading implementation candidate is a 50 kΩ matched T-pad relay ladder with manual encoder and remote control. It provides 0.5 dB steps and a modeled resistor-tolerance tracking error well below 0.5 dB. Its fixed 6.02 dB maximum-setting loss and 50 kΩ output termination are part of the gain/interface budget; the ladder remains a proposal.
+3. **A tube buffer after the volume control.** The T-pad ladder is designed around a 50 kΩ source and load termination. A tube buffer with a 50 kΩ input termination isolates the ladder and provides a low-impedance drive for the passive tone network. The exact tube and operating point remain open.
+4. **Passive tone network after the buffer, with physical DIRECT bypass.** DIRECT must remove the tone network from the signal path, not merely set its controls to nominal flat. The downstream tube gain must switch to a lower gain in DIRECT to compensate for the removed tone-network insertion loss; mute sequencing is required.
+5. **A tube line-gain/recovery block after the tone network.** The provisional 10 dB connector-to-connector line gain, the 6.02 dB maximum-volume attenuator loss and approximately 20.9 dB passive tone-network loss imply about +36.92 dB active gain in tone-flat mode and +16.02 dB in DIRECT, before output-stage gain corrections. These are analytical proposals and must be reconciled separately for RCA and XLR.
+6. **Select the output mode before the output stages.** A break-before-make relay routes the common signal to either the dedicated RCA stage or the XLR stage. This avoids having the unselected output stage continuously loading the common signal node. Verify mute timing and relay sequencing before adopting a circuit.
+7. **Keep the RCA and XLR stages distinct as the starting architecture.** This respects OUT-004/D-003 while retaining the required comparison against shared-stage derivation. The XLR implementation must provide two equal-and-opposite driven legs or a suitable transformer secondary; impedance-balanced wiring is not acceptable.
+8. **Place the output mute after the output stages, close to the output connectors.** The mute must default to a safe state on loss of control power; contact arrangement, DC detection thresholds, fault response and failure modes remain to be designed under G4/G6.
+9. **Sense each 6E5 after the selected output stage.** The preferred detector pickoff is post-output-stage and before the output mute/connectors, selected as RCA single-ended or XLR differential according to output mode. This makes the indication track actual connector-level signal. Use a high-impedance isolated detector; exact detector law, calibration, attack/release and dimming remain open G3 work.
 
-The order of the volume and tone blocks is a system-level proposal. The detailed G3 gain/noise analysis may recommend a different ordering if it better satisfies the approved performance, but the physical DIRECT function and common stereo volume requirement must remain intact.
+This revised ordering is still a proposal. It adds a tube volume buffer to terminate the relay ladder and drive the passive tone network. The physical DIRECT function and common stereo volume requirement remain mandatory.
 
 ## 3. Preliminary interface schedule
 
