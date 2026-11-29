@@ -1,6 +1,6 @@
 # G5 Heater Supply and Reference — Preliminary Architecture
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Preliminary engineering proposal; no heater topology approved  
 **Gate:** G5 power supply  
 **Date:** 2026-11-29
