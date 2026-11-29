@@ -290,3 +290,26 @@ Illustrative upper-current point:
 This is only a voltage/dissipation feasibility screen. It does not establish the required grid bias, cathode-tail topology, current sharing, distortion or stability. The actual circuit must establish the operating point from the JJ E88CC curves/model and verify all heater-cathode voltages under startup and fault conditions.
 
 The 5–13 mA range changes the B+ budget materially. Carry the upper current in preliminary transformer/rectifier sizing until the output stage is fully calculated; do not use the 5 mA lower endpoint as a design maximum.
+
+
+## 16. RCA ECC99 cathode-follower operating-point screen
+
+The dedicated RCA output stage's leading candidate is one ECC99 triode per channel used as a cathode follower. The JJ ECC99 datasheet gives a typical point of 150 V anode, −4 V grid, 18 mA anode current, 9.5 mA/V transconductance and 2.3 kΩ plate resistance; maximum anode dissipation is 3.5 W and maximum heater-cathode voltage is 200 V.
+
+An illustrative operating point is:
+- B+ approximately 250 V.
+- Cathode/output DC level approximately 100 V.
+- Anode-to-cathode voltage approximately 150 V.
+- Anode current 18 mA.
+- Anode dissipation approximately \(150\times0.018=2.70\,W\), leaving 0.80 W below the 3.5 W limit.
+- Heater-to-cathode potential approximately 100 V if the heater is referenced near 0 V, within the 200 V limit.
+- Small-signal cathode-follower output impedance approximately \(1/g_m=105\,\Omega\) at the JJ typical point, before wiring and output-coupling effects.
+
+A 100 µF output coupling capacitor into 10 kΩ has:
+- Reactance approximately 79.6 Ω at 20 Hz.
+- Combined magnitude with a 105 Ω source impedance approximately 132 Ω at 20 Hz, below the 150 Ω target in this first-order model.
+- High-pass corner approximately 0.159 Hz, so its calculated loss at 10 Hz is negligible for PERF-001.
+
+The 100 µF capacitor must be rated for the actual DC bias, ripple and fault voltage; a 250 V rating is only an illustrative minimum based on the 100 V nominal cathode node, not a final component selection. The mute relay and detector sense point belong after this capacitor.
+
+This screen assumes the ECC99 typical transconductance remains representative at the chosen bias and ignores frequency-dependent tube parameters, coupling-capacitor ESR/ESL, relay resistance, cable capacitance and tube spread. Verify THD, output impedance and low-frequency response with a complete circuit model and physical prototype.
