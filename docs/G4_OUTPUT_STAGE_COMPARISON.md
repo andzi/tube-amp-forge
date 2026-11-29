@@ -1,6 +1,6 @@
 # G4 Output-Stage Architecture Comparison — Preliminary
 
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Status:** Engineering comparison and proposal; no output topology approved  
 **Gate:** G4 outputs (preliminary analysis)  
 **Date:** 2026-11-29
@@ -342,3 +342,54 @@ Z_o\approx\frac{1}{g_m+1/r_p+1/R_k+1/R_L}\approx98\,\Omega
 \]
 
 Adding the 100 µF coupling capacitor's 79.6 Ω reactance at 20 Hz gives approximately 126 Ω magnitude, below 150 Ω in this simplified model. These estimates use typical tube parameters and must be replaced by a complete AC/transient model and measurement.
+
+
+## 17. Output-stage gain coordination with the common line stage
+
+The common line-stage candidate in `docs/G1_SOURCE_AND_GAIN_BUDGET.md` provides approximately +10 dB connector gain before output-stage gain corrections: +22.02 dB active tube gain, −6.02 dB maximum-volume T-pad insertion, and approximately −6 dB tone-flat loss. The final output stages therefore cannot be treated as unity without checking their own transfer.
+
+### RCA path
+
+The refined ECC99 loaded cathode-follower estimate is approximately **−0.62 dB** at the 10 kΩ load. The resulting connector gain is approximately:
+
+[
+G_{RCA}=10.0-0.62=+9.38\,dB
+]
+
+This remains within the approved 6–12 dB line-stage gain range. The earlier −0.45 dB estimate in the G1 source/gain note is superseded by the refined loaded estimate in Section 16.
+
+### XLR transformer path — first-order gain and feedback screen
+
+Using the JJ E88CC typical values (mu=33), (r_p=2.6,k\Omega), and the LL1970's 5.5:1 half-winding ratio:
+
+- A 10 kΩ differential secondary load reflects to approximately 302.5 kΩ across the full primary, or 151.25 kΩ per primary half.
+- Approximate single-triode plate gain per half: (mu R_L/(r_p+R_L)=32.44), or 30.22 dB.
+- Approximate open-loop differential transformer output gain: (32.44/5.5=5.90), or **+15.41 dB**.
+
+This is a simplified small-signal estimate for a symmetrical push-pull/differential connection, not a complete circuit gain prediction. It shows that the transformer stage cannot be assumed to have unity gain open-loop.
+
+The LL1970 includes a 0.5-turn tertiary feedback winding. Depending on the actual winding connection and feedback reference, the nominal turns ratio relative to the 2-turn differential secondary is 0.25, while relative to one 1-turn secondary half it is 0.5. Treating these as two bounding feedback factors for a first-order screen:
+
+| Assumed feedback factor (eta) | Loop gain (T=Aeta) | Closed-loop differential gain | Estimated differential output impedance from 252 Ω open-loop |
+|---:|---:|---:|---:|
+| 0.25 | 1.47 | +7.54 dB | 102 Ω |
+| 0.50 | 2.95 | +3.48 dB | 64 Ω |
+
+The corresponding input attenuation needed to make the complete XLR output stage approximately unity gain is about **7.5 dB** or **3.5 dB**, respectively. This is a candidate mode-specific input pad ahead of the XLR driver; it does not reduce the feedback's output-impedance benefit. The exact (eta), gain and impedance must be derived from the actual winding polarity, feedback topology, resistor network and tube operating point. The table is not a prediction or a stability proof.
+
+### System-level candidate gain reconciliation
+
+| Path | Common line block before output stage | Output-stage transfer candidate | Approximate connector gain |
+|---|---:|---:|---:|
+| RCA | +10.0 dB | −0.62 dB | +9.38 dB |
+| XLR | +10.0 dB | +3.5 to +7.5 dB closed-loop, plus −3.5 to −7.5 dB input pad | approximately +10.0 dB |
+
+This arrangement keeps both output modes within the approved 6–12 dB line-stage gain range without requiring the common line stage to change gain when RCA/XLR mode is selected. It also makes use of the LL1970 tertiary feedback winding to reduce the estimated 252 Ω differential open-loop impedance to approximately 64–102 Ω in the simplified model.
+
+### Output-level headroom implication
+
+At the 5.00 V RMS differential XLR acceptance point, an ideal 5.5:1 transformer requires approximately 27.5 V RMS differential primary signal, or 13.75 V RMS per primary half. Each tube plate therefore needs approximately 19.45 V peak signal swing around its quiescent point. This is a first-order voltage-swing check only; it does not establish THD ≤0.1%, core linearity, feedback stability or overload recovery.
+
+The 10 dB connector-gain candidate produces 6.32 V RMS from a 2.00 V RMS LINE source at maximum volume with tone flat. This exceeds the 5 V minimum-output acceptance point but is not a required maximum-output ceiling. High-level sources and tone boost require volume attenuation or additional headroom as already identified in the G1 gain note.
+
+**Disposition:** Carry a closed-loop LL1970 XLR driver with a mode-specific input pad as a leading candidate for integrated gain/output-impedance analysis. Do not select the feedback factor, pad value, transformer wiring or tube bias until the complete circuit is derived and simulated.
