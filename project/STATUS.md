@@ -53,7 +53,7 @@
 
 - [x] G1 source/gain note revision 0.4 created and verified.
 - [x] G2 MM phono topology/gain note revision 0.4 created and verified; buffered low-impedance N1 network and dual-use E88CC buffer are the preferred proposal.
-- [x] G2 MC SUT/active-stage comparison revision 0.2 created and verified; source-resistance noise baseline and passive-RIAA gain recovery added.
+- [x] G2 MC SUT/active-stage comparison revision 0.3 created and verified; gain recovery updated for the buffered N1 RIAA network, and 1:16 versus 1:32 loading/overload trade-offs clarified.
 - [x] G2 passive RIAA network synthesis study revision 0.3 created and verified; includes direct-plate and buffered low-impedance N1 candidates. The buffered N1 is preferred provisionally; no LTspice run or physical RIAA measurement is claimed.
 - [x] G3 passive tone-control analysis revision 0.3 created and verified; restricted-range passive topology with approximately 6 dB flat loss is the leading proposal.
 - [x] G4 output-stage comparison revision 0.6 created and verified; LL1970 feedback and output-impedance estimate added.
