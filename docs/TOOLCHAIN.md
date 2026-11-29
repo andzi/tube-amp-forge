@@ -30,7 +30,7 @@ See the tool README at ../tools/spice-model-manager/README.md. Stage 1 is a stan
 
 The validation package contract is defined in `models/validation/README.md`, with a machine-readable blank template in `models/validation/fixture.template.json`. This is documentation/scaffolding only: it does not select a tube, vendor a third-party model, run LTspice, or validate electrical behavior.
 
-The next model-specific step is blocked until a candidate tube/model is explicitly selected and its immutable source revision, license/use conditions, exact manufacturer datasheet curves and intended operating region are available. Each fixture must record subcircuit name and pin order, test circuit, bias conditions, simulator/version, analysis directives, reference-data provenance, comparison method and quantitative acceptance criteria. Keep electrical model validation separate from parser unit tests.
+A provisional JJ ECC83S candidate case now exists under `models/validation/jj-ecc83s/`, with a pinned Koren source revision, CC0 license review, a minimal extracted model, six datasheet operating-point references and an LTspice `.op` testbench. This is a prepared but unrun fixture, not electrical validation. The source library is legacy (upstream says superseded by SuusiTubes.Net); the datasheet table currently comes from a third-party hosted copy and must be confirmed against the current JJ PDF. Next: verify primary datasheet, run with recorded LTspice version, then digitize/compare plate curves. ECC83S is not approved as a project tube.
 
 ## Reproducibility rules
 
