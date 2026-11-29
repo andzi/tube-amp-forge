@@ -78,11 +78,11 @@ The two heaters require 0.60 A at 6.3 V, or 3.78 VA nominal. The 90 V maximum he
 
 ### Preliminary recommendation
 
-Carry **Option B, post-selected-output-stage sensing**, as the preferred candidate. It gives the most meaningful indication of actual channel output level. The sense selector must follow the RCA/XLR mode relay and select:
+Carry **Option B, post-selected-output-stage and post-mute sensing**, as the preferred candidate. It gives the most meaningful indication of the signal actually delivered to the output connector. The sense selector must follow the RCA/XLR mode relay and select:
 - RCA: signal relative to the defined RCA signal return;
 - XLR: differential voltage between pins 2 and 3.
 
-Use a high-impedance buffer/detector input so the indicator circuit does not become a significant output load. The final sense point should be before the output mute only if the mute does not change the sensed level; otherwise place it after the mute or prove the equivalent behavior.
+Use a high-impedance buffer/detector input so the indicator circuit does not become a significant output load. Because the output mute disconnects the signal delivered to the connector, place the detector sense point after the mute relay and before the output connector. When the mute is open, the indicator should decay toward zero. Verify that the high-impedance detector does not create an unintended signal path around the mute.
 
 ## 5. Detector architecture
 
