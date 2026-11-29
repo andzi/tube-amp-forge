@@ -1,6 +1,6 @@
 # Requirements and Verification Matrix
 
-**Baseline:** original Lithuanian master prompt + English Deep Research review + user-confirmed interface decisions (2026-11-29)  
+**Baseline:** original Lithuanian master prompt + English Deep Research review + user-confirmed interface decisions and line-preamplifier performance specification (2026-11-29)  
 **Status convention:** Confirmed = explicitly in source prompt or confirmed by user; Proposed = research suggestion; TBD = requires closure; Verified = evidence reviewed and accepted.
 
 | ID | Requirement | Baseline / value | Status | Verification evidence |
@@ -13,6 +13,7 @@
 | IN-004 | Bluetooth | Independent, separately selectable built-in Bluetooth source | Confirmed | Module spec, source-selection and audio tests |
 | IN-005 | Balanced XLR inputs | Not required | Confirmed exclusion | Scope/interface review |
 | IN-006 | Input selection | Manual source selection using relays | Confirmed | Control schematic, relay contact review and switching tests |
+| IN-007 | LINE input impedance | ≥47 kΩ per line input; 100 kΩ preferred | User-approved target | Input impedance measurement |
 | CTRL-001 | Manual and remote stereo volume | Remote adjusts volume only | Confirmed | Control and tracking tests |
 | CTRL-002 | Volume architecture | Motorized pot vs relay attenuator | TBD | Comparative analysis and user decision |
 | CTRL-003 | Tone controls | Passive bass/treble plus physical DIRECT bypass | Confirmed | Frequency response and bypass-path review |
@@ -21,16 +22,20 @@
 | OUT-003 | RCA/XLR selection | Simultaneous operation not required | Confirmed | Switching and transient tests |
 | OUT-004 | Separate RCA and XLR tube stages | Preferred first architecture | Confirmed preference | Architecture comparison |
 | OUT-005 | No headphone output | Excluded | Confirmed | Scope review |
-| PERF-001 | Nominal output | 2 V RMS | Original target; conditions TBD | Measurement |
-| PERF-002 | Maximum output | ≥5 V RMS | Original target; frequency/load/THD TBD | Measurement |
-| PERF-003 | Output impedance | ≤300 Ω | Original target; frequency span TBD | Measurement |
-| PERF-004 | Minimum load | 10 kΩ | Original target; applies to outputs TBD | Load test |
-| PERF-005 | THD | ≤0.01% | Original target; test conditions TBD | Measured THD with analyzer |
-| PERF-006 | Frequency range | 20 Hz–20 kHz | Original target; flatness TBD | Swept response |
-| PERF-007 | Flatness ±0.2 dB | Deep Research suggestion | Proposed; approval required | Swept response |
-| PERF-008 | THD+N <0.05% at 1 V RMS | Deep Research suggestion | Proposed; does not supersede PERF-005 | Analyzer measurement |
-| PERF-009 | SNR >90 dB | Deep Research suggestion | Proposed; reference and bandwidth TBD | Noise measurement |
-| PERF-010 | Crosstalk ≤−80 dB | Deep Research suggestion | Proposed | Crosstalk measurement |
+| PERF-001 | Frequency response | 10 Hz–50 kHz, +0/−0.5 dB at 1 V RMS output into 10 kΩ | User-approved target; measurement reference frequency / sweep details to define | Swept response |
+| PERF-002 | THD at 1 kHz | ≤0.01% at 1 V RMS output into 10 kΩ | User-approved target; nominal mains after warm-up; stated 22 Hz–22 kHz bandwidth | THD analyzer measurement |
+| PERF-003 | THD at 20 Hz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; stated 22 Hz–22 kHz bandwidth is incompatible with a 20 Hz fundamental; test method unresolved | THD measurement with suitable bandwidth |
+| PERF-004 | THD at 20 kHz | ≤0.03% at 1 V RMS output into 10 kΩ | User-approved target; stated 22 Hz–22 kHz bandwidth excludes harmonics above 22 kHz; test method unresolved | THD measurement with suitable bandwidth |
+| PERF-005 | Maximum output | ≥5 V RMS at 1 kHz into 10 kΩ at ≤0.1% THD | User-approved target; nominal mains after warm-up | Output/headroom and THD measurement |
+| PERF-006 | Signal-to-noise ratio | ≥95 dB A-weighted, referred to 2 V RMS output; inputs shorted; volume maximum | User-approved target; analyzer/integration details to define | A-weighted noise measurement |
+| PERF-007 | Output impedance | ≤150 Ω from 20 Hz to 20 kHz | User-approved target | Output impedance vs frequency |
+| PERF-008 | Crosstalk | ≤−80 dB at 1 kHz, 1 V RMS output into 10 kΩ | User-approved target; channel drive/termination convention to define | Channel isolation measurement |
+| PERF-009 | Channel balance | ≤0.5 dB across normal operating range of volume control | User-approved target; define range endpoints and measurement frequencies | Channel tracking measurement |
+| PERF-010 | Line input impedance | ≥47 kΩ per line input; 100 kΩ preferred | User-approved target; clarify whether requirement applies over full audio band during detailed interface design | Input impedance measurement |
+| PERF-011 | Line-stage gain | 6–12 dB; exact value selected against source levels and power-amplifier sensitivity | User-approved target range; exact gain remains an architecture decision | Gain measurement / system gain budget |
+| PERF-012 | Original nominal output reference | 2 V RMS nominal output | Retained as the S/N reference level; not an additional output-level limit | Measurement reference |
+| PERF-013 | THD measurement stimulus and conditions | 1 kHz sine unless otherwise stated; stated output/load; nominal mains after warm-up | User-approved general conditions; edge-frequency bandwidth conflict recorded above | Test procedure review |
+| PERF-014 | THD measurement bandwidth | 22 Hz–22 kHz | User-stated condition; cannot validly measure 20 Hz fundamental or 20 kHz harmonic distortion as written; correction required before test procedure approval | Test-method clarification |
 | PH-001 | RIAA time constants | 3180/318/75 µs | Confirmed | Calculation, AC sim, measured RIAA error |
 | PH-002 | MM load | 47 kΩ // proposed 100 pF | 47 kΩ/100 pF detail requires approval | Input load verification |
 | PH-003 | MC load | proposed selectable 40–500 Ω; ~100 Ω candidate | Proposed | User decision and load verification |
@@ -46,15 +51,18 @@
 | SIM-001 | SPICE/LTspice validation | Applicable analyses, with model caveats | Confirmed | Reproducible project/logs |
 | DATA-001 | Traceable records | Calculations, sources, decisions, version history | Confirmed | Repository audit |
 
-## Open requirements requiring user approval
+## Open requirements requiring user approval / clarification
 
-1. Final performance conditions for THD, THD+N, SNR, crosstalk and frequency flatness.
-2. Whether the original THD ≤0.01% target is mandatory across all output levels or at a defined nominal point.
-3. MM capacitance and MC loading range.
-4. Cartridge sensitivity range and resulting MM/MC gain targets.
-5. Output loading and whether 10 kΩ is the only required load.
-6. Whether proposed performance targets from Deep Research are adopted.
-7. Market/jurisdiction and product conformity route.
-8. Whether separate PHONO rectifier or transformer is justified after analysis.
+1. Resolve the THD analyzer bandwidth for the 20 Hz and 20 kHz limits; the stated 22 Hz–22 kHz bandwidth cannot measure the 20 Hz fundamental or the higher harmonics needed for 20 kHz THD.
+2. Define detailed S/N analyzer settings/integration bandwidth and the crosstalk drive/termination convention.
+3. Define channel-balance operating-range endpoints and measurement frequencies.
+4. Select exact line-stage gain within the approved 6–12 dB range using source levels and power-amplifier sensitivity.
+5. Confirm whether the 10 kΩ load is the required minimum load for both RCA and XLR outputs; the new performance limits explicitly use 10 kΩ as their test load.
+6. MM capacitance and MC loading range.
+7. Cartridge sensitivity range and resulting MM/MC gain targets.
+8. Market/jurisdiction and product conformity route.
+9. Whether separate PHONO rectifier or transformer is justified after analysis.
+
+The line-preamplifier performance targets in PERF-001 through PERF-014 are user-approved design targets, not verified product performance. Do not mark them Verified without evidence.
 
 Do not mark any requirement Verified without the linked evidence and review record.
