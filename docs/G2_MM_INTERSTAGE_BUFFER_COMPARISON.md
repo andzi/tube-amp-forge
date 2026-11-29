@@ -1,13 +1,13 @@
 # G2 MM Phono — Interstage Buffer and RIAA Drive Comparison
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Engineering proposal; no topology or operating point approved  
 **Gate:** G2 phono  
 **Date:** 2026-11-29
 
 ## 1. Objective
 
-Determine whether the ECC83S first gain stage should drive the passive RIAA network directly or through an E88CC cathode follower. The key issue is the RIAA network's sensitivity to the preceding stage's source impedance and tube variation.
+Determine whether the MM input gain stage should drive the passive RIAA network directly or through an E88CC cathode follower. The key issue is the RIAA network's sensitivity to the preceding stage's source impedance and tube variation. The integrated candidate now uses an E88CC input gain triode, its second triode as the RIAA follower, and an ECC83S post-RIAA gain/output stage.
 
 Affected requirements: PH-001, PH-002, PH-005, IN-002, SYS-002, PSU-001/002, EMC-001 and PERF-011/012.
 
@@ -103,35 +103,57 @@ First-order checks:
 
 The 12 mA / 99 V / −2 V point and gm estimate are extrapolations from the JJ E88CC datasheet curves, not a published typical point. The final point must be established from the actual load line/model and verified against plate dissipation, cathode current, heater-cathode stress, grid current and startup conditions. The 80 V heater reference and 79 V grid-bias reference are architectural assumptions requiring a low-noise bias supply and single-fault review.
 
-## 5. Gain and power consequences
+## 5. Integrated gain and power consequences
 
-For the representative Ortofon 2M Red (5.5 mV at 1 kHz), the provisional 10 dB net line-stage gain and 2.00 V system reference require 41.2 dB net phono gain. With 20.148 dB RIAA insertion loss, the two ECC83S gain sections must provide approximately **61.35 dB aggregate gain at 1 kHz**, before correcting for the actual E88CC follower gains. A first-stage gain near 29.5 dB would leave about 31.9 dB for the second stage, before those follower corrections. These are gain targets, not verified tube-stage gains.
+For the representative Ortofon 2M Red (5.5 mV at 1 kHz), the provisional 10 dB net line-stage gain and 2.00 V system reference require approximately 41.2 dB net phono gain. The integrated candidate in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` provides:
 
-Using both E88CC triodes per channel at 12 mA changes the phono-buffer B+ current estimate from 16–24 mA stereo (one section per tube at 8–12 mA) to **48 mA stereo** (two sections per tube at 12 mA). The heater load remains 2 × 0.30 A = 0.60 A at 6.3 V because the tube count is unchanged.
+| Block | 1 kHz gain |
+|---|---:|
+| E88CC input gain stage | +25.62 dB |
+| E88CC interstage cathode follower | −0.42 dB |
+| Buffered N1 RIAA network | −20.15 dB |
+| ECC83S post-RIAA gain stage | +36.54 dB |
+| ECC83S final cathode follower | −0.24 dB |
+| **Net MM phono gain** | **+41.35 dB** |
 
-With the other existing candidate loads unchanged, the preliminary total B+ current becomes approximately **139–179 mA**, before any optional 0D3/VR150 target-regulator branch. At 245 V this corresponds to approximately 34.1–43.9 W DC. This is not transformer VA and does not include rectifier waveform RMS current, startup or margin. The optional regulator arithmetic in older preliminary power notes must be reconciled separately before relying on its total-current figures.
+This predicts approximately 0.642 V RMS at the phono output from 5.5 mV RMS, or approximately 2.03 V RMS after the provisional +10 dB line stage.
+
+The proposed per-channel DC currents are:
+- E88CC input gain triode: approximately 1.65 mA.
+- E88CC RIAA follower: approximately 12.01 mA.
+- ECC83S post-RIAA gain triode: approximately 0.70 mA.
+- ECC83S final follower: approximately 2.01 mA.
+
+Total phono B+ current is therefore approximately **32.73 mA stereo**, not the earlier 48 mA estimate that assumed both E88CC sections operated at 12 mA. The tube count and heater load remain one E88CC and one ECC83S per channel, or 1.20 A at 6.3 V for the stereo MM stage.
+
+With the revised tube complement and other candidate loads unchanged, the preliminary total B+ current is approximately **119–159 mA** before the optional 0D3/VR150 target-regulator branch. With that branch, the screening estimate becomes approximately **126–189 mA**. A 245 V single-rail equivalent is approximately 29.1–39.0 W DC, but this is not actual total B+ power because the candidate phono and XLR stages use different rails. Calculate actual power by rail, including dropper and filter losses. This is not transformer VA or a rectifier pass result.
+
+### Input-capacitance consequence
+
+A 35 dB ECC83S common-cathode input stage would have approximately 141 pF Miller capacitance before socket/wiring capacitance, exceeding the proposed 100 pF preamplifier input load. The E88CC input stage at 25.6 dB gives approximately 50 pF Miller capacitance using the third-party model parameters. The preamplifier's total input capacitance should remain at or below 100 pF at the connector; external tonearm/interconnect capacitance is additional. The 100 pF figure must not be interpreted as total cartridge capacitance.
 
 ## 6. Recommendation
 
-Carry **Option B** as the preferred MM/RIAA architecture for the next design iteration:
-1. ECC83S first voltage-gain stage.
-2. E88CC interstage cathode follower (low-impedance RIAA driver).
-3. Passive N1 three-time-constant RIAA network.
-4. ECC83S second voltage-gain stage.
-5. E88CC final phono cathode-follower buffer.
-6. Line-level relay source selector.
+Carry the following integrated MM/RIAA architecture as the preferred proposal:
+1. E88CC first triode: common-cathode MM input gain stage.
+2. E88CC second triode: cathode follower driving the low-impedance passive N1 RIAA network.
+3. ECC83S first triode: post-RIAA voltage-gain stage.
+4. ECC83S second triode: final phono cathode follower.
+5. Line-level relay source selector.
 
-Rationale: it uses the already-budgeted E88CC envelope, gives the RIAA network a low and comparatively stable source impedance, and materially reduces response sensitivity to ECC83S plate resistance variation. The cost is higher phono B+ current, an additional active stage, a heater-elevation/grid-bias dependency, and another coupling interface.
+Rationale: the E88CC input stage reduces Miller capacitance compared with a high-gain ECC83S input stage; the E88CC follower provides the RIAA network with a low and comparatively stable source impedance; the ECC83S post-RIAA stage provides the remaining gain and low-impedance output. This reassigns the already budgeted one-E88CC/one-ECC83S-per-channel complement rather than adding tubes.
 
-Option B remains a proposal. Do not freeze the tube type, operating point, heater reference, B+ rail, component tolerances or RIAA acceptance limit.
+The direct-plate N1 alternative remains a comparison only. Its existing values were synthesized for an ECC83S source-impedance assumption and must be re-synthesized for the present E88CC input-stage source impedance before a fair comparison.
+
+This is still a proposal. Do not freeze tube types, operating points, heater reference, B+ rails, component tolerances or RIAA acceptance limits.
 
 ## 7. Safety, reliability and verification
 
-- The proposed 180 V plate rail and 79–80 V bias/heater references are hazardous DC domains. No unqualified construction, live probing or servicing is authorized.
-- Verify E88CC heater-cathode limits in normal operation, startup, shutdown and single-fault conditions; the shared heater serves both triodes.
-- Confirm the 180 V rail remains within the E88CC anode voltage and dissipation limits at high mains/no load.
+- The proposed 250 V and 180 V plate rails and 80 V bias/heater reference are hazardous DC domains. No unqualified construction, live probing or servicing is authorized.
+- Verify E88CC and ECC83S heater-cathode limits in normal operation, startup, shutdown and single-fault conditions; the shared 80 V heater reference serves triodes at substantially different cathode potentials.
+- Confirm the 180 V E88CC follower rail and 250 V gain rails remain within anode-voltage and dissipation limits at high mains/no load.
 - Keep the MC/MM input and first ECC83S stage physically separated from rectifier charging loops, mains transformer flux, relays and Bluetooth RF.
-- Simulate the complete ECC83S/E88CC stages using sourced tube models and compare model curves to JJ datasheet curves before trusting AC/transient results.
+- Simulate the complete E88CC/ECC83S stages using the curated Koren models and compare model curves to JJ datasheet curves before trusting AC/transient results. The E88CC model shows a material typical-point mismatch and is not yet validated.
 - Run RIAA AC response, source/load sensitivity, tolerance Monte Carlo, overload, noise and ripple simulations.
 - Measure RIAA response, noise, hum and overload on a safely constructed prototype under competent supervision.
 - A bleeder does not prove stored energy is discharged; require a rated discharge procedure and voltage verification.
@@ -143,5 +165,6 @@ No LTspice simulation, physical measurement or qualified safety review has been 
 - JJ Electronic ECC83S datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
 - JJ Electronic E88CC datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/e88cc.pdf
 - Analog Devices, Walt Jung, *Op Amp Applications Handbook*, Section 6-1, Figure 6-9 (passive three-terminal N1/N2 RIAA networks): https://www.analog.com/media/en/training-seminars/design-handbooks/Op-Amp-Applications/Section6.pdf
+- Koren tube model library (CC0, third-party JJ parameter fits): https://github.com/smalcolmbrown/Koren_Tubes
 
 **Evidence classification:** Tube ratings and typical parameters are sourced manufacturer data. Network responses, gain arithmetic, dissipation and Monte Carlo statistics are analytical calculations for explicit assumptions. No LTspice run, nonlinear tube simulation, physical measurement or gate approval is claimed.
