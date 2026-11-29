@@ -1,6 +1,6 @@
 # Consolidated Requirements Baseline — Hi-Fi Tube Preamplifier
 
-**Revision:** 0.1  
+**Revision:** 0.3  
 **Recorded:** 2026-11-29  
 **Status:** Consolidated review draft — **G0 remains OPEN**  
 **Authority:** User-approved requirements and decisions recorded in this repository  
@@ -60,6 +60,7 @@ Remote control shall not select inputs. Relay type, contact arrangement, control
 | CTRL-001 | Volume control | Common stereo volume, operable manually and by remote control | Confirmed |
 | CTRL-002 | Volume implementation | Compare motorized potentiometer and relay-switched precision resistor attenuator | Open |
 | CTRL-003 | Tone controls | Passive bass/treble network with a physical DIRECT bypass that removes the tone network from the signal path | Confirmed |
+| IND-001 | Stereo audio-level indicator | Two 6E5 vacuum-tube indicators, one assigned to each audio channel, providing visual indication of that channel's signal level | User-confirmed feature; detector, calibration, response and signal take-off point remain to be defined |
 
 The remote control is limited to volume adjustment. No remote input selection or remote tone/gain control is authorized by the current baseline.
 
@@ -67,7 +68,7 @@ The remote control is limited to volume adjustment. No remote input selection or
 
 | ID | Requirement | Approved baseline | Status |
 |---|---|---|---|
-| OUT-001 | RCA outputs | Stereo unbalanced RCA output; original ≤300 Ω target is retained as a historical target pending reconciliation with approved PERF-007 | Confirmed intent; see note below |
+| OUT-001 | RCA outputs | Stereo unbalanced RCA output; approved output-impedance target is ≤150 Ω from 20 Hz to 20 kHz per PERF-007 | Confirmed intent; detailed load/interface conditions remain open |
 | OUT-002 | XLR outputs | Stereo true-balanced XLR; both legs actively driven with equal-and-opposite signals or provided by a suitable balanced transformer secondary | Confirmed function; topology open |
 | OUT-003 | Output selection | RCA and XLR need not operate simultaneously; provide selectable operating mode | Confirmed |
 | OUT-004 | Output-stage architecture preference | Separate tube RCA and XLR output stages are the preferred starting architecture; alternatives must still be compared | Confirmed preference |
@@ -243,3 +244,4 @@ Later gates remain subject to the staged workflow in [Architecture and Developme
 |---|---|---|
 | 0.1 | 2026-11-29 | Initial consolidated review draft based on current repository requirements and approved decisions through D-020. G0 explicitly remains open. |
 | 0.2 | 2026-11-29 | Corrected G0 exit criteria to match the repository workflow: approved requirements matrix and measurement definitions. Reclassified downstream engineering work as later-gate dependencies, not additional G0 criteria. |
+| 0.3 | 2026-11-29 | Added user-confirmed dual 6E5 stereo audio-level indication (one indicator per channel), with implementation details left open; corrected the OUT-001 summary to match PERF-007. |
