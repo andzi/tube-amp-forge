@@ -1,6 +1,6 @@
 # G2 MM Phono Stage — Preliminary Topology and Gain Analysis
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29
@@ -57,55 +57,80 @@ For the 5.5 mV Ortofon 2M Red reference output:
 G_{MM}=20\log_{10}(0.6325/0.0055)=41.2\,dB
 \]
 
-Thus, **approximately 41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.
+Thus, approximately **41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain.
 
-### Passive-network gain recovery
-The preferred low-impedance N1 candidate in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md` has a calculated 20.148 dB insertion loss at 1 kHz for a 90 Ω E88CC cathode-follower source and the stated following-grid load. For the representative 2M Red case, the two ECC83S voltage-gain stages therefore need approximately **61.35 dB aggregate gain at 1 kHz** before correcting for the actual E88CC follower gains: 41.2 dB net required + 20.15 dB network loss. A first-stage gain near 29.5 dB would leave about 31.9 dB for the second stage, before those follower corrections. These are candidate gain targets, not selected operating points. The direct-plate N1 candidate's 20.504 dB / 61.7 dB result remains a separate comparison and is not the preferred topology.
+### Integrated gain candidate
 
-The reference split arrangement places the 3180/318 µs shelving network between gain stages and the 75 µs low-pass section before the final buffer. It is attractive because the high-frequency pole can also reduce out-of-band noise before the output buffer. The exact component network must be synthesized with the real tube-stage source/load impedances and Miller capacitance.
+The preliminary operating-point calculation in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` gives:
 
-For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the phono output, or approximately 49.2 dB gain from 5.5 mV. This is 8 dB above the 2 V reference case. It does not by itself establish the required groove-velocity overload margin; the maximum cartridge output and record velocity envelope must be defined and checked separately.
+| Block | 1 kHz gain |
+|---|---:|
+| E88CC input common-cathode stage | +25.62 dB |
+| E88CC interstage cathode follower into N1 network | −0.42 dB |
+| Buffered N1 passive RIAA network | −20.15 dB |
+| ECC83S post-RIAA common-cathode stage | +36.54 dB |
+| ECC83S final cathode follower into 100 kΩ | −0.24 dB |
+| **Net MM phono gain** | **+41.35 dB** |
+
+At 5.5 mV RMS this predicts approximately 0.642 V RMS at the phono output and 2.03 V RMS after the provisional +10 dB line stage. This is a small-signal gain budget, not an overload or THD result.
+
+### Input-capacitance constraint
+
+A high-gain ECC83S common-cathode input stage at approximately 35 dB gain would have a first-order Miller input capacitance around 141 pF before socket/wiring capacitance. That is incompatible with a 100 pF preamplifier input-capacitance target.
+
+The leading candidate therefore moves the first gain stage to an E88CC at approximately 25.6 dB gain. Using the source Koren model's 3.7 pF grid-cathode and 2.3 pF grid-plate capacitances gives approximately 50 pF Miller input capacitance. This leaves roughly 50 pF for internal wiring/socket/connector capacitance if the preamplifier input is to remain at or below 100 pF. External tonearm/interconnect capacitance is additional and must be considered against the selected cartridge's total-load recommendation.
+
+For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the phono output, or approximately 49.2 dB net gain from 5.5 mV. This is 8 dB above the 2 V reference case. Groove-velocity overload margin must be checked separately.
 
 ## 5. Candidate tube architecture
 
-### Leading candidate: two ECC83S gain stages, buffered N1 RIAA network and dual-use E88CC buffer
+### Leading candidate: E88CC input gain + E88CC RIAA driver + ECC83S post-RIAA gain/output buffer
 
 Per channel:
-1. First ECC83S high-input-impedance, low-noise voltage-gain stage.
-2. E88CC interstage cathode follower driving the low-impedance full three-time-constant passive N1 RIAA network.
-3. Second ECC83S voltage-gain stage.
-4. The second triode in the same E88CC envelope as the final phono output buffer.
+1. JJ E88CC first triode, common-cathode MM input gain stage.
+2. JJ E88CC second triode, cathode follower driving the low-impedance full three-time-constant passive N1 RIAA network.
+3. JJ ECC83S first triode, post-RIAA common-cathode gain stage.
+4. JJ ECC83S second triode, final phono cathode follower to the line-level source selector.
 
-A practical first candidate family for the two voltage-gain stages is JJ ECC83S / 12AX7. Its manufacturer datasheet gives a typical point of 250 V anode, −2 V grid, 1.2 mA anode current, 1.6 mA/V transconductance, 62.5 kΩ plate resistance and μ=100. These are typical datasheet conditions, not selected operating points. The relatively high plate resistance is why the preferred topology inserts an E88CC cathode follower before the RIAA network rather than driving it directly from the ECC83S plate.
+This uses one E88CC and one ECC83S per channel. The E88CC input stage is preferred over an ECC83S input stage because its lower gain reduces Miller capacitance while retaining adequate aggregate gain. The E88CC follower provides the low source impedance required by the N1 network; the ECC83S follower provides a low-impedance phono output.
 
-A JJ E88CC / 6922 is the candidate for both the interstage RIAA driver and final phono buffer, using one triode for each function in the same tube per channel. The manufacturer gives a typical point of 90 V, −1.3 V, 15 mA, 12.5 mA/V and 2.6 kΩ, with a 6.3 V / 0.30 A heater. The preliminary 90 Ω source estimate assumes gm ≈ 11 mA/V at a proposed 12 mA operating current; it is not a datasheet guarantee. The proposed 180 V plate rail, approximately 81 V cathode, 79 V grid reference and 80 V heater reference are only a candidate bias arrangement. At 12 mA and 99 V plate-to-cathode, the estimated dissipation is 1.19 W per triode. The actual load line, grid bias, heater-cathode limits, startup behavior and output impedance must be verified.
+### Candidate operating points
+
+The preliminary Koren-model operating-point set is documented in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md`:
+- E88CC input stage: 250 V B+, 100 kΩ plate resistor, 1.5 kΩ unbypassed cathode resistor; approximately 1.65 mA, 25.6 dB gain and 50 pF Miller capacitance.
+- E88CC RIAA driver: 180 V plate rail, 80 V grid reference, 6.8 kΩ cathode resistor; approximately 12.0 mA and 90 Ω small-signal output resistance.
+- ECC83S post-RIAA gain: 250 V B+, 180 kΩ plate resistor, 1.5 kΩ cathode resistor with 470 µF bypass; approximately 36.5 dB gain.
+- ECC83S final follower: 250 V plate, 80 V grid reference, 40.2 kΩ cathode resistor; approximately 2.0 mA and 500 Ω output resistance into 100 kΩ.
+
+These are analytical model points, not selected values. The third-party E88CC Koren model has a material mismatch against the JJ typical plate-resistance point; validate its curves before relying on exact results.
 
 ### Preliminary tube count and heater arithmetic
 
-If the topology uses one ECC83S and one E88CC per channel:
-- 2 × ECC83S heaters: 2 × 0.30 A = 0.60 A at 6.3 V.
-- 2 × E88CC heaters: 2 × 0.30 A = 0.60 A at 6.3 V. Both triode sections in each E88CC are used (one interstage driver and one final buffer).
-- Preliminary stereo MM-stage heater load: **1.20 A at 6.3 V**, or **7.56 VA** nominal.
+- 2 × E88CC heaters: 0.60 A at 6.3 V.
+- 2 × ECC83S heaters: 0.60 A at 6.3 V.
+- Stereo MM-stage heater load: **1.20 A at 6.3 V**, or **7.56 VA** nominal.
 
-This is only a candidate MM-stage heater estimate. It excludes any active MC-specific gain tube(s), rectifier, 6E5 indicators, line/output tubes, control electronics and design margin. Heater-to-cathode voltage must be checked for the final buffer elevation/reference.
+The 80 V heater reference is a candidate. The calculated nominal heater-cathode differences are within the cited tube limits, but cold-start, warm-up, shutdown and single-fault conditions remain to be checked.
 
 ## 6. RIAA network alternatives
 
 ### A. Low-impedance passive N1 network driven by an E88CC cathode follower — preferred
 
 **Advantages**
-- The RIAA network is driven from a low, comparatively stable source impedance.
-- Uses both triodes of the already-budgeted E88CC envelope per channel: interstage driver and final buffer.
-- The 10 Hz–50 kHz analytical response error is small under the stated model, and the Monte Carlo source-impedance sensitivity is materially better than direct ECC83S plate drive.
+- The RIAA network is driven from an approximately 90 Ω source, rather than directly from a high-impedance ECC83S plate.
+- The E88CC's second triode is the dedicated RIAA driver; the first triode is the MM input gain stage.
+- The ECC83S dual triode is used after the RIAA network for gain and final output buffering.
+- The 10 Hz–50 kHz analytical response remains close to the ideal curve when the estimated 170 pF post-RIAA ECC83S grid capacitance is included.
 
 **Disadvantages**
-- Increases phono B+ current to the candidate 48 mA stereo for both E88CC sections at 12 mA each.
-- Requires a suitable E88CC plate rail, heater elevation and grid-bias reference.
-- Component tolerance and actual tube-stage parasitics still require validation.
+- Requires separate candidate 250 V and 180 V B+ domains.
+- Requires an 80 V heater/grid reference for the two phono tubes.
+- Input capacitance is still model-dependent; verify the complete input connector, socket and wiring capacitance.
+- Tube model and tube-to-tube variation remain unvalidated.
 
 ### B. Direct ECC83S plate drive into a re-synthesized N1 network
 
-This is a lower-current alternative. Its own component values and nominal response are documented in `docs/G2_RIAA_NETWORK_SYNTHESIS.md`, but the high source impedance makes response more sensitive to ECC83S source resistance and tube spread. Retain as a comparison, not the preferred design.
+This remains a lower-current alternative, but its high source impedance makes response more sensitive to ECC83S source resistance and tube spread. Retain as a comparison, not the preferred design.
 
 ### C. Active feedback RIAA
 
@@ -135,15 +160,18 @@ For the 2M Red's 1.3 kΩ DC coil resistance, the ideal resistor thermal-noise de
 
 ## 9. Preliminary recommendation
 
-Proceed with a **two-stage ECC83S tube MM stage, an E88CC interstage cathode follower driving the low-impedance passive N1 RIAA network, and the second E88CC triode as the final phono buffer** as the leading architecture. The buffer comparison and tolerance study are in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`. Use ECC83S as the first voltage-gain candidate and E88CC as the buffer candidate for calculations only. The representative 2M Red case indicates about 41.2 dB net phono gain at 1 kHz when paired with a provisional 10 dB line stage to produce 2 V RMS system output.
+Proceed with the **E88CC common-cathode MM input stage, E88CC cathode-follower RIAA driver, low-impedance passive N1 network, ECC83S post-RIAA gain stage and ECC83S final cathode follower** as the leading architecture for detailed simulation. It addresses the input-capacitance problem of a high-gain ECC83S input stage while retaining the existing one-E88CC/one-ECC83S-per-channel tube count.
 
-Do not freeze the tube types or circuit. The design must first demonstrate:
-- RIAA response and tolerance across the full frequency range;
+Do not freeze the tube types or circuit. The design must demonstrate:
+- RIAA response and tolerance across the full frequency range with the actual post-RIAA tube input capacitance;
+- total input capacitance at the MM connector and compatibility with cartridge/cable loading;
 - input-referred noise and hum;
 - maximum groove-signal overload margin;
 - adequate output impedance and load drive;
 - acceptable THD and headroom;
 - heater-to-cathode compliance and B+ safety.
+
+The detailed operating-point candidate is in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md`; the RIAA driver comparison and updated tolerance study are in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`.
 
 ## 10. Calculation and verification plan
 
