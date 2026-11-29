@@ -146,12 +146,3 @@ No schematic, SPICE simulation, physical measurement or safety review has been c
 **Evidence classification:** Heater figures and tube limits are sourced manufacturer data. Heater totals, B+ currents and DC power are analytical calculations from explicitly stated assumptions. Candidate topology and operating currents are engineering proposals only.
 
 
-## 9. Power and thermal implications of the revised high-current scenario
-
-The revised base B+ load is approximately 139–179 mA, excluding the optional 0D3/VR150 branch. At a nominal 245 V this corresponds to approximately 34.1–43.9 W DC. These are endpoint planning values, not transformer VA or a complete worst-case combination.
-
-For the optional 0D3 branch, the current G5 comparison uses a provisional 6.0 kΩ series resistor and 240–350 V upstream B+. The branch current is 15.0–33.3 mA, with 1.35–6.67 W dissipated in the series resistor. Replacing the earlier 9.4 mA unregulated 6E5 planning allowance with this branch current gives a screening total of approximately 145–203 mA. The 0D3 current is the branch current minus the actual 6E5 target/plate load at 150 V; the Tung-Sol data specify 5–40 mA continuous current and at least 185 V DC anode supply to ensure starting. The 6E5 load at 150 V, regulator dissipation, resistor-string voltage rating/thermal derating, startup and fault behavior remain to be calculated.
-
-The GZ34S heater adds 9.5 VA, bringing the candidate heater total to approximately 42.3 VA. The complete mains transformer rating must additionally include rectifier/filter waveform RMS current, B+ winding regulation, control/Bluetooth supplies, startup, temperature rise and required isolation. No transformer VA selection is made here.
-
-No LTspice simulation, physical measurement or qualified safety review has been performed for this preliminary power envelope.
