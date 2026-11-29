@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -206,3 +206,6 @@ This is preferable to assuming that the XLR transformer stage is unity gain open
 The integrated candidate's maximum-volume T-pad insertion loss is approximately 6.02 dB, not unity. Its nominal connector gain includes the T-pad loss, approximately 6 dB tone-flat loss (or matched DIRECT reference pad), the ECC83S gain/follower block and the proposed output-stage correction. The resulting current estimates are +9.36 dB RCA and +9.98 dB XLR. These are analytical proposals, not measured performance. See `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, revision 0.1.
 
 **Revision 0.8 correction:** Clarified that idealized unity-volume arithmetic in the source-level examples is not the integrated candidate's maximum-volume insertion factor.
+
+
+**Revision 0.9:** Updated the integrated reconciliation reference to revision 0.2 after the MM phono branch currents were separated across the 250 V and 180 V candidate rails.
