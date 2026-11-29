@@ -16,7 +16,7 @@ Translate the current system gain allocation into a plausible tube-only line-sta
 - Candidate 50 kΩ T-pad volume control insertion loss: approximately 6.02 dB at maximum setting.
 - Candidate passive tone network flat insertion loss: approximately 6.0 dB. This remains a G3 proposal, not a selected topology.
 - Candidate output-stage corrections from G4: RCA approximately −0.62 dB; XLR closed-loop gain plus mode-specific input pad is intended to be approximately 0 dB overall.
-- Candidate input impedance of each dedicated output stage: 50 kΩ for this screening calculation. It is not an approved interface limit.
+- The 50 kΩ output-stage input is a conservative stress load for this calculation. G4's current proposal is approximately 1 MΩ nominal and at least 100 kΩ minimum, subject to the actual balanced/single-ended topology; none is approved.
 - ECC83S Koren model is used for analytical operating-point and small-signal calculations. The source library and validation limitations are recorded in `simulation/models/README.md`.
 
 ## 3. Proposed per-channel line-stage topology
@@ -115,7 +115,7 @@ The line-stage B+ rail is provisionally 250 V. Actual DC power must be included 
 
 The JJ ECC83S Koren model predicts approximately 1.261 mA at its published 250 V / −2 V typical point versus the 1.2 mA datasheet value, with gm and rp within roughly 8%. This is adequate for an initial analytical screen but not a manufacturer-validated model. The calculations use local gm/rp and a small-signal model; they do not establish THD, noise, microphonics, tube spread, aging or parasitic behavior.
 
-The passive tone-network transfer and its output impedance must be checked with the actual G3 circuit. The 50 kΩ output-stage input load is a provisional scenario, not an approved minimum. The common output-mode relay, DIRECT reference pad and XLR input pad must be included in the full model.
+The passive tone-network transfer and its output impedance must be checked with the actual G3 circuit. The 50 kΩ output-stage input load is a conservative stress scenario, not a nominal interface or approved minimum. G4's proposed nominal input is approximately 1 MΩ with a ≥100 kΩ minimum, subject to topology-specific verification. The common output-mode relay, DIRECT reference pad and XLR input pad must be included in the full model.
 
 The gain-stage input is estimated at 35.9 pF Miller capacitance in parallel with its 1 MΩ grid return. The tone network therefore sees approximately 0.31 MΩ at 10 kHz, 0.18 MΩ at 20 kHz and 0.081 MΩ at 50 kHz, rather than a purely resistive 1 MΩ. The G3 Figure 3 reference reports about 0.3 dB flat-position deviation with a 100 kΩ load versus 0.03 dB at 1 MΩ; the present load approaches 81 kΩ at 50 kHz. This could consume a significant part of PERF-001's 0.5 dB allowance and must be checked in the integrated AC simulation. The 35.9 pF estimate is model-dependent.
 
