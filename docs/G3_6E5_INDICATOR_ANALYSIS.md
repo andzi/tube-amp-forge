@@ -3,7 +3,7 @@
 **Revision:** 0.7  
 **Status:** Engineering proposal; detector law and calibration not approved  
 **Gate:** G3 indicators (preliminary analysis)  
-**Date:** 2026-11-29T22:48:26+02:00 (initial Git commit)T22:48:26+02:00 (initial Git commit)
+**Date:** 2026-11-29T22:48:26+02:00 (initial Git commit; converted from GitHub UTC timestamp)  
 
 ## 1. Objective and affected requirements
 
