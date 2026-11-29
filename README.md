@@ -33,6 +33,9 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 22. [T-pad volume tracking Monte Carlo script](analysis/volume_control/tpad_tracking_monte_carlo.py)
 23. [Passive RIAA analytical AC check](analysis/riaa/passive_riaa_ac_check.py)
 24. [Passive RIAA LTspice-compatible netlist](simulation/riaa/passive_riaa_candidate.cir)
+25. [G2 MM interstage-buffer comparison](docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md)
+26. [Buffered N1 RIAA AC and Monte Carlo analysis](analysis/riaa/buffered_n1_ac_monte_carlo.py)
+27. [Buffered N1 RIAA LTspice-compatible netlist](simulation/riaa/buffered_n1_candidate.cir)
 
 ## Repository principles
 
