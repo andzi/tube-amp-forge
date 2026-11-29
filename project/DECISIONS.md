@@ -182,3 +182,33 @@
 **Approval evidence:** User's explicit “Question3 answer” message on 2026-11-29.
 
 **Supersedes:** Supersedes D-018's frequency-specific bandwidth selection. D-017's numeric performance targets remain unchanged; its historical measurement-method conflict is resolved by this record.
+
+
+## D-020 — Output-stage constraints and interface clarifications
+
+**Recorded:** 2026-11-29  
+**Status:** Approved user constraints; implementation choices remain open
+
+**Decision statement:** The user confirmed the following constraints and interface definitions for the RCA and XLR audio output stages:
+
+1. **Tube-only output stages:** The active audio output stages shall use vacuum tubes only. This restriction applies to the output-stage signal path; it does not prohibit semiconductors in auxiliary control, relay-drive, protection, muting or power-supply functions already permitted by SYS-002.
+2. **XLR voltage reference:** The specified XLR output voltage is measured differentially between XLR pins 2 and 3. The 5 V RMS maximum-output acceptance target in PERF-005 is therefore to be demonstrated as a differential voltage for XLR. Per-leg voltage, phase symmetry and common-mode voltage must also be reported.
+3. **Power-amplifier compatibility:** Outputs must be suitable for connection to either tube-based or solid-state power amplifiers. This is a functional compatibility requirement, not a defined numerical load envelope. Representative input resistance, input capacitance and interconnect cable loads still require engineering definition.
+4. **Global negative feedback:** Global negative feedback is permitted in the output stage, but is not mandatory. Its use must be justified by analysis of distortion, output impedance, noise, stability, overload recovery and single-fault behavior.
+5. **RCA topology delegated for engineering recommendation:** The user asks the engineering assistant to choose whether RCA should use a dedicated single-ended tube buffer or be derived from a shared output stage, based on the project end goals. No topology is approved by this clarification; the assistant must compare the alternatives and provide a recommendation supported by calculations, source data and (where appropriate) simulation.
+
+**Context and affected requirements:** SYS-002, OUT-001 through OUT-004, new OUT-006 through OUT-010, PERF-005 and PERF-007. The previously approved separate RCA/XLR tube-stage preference (OUT-004 / D-003) remains in force as the preferred starting architecture, but is not a substitute for the requested comparison.
+
+**Options considered:** Tube-only output signal stages versus semiconductor-assisted audio output stages; dedicated RCA buffer versus shared-stage derivation; feedback versus no-global-feedback implementations. The user explicitly selected tube-only output stages, confirmed differential XLR voltage measurement, permitted global feedback, and delegated the RCA topology recommendation to engineering analysis.
+
+**Technical rationale and limitations:** These are user constraints, not evidence that any candidate circuit meets the approved performance targets. “Suitable for tube-based or solid-state power amplifiers” cannot be reduced to a universal load value without defining representative amplifier input impedances, capacitances and cable conditions. The existing PERF-007 target of ≤150 Ω from 20 Hz to 20 kHz remains unchanged. This record does not reinterpret that limit as a per-leg XLR impedance requirement; per-leg and differential impedance definitions need explicit interface analysis. Likewise, the 5 V RMS XLR target is differential (pins 2–3), not 5 V RMS per leg.
+
+**Implications and required engineering work:** Compare tube-only active differential XLR topologies (dedicated differential tube stage and single-ended voltage stage plus active tube phase splitter) against the transformer-balanced alternative retained under D-004. Evaluate feedback and no-global-feedback variants where technically credible. Compare dedicated RCA tube buffering against shared-stage derivation. For each candidate, assess gain, differential/per-leg swing, current, headroom, THD at the approved frequencies and bandwidth, noise, output impedance, balance/CMRR, capacitive-load stability, power dissipation, tube count, heater/B+ demand, serviceability and compatibility with representative power-amplifier loads. Do not select tube types or operating points before datasheet-based calculations.
+
+**Safety and reliability:** Tube-only audio output stages do not reduce the project's hazardous B+ risk. Include stored energy, heater-to-cathode limits, insulation, thermal design, startup/shutdown muting and single-fault behavior. Any global feedback loop requires stability analysis over load and component/tube variation; feedback must not conceal unsafe or unstable fault behavior.
+
+**Approval evidence:** User's answers in the project conversation dated 2026-11-29: “tube only output”; RCA topology delegated to engineering judgment; “Y” to differential XLR measurement between pins 2 and 3; outputs must suit tube or solid-state power amplifiers; “Y” to permitting global negative feedback.
+
+**Affected files:** `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `project/DECISIONS.md` and `project/STATUS.md`.
+
+**Verification performed:** Repository files were fetched from the current default branch before editing. The clarification is recorded as constraints and open engineering work only. No circuit calculation, simulation, measurement, topology selection or safety review is claimed. G0 and G4 remain open.
