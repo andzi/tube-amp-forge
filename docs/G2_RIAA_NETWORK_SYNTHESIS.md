@@ -1,6 +1,6 @@
 # G2 Passive RIAA Network Synthesis — Candidate Topologies
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Preliminary network study; no RIAA circuit or values approved  
 **Gate:** G2 phono  
 **Date:** 2026-11-29
@@ -132,7 +132,7 @@ No LTspice/ngspice simulation or physical measurement has been performed for thi
 
 ## 9. Preliminary recommendation
 
-Proceed with **Candidate D: the impedance-aware N1 passive RIAA network between two ECC83S gain stages, followed by an E88CC buffer** as the leading circuit for detailed design. Candidate A/C remain useful topology references, but the re-synthesized N1 candidate has a reproducible 20.504 dB 1 kHz insertion-loss and 0.0316 dB ideal-model response-error result under its stated source/load assumptions. Recalculate it when the actual tube operating points, grid loading and layout parasitics are known.
+The direct-plate Candidate D remains a useful comparison, but the preferred circuit for the next design iteration is now **the low-impedance N1 network driven by an E88CC interstage cathode follower**. Its values, response, tolerance study, operating-point assumptions and power consequences are documented in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`. The direct-plate Candidate D's 20.504 dB loss / 0.0316 dB nominal error remains valid only for its own high-source-impedance model; its tolerance sensitivity is materially worse.
 
 Do not copy the published component values directly into a production schematic. First build the complete transfer function, solve the component values, then verify in LTspice and on a prototype.
 
