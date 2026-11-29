@@ -4,7 +4,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 
 **Project language:** English  
 **Design authority:** approved requirements and decisions recorded in this repository  
-**Current phase:** requirements reconciliation / architecture definition  
+**Current phase:** G1 system architecture (preliminary architecture proposal in progress; G0 passed)  
 **Safety classification:** hazardous mains and high-voltage equipment; not a beginner construction project
 
 ## Start here
