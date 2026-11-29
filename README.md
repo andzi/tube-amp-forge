@@ -41,6 +41,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 30. [MM phono LTspice-compatible candidate netlist](simulation/phono/mm_phono_candidate.cir)
 31. [Curated JJ Koren triode models and provenance](simulation/models/README.md)
 32. [JJ Koren model analytical validation script](analysis/models/validate_jj_koren_models.py)
+33. [G1 line-stage operating-point candidate](docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md)
 
 ## Repository principles
 
