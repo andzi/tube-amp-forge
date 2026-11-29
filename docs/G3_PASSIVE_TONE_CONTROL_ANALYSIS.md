@@ -163,7 +163,7 @@ The net gain matching tolerance between tone-flat and DIRECT should be specified
 ## 12. Updated gain allocation with the candidate T-pad volume ladder
 
 The earlier illustrative +30 dB tone-mode gain recovery assumed a unity-gain maximum-volume control. The G3 volume-control comparison now includes a candidate matched 50 kΩ T-pad ladder with a fixed 6.02 dB loss at maximum volume. If this ladder is adopted, the gain allocation for a 10 dB net connector-to-connector line gain becomes:
-- Tone-flat: approximately +36.92 dB active tube gain after the volume control, recovering 20.9 dB tone-network loss and 6.02 dB volume-network loss.
-- DIRECT: approximately +16.02 dB active tube gain after the volume control, with the tone network bypassed and the gain switched down by 20.9 dB.
+- Tone-flat: approximately +36.02 dB active tube gain after the volume control, recovering 20 dB provisional tone-network loss and 6.02 dB volume-network loss.
+- DIRECT: approximately +16.02 dB active tube gain after the volume control, with the tone network bypassed and the gain switched down by 20 dB.
 
 These values are before RCA/XLR output-stage gain corrections and source-impedance effects. The DIRECT switching architecture must coordinate the tone-network bypass, gain reduction and output mute. This is now a three-way dependency between the volume ladder, passive tone network and tube line-gain block. It remains a proposal and must be recalculated if the volume ladder or tone topology changes.
