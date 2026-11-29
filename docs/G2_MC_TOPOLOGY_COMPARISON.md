@@ -116,14 +116,14 @@ Lundahl recommends selecting SUT ratio according to cartridge output impedance, 
 
 ## 7. Source-resistance noise baseline and overload analysis
 
-At 293 K, the ideal thermal-noise density of the cartridge DC resistance is approximately \(\sqrt{4kTR}\):
+At 293 K, using the published nominal source-impedance values as first-order resistive proxies, the ideal thermal-noise density is approximately \(\sqrt{4kTR}\):
 
-| Cartridge | DC resistance | Noise density | Integrated 20 kHz rectangular-band noise | Signal/source-noise ratio (simplified) |
+| Cartridge | Nominal source impedance used as resistive proxy | Noise density | Integrated 20 kHz rectangular-band noise | Signal/source-noise ratio (simplified) |
 |---|---:|---:|---:|---:|
 | Denon DL-103 | 40 Ω | 0.805 nV/√Hz | 0.114 µV RMS | 68.4 dB for 0.3 mV |
 | Ortofon Quintet Red | 7 Ω | 0.337 nV/√Hz | 0.0476 µV RMS | 80.4 dB for 0.5 mV |
 
-An ideal SUT multiplies both the cartridge signal and its resistance noise by the turns ratio. At the secondary, the cartridge-resistance contribution alone becomes approximately 1.82 µV RMS for the Denon at 1:16 and 1.52 µV RMS for the Ortofon at 1:32, over the same simplified 20 kHz rectangular bandwidth. The 47 kΩ secondary load, transformer winding resistance/loss, and the tube input stage add further noise; loading also attenuates the signal. These numbers are not a complete phono S/N prediction.
+An ideal SUT multiplies both the cartridge signal and its resistance noise by the turns ratio. At the secondary, the cartridge-resistance contribution alone becomes approximately 1.82 µV RMS for the Denon at 1:16 and 1.52 µV RMS for the Ortofon at 1:32, over the same simplified 20 kHz rectangular bandwidth. The 47 kΩ secondary load, transformer winding resistance/loss, and the tube input stage add further noise; loading also attenuates the signal. These numbers are not a complete phono S/N prediction. The published impedance figures are not necessarily identical to DC winding resistance or purely resistive impedance across frequency; confirm actual cartridge DCR and impedance versus frequency before final noise design. The calculation uses the resistive proxy only.
 
 This explains the SUT's principal advantage: it raises the cartridge signal relative to the following tube stage's input-referred noise. It does not improve the cartridge's own source-limited SNR. A direct active tube MC input would need exceptionally low input-referred noise relative to the cartridge's 0.805 nV/√Hz (Denon) or 0.337 nV/√Hz (Ortofon) source-resistance noise density. That is a demanding target for a tube-only input stage and must be proven rather than assumed.
 
