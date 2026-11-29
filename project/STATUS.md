@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.1; source/load scenario research, candidate-based gain/power budgets and architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.2; standards/manufacturer interface scenarios and conditional gain arithmetic added. Candidate-based power budget and material architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
