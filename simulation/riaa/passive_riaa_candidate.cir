@@ -1,0 +1,24 @@
+* Tube Amp Forge — candidate passive RIAA network, small-signal AC model
+* Analytical source/load assumptions are documented in the matching Python script.
+* This netlist has NOT been run in LTspice in the current environment.
+*
+* Thevenin model for first ECC83S plate stage:
+V1 SRC 0 AC 1
+Rsrc SRC PLATE 38.5k
+Csrc PLATE 0 5p
+*
+* DC isolation and three-terminal RIAA N1 passive network:
+Cin PLATE RIAA_IN 22u
+R1 RIAA_IN RIAA_OUT 32.4k
+R2 RIAA_OUT RIAA_MID 5.36k
+C2 RIAA_OUT RIAA_MID 15n
+C1 RIAA_MID 0 44.2n
+*
+* Coupling to the second ECC83S grid and its assumed input load:
+Cout RIAA_OUT GRID 2.2u
+Rgrid GRID 0 1Meg
+Cgrid GRID 0 100p
+*
+.ac dec 200 10 50k
+.save V(GRID)
+.end
