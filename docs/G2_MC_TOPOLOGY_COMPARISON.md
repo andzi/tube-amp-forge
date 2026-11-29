@@ -1,0 +1,172 @@
+# G2 MC Input — SUT versus Active Tube Gain
+
+**Revision:** 0.1  
+**Status:** Engineering comparison; proposal only  
+**Gate:** G2 phono (preliminary analysis)  
+**Date:** 2026-11-29
+
+## 1. Objective and affected requirements
+
+Compare a moving-coil step-up transformer (SUT) feeding a tube MM/RIAA stage against a direct active low-noise tube MC stage. Relevant requirements: PH-001 through PH-005, IN-003, SYS-002, PSU-005/EMC-001 (as applicable), and the approved line gain range PERF-011. This note does not approve the proposed MC loading range or select a transformer/tube.
+
+## 2. Confirmed inputs and provisional cases
+
+### Confirmed
+- An MC phono input is required.
+- The primary analog audio path is tube-based; auxiliary semiconductors are permitted.
+- RIAA time constants are 3180 µs, 318 µs and 75 µs.
+- MC topology must compare SUT and active low-noise gain.
+- Exact MC load and gain are not approved.
+
+### Manufacturer cartridge examples
+- Ortofon MC Quintet Red: 0.5 mV output at 1 kHz, 5 cm/s; internal DC resistance 7 Ω; recommended load >20 Ω.
+- Denon DL-103: 0.3 mV at 1 kHz, 50 mm/s (5 cm/s); electrical impedance 40 Ω; manufacturer manual recommends at least 100 Ω when not using a transformer.
+- These examples demonstrate that the MC input must accommodate substantially different source impedances and output voltages. They are representative cases, not a complete cartridge population.
+
+### Provisional loading assumptions for calculation
+- 47 kΩ secondary load, based on the proposed MM input load. This is not yet approved.
+- Ideal transformer turns ratios are used for first-order calculations; winding resistance, leakage inductance, magnetizing inductance, capacitance and core effects are treated separately.
+- 10 dB net line gain is used only as the leading gain-budget candidate from G1, not as an approved value.
+
+## 3. SUT loading and gain calculations
+
+For ideal turns ratio \(n=N_s/N_p\), the load reflected to the cartridge is:
+
+\[
+R_{primary}=\frac{R_{secondary}}{n^2}
+\]
+
+With a provisional 47 kΩ secondary load:
+
+| SUT ratio | Ideal cartridge-side load |
+|---:|---:|
+| 1:8 | 734 Ω |
+| 1:16 | 183.6 Ω |
+| 1:24 | 81.6 Ω |
+| 1:32 | 45.9 Ω |
+
+A 1:16 setting gives the Denon DL-103 a nominal 183.6 Ω load, above Denon's stated ≥100 Ω recommendation. A 1:32 setting gives the Ortofon Quintet Red a nominal 45.9 Ω load, above Ortofon's >20 Ω recommendation. This is a promising first-order match for those two examples, subject to the actual transformer's winding and loading behavior.
+
+Ideal signal voltage and phono gain needed to produce 2.00 V RMS after a provisional 10 dB line stage:
+
+| Cartridge | SUT ratio | Ideal SUT output | Remaining phono gain to 2 V system output |
+|---|---:|---:|---:|
+| Denon DL-103, 0.3 mV | 1:16 | 4.8 mV | 42.4 dB |
+| Denon DL-103, 0.3 mV | 1:32 | 9.6 mV | 36.4 dB |
+| Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 38.0 dB |
+| Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 32.0 dB |
+
+For comparison, direct active MC gain without a SUT would require approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V output and 10 dB line gain. The SUT therefore reduces the required active phono gain by approximately 24.1 dB at 1:16 or 30.1 dB at 1:32.
+
+These values are reference-level calculations only. They do not include RIAA gain variation, record velocity peaks, cartridge output tolerances, transformer insertion loss, loading losses or overload headroom.
+
+## 4. SUT candidate evidence
+
+### Lundahl LL1941
+
+The manufacturer's datasheet identifies the LL1941 as an MC input transformer for low-output MC cartridges:
+- Amorphous cobalt core and dual-coil structure.
+- Turns ratio options: 1:16 (series/series) and 1:32 (parallel/series).
+- Primary winding DC resistance: 0.8 Ω per winding.
+- Secondary winding DC resistance: 105 Ω per winding.
+- Published response: 10 Hz–100 kHz ±1.0 dB, measured at 10 Ω source and no load.
+- Isolation between windings / windings and core: 3 kV / 1.5 kV.
+
+The two ratios align with the initial Ortofon 7 Ω and Denon 40 Ω comparison cases when used with a 47 kΩ secondary load. The manufacturer's frequency-response condition is not the final circuit condition; the actual cartridge, selected ratio, MM input load, wiring capacitance and RIAA stage must be included. ±1 dB published response does not itself demonstrate a phono RIAA accuracy target.
+
+### Lundahl LL1678
+
+The LL1678 offers 1:8, 1:16 and 1:32 termination alternatives and is specified for MC pickup use. The manufacturer publishes winding resistances and loading combinations, and explicitly notes that the primary side requires a ground reference in MC applications. Its published frequency-response and distortion conditions differ by winding/termination and output connection. It is a useful flexible alternative, but the LL1941 is the cleaner first candidate for the two cartridge cases above.
+
+### Manufacturer ratio guidance
+
+Lundahl recommends selecting SUT ratio according to cartridge output impedance, with higher ratios for low-impedance cartridges and lower ratios for higher-impedance cartridges. Its published ranges include approximately 24–32 for 1–10 Ω cartridges and 8–24 for 10–40 Ω cartridges. This guidance supports comparing 1:32 for the 7 Ω Ortofon and 1:16 for the 40 Ω Denon; it does not replace checking the manufacturer's transformer-specific termination table.
+
+## 5. Option A — SUT followed by tube MM/RIAA stage
+
+### Advantages
+- Passive voltage step-up reduces the amount of active gain needed at the most noise-sensitive input.
+- A low-noise transformer can present a more manageable signal level to a tube MM stage.
+- A 1:16/1:32 ratio choice can cover the cited 40 Ω and 7 Ω cartridge examples.
+- Keeps all active audio amplification tube-based.
+- A shared MM/RIAA design may serve both MM and SUT-fed MC with different input loading/gain arrangements.
+
+### Disadvantages and risks
+- Transformer cost and physical size; magnetic shielding and placement away from power transformers/rectifier loops are critical.
+- Winding resistance, leakage inductance, interwinding capacitance and core behavior affect frequency response and noise.
+- Reflected load changes with turns ratio and secondary loading; a fixed 47 kΩ MM input does not guarantee correct loading for every cartridge.
+- Ground reference and shielding must be deliberately designed to avoid hum loops.
+- Ratio switching adds relay/contact parasitics and switching transients.
+- Transformer noise and magnetic pickup need physical verification; ideal transformer simulation is insufficient.
+
+## 6. Option B — Direct active low-noise tube MC stage
+
+### Advantages
+- No MC SUT core or winding parasitics.
+- Input loading can be selected directly at the cartridge connector.
+- No transformer ratio trade-off; gain and RIAA equalization can be optimized in a single tube circuit.
+- Potentially lower cost and simpler mechanical construction if the tube circuit meets the noise target.
+
+### Disadvantages and risks
+- Approximately 62–67 dB total phono gain is needed for the cited cartridge outputs when the line stage contributes 10 dB and the target output is 2 V RMS.
+- First-stage tube noise, grid-current noise, source resistance noise, heater hum, magnetic coupling and microphonics are critical.
+- Achieving adequate overload margin and low distortion at high gain is difficult.
+- A low-noise tube stage must be proven by noise analysis and physical measurement; a tube's catalog “low noise” claim is not an input-referred noise specification.
+- Multiple gain stages increase coupling, stability, grounding and power-supply requirements.
+
+## 7. Noise and overload analysis requirements
+
+A SUT does not improve the cartridge's own source-limited signal-to-noise ratio: it raises the cartridge signal and its source impedance/noise together. Its advantage is that it raises the signal relative to the following active stage's input-referred noise. Therefore, compare the complete input-referred noise of:
+1. cartridge resistance/impedance and cable;
+2. SUT winding resistance, loss, magnetic/core noise and environmental pickup;
+3. MM tube stage grid/input noise and RIAA network thermal noise;
+4. direct active MC tube stage input noise and all following stages.
+
+Use the actual RIAA transfer function when integrating noise; do not assume a flat 20 kHz noise bandwidth for the phono stage.
+
+Overload must be checked at:
+- cartridge reference velocity;
+- representative high groove velocity and transient peaks;
+- low-frequency record warp/subsonic content;
+- high-frequency transient content;
+- maximum allowed output at the following line stage.
+
+The project has not yet approved a phono overload or noise acceptance value. Establish candidate values in G2 from source/cartridge use cases, then seek approval before making them baseline requirements.
+
+## 8. Preliminary recommendation
+
+Carry **a dual-ratio 1:16 / 1:32 SUT feeding a tube MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
+- 1:16 → 183.6 Ω cartridge load for the Denon.
+- 1:32 → 45.9 Ω cartridge load for the Ortofon.
+
+The Lundahl LL1941 is the first transformer candidate to evaluate; LL1678 is a flexible alternative. Do not select either transformer until its actual loaded frequency response, winding resistance, noise, magnetic pickup, distortion and cost are compared. Keep a direct active tube MC stage as the alternative and calculate its input-referred noise before rejecting it.
+
+This recommendation is a proposal only. The MC input load range, exact 47 kΩ secondary load, transformer type, ratio switching and gain are not approved decisions.
+
+## 9. Safety, EMC and verification
+
+- The MC input is exceptionally sensitive; keep its wiring physically separated from mains, transformer magnetic fields, rectifier charging pulses, relay coils and Bluetooth/RF circuitry.
+- Transformer shields and cartridge return wiring must be integrated into a full chassis/PE/signal-ground current-loop plan. Protective earth must never be lifted.
+- No high-voltage work or live probing is authorized for unqualified personnel.
+- Verify transformer orientation and magnetic pickup in the physical enclosure; SPICE cannot predict this.
+- Build a test fixture or prototype only under competent engineering supervision and with a defined safe measurement plan.
+
+Simulation/measurement plan:
+- Calculate transformer reflected load, winding resistance and gain for each ratio/load.
+- AC model the SUT using sourced winding resistance, magnetizing inductance, leakage inductance and capacitance; document any parameters not provided by the manufacturer.
+- Simulate MM/RIAA response with actual source/load impedances and tolerance.
+- Compare active MC noise analytically and with a validated model where possible; model limitations must be explicit.
+- Measure input-referred noise, hum, RIAA response, overload and distortion on a properly constructed prototype.
+- Repeat with representative cartridge/source impedance networks.
+
+No SPICE simulation, physical measurement or safety review has been performed for this note.
+
+## 10. Sources
+
+- Lundahl, Moving Coil Input Transformers and ratio-selection guidance: https://www.lundahltransformers.com/moving-coil-input/
+- Lundahl LL1941 manufacturer datasheet: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf
+- Lundahl LL1678 manufacturer datasheet: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1678.pdf
+- Ortofon MC Quintet Red official specifications: https://ortofon.com/products/mc-quintet-red
+- Denon DL-103 official owner's manual: https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf
+
+**Evidence classification:** Manufacturer specifications and transformer data are source-based. Reflected-load and gain figures are analytical calculations. Architecture recommendation is engineering judgment. No simulation or measurement is claimed.
