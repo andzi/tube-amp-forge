@@ -197,14 +197,14 @@ Assume, solely for screening:
 - Total two-indicator load current is provisionally 1.8–9.5 mA (a planning envelope from published RCA typical target and triode current examples; 9.5 mA is not a guaranteed maximum because RCA notes wide target-current variation).
 - 0D3 current must remain at or above 5 mA and below 40 mA.
 
-A 6.0 kΩ series resistor gives, using a conservative 148–152 V regulator output envelope for the 4 V regulation span:
-- At 240 V B+ and 9.5 mA indicator load, using 152 V output: series current \((240-152)/6.0k=14.67\,mA\), leaving approximately 5.17 mA through the 0D3.
-- At 240 V B+ and 1.8 mA indicator load, using 152 V output: approximately 12.87 mA through the 0D3.
-- At 350 V B+ and 9.5 mA indicator load, using 148 V output: series current \((350-148)/6.0k=33.67\,mA\), leaving approximately 24.17 mA through the 0D3.
-- At 350 V B+ and 1.8 mA indicator load, using 148 V output: approximately 31.87 mA through the 0D3.
-- Maximum series-resistor dissipation in this assumed range is \((350-148)^2/6.0k\approx6.80\,W\).
+A 5.6 kΩ series resistor gives, using a conservative 144.5–155.5 V regulator-output envelope based on the published 150 V ±5.5 V regulation figure; the Tung-Sol datasheet separately lists 4 V regulation over 5–40 mA. The absolute tube-to-tube voltage spread must be verified for the selected regulator.
+- At 240 V B+ and 9.5 mA indicator load, using 155.5 V output: series current \((240-155.5)/5.6k=15.09\,mA\), leaving approximately 5.59 mA through the 0D3.
+- At 240 V B+ and 1.8 mA indicator load, using 155.5 V output: approximately 13.29 mA through the 0D3.
+- At 350 V B+ and 9.5 mA indicator load, using 144.5 V output: series current \((350-144.5)/5.6k=36.70\,mA\), leaving approximately 27.20 mA through the 0D3.
+- At 350 V B+ and 1.8 mA indicator load, using 144.5 V output: approximately 34.90 mA through the 0D3.
+- Maximum series-resistor dissipation in this assumed range is \((350-144.5)^2/5.6k\approx7.54\,W\).
 
-This is within the stated 0D3 current range under the assumed B+ and load envelope. The indicator branch would draw approximately 14.7–33.7 mA from the main B+ source, including the regulator current. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 6.0 kΩ / 6.80 W as a final component specification.
+This is within the stated 0D3 current range under the assumed B+ and load envelope. The indicator branch would draw approximately 15.1–36.7 mA from the main B+ source, including the regulator current. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 5.6 kΩ / 7.54 W as a final component specification.
 
 ### Reliability limitation
 
