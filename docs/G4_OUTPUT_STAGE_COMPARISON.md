@@ -3,7 +3,7 @@
 **Revision:** 0.8  
 **Status:** Engineering comparison and proposal; no output topology approved  
 **Gate:** G4 outputs (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:45:36+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
