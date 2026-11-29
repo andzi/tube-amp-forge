@@ -1,6 +1,6 @@
 # G4 Output-Stage Architecture Comparison — Preliminary
 
-**Revision:** 0.7  
+**Revision:** 0.8  
 **Status:** Engineering comparison and proposal; no output topology approved  
 **Gate:** G4 outputs (preliminary analysis)  
 **Date:** 2026-11-29
@@ -31,6 +31,7 @@ The user-approved requirements mandate tube-only active audio output stages, tru
 - XLR common-mode load and input impedance envelope.
 - Cable capacitance and length.
 - Required CMRR and phase/amplitude symmetry acceptance.
+- Output-stage input impedance presented to the line-stage cathode follower.
 - Exact tube types, operating points, B+ rails and feedback topology.
 
 ## 3. RCA output: dedicated buffer versus shared-stage derivation
@@ -393,3 +394,16 @@ At the 5.00 V RMS differential XLR acceptance point, an ideal 5.5:1 transformer 
 The 10 dB connector-gain candidate produces 6.32 V RMS from a 2.00 V RMS LINE source at maximum volume with tone flat. This exceeds the 5 V minimum-output acceptance point but is not a required maximum-output ceiling. High-level sources and tone boost require volume attenuation or additional headroom as already identified in the G1 gain note.
 
 **Disposition:** Carry a closed-loop LL1970 XLR driver with a mode-specific input pad as a leading candidate for integrated gain/output-impedance analysis. Do not select the feedback factor, pad value, transformer wiring or tube bias until the complete circuit is derived and simulated.
+
+
+## 17. Line-stage-to-output-stage input interface
+
+The preliminary ECC83S line-stage candidate in `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md` has an estimated 500 Ω cathode-follower output resistance. Its gain was conservatively screened into a 50 kΩ resistive load. That 50 kΩ value is an internal design stress case, **not an approved output-stage input-impedance requirement**.
+
+For the dedicated RCA and XLR output-stage inputs, carry the following as preliminary interface targets for circuit synthesis:
+- Nominal input resistance: approximately 1 MΩ per single-ended input or per XLR leg.
+- Minimum normal input resistance: at least 100 kΩ (RCA) and at least 100 kΩ differential (XLR), subject to the actual balanced input topology.
+- Additional 50 kΩ resistive stress case at the line-stage buffer output.
+- Include grid-to-cathode/grid-to-plate capacitance, grid-return resistors, coupling capacitors, bias networks and wiring in the frequency-dependent input impedance.
+
+These are proposed engineering targets, not new approved requirements. The actual input impedance must be calculated from the selected output-stage topology and reported both differential and common-mode for XLR. The 500 Ω line-stage source can drive these loads in first-order terms, but stability, response, switching and fault behavior still require full analysis.
