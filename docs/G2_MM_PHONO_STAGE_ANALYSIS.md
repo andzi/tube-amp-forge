@@ -60,7 +60,7 @@ G_{MM}=20\log_{10}(0.6325/0.0055)=41.2\,dB
 Thus, **approximately 41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.
 
 ### Passive-network gain recovery
-The impedance-aware N1 passive RIAA candidate in `docs/G2_RIAA_NETWORK_SYNTHESIS.md` revision 0.2 has a calculated 20.504 dB insertion loss at 1 kHz for its stated ECC83S source and following-grid load assumptions. For this candidate, the two tube voltage-gain stages therefore need approximately **61.7 dB aggregate gain at 1 kHz** before the unity-gain output buffer: 41.2 dB net required + 20.50 dB network loss. A first-stage gain near 29.5 dB would leave about 32.2 dB for the second stage. These are candidate gain allocations, not selected operating points. The earlier 20.9 dB / 62.1 dB estimate remains a rough conventional split-network comparison and is superseded for the re-synthesized N1 candidate only.
+The preferred low-impedance N1 candidate in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md` has a calculated 20.148 dB insertion loss at 1 kHz for a 90 Ω E88CC cathode-follower source and the stated following-grid load. For the representative 2M Red case, the two ECC83S voltage-gain stages therefore need approximately **61.35 dB aggregate gain at 1 kHz** before correcting for the actual E88CC follower gains: 41.2 dB net required + 20.15 dB network loss. A first-stage gain near 29.5 dB would leave about 31.9 dB for the second stage, before those follower corrections. These are candidate gain targets, not selected operating points. The direct-plate N1 candidate's 20.504 dB / 61.7 dB result remains a separate comparison and is not the preferred topology.
 
 The reference split arrangement places the 3180/318 µs shelving network between gain stages and the 75 µs low-pass section before the final buffer. It is attractive because the high-frequency pole can also reduce out-of-band noise before the output buffer. The exact component network must be synthesized with the real tube-stage source/load impedances and Miller capacitance.
 
@@ -68,7 +68,7 @@ For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the pho
 
 ## 5. Candidate tube architecture
 
-### Leading candidate: two gain stages with split passive RIAA, followed by a tube buffer
+### Leading candidate: two ECC83S gain stages, buffered N1 RIAA network and dual-use E88CC buffer
 
 Per channel:
 1. High-input-impedance, low-noise tube voltage-gain stage.
@@ -78,9 +78,9 @@ Per channel:
 3. Second tube voltage-gain stage.
 4. Tube output buffer to isolate the phono network from the line-level source selector and common volume control.
 
-A practical first candidate family for the two voltage-gain stages is JJ ECC83S / 12AX7. Its manufacturer datasheet gives a typical point of 250 V anode, −2 V grid, 1.2 mA anode current, 1.6 mA/V transconductance, 62.5 kΩ plate resistance and μ=100. These are typical datasheet conditions, not selected operating points. The relatively high plate resistance means that the RIAA network and following load must be designed around the actual source impedance; the tube cannot be assumed to be a low-impedance driver. A separate JJ E88CC / 6922 is the candidate final buffer, with one active section per channel or a parallel-section arrangement to be evaluated; its actual cathode-follower operating point must respect plate dissipation and heater-cathode limits.
+A practical first candidate family for the two voltage-gain stages is JJ ECC83S / 12AX7. Its manufacturer datasheet gives a typical point of 250 V anode, −2 V grid, 1.2 mA anode current, 1.6 mA/V transconductance, 62.5 kΩ plate resistance and μ=100. These are typical datasheet conditions, not selected operating points. The relatively high plate resistance is why the preferred topology inserts an E88CC cathode follower before the RIAA network rather than driving it directly from the ECC83S plate.
 
-A JJ E88CC / 6922 is a candidate for both the interstage RIAA driver and final phono buffer, using one triode for each function in the same tube per channel. The manufacturer gives a typical point of 90 V, −1.3 V, 15 mA, 12.5 mA/V and 2.6 kΩ, with a 6.3 V / 0.30 A heater. The preliminary 90 Ω source estimate assumes gm ≈ 11 mA/V at a proposed 12 mA operating current; it is not a datasheet guarantee. The proposed 180 V plate rail, approximately 81 V cathode, 79 V grid reference and 80 V heater reference are only a candidate bias arrangement. At 12 mA and 99 V plate-to-cathode, the estimated dissipation is 1.19 W per triode. The actual load line, grid bias, heater-cathode limits, startup behavior and output impedance must be verified.
+A JJ E88CC / 6922 is the candidate for both the interstage RIAA driver and final phono buffer, using one triode for each function in the same tube per channel. The manufacturer gives a typical point of 90 V, −1.3 V, 15 mA, 12.5 mA/V and 2.6 kΩ, with a 6.3 V / 0.30 A heater. The preliminary 90 Ω source estimate assumes gm ≈ 11 mA/V at a proposed 12 mA operating current; it is not a datasheet guarantee. The proposed 180 V plate rail, approximately 81 V cathode, 79 V grid reference and 80 V heater reference are only a candidate bias arrangement. At 12 mA and 99 V plate-to-cathode, the estimated dissipation is 1.19 W per triode. The actual load line, grid bias, heater-cathode limits, startup behavior and output impedance must be verified.
 
 ### Preliminary tube count and heater arithmetic
 
@@ -93,22 +93,21 @@ This is only a candidate MM-stage heater estimate. It excludes any active MC-spe
 
 ## 6. RIAA network alternatives
 
-### A. Split passive RIAA between two tube gain stages — preferred starting point
+### A. Low-impedance passive N1 network driven by an E88CC cathode follower — preferred
 
 **Advantages**
-- Allows each RC section to be loaded and buffered by a known tube-stage impedance.
-- Avoids requiring one very large passive network to perform all equalization at a single node.
-- Provides a clear way to calculate and tune the three RIAA time constants.
-- Can use stable film/C0G capacitors and precision resistors.
+- The RIAA network is driven from a low, comparatively stable source impedance.
+- Uses both triodes of the already-budgeted E88CC envelope per channel: interstage driver and final buffer.
+- The 10 Hz–50 kHz analytical response error is small under the stated model, and the Monte Carlo source-impedance sensitivity is materially better than direct ECC83S plate drive.
 
 **Disadvantages**
-- Realized time constants depend on the impedances of both tube stages and on the network topology.
-- Component tolerance, tube spread and parasitic capacitance must be controlled.
-- The second stage must provide enough gain and low enough output impedance to drive the selector/volume network, or a separate buffer is required.
+- Increases phono B+ current to the candidate 48 mA stereo for both E88CC sections at 12 mA each.
+- Requires a suitable E88CC plate rail, heater elevation and grid-bias reference.
+- Component tolerance and actual tube-stage parasitics still require validation.
 
-### B. Single passive RIAA network between gain blocks
+### B. Direct ECC83S plate drive into a re-synthesized N1 network
 
-This is a possible alternative if the complete network can be designed for the selected source and load impedances. It may be simpler to analyze as one transfer function, but can impose a larger insertion loss and more demanding impedance conditions.
+This is a lower-current alternative. Its own component values and nominal response are documented in `docs/G2_RIAA_NETWORK_SYNTHESIS.md`, but the high source impedance makes response more sensitive to ECC83S source resistance and tube spread. Retain as a comparison, not the preferred design.
 
 ### C. Active feedback RIAA
 
