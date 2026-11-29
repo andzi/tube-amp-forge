@@ -1,6 +1,6 @@
 # G5 B+ Rectifier and Power-Domain Comparison
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
 **Date:** 2026-11-29
@@ -185,21 +185,21 @@ The transformer must be selected only after the actual circuit load is known. Re
 
 ## 11. Interaction with the optional 0D3 / VR150 indicator regulator
 
-The Tung-Sol 0D3/VR150 data specify a 150 V nominal operating voltage, a 5–40 mA continuous operating-current range, a minimum 185 V DC anode supply to ensure starting, and 2 V regulation over 5–30 mA (4 V over 5–40 mA). These are source datasheet values; the selected manufacturer's revision must be confirmed before a final design.
+The Tung-Sol 0D3/VR150 data specify a 150 V nominal operating voltage, a 5–40 mA continuous operating-current range, a minimum 185 V DC anode supply to ensure starting, and 2 V regulation over 5–30 mA (4 V over 5–40 mA). The 150 V absolute voltage tolerance and load regulation are separate specifications.
 
-For an illustrative upstream B+ range of 240–350 V and a **6.0 kΩ** series resistor, the total current in the indicator regulator branch is:
+The updated G3 indicator analysis uses a provisional 240–350 V upstream B+ range, 144.5–155.5 V regulator-output envelope, and 1.8–9.5 mA total 6E5 load at 150 V. A candidate series string is 2 × 2.61 kΩ, 1%, 10 W (5.22 kΩ total):
 
-\[
-I_{branch}=\frac{V_{B+}-150\,V}{6.0\,k\Omega}
-\]
+- Minimum regulator current: (240 − 155.5) / 5.22 kΩ − 9.5 mA = **6.69 mA**.
+- Maximum regulator current at the assumed minimum 6E5 load: (350 − 144.5) / 5.22 kΩ − 1.8 mA = **37.57 mA**.
+- With the 6E5 load disconnected, regulator current is 39.37 mA, below the 40 mA maximum for the nominal string; detailed resistor tolerance/fault analysis remains required.
+- Maximum total series-string dissipation: (350 − 144.5)² / 5.22 kΩ = **8.09 W**, approximately 4.05 W per resistor.
 
-- At 240 V: 15.0 mA; series-resistor dissipation 1.35 W.
-- At 350 V: 33.3 mA; series-resistor dissipation 6.67 W.
+The branch current is 16.19–39.37 mA and includes both 6E5 load and regulator current. The revised base B+ estimate of 139–179 mA already includes approximately 9.4 mA for the unregulated indicator load. Replacing that allowance with the regulated branch gives a screening total of approximately **146–209 mA**. Do not add the entire branch current on top of the existing 6E5 load.
 
-These are total branch currents, not 0D3 tube currents. The 0D3 current is (I_{0D3}=I_{branch}-I_{6E5,150V}). The actual 6E5 target and plate current at a 150 V rail must be obtained from the selected 6E5 data and indicator circuit. As a conservative check, even subtracting the older 9.4 mA 6E5 planning load leaves approximately 5.6–23.9 mA through the regulator, within the 0D3 5–40 mA continuous range. The true load at 150 V is expected to differ and must be calculated rather than assumed.
+Consequences:
+- The GZ34S remains the leading rectifier candidate. The 209 mA upper screening estimate is below its 250 mA capacitor-input examples, but transformer/filter conditions, startup and rectifier RMS current remain to be established.
+- The 5.22 kΩ series string requires voltage-rated, thermally derated resistors and physical clearance. The 2 × 2.61 kΩ / 10 W arrangement is a candidate class, not a final selection.
+- The 0D3 current must be checked against the actual 6E5 target/plate load at 150 V and tube variation. The 185 V minimum starting-supply condition must be checked at low mains and during cold start.
+- An open/removed regulator can allow the 6E5 target rail to rise toward upstream B+; the interlock feature alone is not assumed to protect against every internal failure. A separately analyzed overvoltage clamp/disconnect or equivalent single-fault protection is required.
 
-The base B+ current estimate of 139–179 mA already includes the earlier 6E5 load planning allowance. For a screening estimate, replace that allowance with the 15.0–33.3 mA regulator-branch current, giving approximately **145–203 mA** total B+ current. This is not a transformer rating and does not include startup or tolerance margins. The 6.0 kΩ resistor must be implemented as a voltage-rated, thermally derated resistor string; a nominal 15 W aggregate rating is only a preliminary class, not a final selection. The 0D3's own dissipation, ventilation, socket and fault behavior require review.
-
-The 0D3 minimum 185 V starting-supply condition is met by the assumed 240–350 V upstream range only if the supply remains above that value during startup and worst-case loading. Confirm the full cold-start and low-mains condition. If the 0D3 is removed or fails open, the indicator rail must not expose the 6E5s or adjacent circuitry to an unsafe/excessive voltage; consider the tube's internal pin-3/pin-7 safety link and the actual socket wiring.
-
-This is a conditional architecture dependency, not an approved regulator choice. The actual B+ envelope, 6E5 load at 150 V, series resistor and startup/fault behavior must be settled together.
+This remains a conditional architecture proposal, not an approved regulator choice or completed PSU design.
