@@ -101,6 +101,7 @@ This revised ordering is still a proposal. It adds a tube volume buffer to termi
 | Tone interface | Passive bass/treble network; physical DIRECT bypass | Requirement approved; insertion loss and control range to be calculated at G3. |
 | RCA output | Stereo unbalanced; PERF-007 ≤150 Ω from 20 Hz–20 kHz | Approved target. 10 kΩ is a specified performance-test load; minimum real-world operating load still needs explicit interface definition. |
 | XLR output | Stereo true-balanced; pins 2–3 differential; ≥5 V RMS max target at 1 kHz/10 kΩ/≤0.1% THD | Approved function and test definition. Per-leg voltage, phase symmetry, common mode, CMRR and output impedances require G4 definition. |
+| Line-to-output-stage input | Line-stage cathode follower drives selected RCA or XLR tube output stage | Proposed 1 MΩ nominal, ≥100 kΩ minimum; 50 kΩ is a conservative stress load. For XLR, define differential and common-mode input impedance separately. G4 proposal only; not approved. |
 | Power-amplifier load | Tube or solid-state power amplifiers | Functional intent approved; no universal input impedance/capacitance/cable envelope supplied. Design and verify at 10 kΩ test load plus separately justified representative loads. |
 | 6E5 indicators | One per channel; signal level indication | Feature approved. Signal reference, calibration, ballistics, detector loading and supply remain G3. |
 
