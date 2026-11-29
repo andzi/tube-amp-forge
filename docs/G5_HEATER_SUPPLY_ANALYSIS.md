@@ -20,12 +20,13 @@ Using the provisional tube allocation in docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_P
 | MM phono gain | 2 × ECC83S | 0.60 A at 6.3 V |
 | Phono buffers | 2 × E88CC | 0.60 A at 6.3 V |
 | Line/tone gain | 2 × ECC83S | 0.60 A at 6.3 V |
+| Volume-control buffers | 2 × E88CC | 0.60 A at 6.3 V |
 | RCA output | 2 × ECC99 | 1.60 A at 6.3 V |
 | XLR driver | 2 × E88CC | 0.60 A at 6.3 V |
 | Indicators | 2 × 6E5 | 0.60 A at 6.3 V |
 | B+ rectifier | 1 × EZ81 | 1.00 A at 6.3 V, separate isolated winding |
 
-Audio and indicator heater subtotal: **4.60 A at 6.3 V (28.98 VA)**. EZ81 rectifier heater: **1.00 A at 6.3 V (6.30 VA)** on a separate winding. Total nominal heater load is **35.28 VA**, before winding partition, regulation, temperature rise, startup and design margin.
+Audio and indicator heater subtotal: **5.20 A at 6.3 V (32.76 VA)**. EZ81 rectifier heater: **1.00 A at 6.3 V (6.30 VA)** on a separate winding. Total nominal heater load is **39.06 VA**, before winding partition, regulation, temperature rise, startup and design margin.
 
 The sum is not a transformer rating. Winding currents and VA must be calculated from actual AC/DC heater topology and manufacturer transformer conditions.
 
@@ -87,7 +88,7 @@ The final circuit must calculate the maximum instantaneous heater-to-cathode vol
 Carry the following partition for detailed design:
 
 1. **Phono input domain:** ECC83S MM gain tubes and E88CC phono buffers. Evaluate a separate low-noise DC heater supply for the first gain-stage heaters; compare against balanced AC before committing. The phono buffer heater reference may need elevation, depending on its final topology.
-2. **Line/tone domain:** ECC83S line/tone gain tubes. Balanced AC is the leading starting point unless hum analysis shows a need for DC.
+2. **Line/tone domain:** ECC83S line/tone gain tubes and E88CC volume-control buffers. Balanced AC is the leading starting point unless hum analysis shows a need for DC; the buffer heater reference must respect its actual cathode voltage.
 3. **Output domain:** ECC99 RCA buffers and E88CC XLR driver. Use a separate winding or windings with heater reference/elevation chosen from the actual cathode DC voltages. Do not connect this domain to the phono heater reference by assumption.
 4. **Indicator domain:** two 6E5 heaters on a separate 6.3 V winding or separately referenced branch, with the heater reference chosen to satisfy the 6E5 H-K limit and avoid coupling detector noise into audio.
 5. **Rectifier domain:** EZ81 heater on its own isolated 6.3 V / 1 A winding, because its cathode operates at B+ potential. The winding insulation and reference must be designed for that working voltage and applicable standards.
