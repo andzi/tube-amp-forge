@@ -212,3 +212,29 @@
 **Affected files:** `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `project/DECISIONS.md` and `project/STATUS.md`.
 
 **Verification performed:** Repository files were fetched from the current default branch before editing. The clarification is recorded as constraints and open engineering work only. No circuit calculation, simulation, measurement, topology selection or safety review is claimed. G0 and G4 remain open.
+
+
+## D-021 — Approval of consolidated requirements baseline and G0 closure
+
+**Recorded:** 2026-11-29 (Europe/Vilnius; exact approval time not recorded)
+**Status:** Approved by user
+
+**Decision statement:** The user explicitly approves `docs/FINAL_REQUIREMENTS.md` revision 0.4 as the project requirements baseline. This approval closes G0 — Requirements closure — based on the completed consistency review and the controlled requirements/measurement definitions.
+
+**Context and affected requirements:** The complete consolidated baseline in `docs/FINAL_REQUIREMENTS.md`, including SYS-001/002, IN-001 through IN-007, CTRL-001 through CTRL-003, IND-001, OUT-001 through OUT-010, PERF-001 through PERF-015, PH-001 through PH-005, PSU-001/002, SAFE-001 through SAFE-004, EMC-001, SIM-001 and DATA-001, with statuses and later-gate assignments as recorded in the approved baseline.
+
+**Options considered:** Approve revision 0.4 as the controlled baseline; defer approval; request further baseline changes. The user selected approval.
+
+**Rationale and evidence:** G0 consistency review was completed and the controlled documents were reconciled before the user's approval. The user's explicit message states: “I approve docs/FINAL_REQUIREMENTS.md revision 0.4 as the project requirements baseline.” This is governance approval; it is not evidence that any circuit has been designed, calculated, simulated, measured, safety-reviewed or built.
+
+**Assumptions, limitations and unresolved items:** All open implementation choices, proposals, and later-gate dependencies remain open exactly as identified in revision 0.4. Approval does not select a circuit topology, component, tube operating point, power-supply implementation, safety jurisdiction or construction method, and does not relax any requirement.
+
+**Implications:** G0 is closed. G1 system architecture work is authorized to proceed under the approved baseline. Subsequent gates remain subject to their own exit evidence and explicit approvals where required. No safety-critical design freeze or construction authorization is implied.
+
+**Affected files:** `project/DECISIONS.md`, `project/STATUS.md`, and `docs/FINAL_REQUIREMENTS.md` (status/change-history metadata only; baseline technical requirements unchanged).
+
+**Verification performed:** The current repository versions of the governing project documents were fetched before recording this approval. Post-update fetch verification is required. No circuit calculation, simulation, physical measurement or safety review is claimed.
+
+**Approval evidence:** User message in this project conversation dated 2026-11-29 explicitly approving `docs/FINAL_REQUIREMENTS.md` revision 0.4 as the project requirements baseline.
+
+**Supersedes:** None.
