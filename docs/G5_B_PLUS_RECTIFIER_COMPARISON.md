@@ -1,6 +1,6 @@
 # G5 B+ Rectifier and Power-Domain Comparison
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
 **Date:** 2026-11-29
