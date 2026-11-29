@@ -112,3 +112,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Clarified the candidate tube-complement power note to revision 1.0: the MM E88CC input-gain triodes use the 250 V candidate rail and the RIAA cathode followers use the separate 180 V rail. The stereo E88CC MM current is split by function for correct DC power accounting.
+
+
+- [x] Reconciled the current B+ branch-current envelope in integrated note revision 0.4: 14.392 mA on the 250 V candidate domain, 24.014 mA on the 180 V candidate domain, 20–52 mA on the 270 V XLR candidate domain, and 61.38–69.48 mA still unresolved across volume, RCA and indicator branches. Rail-by-rail DC power and transformer sizing remain open.
