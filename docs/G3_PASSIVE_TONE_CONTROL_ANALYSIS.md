@@ -164,7 +164,7 @@ The net gain matching tolerance between tone-flat and DIRECT should be specified
 
 The G3 volume-control comparison includes a candidate matched 50 kΩ T-pad ladder with a fixed 6.02 dB loss at maximum volume. With the restricted-range passive tone candidate's approximately 6 dB flat-position loss, the gain allocation for a 10 dB net connector-to-connector line gain becomes:
 - Tone-flat: approximately +22.02 dB active tube gain after the volume control, recovering 6 dB tone-network loss and 6.02 dB volume-network loss.
-- DIRECT: approximately +16.02 dB active tube gain after the volume control, with the tone network bypassed and the gain switched down by approximately 6 dB.
+- DIRECT: approximately +22.02 dB active tube gain after the volume control, with the tone network bypassed and a matched 6 dB reference pad inserted in its place.
 
 At maximum tone boost, the network may approach 0 dB net insertion relative to its input, so the overall system gain can rise toward +16 dB. The output stage and volume range must retain adequate headroom for this condition.
 
@@ -201,7 +201,7 @@ With the candidate 50 kΩ T-pad volume ladder:
 - Active tube gain in tone-flat mode: approximately 22.02 dB, before output-stage corrections.
 - Active tube gain in DIRECT: approximately 16.02 dB, before output-stage corrections.
 
-The DIRECT switch must bypass/isolate the tone network and select a 6 dB lower gain condition. Use a coordinated relay sequence with output muting to prevent switching transients. The gain-matching tolerance between tone-flat and DIRECT must be set during G3 review; no new numerical requirement is created here.
+The preferred DIRECT implementation is to bypass/isolate the tone network and insert a matched 6 dB reference pad in its place, keeping the downstream tube gain fixed. This avoids changing tube bias or feedback gain when switching modes. If a passive pad cannot be made to match the tone network's input/output impedance adequately, relay-switched tube-stage gain is the fallback. Use a coordinated relay sequence with output muting to prevent switching transients. The gain-matching tolerance between tone-flat and DIRECT must be set during G3 review; no new numerical requirement is created here.
 
 ### Verification
 
