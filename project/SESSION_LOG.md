@@ -2,7 +2,7 @@
 
 Append dated entries. Do not rewrite prior entries except to correct a factual error with an explicit correction note.
 
-## 2026-11-29 — Repository baseline initialization
+## 2026-11-29T18:15:59+02:00 — Repository baseline initialization (initial Git commit)
 
 - Located the GitHub repository `andzi/tube-amp-forge`.
 - Confirmed it was an empty repository before initialization.
