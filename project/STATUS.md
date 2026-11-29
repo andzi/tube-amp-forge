@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal documented in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.12; standards/manufacturer interface scenarios, conditional gain arithmetic, dual-6E5 loads, candidate tube complement, preliminary MM/line operating points and revised 120–160 mA base B+ estimate are documented. Complete output-stage integration, rail-by-rail power/transformer budget and material architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal documented in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.13; standards/manufacturer interface scenarios, conditional gain arithmetic, dual-6E5 loads, candidate tube complement, preliminary MM/line operating points and revised 120–160 mA base B+ estimate are documented. Complete output-stage integration, rail-by-rail power/transformer budget and material architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -45,7 +45,7 @@
 - [x] Drafted preliminary system signal-routing architecture, interface schedule, sourced source/amplifier scenarios, conditional gain arithmetic and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.7.
 - [x] Calculated the known dual-6E5 heater load (3.78 VA nominal) and typical indicator B+ load from RCA data; this is only a partial power budget.
 - [x] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements. Preliminary cases and gain calculations are in `docs/G1_SOURCE_AND_GAIN_BUDGET.md`.
-- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget. The integrated line-stage/power reconciliation is documented in `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.2; connector gain is analytically estimated at +9.36 dB RCA / +9.98 dB XLR, but the complete source-by-source overload/headroom budget remains open.
+- [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget. The integrated line-stage/power reconciliation is documented in `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.3; connector gain is analytically estimated at +9.36 dB RCA / +9.98 dB XLR, but the complete source-by-source overload/headroom budget remains open.
 - [x] Shortlist candidate tube functions and produce a preliminary heater/B+ load envelope; MM phono operating points are analytically estimated. Tube types and operating points remain proposals, not approved selections.
 - [ ] Complete architecture alternatives and submit material choices for explicit approval.
 
@@ -106,3 +106,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Corrected the MM phono rail split in integrated reconciliation revision 0.2: 3.294 mA at 250 V for E88CC input triodes and 24.014 mA at 180 V for E88CC RIAA followers; included the 5.422 mA ECC83S MM branch at 250 V. Partial known branch power subtotal is now 13.32–21.96 W, excluding unresolved branches and losses.
+
+
+- [x] Reconciled the optional 0D3/VR150 indicator supply against the current G1 base B+ load: G3 indicator analysis revision 0.6 withdraws stale 139–179 mA / 146–209 mA figures and records 119.8–159.9 mA base / 126.6–189.8 mA with the optional regulated branch. The regulator remains unapproved.
