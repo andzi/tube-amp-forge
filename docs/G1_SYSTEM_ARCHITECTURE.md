@@ -170,15 +170,22 @@ Power-amplifier sensitivity affects the system's preferred operating range and v
 
 ### 5.2 Power budget method
 
-No complete transformer VA or total B+ current can be stated before the audio-tube topology and operating points exist. However, the two user-required 6E5 indicators create a known preliminary load. The RCA 6E5 data reproduced in the RCA Receiving Tube Manual specifies 6.3 V at 0.30 A per heater and typical target current of approximately 4.5 mA per tube at the listed 100 V, 200 V and 250 V plate/target operating conditions; typical triode plate current at zero grid voltage is 0.19–0.24 mA per tube. These are typical operating data, not a complete worst-case power design. [RCA 6E5 datasheet extract, RCA Receiving Tube Manual](https://www.jogis-roehrenbude.de/Roehren-Geschichtliches/Mag_Augen/Mag_Augen2/6E5-RCA.pdf).
+No complete transformer VA or total B+ current can be stated before the audio-tube topology and operating points exist. The two user-required 6E5 indicators do create a known heater load, but the target-current figures vary materially between RCA data-sheet/manual revisions and must not be treated as one universal value.
 
-**Known two-indicator load (analytical arithmetic from the cited RCA typical data):**
-- Heater rail: 2 × 6.3 V × 0.30 A = **0.60 A at 6.3 V**, or **3.78 VA** nominal heater load.
-- Target supply: 2 × 4.5 mA = **9.0 mA** typical total at the selected target voltage.
-- Triode plate supply: 2 × (0.19–0.24 mA) = **0.38–0.48 mA** typical total at the stated zero-grid condition.
-- At a 250 V target/plate supply, the typical combined indicator B+ current is approximately **9.38–9.48 mA**, corresponding to approximately **2.35–2.37 W** DC. At 100 V, the corresponding typical power is approximately **0.94 W**. Actual supply current, resistor dissipation and target voltage must be recalculated for the final indicator circuit and selected tube data.
+The heater rating is consistently 6.3 V at 0.30 A per tube: two indicators therefore require **0.60 A at 6.3 V**, or **3.78 VA** nominal heater load. Published RCA target-current examples differ:
+- The RCA 6E5 sheet dated 15 December 1944 gives approximately 0.8 mA at 125 V and 2 mA at 250 V; it also lists 250 V maximum target voltage, 125 V minimum target voltage and 90 V maximum DC heater-cathode potential. [RCA 6E5 sheet, 1944](https://rtellason.com/tubedata/6E5.PDF).
+- The RCA Receiving Tube Manual RC-17 (1954) gives typical target current of 3 mA at 200 V and 4 mA at 250 V, with typical triode plate current of 0.19 mA and 0.24 mA respectively. [RCA RC-17 6E5 data](https://www.scribd.com/document/1036578977/RCA-Receiving-Tube-Manual-RC-17-1954).
+- An earlier RCA/Cunningham data extract gives approximately 4.5 mA target current at 100 V, 200 V and 250 V, with triode plate current 0.19–0.24 mA. The RCA application text notes that target current is subject to wide variation. [RCA/Cunningham 6E5 data extract](https://www.r-type.org/pdfs/6e5.pdf).
 
-The 6E5 target voltage must remain within its datasheet limits; the RCA data specifies a maximum of 250 V and a minimum target voltage of 90 V. The target supply is not merely a negligible control load. Heater-to-cathode limits and the relative elevation of the heater supply must also be checked for the chosen wiring/reference arrangement. The indicators therefore need to be included explicitly in both the heater winding and B+ budget.
+**Conservative preliminary two-indicator planning case (not a guaranteed maximum):**
+- Heater rail: **0.60 A at 6.3 V**, or **3.78 VA** nominal.
+- Target current: use **4.5 mA per tube** for initial supply budgeting until the actual tube manufacturer/revision is selected; two tubes = **9.0 mA**.
+- Triode plate current: 2 × (0.19–0.24 mA) = **0.38–0.48 mA** at the cited zero-grid conditions.
+- At 250 V, the resulting typical combined indicator B+ planning current is **9.38–9.48 mA**, or approximately **2.35–2.37 W DC**. This is a conservative planning case derived from the higher published typical target-current value, not a maximum rating. The 1954 RC-17 typical values would instead give approximately **8.38–8.48 mA** total at 250 V (about **2.10–2.12 W**).
+
+The control-grid voltage is approximately 0 V for a 90° shadow and about −6.5 V at 200 V or −8 V at 250 V for a near-closed shadow, depending on the RCA data revision. This gives a preliminary detector-control range of roughly 0 to −6.5…−8 V; final calibration must use the actual tube and supply voltage.
+
+For the supply design, use the actual selected 6E5 manufacturer's data and allow for the stated target-current variation. Do not treat 4.5 mA as a guaranteed maximum or the 1944 2 mA figure as a universal value. Check the target supply against the selected tube's minimum/maximum target voltage, and verify heater-cathode potential (90 V maximum in the cited 1944 sheet) for the actual heater reference/elevation. The indicators therefore need explicit inclusion in both the heater winding and B+ budget.
 
 The controlled total power budget shall then be calculated as:
 
