@@ -1,6 +1,6 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Date:** 2026-11-30  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
@@ -148,25 +148,25 @@ The MM operating-point note specifies separate 250 V and 180 V domains within th
 | MM E88CC RIAA followers | 180 V × (2 × 12.007 mA) = 24.014 mA | 4.323 W |
 | MM ECC83S post-RIAA gain + final followers | 250 V × (2 × (0.702 + 2.009) mA) = 5.422 mA | 1.356 W |
 | ECC83S line gain + followers | 250 V × 5.676 mA | 1.419 W |
+| ECC99 RCA output followers | 250 V × 36 mA | 9.00 W |
 | XLR E88CC driver | 270 V × 20–52 mA | 5.40–14.04 W |
-| **Subtotal of these branches only** | — | **13.32–21.96 W** |
+| **Subtotal of these branches only** | — | **22.32–30.96 W** |
 
 The branch-current reconciliation is:
 
 | Candidate rail / unresolved group | Stereo current |
 |---|---:|
-| 250 V candidate domain: E88CC MM input + ECC83S MM + ECC83S line | 14.392 mA |
+| 250 V candidate domain: E88CC MM input + ECC83S MM + ECC83S line + ECC99 RCA | 50.392 mA |
 | 180 V candidate domain: E88CC MM RIAA followers | 24.014 mA |
 | 270 V CT candidate domain: E88CC XLR driver | 20–52 mA |
 | Unresolved rails: E88CC volume buffers | 16–24 mA |
-| Unresolved rails: ECC99 RCA buffers | 36 mA |
 | Unresolved indicator supply: 6E5 target + triode plates | 9.38–9.48 mA |
-| **Unresolved-rail current subtotal** | **61.38–69.48 mA** |
+| **Unresolved-rail current subtotal** | **25.38–33.48 mA** |
 | **Base B+ current envelope** | **119.8–159.9 mA** |
 
-The unresolved subtotal is the sum of the volume buffer, RCA buffer and unregulated 6E5 planning loads. It is not a single rail current; those functions must be assigned to actual supply branches before the transformer and filter design can be completed.
+The unresolved subtotal is now limited to the volume buffer and unregulated 6E5 planning loads. The RCA ECC99 follower candidate is included on the 250 V domain at 18 mA per channel (36 mA stereo), consistent with G4 output-stage comparison revision 0.8. The volume and indicator functions still require actual rail assignments before transformer and filter design can be completed.
 
-This is a partial rail-input DC power subtotal using the stated candidate B+ rail voltages and branch currents. It excludes the volume buffer, RCA stage, indicators, any optional 0D3 regulator, filter/dropper losses and rectifier/transformer losses. The XLR 270 V value is an architecture label, not a finalized per-triode anode-to-cathode voltage; E88CC plate dissipation and heater-cathode limits must be checked in the actual push-pull bias circuit. The MM input-gain and post-RIAA stages share the 250 V domain in this candidate; the E88CC RIAA followers use the 180 V domain.
+This is a partial rail-input DC power subtotal using the stated candidate B+ rail voltages and branch currents. It includes the illustrative ECC99 RCA follower load at 250 V, but excludes the volume buffer, indicators, any optional 0D3 regulator, filter/dropper losses and rectifier/transformer losses. The XLR 270 V value is an architecture label, not a finalized per-triode anode-to-cathode voltage; E88CC plate dissipation and heater-cathode limits must be checked in the actual push-pull bias circuit. The MM input-gain and post-RIAA stages share the 250 V domain in this candidate; the E88CC RIAA followers use the 180 V domain.
 
 Do not convert the 119.8–159.9 mA mixed-rail current sum into a claimed total DC power by multiplying it by one nominal rail voltage. The existing 245 V equivalent (29.4–39.2 W) is only a rough current-screen illustration and is not the actual system DC power. The actual calculation must be:
 
@@ -253,3 +253,6 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 
 
 **Revision 0.4 clarification (2026-11-30):** Added a current reconciliation showing 61.38–69.48 mA remains on unresolved volume-buffer, RCA-buffer and indicator supply branches. Their rail voltages and resulting DC power are not specified, so the total rail-by-rail DC power and transformer rating remain open.
+
+
+**Revision 0.5 update (2026-11-30):** Integrated the G4 ECC99 RCA cathode-follower operating-point screen (18 mA per channel, approximately 250 V B+, 100–101 V cathode, 150 V anode-to-cathode). Added 36 mA stereo / 9.0 W nominal B+ load to the 250 V candidate domain. The partial known branch-power subtotal is now 22.32–30.96 W, and the unresolved volume/indicator current is 25.38–33.48 mA. The ECC99 operating point remains a proposal and is not simulated or measured.
