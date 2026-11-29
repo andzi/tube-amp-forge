@@ -56,7 +56,7 @@ Ideal signal voltage and phono gain needed to produce 2.00 V RMS after a provisi
 | Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 38.0 dB |
 | Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 32.0 dB |
 
-For comparison, direct active MC gain without a SUT would require approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V output and 10 dB line gain. The SUT therefore reduces the required active phono gain by approximately 24.1 dB at 1:16 or 30.1 dB at 1:32.
+For comparison, the required **net phono gain** without a SUT is approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V system output and 10 dB line gain. With the shared passive split-RIAA network, approximately 20.9 dB additional active gain is required to recover the network insertion loss at 1 kHz. Thus the active tube gain blocks would need roughly 87.4 dB (Denon) or 82.9 dB (Ortofon) aggregate gain at 1 kHz if no SUT is used. A dedicated active MC head amplifier can provide part of this gain before the shared MM/RIAA section, but it must be evaluated for input-referred noise, overload and stability. The SUT provides approximately 24.1 dB at 1:16 or 30.1 dB at 1:32 passively, reducing the active gain burden by the same amount.
 
 These values are reference-level calculations only. They do not include RIAA gain variation, record velocity peaks, cartridge output tolerances, transformer insertion loss, loading losses or overload headroom.
 
