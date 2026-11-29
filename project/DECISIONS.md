@@ -118,3 +118,32 @@
 **Approval evidence:** User message beginning “Final specification — Tube Line Preamplifier — Target Performance” on 2026-11-29.
 
 **Supersedes:** Replaces provisional/open line-stage performance conditions previously recorded in PERF-001 through PERF-010. It does not supersede phono-specific requirements or the overall project safety rules.
+
+
+## D-018 — Frequency-specific THD measurement bandwidth
+
+**Recorded:** 2026-11-29T21:02:12+02:00 (Europe/Vilnius)  
+**Status:** Approved by user
+
+**Decision statement:** Approve frequency-specific analyzer bandwidths for the line-stage THD tests without changing any numeric THD limit or test level:
+- 1 kHz THD: 22 Hz–22 kHz.
+- 20 Hz THD: 10 Hz–200 kHz.
+- 20 kHz THD: 10 Hz–200 kHz.
+
+**Context and affected requirements:** PERF-002, PERF-003, PERF-004 and PERF-014. The approved THD limits remain ≤0.01% at 1 kHz and ≤0.03% at 20 Hz and 20 kHz, each at 1 V RMS output into 10 kΩ. General conditions remain nominal mains after warm-up.
+
+**Options considered:** Retain 22 Hz–22 kHz for all three tests; use frequency-specific bandwidths; change the numeric THD limits. The user approved frequency-specific bandwidths. No numeric target was changed.
+
+**Technical rationale:** A 22 Hz lower cutoff would exclude the 20 Hz fundamental, while a 22 kHz upper cutoff would exclude harmonics above 22 kHz in the 20 kHz test. The 10 Hz–200 kHz bandwidth includes the 20 Hz fundamental and provides a substantially wider measurement range for the 20 kHz harmonic test. The actual harmonic orders included in the reported THD, analyzer filter response, noise/residual treatment and analyzer settings must still be stated in the test procedure; bandwidth alone does not fully define a THD measurement.
+
+**Assumptions and limitations:** “10 Hz–200 kHz” is the analyzer measurement bandwidth, not a claim that every harmonic up to 200 kHz is resolved with equal accuracy. The test procedure must define harmonic integration and account for analyzer bandwidth/filter roll-off and noise floor. No analyzer, simulation or physical test has yet been performed or verified by this decision.
+
+**Implications:** Preserve the numeric limits and 1 V RMS / 10 kΩ test condition. Apply the specified bandwidth by test frequency in requirements and subsequent verification records. Safety requirements and project gate status are unchanged.
+
+**Affected files:** `docs/REQUIREMENTS.md` and this decision register.
+
+**Verification performed:** Current versions of both files were fetched from the repository before editing. The requirement rows and open-item text were updated; this decision entry records the user's explicit approval.
+
+**Approval evidence:** User message on 2026-11-29: “approve 10 Hz–200 kHz for the 20 Hz and 20 kHz THD tests, while retaining 22 Hz–22 kHz for the 1 kHz test?”
+
+**Supersedes:** Resolves the THD bandwidth-method conflict recorded in D-017. D-017's numeric performance targets remain unchanged.
