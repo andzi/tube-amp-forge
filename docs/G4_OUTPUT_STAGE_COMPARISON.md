@@ -259,3 +259,17 @@ T\geq\frac{252}{150}-1\approx0.68
 would be needed at the measurement frequency in this simplified model. The LL1970 tertiary feedback winding and Lundahl's mixed-feedback recommendation make this worth pursuing.
 
 **Limitations:** This estimate uses the E88CC typical plate resistance at one operating point and adds winding DCR only. It omits transformer magnetizing/leakage inductance, winding capacitance, frequency dependence, tube spread, actual bias point, feedback winding ratio/polarity, load capacitance and common-mode termination. It is not a predicted or measured output impedance. The full circuit must be simulated and measured, and the differential/per-leg requirement definition must be resolved first.
+
+
+## 14. Balanced secondary connection and output impedance definition
+
+Lundahl's application drawing uses the two 1-turn secondary windings in series, with their junction referenced to signal ground, and the two outer ends as +Out and −Out. The 0.5-turn winding is used for feedback. This produces equal-and-opposite output legs in the intended push-pull connection. The actual winding polarity and connection must be checked against the manufacturer's pin diagram before layout.
+
+For a 10 kΩ differential load connected between XLR pins 2 and 3, each half-secondary sees approximately 5 kΩ to the grounded centre tap. Reflected through the 5.5:1 half-winding ratio, this is approximately 151 kΩ per primary half. The load is therefore light in the ideal turns-ratio model.
+
+The approved PERF-007 value of 150 Ω has no explicit XLR measurement definition. The design review should report all three values over 20 Hz–20 kHz:
+- Pin 2 output impedance to signal reference.
+- Pin 3 output impedance to signal reference.
+- Differential output impedance between pins 2 and 3.
+
+Do not silently interpret the 150 Ω value as either per-leg or differential. A conservative design target would be to meet 150 Ω differential as well as each-leg reporting, but this may require feedback and must be evaluated against the actual tube operating point.
