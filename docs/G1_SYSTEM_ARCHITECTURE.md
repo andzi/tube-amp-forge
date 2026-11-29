@@ -183,7 +183,7 @@ Power-amplifier sensitivity affects the system's preferred operating range and v
 
 ### 5.2 Power budget method
 
-No complete transformer VA or total B+ current can be stated before the audio-tube topology and operating points exist. The two user-required 6E5 indicators do create a known heater load, but the target-current figures vary materially between RCA data-sheet/manual revisions and must not be treated as one universal value.
+A preliminary total B+ current envelope can now be estimated from the candidate tube complement and operating points, but it is not a final rail-by-rail design or transformer rating. The two user-required 6E5 indicators create a known heater load; their target-current figures vary materially between RCA data-sheet/manual revisions and must not be treated as one universal value.
 
 The heater rating is consistently 6.3 V at 0.30 A per tube: two indicators therefore require **0.60 A at 6.3 V**, or **3.78 VA** nominal heater load. Published RCA target-current examples differ:
 - The RCA 6E5 sheet dated 15 December 1944 gives approximately 0.8 mA at 125 V and 2 mA at 250 V; it also lists 250 V maximum target voltage, 125 V minimum target voltage and 90 V maximum DC heater-cathode potential. [RCA 6E5 sheet, 1944](https://rtellason.com/tubedata/6E5.PDF).
