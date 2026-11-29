@@ -160,10 +160,10 @@ def main():
     phono_out = 5.5e-3 * 10.0 ** (total_db / 20.0)
     system_out = phono_out * 10.0 ** (10.0 / 20.0)
 
-    input_load = parallel(49.9e3, 1e6)
+    input_load = parallel(49.3e3, 1e6)
 
     print("Preliminary MM phono stage — analytical Koren-model calculation")
-    print(f"Input load: 49.9 kOhm || 1 MOhm = {input_load/1e3:.2f} kOhm")
+    print(f"Input load: 49.3 kOhm || 1 MOhm = {input_load/1e3:.2f} kOhm")
     print(f"E88CC input-stage gain: {db(av_in):.3f} dB; Miller Cin estimate: {cin_miller*1e12:.1f} pF")
     print(f"  Q: Ia={q_in['i']*1e3:.3f} mA, Va={q_in['vp']:.2f} V, Vk={q_in['vk']:.2f} V, "
           f"Vpk={q_in['vpk']:.2f} V, Pd={q_in['pd']:.3f} W")
