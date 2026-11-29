@@ -132,7 +132,7 @@ No LTspice/ngspice simulation or physical measurement has been performed for thi
 
 ## 9. Preliminary recommendation
 
-Proceed with **Candidate A/C: conventional split passive RIAA, using two ECC83S gain sections per channel and a separate E88CC buffer** as the first circuit to synthesize. Use the TubeCAD schematic only as a topology reference; rederive all values using the actual JJ tube models/datasheets, source impedance, grid loading and parasitics.
+Proceed with **Candidate D: the impedance-aware N1 passive RIAA network between two ECC83S gain stages, followed by an E88CC buffer** as the leading circuit for detailed design. Candidate A/C remain useful topology references, but the re-synthesized N1 candidate has a reproducible 20.504 dB 1 kHz insertion-loss and 0.0316 dB ideal-model response-error result under its stated source/load assumptions. Recalculate it when the actual tube operating points, grid loading and layout parasitics are known.
 
 Do not copy the published component values directly into a production schematic. First build the complete transfer function, solve the component values, then verify in LTspice and on a prototype.
 
