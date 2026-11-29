@@ -29,6 +29,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 18. [G5 B+ rectifier comparison](docs/G5_B_PLUS_RECTIFIER_COMPARISON.md)
 19. [G5 heater supply analysis](docs/G5_HEATER_SUPPLY_ANALYSIS.md)
 20. [G6 safety architecture and hazard register](docs/G6_SAFETY_ARCHITECTURE_AND_HAZARD_REGISTER.md)
+21. [G2 passive RIAA network synthesis](docs/G2_RIAA_NETWORK_SYNTHESIS.md)
 
 ## Repository principles
 
