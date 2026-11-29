@@ -17,7 +17,7 @@
 | CTRL-001 | Manual and remote stereo volume | Remote adjusts volume only | Confirmed | Control and tracking tests |
 | CTRL-002 | Volume architecture | Motorized pot vs relay attenuator | TBD | Comparative analysis and user decision |
 | CTRL-003 | Tone controls | Passive bass/treble plus physical DIRECT bypass | Confirmed | Frequency response and bypass-path review |
-| OUT-001 | Stereo RCA | ≤300 Ω target; ≥10 kΩ load assumption to confirm | Confirmed intent / TBD conditions | Output impedance and load tests |
+| OUT-001 | Stereo RCA | Stereo unbalanced RCA output; current approved output-impedance target is PERF-007: ≤150 Ω from 20 Hz to 20 kHz. The historical ≤300 Ω figure is superseded. | Confirmed intent; detailed load/interface conditions remain open | Output impedance and load tests per PERF-007 and defined interface loads |
 | OUT-002 | True balanced stereo XLR | Both legs active differential or transformer secondary | Confirmed intent; topology TBD | Leg amplitude/phase/impedance, CMRR |
 | OUT-003 | RCA/XLR selection | Simultaneous operation not required | Confirmed | Switching and transient tests |
 | OUT-004 | Separate RCA and XLR tube stages | Preferred first architecture | Confirmed preference | Architecture comparison |
@@ -57,19 +57,21 @@
 | SIM-001 | SPICE/LTspice validation | Applicable analyses, with model caveats | Confirmed | Reproducible project/logs |
 | DATA-001 | Traceable records | Calculations, sources, decisions, version history | Confirmed | Repository audit |
 
-## Open requirements requiring user approval / clarification
+## Open definitions and downstream engineering tasks
 
-1. Select the analyzer/instrument model and document its standard THD algorithm, effective filter response/roll-off, residual/noise treatment, and any limits affecting harmonics near 200 kHz. The approved harmonic-THD bandwidth is 10 Hz–200 kHz at all three test frequencies; include harmonic orders 2–10 only where each lies within that bandwidth. Record the analyzer model, harmonic range, bandwidth, stimulus frequency, output level, load impedance and measured channel with every result.
-2. Define detailed S/N analyzer settings/integration bandwidth and the crosstalk drive/termination convention.
-3. Define channel-balance operating-range endpoints and measurement frequencies.
-4. Select exact line-stage gain within the approved 6–12 dB range using source levels and power-amplifier sensitivity.
-5. Confirm whether the 10 kΩ load is the required minimum load for both RCA and XLR outputs; the new performance limits explicitly use 10 kΩ as their test load.
-6. MM capacitance and MC loading range.
-7. Cartridge sensitivity range and resulting MM/MC gain targets.
-8. Market/jurisdiction and product conformity route.
-9. Whether separate PHONO rectifier or transformer is justified after analysis.
-10. Define representative power-amplifier input resistance/capacitance and cable-load envelope for output compatibility; do not infer this from the phrase “tube-based or solid-state”.
-11. Define XLR per-leg output impedance, differential output impedance and balance/CMRR acceptance separately. PERF-007 remains the approved overall output-impedance target (≤150 Ω, 20 Hz–20 kHz), but the user has not approved interpreting it as a per-leg limit.
+The items below are not all G0 blockers. Their responsible stage is identified so that requirements closure is not confused with completion of subsystem engineering.
+
+1. **Verification-procedure detail (before THD verification):** select the analyzer/instrument model and document its standard THD algorithm, effective filter response/roll-off, residual/noise treatment, and limits affecting harmonics near 200 kHz. The approved harmonic-THD method itself is defined: 10 Hz–200 kHz at all three test frequencies, harmonics 2–10 only where within bandwidth. Record analyzer model, harmonic range, bandwidth, stimulus, output, load and channel with every result.
+2. **Verification-procedure detail:** define S/N analyzer settings/integration bandwidth and crosstalk drive/termination convention.
+3. **Verification-procedure detail:** define channel-balance operating-range endpoints and measurement frequencies.
+4. **G1 system gain budget:** select exact line-stage gain within the approved 6–12 dB range using source levels and power-amplifier sensitivity.
+5. **G1/G4 interface definition:** confirm whether 10 kΩ is the required minimum operating load for both RCA and XLR; current performance limits specify 10 kΩ as the test load.
+6. **G2 phono requirements/design:** approve MM capacitance and MC loading range.
+7. **G2 phono requirements/design:** define cartridge sensitivity range and resulting MM/MC gain targets.
+8. **G6 safety/EMC:** identify market/jurisdiction and product conformity route before safety-critical design is frozen.
+9. **G2/G5 engineering comparison:** determine whether separate PHONO rectifier or transformer is justified after analysis.
+10. **G4 output interface:** define representative power-amplifier input resistance/capacitance and cable-load envelope; do not infer this from “tube-based or solid-state”.
+11. **G4 output interface:** define XLR per-leg and differential output impedance, balance and CMRR acceptance separately. PERF-007 remains ≤150 Ω from 20 Hz–20 kHz; it is not automatically a per-leg XLR limit.
 
 The line-preamplifier performance targets in PERF-001 through PERF-014 are user-approved design targets, not verified product performance. Do not mark them Verified without evidence.
 
