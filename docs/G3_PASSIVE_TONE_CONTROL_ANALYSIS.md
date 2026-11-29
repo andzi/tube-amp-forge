@@ -129,7 +129,7 @@ No SPICE simulation or physical measurement has been performed for this note.
 
 ## 9. Preliminary recommendation
 
-Proceed with a **passive James-type network as the reference candidate**, and in parallel synthesize a lower-loss passive alternative. Do not select the classic ~20 dB-loss form by default: its recovery-gain burden is significant relative to the 6–12 dB approved net-gain range and the high-level source scenario. The preferred solution is the passive network that meets a useful, explicitly defined adjustment range with the smallest practical flat-position loss and acceptable control interaction.
+Proceed with a **restricted-range passive bass/treble network** as the leading candidate. Elliott Sound Products' Figure 3 topology reports approximately 6 dB flat-position insertion loss, a true flat center, linear pots and maximum boost just under 6 dB. It is materially better suited to this preamp's gain/headroom budget than the traditional James network with approximately 20 dB loss and a less precise flat position. The Figure 3 source states that its circuits were simulated but not built/tested; treat it as a topology reference, not a validated implementation. Synthesize and simulate a project-specific network with the actual tube-buffer source impedance and following-stage input load.
 
 Use a relay-based physical DIRECT bypass with controlled muting as the leading implementation candidate. Keep exact switching hardware and control timing open until the complete circuit and safety/fault analysis exist.
 
@@ -143,7 +143,7 @@ Use a relay-based physical DIRECT bypass with controlled muting as the leading i
 **Evidence classification:** Published topology descriptions and equations are source-based. Insertion-loss examples are not universal circuit data. All project-specific choices remain proposals; no simulation or measurement is claimed.
 
 
-## 11. Critical DIRECT-mode gain matching
+## 11. DIRECT-mode gain matching for the traditional 20 dB-loss alternative
 
 A passive tone network with 20 dB flat-position loss cannot simply be bypassed while leaving the same +30 dB recovery gain in circuit. That would make DIRECT approximately 20 dB louder than the tone path, potentially overdriving the output stage and invalidating volume calibration.
 
@@ -160,10 +160,56 @@ This gain change is an architecture dependency, not an optional convenience. It 
 The net gain matching tolerance between tone-flat and DIRECT should be specified during G3 design review. No numeric tolerance is added to the approved requirements by this note.
 
 
-## 12. Updated gain allocation with the candidate T-pad volume ladder
+## 12. Updated gain allocation with the T-pad volume ladder and restricted-range tone candidate
 
-The earlier illustrative +30 dB tone-mode gain recovery assumed a unity-gain maximum-volume control. The G3 volume-control comparison now includes a candidate matched 50 kΩ T-pad ladder with a fixed 6.02 dB loss at maximum volume. If this ladder is adopted, the gain allocation for a 10 dB net connector-to-connector line gain becomes:
-- Tone-flat: approximately +36.02 dB active tube gain after the volume control, recovering 20 dB provisional tone-network loss and 6.02 dB volume-network loss.
-- DIRECT: approximately +16.02 dB active tube gain after the volume control, with the tone network bypassed and the gain switched down by 20 dB.
+The G3 volume-control comparison includes a candidate matched 50 kΩ T-pad ladder with a fixed 6.02 dB loss at maximum volume. With the restricted-range passive tone candidate's approximately 6 dB flat-position loss, the gain allocation for a 10 dB net connector-to-connector line gain becomes:
+- Tone-flat: approximately +22.02 dB active tube gain after the volume control, recovering 6 dB tone-network loss and 6.02 dB volume-network loss.
+- DIRECT: approximately +16.02 dB active tube gain after the volume control, with the tone network bypassed and the gain switched down by approximately 6 dB.
+
+At maximum tone boost, the network may approach 0 dB net insertion relative to its input, so the overall system gain can rise toward +16 dB. The output stage and volume range must retain adequate headroom for this condition.
 
 These values are before RCA/XLR output-stage gain corrections and source-impedance effects. The DIRECT switching architecture must coordinate the tone-network bypass, gain reduction and output mute. This is now a three-way dependency between the volume ladder, passive tone network and tube line-gain block. It remains a proposal and must be recalculated if the volume ladder or tone topology changes.
+
+
+## 13. Restricted-range passive tone network — leading implementation candidate
+
+The leading candidate is based on the restricted-range passive bass/treble network described by Elliott Sound Products, Figure 3:
+- Approximately 6 dB insertion loss with both controls centered.
+- True flat response at the centered positions.
+- Linear potentiometers.
+- Maximum boost just under 6 dB, with more available cut.
+- Low source impedance required; high following-stage input impedance preferred.
+
+### Project-specific targets (proposals)
+
+- Bass shelf: nominal transition region around 100 Hz.
+- Treble shelf: nominal transition region around 10 kHz.
+- Flat-position insertion loss: approximately 6 dB.
+- Maximum boost: less than 6 dB.
+- Controls: one stereo-ganged bass control and one stereo-ganged treble control, using matched linear tracks.
+- Buffer source impedance: target no more than 150 Ω across the audio band, with the final E88CC buffer operating point verified.
+- Following-stage input: 1 MΩ nominal, subject to stability and grid-current checks.
+
+The 100 Hz / 10 kHz corners are project proposals, not values from the ESP figure. The source's exact Figure 3 component values are not copied here; the network must be synthesized or independently recreated and then verified with the actual 150 Ω-or-lower source and 1 MΩ load. The source notes that a 100 kΩ load produces about 0.3 dB flat-position deviation while a 1 MΩ load reduces it to about 0.03 dB, reinforcing the need for a high-impedance following stage.
+
+### Gain and DIRECT coordination
+
+With the candidate 50 kΩ T-pad volume ladder:
+- Maximum-volume attenuation: 6.02 dB.
+- Tone-flat attenuation: approximately 6 dB.
+- Net connector-to-connector gain target: 10 dB.
+- Active tube gain in tone-flat mode: approximately 22.02 dB, before output-stage corrections.
+- Active tube gain in DIRECT: approximately 16.02 dB, before output-stage corrections.
+
+The DIRECT switch must bypass/isolate the tone network and select a 6 dB lower gain condition. Use a coordinated relay sequence with output muting to prevent switching transients. The gain-matching tolerance between tone-flat and DIRECT must be set during G3 review; no new numerical requirement is created here.
+
+### Verification
+
+1. Derive the exact transfer function with both potentiometers at 0%, 25%, 50%, 75% and 100%.
+2. Simulate independent bass/treble sweeps and all corner combinations with source impedance 150 Ω and load 1 MΩ.
+3. Include potentiometer track mismatch, resistor/capacitor tolerances and channel-to-channel component matching.
+4. Verify flat response, boost/cut limits, interaction, insertion loss, output impedance and noise.
+5. Verify the physical DIRECT relay bypass and gain switch in both channels.
+6. Measure frequency response, channel tracking, THD, noise and switching transients on a prototype.
+
+No circuit-level simulation or physical measurement has been performed for this candidate.
