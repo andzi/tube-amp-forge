@@ -1,8 +1,10 @@
 * Tube Amp Forge — JJ ECC83S datasheet operating-point comparison
 * PRELIMINARY FIXTURE; NOT RUN. LTspice compatibility and convergence unverified.
-* Reference conditions transcribed from JJ ECC83S datasheet copy:
-* https://www.r-type.org/pdfs/ecc83s.pdf
-* Manufacturer product page: https://www.jj-electronic.com/en/ecc83s-12ax7-7025
+* Reference conditions confirmed against JJ-hosted ECC83S datasheet:
+* https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+* Product page linking the PDF:
+* https://www.jj-electronic.com/en/ecc83s-12ax7-7025
+* All six table entries match reference_operating_points.csv.
 * Supply/load values are datasheet resistance-coupled operating conditions.
 * All six cases are independent. Tube subcircuit pins: Plate, Grid, Cathode.
 .include "jj_ecc83s_koren_extract.cir"
