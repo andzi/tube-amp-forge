@@ -35,3 +35,14 @@ For each new decision include:
 
 
 | D-015 | Revised master prompt | Approved by user on 2026-11-29 | Approval covers the revised English master prompt as the project working baseline; it does not automatically approve open numerical targets, loading values, jurisdiction or implementation choices. |
+
+
+## User design guidance (not a technical requirement or architecture approval)
+
+**Recorded:** 2026-11-29
+
+- **Design philosophy:** Balanced — pursue high-end performance with engineering pragmatism.
+- **Cost philosophy:** Cost-conscious — control cost and avoid unjustified expense.
+- **Constraint:** This guidance does not authorize changing, weakening, or reinterpreting any confirmed requirement or approved performance target. In particular, the original THD target and all safety requirements remain unchanged unless the user explicitly approves a formal revision.
+- **Application:** When comparing candidate architectures and components, show measurable performance, safety/reliability implications, lifecycle and availability considerations, and total cost. Prefer the least-cost option that demonstrably meets the approved requirements with adequate engineering margin; do not select a cheaper option that compromises safety, correctness, or confirmed performance.
+- **Status:** Guidance only. It does not select a circuit topology, component, performance target, or implementation.
