@@ -114,7 +114,20 @@ Lundahl recommends selecting SUT ratio according to cartridge output impedance, 
 - A low-noise tube stage must be proven by noise analysis and physical measurement; a tube's catalog “low noise” claim is not an input-referred noise specification.
 - Multiple gain stages increase coupling, stability, grounding and power-supply requirements.
 
-## 7. Noise and overload analysis requirements
+## 7. Source-resistance noise baseline and overload analysis
+
+At 293 K, the ideal thermal-noise density of the cartridge DC resistance is approximately \(\sqrt{4kTR}\):
+
+| Cartridge | DC resistance | Noise density | Integrated 20 kHz rectangular-band noise | Signal/source-noise ratio (simplified) |
+|---|---:|---:|---:|---:|
+| Denon DL-103 | 40 Ω | 0.805 nV/√Hz | 0.114 µV RMS | 68.4 dB for 0.3 mV |
+| Ortofon Quintet Red | 7 Ω | 0.337 nV/√Hz | 0.0476 µV RMS | 80.4 dB for 0.5 mV |
+
+An ideal SUT multiplies both the cartridge signal and its resistance noise by the turns ratio. At the secondary, the cartridge-resistance contribution alone becomes approximately 1.82 µV RMS for the Denon at 1:16 and 1.52 µV RMS for the Ortofon at 1:32, over the same simplified 20 kHz rectangular bandwidth. The 47 kΩ secondary load, transformer winding resistance/loss, and the tube input stage add further noise; loading also attenuates the signal. These numbers are not a complete phono S/N prediction.
+
+This explains the SUT's principal advantage: it raises the cartridge signal relative to the following tube stage's input-referred noise. It does not improve the cartridge's own source-limited SNR. A direct active tube MC input would need exceptionally low input-referred noise relative to the cartridge's 0.805 nV/√Hz (Denon) or 0.337 nV/√Hz (Ortofon) source-resistance noise density. That is a demanding target for a tube-only input stage and must be proven rather than assumed.
+
+### Overload analysis requirements
 
 A SUT does not improve the cartridge's own source-limited signal-to-noise ratio: it raises the cartridge signal and its source impedance/noise together. Its advantage is that it raises the signal relative to the following active stage's input-referred noise. Therefore, compare the complete input-referred noise of:
 1. cartridge resistance/impedance and cable;
