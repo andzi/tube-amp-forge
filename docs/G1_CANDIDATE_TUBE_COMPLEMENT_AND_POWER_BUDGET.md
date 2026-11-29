@@ -81,7 +81,7 @@ The following currents are explicit design assumptions for load-envelope screeni
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
 | **Preliminary total** | — | **139.0–179.1 mA** |
 
-At a nominal 245 V B+ this current range corresponds to approximately 34.1–43.9 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+A simple single-rail equivalent at 245 V is 34.1–43.9 W DC, but this is **not the actual total DC power**: the phono E88CC candidate uses a 180 V rail, the XLR transformer driver uses a 270 V center-tap rail, and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
