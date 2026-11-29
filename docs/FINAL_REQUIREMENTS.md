@@ -1,6 +1,6 @@
 # Consolidated Requirements Baseline — Hi-Fi Tube Preamplifier
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Recorded:** 2026-11-29  
 **Status:** Consolidated review draft — **G0 remains OPEN**  
 **Authority:** User-approved requirements and decisions recorded in this repository  
@@ -60,7 +60,7 @@ Remote control shall not select inputs. Relay type, contact arrangement, control
 | CTRL-001 | Volume control | Common stereo volume, operable manually and by remote control | Confirmed |
 | CTRL-002 | Volume implementation | Compare motorized potentiometer and relay-switched precision resistor attenuator | Open |
 | CTRL-003 | Tone controls | Passive bass/treble network with a physical DIRECT bypass that removes the tone network from the signal path | Confirmed |
-| IND-001 | Stereo audio-level indicator | Two 6E5 vacuum-tube indicators, one assigned to each audio channel, providing visual indication of that channel's signal level | User-confirmed feature; detector, calibration, response and signal take-off point remain to be defined |
+| IND-001 | Stereo audio-level indicator | Two 6E5 vacuum-tube indicators, one assigned to each audio channel, providing visual indication of that channel's signal level | User-confirmed feature; detector, calibration, response/ballistics, signal take-off point and indicator supply remain open for G3 line/control engineering |
 
 The remote control is limited to volume adjustment. No remote input selection or remote tone/gain control is authorized by the current baseline.
 
@@ -152,6 +152,7 @@ The following items materially affect design or verification and remain open. Th
 | S/N method | Define analyzer, A-weighting implementation, integration limits, residual/noise handling and reporting convention |
 | Crosstalk method | Define driven channel, undriven-channel termination, source impedance, output load and reference level |
 | Channel balance | Define lower/upper volume-control endpoints, frequencies and measurement conditions for the ≤0.5 dB limit |
+| 6E5 level indicators | Define channel-specific signal take-off, detector law (peak/average/RMS), calibration/reference, attack/release response, dimming, heater/B+ or other supply needs, isolation and impact on audio loading/noise (G3) |
 | Exact line gain | Select a value within 6–12 dB using source levels, downstream sensitivity and system gain budget |
 | Minimum output load | Confirm whether 10 kΩ is the required minimum operating load for both RCA and XLR, rather than only the stated performance-test load |
 | Power-amplifier load envelope | Define representative input resistance, input capacitance and interconnect cable capacitance/length for tube and solid-state amplifiers |
@@ -245,3 +246,4 @@ Later gates remain subject to the staged workflow in [Architecture and Developme
 | 0.1 | 2026-11-29 | Initial consolidated review draft based on current repository requirements and approved decisions through D-020. G0 explicitly remains open. |
 | 0.2 | 2026-11-29 | Corrected G0 exit criteria to match the repository workflow: approved requirements matrix and measurement definitions. Reclassified downstream engineering work as later-gate dependencies, not additional G0 criteria. |
 | 0.3 | 2026-11-29 | Added user-confirmed dual 6E5 stereo audio-level indication (one indicator per channel), with implementation details left open; corrected the OUT-001 summary to match PERF-007. |
+| 0.4 | 2026-11-29 | Aligned the master prompt with IND-001; explicitly marked the historical ≤300 Ω figure as superseded; assigned indicator implementation details to G3. |
