@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30  
+**Last updated:** 2026-11-30T01:18:23+02:00  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -92,7 +92,7 @@ A task is marked complete only when its output exists, is linked, and has been r
 
 - [x] G3 volume-control comparison revision 0.4 adds a maximum-volume thermal-noise estimate for the fixed 50 kΩ/50 kΩ pad: approximately 16.6 µV RCA and 17.8 µV XLR at the output from that pad alone. This is not a full S/N result.
 
-## G1 integrated reconciliation update — 2026-11-30
+## G1 integrated reconciliation update — 2026-11-30 (individual entries span 2026-11-30T01:02:30+02:00 to 2026-11-30T01:08:47+02:00)
 
 - [x] Created `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` revision 0.2; reconciles the current +21.995 dB active line block with the 6.02 dB maximum-volume T-pad loss, approximately 6 dB tone/DIRECT reference-pad loss and proposed output-stage corrections.
 - [x] Corrected `docs/G1_SOURCE_AND_GAIN_BUDGET.md` to distinguish idealized unity-volume arithmetic from the integrated candidate's −6.02 dB maximum-volume T-pad insertion loss (revision 0.8).
@@ -138,7 +138,7 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 - [x] Reconciled the architecture revision-history line; `docs/G1_SYSTEM_ARCHITECTURE.md` is revision 0.20.
 
 
-## G1 document reference and timestamp correction — 2026-11-30T01:14:45+02:00
+## G1 document reference and timestamp correction — 2026-11-30T01:15:02+02:00 (Git commit timestamp)
 
 - [x] Corrected the active G1 gain/headroom checklist to reference integrated reconciliation revision 0.8 (not 0.3).
 - [x] Corrected `docs/G1_SOURCE_AND_GAIN_BUDGET.md` Section 11 to reference integrated reconciliation revision 0.8; source/gain budget is now revision 0.12.
@@ -146,7 +146,7 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 - [x] Recorded the full local timestamp in ISO 8601 format with UTC offset: **2026-11-30T01:14:45+02:00** (Vilnius, UTC+02:00).
 
 
-## G1 remaining-work integrated review — 2026-11-30T01:15:00+02:00
+## G1 remaining-work integrated review — 2026-11-30T01:17:39+02:00 (Git commit timestamp)
 
 - [x] Created `docs/G1_REMAINING_WORK_REVIEW.md` revision 0.1, consolidating the five outstanding workstreams: loaded tone-network response/headroom, active versus LL1970 XLR, XLR impedance/feedback, heater/B+ partition and tube operating-point/dissipation checks.
 - [x] Recalculated the first-order ECC83S input load as 1 MΩ || 35.9 pF: approximately 975 kΩ at 1 kHz, 405 kΩ at 10 kHz, 216 kΩ at 20 kHz and 88.4 kΩ at 50 kHz. This corrects the rougher values in earlier notes; it is not the complete tone-network transfer function.
