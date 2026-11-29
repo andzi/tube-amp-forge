@@ -46,3 +46,18 @@ For each new decision include:
 - **Constraint:** This guidance does not authorize changing, weakening, or reinterpreting any confirmed requirement or approved performance target. In particular, the original THD target and all safety requirements remain unchanged unless the user explicitly approves a formal revision.
 - **Application:** When comparing candidate architectures and components, show measurable performance, safety/reliability implications, lifecycle and availability considerations, and total cost. Prefer the least-cost option that demonstrably meets the approved requirements with adequate engineering margin; do not select a cheaper option that compromises safety, correctness, or confirmed performance.
 - **Status:** Guidance only. It does not select a circuit topology, component, performance target, or implementation.
+
+## D-016 — Input interfaces and source selection
+
+**Date:** 2026-11-29  
+**Status:** Approved by user
+
+- Two stereo RCA LINE inputs.
+- No balanced XLR inputs.
+- Bluetooth is an independent, separately selectable source.
+- Input/source selection is manual.
+- Input signal switching uses relays.
+
+**Scope and constraints:** This decision confirms the source interface and selection method only. It does not authorize remote input selection; remote control remains volume-only. Relay type, contact arrangement, control circuit, grounding, mute sequencing, and failure-state behavior remain engineering design items. The confirmed balanced XLR output requirement is unchanged.
+
+**Evidence:** Explicit user answers in the project conversation on 2026-11-29.
