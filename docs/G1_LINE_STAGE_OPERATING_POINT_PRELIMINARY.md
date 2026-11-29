@@ -3,7 +3,7 @@
 **Revision:** 0.2  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G1 architecture / G3 tone-control and G4 output-stage dependencies  
-**Date:** 2026-11-29
+**Date:** 2026-11-30T00:14:53+02:00 (initial Git commit; converted from GitHub UTC timestamp)
 
 ## 1. Objective and requirements
 
