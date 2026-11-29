@@ -227,3 +227,35 @@ For the balanced 1+1 secondary connection, the datasheet's 5.5:1 ratio is the re
 Lundahl's line-output application page explicitly recommends low-output-impedance drive and mixed-feedback circuitry to obtain low distortion and low line output impedance. The LL1970's tertiary winding makes feedback a candidate, but loop gain/phase, winding polarity, stability, overload recovery and output impedance must be calculated and simulated. The transformer is not assumed to meet PERF-007 open-loop.
 
 The LL1970 datasheet schematic shows a B+ 270 V label for its ECC88 push-pull application. This is not permission to apply 270 V directly across an E88CC anode-cathode path. The actual E88CC anode-to-cathode voltage, dissipation and heater-cathode voltage must be derived from the complete bias circuit and checked against the JJ datasheet limits. The listed transformer isolation voltage is not, by itself, a product-safety working-voltage or certification claim.
+
+
+## 13. First-order LL1970 output-impedance screen (analytical estimate)
+
+A rough differential output-impedance estimate can be made from the JJ E88CC typical point and LL1970 winding DCR, solely to determine whether feedback is likely necessary.
+
+Assumptions:
+- Each E88CC triode is near the JJ typical point: \(r_p\approx2.6\,k\Omega\), \(g_m\approx12.5\,mS\).
+- The push-pull differential source impedance is approximated as two plate resistances in series: \(2r_p=5.2\,k\Omega\).
+- Both primary windings are in series: total primary DCR \(2\times660=1320\,\Omega\).
+- Balanced secondary uses both 18 Ω windings in series: 36 Ω DCR.
+- Differential turns ratio is 5.5:1.
+
+The approximate open-loop differential output impedance is:
+
+\[
+Z_{out,ol}\approx\frac{2r_p+2R_{pri}}{5.5^2}+2R_{sec}
+=\frac{5200+1320}{30.25}+36
+\approx252\,\Omega
+\]
+
+For a 10 kΩ differential load, the reflected primary load is approximately \(10\,k\Omega\times30.25=302.5\,k\Omega\), so the output stage is lightly loaded in the ideal turns-ratio model.
+
+If PERF-007 is ultimately defined as ≤150 Ω differential, this rough open-loop estimate is above the target. A feedback factor of at least:
+
+\[
+T\geq\frac{252}{150}-1\approx0.68
+\]
+
+would be needed at the measurement frequency in this simplified model. The LL1970 tertiary feedback winding and Lundahl's mixed-feedback recommendation make this worth pursuing.
+
+**Limitations:** This estimate uses the E88CC typical plate resistance at one operating point and adds winding DCR only. It omits transformer magnetizing/leakage inductance, winding capacitance, frequency dependence, tube spread, actual bias point, feedback winding ratio/polarity, load capacitance and common-mode termination. It is not a predicted or measured output impedance. The full circuit must be simulated and measured, and the differential/per-leg requirement definition must be resolved first.
