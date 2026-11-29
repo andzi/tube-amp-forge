@@ -76,11 +76,11 @@ The following currents are explicit design assumptions for load-envelope screeni
 | E88CC phono buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
-| E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–8 mA/section | 20–32 mA |
+| E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–7 mA/section | 20–28 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **107.0–135.1 mA** |
+| **Preliminary total** | — | **107.0–131.1 mA** |
 
-At a nominal 245 V B+ this current range corresponds to approximately 26.2–33.1 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+At a nominal 245 V B+ this current range corresponds to approximately 26.2–32.1 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -88,14 +88,14 @@ JJ's EZ81 datasheet gives capacitor-input examples of:
 - 160 mA DC at 2×250 V AC, 50 µF reservoir, 2×150 Ω effective series resistance, 245 V DC output;
 - 150 mA at 2×350 V AC, 50 µF, 2×230 Ω, 352 V DC.
 
-The provisional 107–135 mA load lies below those example currents, but the upper estimate leaves only about 15 mA below the 150 mA capacitor-input example and does not provide a verified design margin. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
+The provisional 107–131 mA load lies below those example currents; at the upper estimate it leaves about 29 mA below the 160 mA EZ81 capacitor-input example at 2×250 V, or about 19 mA below the 150 mA example at 2×350 V. These are not verified design margins; transformer regulation, mains tolerance, tube variation and startup remain unaccounted for. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
 
 The GZ34S remains the alternative if the final operating points raise total B+ current or if the required rail voltage/filter topology cannot be supported by the EZ81 within its datasheet conditions.
 
 ## 6. Operating-point constraints that can change the estimate
 
 1. **ECC83S:** the typical 1.2 mA point is a gain-stage reference only. Gain, noise, plate voltage, plate resistor and RIAA loading must be calculated.
-2. **E88CC:** 15 mA at 90 V is the datasheet typical point, but it is not automatically suitable for a cathode follower at a high B+ rail. Plate dissipation is limited to 1.5 W per triode, cathode current to 20 mA and heater-cathode voltage is polarity-dependent (120 V / 60 V in the JJ data). The lower 5–8 mA XLR driver and 8–12 mA phono-buffer ranges are exploratory assumptions.
+2. **E88CC:** 15 mA at 90 V is the datasheet typical point, but it is not automatically suitable for a cathode follower at a high B+ rail. Plate dissipation is limited to 1.5 W per triode, cathode current to 20 mA and heater-cathode voltage is polarity-dependent (120 V / 60 V in the JJ data). The 5–7 mA XLR driver and 8–12 mA phono/volume-buffer ranges are exploratory assumptions. For the E88CC XLR driver, the actual anode-to-cathode voltage must be kept within its 220 V limit and plate dissipation within 1.5 W; at 7 mA, anode-to-cathode voltage must be no more than about 214 V to stay below 1.5 W.
 3. **ECC99:** typical 150 V / 18 mA / 9.5 mA/V, with 3.5 W plate dissipation per triode and 200 V heater-cathode limit. A 150 V anode-to-cathode drop at 18 mA corresponds to 2.7 W, below the 3.5 W limit; actual follower bias and dissipation must be calculated from the final circuit.
 4. **6E5:** target current differs among RCA data revisions; 4.5 mA per tube is a conservative published typical planning value, not a guaranteed maximum.
 5. **Output mode:** both RCA and XLR output stages are assumed to remain powered even though only one output mode is selected. This avoids warm-up delay and mode-dependent tube aging; if a power-down scheme is later considered, startup and mute behavior must be reviewed.
@@ -112,7 +112,7 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum is approximately 39.1 VA across the required isolated heater winding(s). The illustrative B+ current range is approximately 107–135 mA. These values are useful for early transformer/rectifier screening but are not a completed power budget.
+The preliminary heater sum is approximately 39.1 VA across the required isolated heater winding(s). The illustrative B+ current range is approximately 107–131 mA. These values are useful for early transformer/rectifier screening but are not a completed power budget.
 
 **Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
 
