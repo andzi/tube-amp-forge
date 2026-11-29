@@ -19,19 +19,38 @@
 | D-013 | Safety conformity route | Open | Identify sales/use jurisdiction and qualified assessment path |
 | D-014 | Numerical performance proposal set | Not approved | Resolve conflicts/conditions with user before baseline freeze |
 
-## Decision record template
+## Decision record standard
 
-For each new decision include:
-- ID and date
-- Decision statement
-- Status: Proposed / Approved / Rejected / Superseded
-- Context and requirement IDs
-- Options considered
-- Quantitative evidence and sources
-- Safety/performance/cost implications
-- Reversibility and affected documents
-- User approval evidence
-- Supersedes / superseded by
+### Recordkeeping convention
+
+- **Project decision-record time zone:** `Europe/Vilnius` (Vilnius, Lithuania), as specified by the user.
+- For new records, use ISO 8601 local date-time with the explicit UTC offset, for example `2026-11-29T18:30:00+02:00`. The offset must match the date (Vilnius uses UTC+02:00 in standard time and UTC+03:00 during daylight-saving time).
+- If the exact time of a historical event or approval is not evidenced, retain a date-only value or state that the time is not recorded. Never infer or backfill a time.
+- This is a recordkeeping convention, not a technical design decision and does not create a new D-ID.
+
+### Required fields for each material decision
+
+- **ID and recorded date/time:** unique sequential D-ID; Vilnius local time with explicit UTC offset when known.
+- **Title / decision statement:** concise statement of exactly what is being decided.
+- **Status:** Proposed / Approved / Rejected / Superseded. A proposal is not an approval.
+- **Decision owner and approval evidence:** identify the user's explicit approval and its evidence; do not infer approval from discussion or assistant recommendations.
+- **Context and affected requirement IDs:** cite the relevant SYS/IN/CTRL/OUT/PERF/PH/PSU/SAFE/EMC/SIM/DATA IDs.
+- **Options considered:** include defer/no-change where relevant; state what was not evaluated.
+- **Technical rationale and evidence:** separate sourced facts, calculations, simulations, physical measurements, and engineering judgment. Include equations, units, operating conditions, tolerances, margins, source title/revision/date and exact relevant parameters where applicable.
+- **Assumptions, limitations and unresolved items:** make uncertainty explicit; identify evidence still required.
+- **Implications:** safety (including single-fault behavior), performance, reliability/ageing, compatibility, manufacturability, serviceability and cost, as applicable.
+- **Reversibility and consequences:** explain downstream effects and the cost/risk of changing the decision later.
+- **Affected project files and verification:** list documents, schematics, models or test artifacts to update; state what was actually checked.
+- **Supersedes / superseded by:** link the prior or replacement D-ID; do not erase the historical record.
+
+### Entry handling
+
+- Add new entries; do not silently rewrite approved history.
+- Keep proposals visibly Proposed until the user explicitly approves them.
+- Approved records are immutable in substance. Correct factual errors with a dated amendment or a new superseding record, preserving the original audit trail.
+- Existing legacy entries are retained as recorded. Missing historical fields must not be fabricated; add a clearly dated amendment only when new evidence becomes available.
+- A GitHub commit records a repository change; it is not evidence of a separate backup, engineering verification, or gate approval.
+
 
 
 | D-015 | Revised master prompt | Approved by user on 2026-11-29 | Approval covers the revised English master prompt as the project working baseline; it does not automatically approve open numerical targets, loading values, jurisdiction or implementation choices. |
