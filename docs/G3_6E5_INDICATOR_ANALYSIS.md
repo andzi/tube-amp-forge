@@ -174,6 +174,8 @@ Do not freeze the detector law, attack/release, calibration voltage, target supp
 - RCA Receiving Tube Manual RC-17 (1954), 6E5 typical operation: https://www.scribd.com/document/1036578977/RCA-Receiving-Tube-Manual-RC-17-1954
 - RCA/Cunningham 6E5 data extract and application information: https://www.r-type.org/pdfs/6e5.pdf
 - RCA 6E5 application description: https://www.r-type.org/articles/art-242.htm
+- Tung-Sol 0D3/VR150 cold-cathode regulator datasheet (1944): https://patric-sokoll.de/Roehrenmuseum/Datenbank/PDF/Datenblatt%200D3%20Tung-Sol.pdf
+- 0D3 pin interlock and 5–40 mA operating range reference: https://www.r-type.org/exhib/aaa0450.htm
 
 **Evidence classification:** Tube ratings/typical data are sourced from RCA documents, with revision differences explicitly identified. Detector architecture and timing values are proposals. No circuit simulation, prototype, measurement or safety review is claimed.
 
@@ -183,8 +185,8 @@ Do not freeze the detector law, attack/release, calibration voltage, target supp
 A 0D3 / VR150 cold-cathode gas regulator is a candidate for a stable target/plate supply to the two 6E5s:
 - Nominal regulated voltage: 150 V.
 - Operating current: 5–40 mA.
-- Minimum applied supply to ensure striking/operation: approximately 185 V.
-- Datasheet values include about 145 V at 5 mA and 162 V at 40 mA.
+- Minimum anode supply voltage to ensure starting: 185 V; approximate starting voltage 160 V.
+- Nominal operating voltage: 150 V; Tung-Sol specifies 4 V regulation over 5–40 mA (2 V over 5–30 mA).
 
 A 150 V target rail is within the RCA 6E5's 125–250 V target range. The 1944 RCA data indicates a grid-control span of approximately 0 to −4 V at 125 V and 0 to −7.5 V at 250 V; at 150 V the actual required detector range must be calibrated from the tube characteristic rather than linearly interpolated.
 
@@ -195,14 +197,14 @@ Assume, solely for screening:
 - Total two-indicator load current is provisionally 1.8–9.5 mA (a planning envelope from published RCA typical target and triode current examples; 9.5 mA is not a guaranteed maximum because RCA notes wide target-current variation).
 - 0D3 current must remain at or above 5 mA and below 40 mA.
 
-A 6.2 kΩ series resistor gives:
-- At 240 V B+ and 9.5 mA indicator load: series current \((240-150)/6.2k=14.52\,mA\), leaving approximately 5.02 mA through the 0D3.
-- At 240 V B+ and 1.8 mA indicator load: approximately 12.72 mA through the 0D3.
-- At 350 V B+ and 9.5 mA indicator load: series current \((350-150)/6.2k=32.26\,mA\), leaving approximately 22.76 mA through the 0D3.
-- At 350 V B+ and 1.8 mA indicator load: approximately 30.46 mA through the 0D3.
-- Maximum series-resistor dissipation in this assumed range is \((350-150)^2/6.2k\approx6.45\,W\).
+A 6.0 kΩ series resistor gives, using a conservative 148–152 V regulator output envelope for the 4 V regulation span:
+- At 240 V B+ and 9.5 mA indicator load, using 152 V output: series current \((240-152)/6.0k=14.67\,mA\), leaving approximately 5.17 mA through the 0D3.
+- At 240 V B+ and 1.8 mA indicator load, using 152 V output: approximately 12.87 mA through the 0D3.
+- At 350 V B+ and 9.5 mA indicator load, using 148 V output: series current \((350-148)/6.0k=33.67\,mA\), leaving approximately 24.17 mA through the 0D3.
+- At 350 V B+ and 1.8 mA indicator load, using 148 V output: approximately 31.87 mA through the 0D3.
+- Maximum series-resistor dissipation in this assumed range is \((350-148)^2/6.0k\approx6.80\,W\).
 
-This is within the stated 0D3 current range under the assumed B+ and load envelope. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 6.2 kΩ / 6.45 W as a final component specification.
+This is within the stated 0D3 current range under the assumed B+ and load envelope. The indicator branch would draw approximately 14.7–33.7 mA from the main B+ source, including the regulator current. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 6.2 kΩ / 6.45 W as a final component specification.
 
 ### Reliability limitation
 
