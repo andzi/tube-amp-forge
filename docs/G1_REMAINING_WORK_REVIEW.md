@@ -1,7 +1,7 @@
 # G1 Remaining-Work Engineering Review
 
 **Revision:** 0.1  
-**Recorded:** 2026-11-30T01:15:00+02:00 (Europe/Vilnius)  
+**Recorded:** 2026-11-30T01:17:24+02:00 (Git commit timestamp; Europe/Vilnius)  
 **Status:** Integrated analytical review; proposals and unresolved items only  
 **Gate:** G1 system architecture — OPEN  
 **Authority:** `docs/FINAL_REQUIREMENTS.md` revision 0.4 and approved decisions D-017 through D-021  
