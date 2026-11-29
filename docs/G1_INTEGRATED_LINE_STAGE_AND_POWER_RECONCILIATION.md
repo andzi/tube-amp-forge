@@ -1,6 +1,6 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Date:** 2026-11-30  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
@@ -23,6 +23,7 @@ Repository inputs reconciled:
 - `docs/G4_OUTPUT_STAGE_COMPARISON.md`, rev 0.8.
 - `docs/G5_HEATER_SUPPLY_ANALYSIS.md`, rev 0.2.
 - `docs/G5_B_PLUS_RECTIFIER_COMPARISON.md`, rev 0.7.
+- `docs/G3_6E5_INDICATOR_ANALYSIS.md`, rev 0.6.
 - `project/DECISIONS.md` and `project/STATUS.md`.
 
 Manufacturer sources recorded in those notes:
@@ -162,7 +163,9 @@ with each branch's actual rail voltage and current, then separately add resistor
 
 ### 7.1 Rectifier screen
 
-The current load envelope is 119.8–159.9 mA before margin. The JJ EZ81 datasheet examples cited in the rectifier note include 150–160 mA capacitor-input operation only under specified transformer voltage, reservoir capacitance and effective series resistance. The upper end of the present estimate therefore has no demonstrated margin against those examples. The GZ34S examples offer more current capability but require a separate 5 V / 1.9 A heater winding and may produce excessive B+ if the transformer is not designed for the load.
+The current base load envelope is 119.8–159.9 mA before margin. The optional 0D3/VR150 target-regulator branch in G3 indicator analysis revision 0.6 replaces the unregulated 9.38–9.48 mA 6E5 allowance with a 16.19–39.37 mA branch, giving a screening system current of 126.6–189.8 mA. It is not additive to the existing indicator allowance. The regulator remains optional and unapproved; its regulator current, resistor dissipation, startup and single-fault overvoltage behavior remain open.
+
+The JJ EZ81 datasheet examples cited in the rectifier note include 150–160 mA capacitor-input operation only under specified transformer voltage, reservoir capacitance and effective series resistance. The upper end of the base estimate therefore has no demonstrated margin against those examples, and the optional regulated-indicator case is above those examples. The GZ34S examples offer more current capability but require a separate 5 V / 1.9 A heater winding and may produce excessive B+ if the transformer is not designed for the load.
 
 **No rectifier is selected.** Final selection requires actual transformer secondary voltage/regulation/resistance, filter topology, first-capacitor value, effective series resistance, charging peak current, PIV, startup/no-load B+, loaded ripple and thermal calculations against the exact manufacturer datasheet conditions.
 
@@ -229,3 +232,6 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 
 
 **Revision 0.2 correction (2026-11-30):** Split the MM E88CC stereo current between its 250 V input-gain rail (3.294 mA) and 180 V RIAA-follower rail (24.014 mA), and added the MM ECC83S 250 V branch. Corrected the documented partial DC power subtotal from 11.74–20.38 W to 13.32–21.96 W. The earlier combined-rail multiplication was not a valid rail-by-rail calculation. No circuit or rail choice is approved by this correction.
+
+
+**Revision 0.3 correction (2026-11-30):** Added the reconciled optional 0D3/VR150 current case from G3 indicator analysis revision 0.6. The 126.6–189.8 mA range replaces the unregulated 6E5 allowance and is not an extra load added on top of the base estimate.
