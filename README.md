@@ -36,6 +36,11 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 25. [G2 MM interstage-buffer comparison](docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md)
 26. [Buffered N1 RIAA AC and Monte Carlo analysis](analysis/riaa/buffered_n1_ac_monte_carlo.py)
 27. [Buffered N1 RIAA LTspice-compatible netlist](simulation/riaa/buffered_n1_candidate.cir)
+28. [G2 MM integrated operating-point analysis](docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md)
+29. [MM phono analytical operating-point script](analysis/phono/mm_stage_operating_point.py)
+30. [MM phono LTspice-compatible candidate netlist](simulation/phono/mm_phono_candidate.cir)
+31. [Curated JJ Koren triode models and provenance](simulation/models/README.md)
+32. [JJ Koren model analytical validation script](analysis/models/validate_jj_koren_models.py)
 
 ## Repository principles
 
