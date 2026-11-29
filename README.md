@@ -25,6 +25,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 14. [G3 passive tone-control analysis](docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md)
 15. [G4 output-stage comparison](docs/G4_OUTPUT_STAGE_COMPARISON.md)
 16. [G3 dual 6E5 indicator analysis](docs/G3_6E5_INDICATOR_ANALYSIS.md)
+17. [G1 candidate tube complement and power budget](docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md)
+18. [G5 B+ rectifier comparison](docs/G5_B_PLUS_RECTIFIER_COMPARISON.md)
 
 ## Repository principles
 
