@@ -273,3 +273,20 @@ The approved PERF-007 value of 150 Ω has no explicit XLR measurement definition
 - Differential output impedance between pins 2 and 3.
 
 Do not silently interpret the 150 Ω value as either per-leg or differential. A conservative design target would be to meet 150 Ω differential as well as each-leg reporting, but this may require feedback and must be evaluated against the actual tube operating point.
+
+
+## 15. E88CC driver current and voltage-headroom screen
+
+The candidate E88CC push-pull driver current should not be budgeted only at 5–7 mA per triode. A higher-current operating point may be needed to keep plate resistance/output impedance low. A provisional screening range is **5–13 mA per triode**, or 20–52 mA for the four active XLR-driver triodes in stereo. This is an engineering envelope, not a selected bias.
+
+Illustrative upper-current point:
+- B+ center tap: 270 V (as shown in Lundahl's application drawing).
+- Primary half-winding DCR drop at 13 mA: \(0.013\times660=8.58\,V\).
+- Approximate anode voltage: 261.4 V.
+- If anode-to-cathode voltage is held to 100 V, cathode voltage is approximately 161.4 V.
+- Anode dissipation: \(100\times0.013=1.30\,W\), below the JJ E88CC 1.5 W limit.
+- Heater reference at 110 V would give approximately −51 V heater-to-cathode, within the JJ E88CC −60 V limit, but with limited tolerance margin.
+
+This is only a voltage/dissipation feasibility screen. It does not establish the required grid bias, cathode-tail topology, current sharing, distortion or stability. The actual circuit must establish the operating point from the JJ E88CC curves/model and verify all heater-cathode voltages under startup and fault conditions.
+
+The 5–13 mA range changes the B+ budget materially. Carry the upper current in preliminary transformer/rectifier sizing until the output stage is fully calculated; do not use the 5 mA lower endpoint as a design maximum.
