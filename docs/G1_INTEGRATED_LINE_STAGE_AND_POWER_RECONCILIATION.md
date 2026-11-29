@@ -268,7 +268,7 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 **Not performed:** LTspice/SPICE simulation, physical measurement, transformer sizing, component selection, qualified safety review or gate approval.
 
 
-**Revision 0.2 correction (2026-11-30T01:02:23+02:00; Git commit timestamp):** Split the MM E88CC stereo current between its 250 V input-gain rail (3.294 mA) and 180 V RIAA-follower rail (24.014 mA), and added the MM ECC83S 250 V branch. Corrected the documented partial DC power subtotal from 11.74–20.38 W to 13.32–21.96 W. The earlier combined-rail multiplication was not a valid rail-by-rail calculation. No circuit or rail choice is approved by this correction.
+**Revision 0.2 correction (2026-11-30T01:03:11+02:00; Git commit timestamp):** Split the MM E88CC stereo current between its 250 V input-gain rail (3.294 mA) and 180 V RIAA-follower rail (24.014 mA), and added the MM ECC83S 250 V branch. Corrected the documented partial DC power subtotal from 11.74–20.38 W to 13.32–21.96 W. The earlier combined-rail multiplication was not a valid rail-by-rail calculation. No circuit or rail choice is approved by this correction.
 
 
 **Revision 0.3 correction (2026-11-30T01:03:47+02:00; Git commit timestamp):** Added the reconciled optional 0D3/VR150 current case from G3 indicator analysis revision 0.6. The 126.6–189.8 mA range replaces the unregulated 6E5 allowance and is not an extra load added on top of the base estimate.
