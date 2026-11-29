@@ -145,3 +145,13 @@ If the 10 dB connector-to-connector line gain candidate is retained:
 - Tone-flat mode, using the provisional 6 dB provisional passive tone-network loss, requires approximately +22.02 dB active tube gain after the maximum-volume attenuator, before output-stage gain corrections.
 
 The 10 dB net gain examples in Section 4 remain valid as connector-to-connector arithmetic; they do not imply that the active tube gain block itself is 10 dB. The final gain must be separately reconciled for RCA and XLR output-stage transfer functions, tone/DIRECT mode, volume network, selector loading and source impedance. If a different volume topology is selected, recalculate these figures.
+
+
+## 12. High-level source and tone-boost operating envelope
+
+With the provisional 10 dB net line gain at maximum volume:
+- A 2.1 V RMS source produces approximately 6.64 V RMS at the output with tone controls flat.
+- With approximately +6 dB maximum tone boost, the arithmetic output demand could approach 13.25 V RMS.
+- To keep the output at or below 5 V RMS, the volume control would need at least 2.46 dB attenuation with flat tone, or approximately 8.46 dB attenuation at maximum boost.
+
+The relay ladder provides 0.5 dB steps, so these attenuation settings are available. This is not an additional maximum-output requirement: PERF-005 specifies a minimum capability of 5 V RMS at 1 kHz, not a 5 V ceiling. It does identify the need to verify clipping/headroom for high-level sources at high volume and tone boost. The final output stages must be checked at the required 5 V condition and at representative higher-level operating points; the transformer-coupled XLR stage's low-frequency saturation envelope is a separate constraint.
