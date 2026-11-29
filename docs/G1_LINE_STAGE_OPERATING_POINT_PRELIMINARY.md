@@ -1,6 +1,6 @@
 # G1 Line Stage — Preliminary Operating Point and Gain Allocation
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G1 architecture / G3 tone-control and G4 output-stage dependencies  
 **Date:** 2026-11-29
@@ -116,6 +116,8 @@ The line-stage B+ rail is provisionally 250 V. Actual DC power must be included 
 The JJ ECC83S Koren model predicts approximately 1.261 mA at its published 250 V / −2 V typical point versus the 1.2 mA datasheet value, with gm and rp within roughly 8%. This is adequate for an initial analytical screen but not a manufacturer-validated model. The calculations use local gm/rp and a small-signal model; they do not establish THD, noise, microphonics, tube spread, aging or parasitic behavior.
 
 The passive tone-network transfer and its output impedance must be checked with the actual G3 circuit. The 50 kΩ output-stage input load is a provisional scenario, not an approved minimum. The common output-mode relay, DIRECT reference pad and XLR input pad must be included in the full model.
+
+The gain-stage input is estimated at 35.9 pF Miller capacitance in parallel with its 1 MΩ grid return. The tone network therefore sees approximately 0.31 MΩ at 10 kHz, 0.18 MΩ at 20 kHz and 0.081 MΩ at 50 kHz, rather than a purely resistive 1 MΩ. The G3 Figure 3 reference reports about 0.3 dB flat-position deviation with a 100 kΩ load versus 0.03 dB at 1 MΩ; the present load approaches 81 kΩ at 50 kHz. This could consume a significant part of PERF-001's 0.5 dB allowance and must be checked in the integrated AC simulation. The 35.9 pF estimate is model-dependent.
 
 ## 9. Safety and verification plan
 
