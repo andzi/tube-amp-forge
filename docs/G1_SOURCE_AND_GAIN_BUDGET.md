@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -184,6 +184,20 @@ A simple series resistor of approximately 59 kΩ feeding a 50 kΩ output-stage i
 
 This is close to the required 22.02 dB net line block gain for the 10 dB system target after the 6.02 dB volume ladder and 6 dB tone-flat loss. The direct path uses a matched 6 dB reference pad in place of the tone network, leaving the tube gain unchanged.
 
-The RCA ECC99 output follower is expected to add approximately −0.45 dB at its candidate operating point; the XLR transformer stage gain must be established from its complete feedback circuit. Therefore, the final pad values may differ between RCA and XLR modes. Keep the output-stage gain corrections open until G4 analysis is complete.
+The refined RCA ECC99 loaded cathode-follower estimate is approximately −0.62 dB, giving about +9.38 dB connector gain from the +10 dB common line block. The LL1970/E88CC XLR stage has a first-order open-loop differential gain estimate of +15.4 dB. A simplified tertiary-feedback screen gives +3.5 to +7.5 dB closed-loop gain, with an estimated 64–102 Ω differential output impedance; a mode-specific input pad of approximately −3.5 to −7.5 dB would bring the complete XLR output stage near unity gain. The feedback factor and pad are not selected; winding polarity, feedback topology, loop stability and actual tube operating point remain to be verified in G4.
 
 This is a candidate gain distribution only. Verify the actual ECC83S DC operating points, cathode-follower gain/source impedance, coupling-capacitor response, output-pad loading, tube spread and overload recovery in the complete schematic and SPICE model.
+
+
+## 14. Output-stage gain correction — current integrated candidate
+
+The G4 output-stage analysis now provides a first-order gain estimate for each dedicated output path:
+
+| Output mode | Output-stage candidate | Output-stage gain correction | System connector gain with +10 dB common line block |
+|---|---|---:|---:|
+| RCA | ECC99 cathode follower | −0.62 dB | +9.38 dB |
+| XLR | E88CC push-pull / LL1970 with tertiary feedback | +3.5 to +7.5 dB closed-loop, plus −3.5 to −7.5 dB mode-specific input pad | approximately +10 dB |
+
+The XLR estimate uses a 5.5:1 transformer ratio, a 10 kΩ differential load and a simplified feedback factor of 0.25–0.5. It is an analytical screen only. The output stage must be modeled with the actual transformer winding connections, tube bias, feedback network and load before the pad is selected.
+
+This is preferable to assuming that the XLR transformer stage is unity gain open-loop. The common line-stage gain can remain the same for both output modes while the XLR input pad compensates the transformer driver's closed-loop gain. The output-mode relay can select the appropriate path and pad together. No new approved requirement or output topology decision is created by this proposal.
