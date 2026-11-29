@@ -1,6 +1,6 @@
 # G2 MM Phono — Interstage Buffer and RIAA Drive Comparison
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Engineering proposal; no topology or operating point approved  
 **Gate:** G2 phono  
 **Date:** 2026-11-29
@@ -61,9 +61,9 @@ Re-synthesized N1 values:
 | C1 | 293 nF |
 | C2 | 100 nF |
 
-Analytical nominal result:
-- 1 kHz insertion loss: **20.148 dB**.
-- Maximum normalized error from 10 Hz–50 kHz: **0.0344 dB**.
+Analytical nominal result with the estimated 170 pF ECC83S grid capacitance:
+- 1 kHz insertion loss: **20.152 dB**.
+- Maximum normalized error from 10 Hz–50 kHz: **0.0372 dB**.
 
 This is close to the Analog Devices N1 reference network (Figure 6-9) but re-synthesized for the stated source/load and coupling-capacitor model. It is not a direct copy of the reference values.
 
@@ -75,13 +75,13 @@ The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 
 - source capacitance 10 pF ±5 pF;
 - 22 µF and 2.2 µF coupling capacitors ±5%;
 - 1 MΩ grid return ±1%;
-- 100 pF grid capacitance ±20%.
+- 170 pF grid capacitance ±20%, representing the ECC83S post-RIAA stage input capacitance estimate.
 
 | RIAA R/C tolerance | P50 worst error | P90 | P95 | P99 | P99.9 | Maximum |
 |---|---:|---:|---:|---:|---:|---:|
-| 0.1% R / 0.1% C | 0.0359 dB | 0.0491 dB | 0.0528 dB | 0.0585 dB | 0.0631 dB | 0.0677 dB |
-| 0.1% R / 1% C | 0.0517 dB | 0.0826 dB | 0.0898 dB | 0.1002 dB | 0.1083 dB | 0.1124 dB |
-| 1% R / 1% C | 0.0669 dB | 0.1163 dB | 0.1293 dB | 0.1502 dB | 0.1756 dB | 0.1881 dB |
+| 0.1% R / 0.1% C | 0.0370 dB | 0.0520 dB | 0.0557 dB | 0.0614 dB | 0.0663 dB | 0.0701 dB |
+| 0.1% R / 1% C | 0.0521 dB | 0.0787 dB | 0.0850 dB | 0.0950 dB | 0.1027 dB | 0.1068 dB |
+| 1% R / 1% C | 0.0670 dB | 0.1162 dB | 0.1303 dB | 0.1528 dB | 0.1783 dB | 0.1904 dB |
 
 This study indicates that the low-impedance drive substantially reduces sensitivity to tube/source impedance variation. If a future engineering target of ±0.1 dB is adopted, 0.1% resistors and 0.1% matched/selected capacitors are the safer starting point; 1% capacitors are borderline in this model. No RIAA error limit has yet been approved, so these results do not constitute a requirement pass.
 
