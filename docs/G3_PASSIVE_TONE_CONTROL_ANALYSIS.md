@@ -1,6 +1,6 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
 **Date:** 2026-11-29
@@ -197,11 +197,14 @@ The 100 Hz / 10 kHz corners are project proposals, not values from the ESP figur
 With the candidate 50 kΩ T-pad volume ladder:
 - Maximum-volume attenuation: 6.02 dB.
 - Tone-flat attenuation: approximately 6 dB.
-- Net connector-to-connector gain target: 10 dB.
-- Active tube gain in tone-flat mode: approximately 22.02 dB, before output-stage corrections.
-- Active tube gain in DIRECT: approximately 16.02 dB, before output-stage corrections.
+- Net connector-to-connector gain target: +10 dB.
+- Required active tube gain after the volume control, in tone-flat mode: approximately +22.02 dB, before RCA/XLR output-stage gain corrections.
+- If DIRECT inserts a properly terminated reference pad that reproduces the tone network's approximately 6 dB flat-position loss, the active tube gain remains approximately +22.02 dB.
+- If DIRECT instead bypasses the tone network with no replacement pad, the active tube gain must be switched to approximately +16.02 dB to preserve the same +10 dB net gain.
 
-The preferred DIRECT implementation is to bypass/isolate the tone network and insert a matched 6 dB reference pad in its place, keeping the downstream tube gain fixed. This avoids changing tube bias or feedback gain when switching modes. If a passive pad cannot be made to match the tone network's input/output impedance adequately, relay-switched tube-stage gain is the fallback. Use a coordinated relay sequence with output muting to prevent switching transients. The gain-matching tolerance between tone-flat and DIRECT must be set during G3 review; no new numerical requirement is created here.
+The preferred candidate is the first arrangement: physically bypass/isolate the tone network and insert a passive reference pad with approximately 6 dB loss, while keeping the downstream tube gain stage's bias and gain fixed. This avoids switching tube-stage feedback or degeneration. However, a simple 6 dB pad is not automatically equivalent to the tone network: its source/load terminations and port impedances must be synthesized so that it does not disturb the preceding buffer, following grid load, response, or switching transient. If a suitable reference pad cannot be made to match those interfaces, use relay-switched tube-stage gain as the fallback; in that case, the no-pad DIRECT gain is approximately +16.02 dB, not +22.02 dB.
+
+The earlier wording that listed +16.02 dB as the DIRECT active gain while also retaining the 6 dB reference pad was inconsistent. The two valid alternatives above resolve that ambiguity. Use a coordinated relay sequence with output muting to prevent switching transients. The gain-matching tolerance between tone-flat and DIRECT must be set during G3 review; no new numerical requirement is created here.
 
 ### Verification
 
