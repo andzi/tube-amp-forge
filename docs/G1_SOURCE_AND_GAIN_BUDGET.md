@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.9  
+**Revision:** 0.10  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -209,3 +209,6 @@ The integrated candidate's maximum-volume T-pad insertion loss is approximately 
 
 
 **Revision 0.9:** Updated the integrated reconciliation reference to revision 0.2 after the MM phono branch currents were separated across the 250 V and 180 V candidate rails.
+
+
+**Revision 0.10:** Updated cross-reference to the integrated reconciliation revision 0.4, which includes the corrected MM rail split and unresolved B+ branch-current schedule.
