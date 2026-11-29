@@ -3,7 +3,7 @@
 **Revision:** 0.2  
 **Status:** Preliminary engineering proposal; no heater topology approved  
 **Gate:** G5 power supply  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:51:21+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
