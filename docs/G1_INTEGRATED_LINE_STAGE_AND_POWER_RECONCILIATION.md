@@ -1,6 +1,6 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Date:** 2026-11-30  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
@@ -139,16 +139,18 @@ These are nominal load sums, not transformer ratings. No allowance has yet been 
 
 The current documents identify different candidate domains, including approximately 180 V for the MM E88CC phono buffer domain, 250 V for the ECC83S line stage, and a 270 V center-tap supply label in the LL1970/E88CC XLR candidate. Other rails, including the volume-buffer, RCA output and indicator supplies, are not fully specified.
 
-Some partial branch powers can be calculated from the documented candidate assumptions:
+The MM operating-point note specifies separate 250 V and 180 V domains within the E88CC pair. The current must therefore be split by function rather than multiplying the entire E88CC MM current by 180 V.
 
 | Candidate branch | Voltage/current basis | Partial DC power |
 |---|---:|---:|
-| MM E88CC gain/follower | 180 V × 27.31 mA | 4.92 W |
-| ECC83S line stage | 250 V × 5.676 mA | 1.42 W |
+| MM E88CC input gain triodes | 250 V × (2 × 1.647 mA) = 3.294 mA | 0.824 W |
+| MM E88CC RIAA followers | 180 V × (2 × 12.007 mA) = 24.014 mA | 4.323 W |
+| MM ECC83S post-RIAA gain + final followers | 250 V × (2 × (0.702 + 2.009) mA) = 5.422 mA | 1.356 W |
+| ECC83S line gain + followers | 250 V × 5.676 mA | 1.419 W |
 | XLR E88CC driver | 270 V × 20–52 mA | 5.40–14.04 W |
-| **Subtotal of these branches only** | — | **11.74–20.38 W** |
+| **Subtotal of these branches only** | — | **13.32–21.96 W** |
 
-The subtotal excludes the ECC83S MM branch, volume buffer, RCA stage, indicators, any optional 0D3 regulator, filter/dropper losses and rectifier/transformer losses. The XLR 270 V value is an architecture label, not a finalized per-triode anode-to-cathode voltage; E88CC plate dissipation and heater-cathode limits must be checked in the actual push-pull bias circuit.
+This is a partial rail-input DC power subtotal using the stated candidate B+ rail voltages and branch currents. It excludes the volume buffer, RCA stage, indicators, any optional 0D3 regulator, filter/dropper losses and rectifier/transformer losses. The XLR 270 V value is an architecture label, not a finalized per-triode anode-to-cathode voltage; E88CC plate dissipation and heater-cathode limits must be checked in the actual push-pull bias circuit. The MM input-gain and post-RIAA stages share the 250 V domain in this candidate; the E88CC RIAA followers use the 180 V domain.
 
 Do not convert the 119.8–159.9 mA mixed-rail current sum into a claimed total DC power by multiplying it by one nominal rail voltage. The existing 245 V equivalent (29.4–39.2 W) is only a rough current-screen illustration and is not the actual system DC power. The actual calculation must be:
 
@@ -224,3 +226,6 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 - Tube allocation count: 4 ECC83S + 6 E88CC + 2 ECC99 + 2 6E5 + 1 rectifier = 15 glass devices.
 
 **Not performed:** LTspice/SPICE simulation, physical measurement, transformer sizing, component selection, qualified safety review or gate approval.
+
+
+**Revision 0.2 correction (2026-11-30):** Split the MM E88CC stereo current between its 250 V input-gain rail (3.294 mA) and 180 V RIAA-follower rail (24.014 mA), and added the MM ECC83S 250 V branch. Corrected the documented partial DC power subtotal from 11.74–20.38 W to 13.32–21.96 W. The earlier combined-rail multiplication was not a valid rail-by-rail calculation. No circuit or rail choice is approved by this correction.
