@@ -79,6 +79,11 @@ The digital/Bluetooth module may use semiconductors. Isolate, filter, shield, an
 - First investigate separate tube RCA and XLR output stages (the original preferred “B” architecture). Retain a shared-buffer alternative for later comparison.
 - A true-balanced XLR output must have two actively driven, equal-and-opposite signal legs or a suitable balanced transformer secondary. An impedance-balanced output with one signal leg grounded is not an acceptable substitute.
 - Evaluate active differential tube and transformer-coupled implementations.
+- The user has confirmed that the audio output stages themselves shall be tube-only; semiconductor devices may remain in auxiliary control, protection and power functions under SYS-002.
+- The specified XLR output voltage is defined differentially between XLR pins 2 and 3. Preserve the approved maximum-output test level and load; document per-leg and common-mode quantities separately.
+- Global negative feedback is permitted in output-stage designs, but is not mandatory. Compare feedback and no-global-feedback implementations on measured/analytical performance, stability and fault behavior.
+- Outputs must be suitable for connection to either tube-based or solid-state power amplifiers. Preserve PERF-007's approved ≤150 Ω output-impedance target; do not reinterpret it as a per-leg XLR limit without a separately approved definition.
+- The RCA implementation choice (dedicated single-ended tube buffer versus derivation from a shared output stage) remains an engineering comparison. Recommend the option that best meets the approved performance and compatibility goals; do not treat this note as architecture approval.
 - No headphone output.
 
 ## 5. Initial performance targets — not yet verified
