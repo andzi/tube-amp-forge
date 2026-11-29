@@ -3,7 +3,7 @@
 **Revision:** 0.5  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:46:54+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
