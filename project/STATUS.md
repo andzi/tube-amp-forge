@@ -61,6 +61,7 @@
 - [x] G3 volume-control comparison revision 0.3 created and verified; 50 kΩ binary T-pad values and a 200,000-trial resistor-tolerance calculation added.
 - [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.
 - [x] G3 passive tone-control analysis revision 0.4 corrected the inconsistent DIRECT-mode gain allocation: +22.02 dB active gain with a matched 6 dB reference pad, or +16.02 dB with no pad and a switched lower-gain condition. This is a documentation correction, not a design approval.
+- [x] G2 MM analysis revision 0.3 reconciled the provisional 2M Red gain calculation with the impedance-aware N1 RIAA candidate: 20.504 dB network loss and approximately 61.7 dB aggregate active tube gain at 1 kHz for the stated source/load model.
 - [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.
 - [x] G3 dual-6E5 detector/pickoff/calibration analysis revision 0.4 created and verified; includes an optional 0D3/VR150 150 V target-rail regulator and a conditional 5.6 kΩ sizing example.
 - [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.5 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–155 mA base estimate, or 112.7–182.3 mA if the optional 0D3/VR150 target regulator is used; all tube types/operating points remain proposals.
