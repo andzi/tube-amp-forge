@@ -1,6 +1,6 @@
 # G5 B+ Rectifier and Power-Domain Comparison
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
 **Date:** 2026-11-29
@@ -165,7 +165,7 @@ The transformer must be selected only after the actual circuit load is known. Re
 ## 9. Preliminary recommendation and unresolved decisions
 
 - If the 6E5 target rail is supplied by a passive branch and the final XLR driver current is near the lower end of its 5–13 mA/triode envelope, the **JJ EZ81** may remain a lower-heater-burden candidate, but it is not the conservative choice.
-- Carry the **JJ GZ34S** as the leading rectifier candidate for the current 5–13 mA/triode XLR driver envelope. If the optional 0D3/VR150 target regulator is also adopted with the 240–350 V B+ scenario, the upper B+ load estimate rises to approximately 182 mA.
+- Carry the **JJ GZ34S** as the leading rectifier candidate for the revised 139–179 mA base B+ load. If the optional 0D3/VR150 branch is adopted, a preliminary 6 kΩ series-resistor scenario raises the total B+ load to approximately 145–203 mA; this is only a screening estimate and must be recalculated with the final 6E5 load and branch conditions.
 - Keep both candidates open until the actual transformer, first capacitor, effective series resistance, B+ envelope and complete tube operating points are calculated.
 - Do not select the 5Y3S unless a lower-current, higher-drop supply is justified by the final B+ operating point.
 - Use one tube rectifier initially, with separate filtered phono, line/output and 6E5 branches. A dedicated phono transformer/rectifier remains an alternative to be decided after ripple/noise calculations.
@@ -185,11 +185,21 @@ The transformer must be selected only after the actual circuit load is known. Re
 
 ## 11. Interaction with the optional 0D3 / VR150 indicator regulator
 
-The G3 6E5 analysis now evaluates a 150 V 0D3/VR150 target/plate regulator. Under the explicitly assumed 240–350 V upstream B+ range and 6.0 kΩ series resistor, the indicator branch draws approximately 15.1–36.7 mA from the main B+ source (6E5 load plus regulator current). This raises the provisional total B+ current from approximately 107–155 mA (unregulated target branch) to approximately 112.7–182.3 mA.
+The Tung-Sol 0D3/VR150 data specify a 150 V nominal operating voltage, a 5–40 mA continuous operating-current range, a minimum 185 V DC anode supply to ensure starting, and 2 V regulation over 5–30 mA (4 V over 5–40 mA). These are source datasheet values; the selected manufacturer's revision must be confirmed before a final design.
 
-Consequences:
-- With the 0D3 branch, the upper estimated load exceeds the EZ81's 150 mA capacitor-input example at 2×350 V and leaves only about 1.7 mA below its 160 mA example at 2×250 V. That is not a robust design margin.
-- The GZ34S 250 mA capacitor-input examples are more comfortable for this scenario, subject to the actual transformer/filter conditions.
-- If the 0D3 is not used and the main B+ is guaranteed to keep the 6E5 target branch within 125–250 V under all conditions, the EZ81 may remain a candidate.
+For an illustrative upstream B+ range of 240–350 V and a **6.0 kΩ** series resistor, the total current in the indicator regulator branch is:
 
-This is a conditional architecture dependency, not a rectifier selection. The actual B+ envelope and target regulator topology must be settled together.
+\[
+I_{branch}=\frac{V_{B+}-150\,V}{6.0\,k\Omega}
+\]
+
+- At 240 V: 15.0 mA; series-resistor dissipation 1.35 W.
+- At 350 V: 33.3 mA; series-resistor dissipation 6.67 W.
+
+These are total branch currents, not 0D3 tube currents. The 0D3 current is (I_{0D3}=I_{branch}-I_{6E5,150V}). The actual 6E5 target and plate current at a 150 V rail must be obtained from the selected 6E5 data and indicator circuit. As a conservative check, even subtracting the older 9.4 mA 6E5 planning load leaves approximately 5.6–23.9 mA through the regulator, within the 0D3 5–40 mA continuous range. The true load at 150 V is expected to differ and must be calculated rather than assumed.
+
+The base B+ current estimate of 139–179 mA already includes the earlier 6E5 load planning allowance. For a screening estimate, replace that allowance with the 15.0–33.3 mA regulator-branch current, giving approximately **145–203 mA** total B+ current. This is not a transformer rating and does not include startup or tolerance margins. The 6.0 kΩ resistor must be implemented as a voltage-rated, thermally derated resistor string; a nominal 15 W aggregate rating is only a preliminary class, not a final selection. The 0D3's own dissipation, ventilation, socket and fault behavior require review.
+
+The 0D3 minimum 185 V starting-supply condition is met by the assumed 240–350 V upstream range only if the supply remains above that value during startup and worst-case loading. Confirm the full cold-start and low-mains condition. If the 0D3 is removed or fails open, the indicator rail must not expose the 6E5s or adjacent circuitry to an unsafe/excessive voltage; consider the tube's internal pin-3/pin-7 safety link and the actual socket wiring.
+
+This is a conditional architecture dependency, not an approved regulator choice. The actual B+ envelope, 6E5 load at 150 V, series resistor and startup/fault behavior must be settled together.
