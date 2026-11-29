@@ -1,6 +1,6 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
 **Date:** 2026-11-29
