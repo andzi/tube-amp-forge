@@ -1,0 +1,128 @@
+# G5 Heater Supply and Reference — Preliminary Architecture
+
+**Revision:** 0.1  
+**Status:** Preliminary engineering proposal; no heater topology approved  
+**Gate:** G5 power supply  
+**Date:** 2026-11-29
+
+## 1. Objective and affected requirements
+
+Compare AC and DC heater supplies, define heater-domain partitioning, and identify heater-to-cathode voltage constraints for the candidate tube complement.
+
+Affected requirements: PSU-002, EMC-001, SAFE-002/003, SYS-002 and IND-001.
+
+## 2. Candidate tube complement and heater load
+
+Using the provisional tube allocation in docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md:
+
+| Domain/function | Tube family and quantity | Heater requirement |
+|---|---|---:|
+| MM phono gain | 2 × ECC83S | 0.60 A at 6.3 V |
+| Phono buffers | 2 × E88CC | 0.60 A at 6.3 V |
+| Line/tone gain | 2 × ECC83S | 0.60 A at 6.3 V |
+| RCA output | 2 × ECC99 | 1.60 A at 6.3 V |
+| XLR driver | 2 × E88CC | 0.60 A at 6.3 V |
+| Indicators | 2 × 6E5 | 0.60 A at 6.3 V |
+| B+ rectifier | 1 × EZ81 | 1.00 A at 6.3 V, separate isolated winding |
+
+Audio and indicator heater subtotal: **4.60 A at 6.3 V (28.98 VA)**. EZ81 rectifier heater: **1.00 A at 6.3 V (6.30 VA)** on a separate winding. Total nominal heater load is **35.28 VA**, before winding partition, regulation, temperature rise, startup and design margin.
+
+The sum is not a transformer rating. Winding currents and VA must be calculated from actual AC/DC heater topology and manufacturer transformer conditions.
+
+## 3. Heater-to-cathode constraints
+
+Relevant JJ data:
+- ECC83S: heater 6.3/12.6 V; heater current 0.30/0.15 A; heater-cathode maximum 100 V.
+- E88CC: heater 6.3 V, 0.30 A; heater-cathode limits are polarity-dependent (120 V one polarity, 60 V the other).
+- ECC99: heater 6.3/12.6 V, 0.80/0.40 A; heater-cathode limit 200 V.
+- EZ81: heater 6.3 V, 1.0 A; heater-cathode rating 500 V.
+- RCA 6E5: heater 6.3 V, 0.30 A; 1944 RCA data lists 90 V maximum DC heater-cathode potential.
+
+The final circuit must calculate the maximum instantaneous heater-to-cathode voltage for each tube, including heater waveform, DC elevation, warm-up, startup and fault conditions. Do not assume one common heater reference is safe for every tube.
+
+## 4. Option A — AC heater supply with balanced reference/elevation
+
+### Advantages
+- Simple, low component count and no heater rectifier/regulator switching noise.
+- Transformer secondary can directly supply tube heaters.
+- Balanced/twisted wiring and a defined center reference can reduce hum pickup.
+- Can be robust and easy to service.
+
+### Disadvantages
+- Residual 50/60 Hz magnetic/electric coupling may be unacceptable in the first MM/MC gain stage.
+- Heater wiring layout and return-current routing are critical.
+- Heater elevation may require a separate reference network or winding arrangement.
+- Cathode followers at elevated DC potentials may require separate heater windings/references.
+
+### Required controls
+- Twist each heater pair and route it away from high-impedance grid wiring.
+- Use a real center tap or a properly designed artificial center reference.
+- Reference/elevate the winding only after checking every connected tube's H-K limits and polarity.
+- Do not use the audio signal ground as a heater-current return.
+- Keep rectifier heater wiring physically separate from phono input and signal wiring.
+
+## 5. Option B — DC heater supply
+
+### Advantages
+- Can reduce 50/60 Hz heater-related hum in very sensitive input stages.
+- Allows a defined DC reference/elevation for selected tube groups.
+- May be useful for the first MM/MC voltage-gain stage if AC hum margin is insufficient.
+
+### Disadvantages
+- Requires rectifier, reservoir capacitors, filtering/regulation and additional thermal design.
+- Capacitor-input rectification creates high-current charging pulses and magnetic/electric noise.
+- Regulator noise and switching transients can couple into the phono stage.
+- DC supply must still be isolated and referenced correctly for heater-cathode limits.
+- Additional heat and component failure modes.
+
+### Required controls
+- Use a dedicated transformer secondary for the DC heater supply.
+- Calculate ripple, regulator dissipation, startup current, transformer RMS current and minimum voltage under low mains/maximum load.
+- Keep bridge/charging loop physically separated from the phono input.
+- Verify DC heater voltage at the tube pins under warm-up and steady-state load.
+- Check regulator startup/overshoot and short-circuit failure behavior.
+
+## 6. Preliminary heater-domain partition
+
+Carry the following partition for detailed design:
+
+1. **Phono input domain:** ECC83S MM gain tubes and E88CC phono buffers. Evaluate a separate low-noise DC heater supply for the first gain-stage heaters; compare against balanced AC before committing. The phono buffer heater reference may need elevation, depending on its final topology.
+2. **Line/tone domain:** ECC83S line/tone gain tubes. Balanced AC is the leading starting point unless hum analysis shows a need for DC.
+3. **Output domain:** ECC99 RCA buffers and E88CC XLR driver. Use a separate winding or windings with heater reference/elevation chosen from the actual cathode DC voltages. Do not connect this domain to the phono heater reference by assumption.
+4. **Indicator domain:** two 6E5 heaters on a separate 6.3 V winding or separately referenced branch, with the heater reference chosen to satisfy the 6E5 H-K limit and avoid coupling detector noise into audio.
+5. **Rectifier domain:** EZ81 heater on its own isolated 6.3 V / 1 A winding, because its cathode operates at B+ potential. The winding insulation and reference must be designed for that working voltage and applicable standards.
+
+The above is a partitioning proposal, not a winding schedule. A single secondary may be split into independently referenced sections only if the insulation and common-mode requirements permit it.
+
+## 7. Preliminary recommendation
+
+Start with **balanced AC heating for line/tone and output stages**, a **separate heater domain for the two 6E5 indicators**, and a **dedicated isolated EZ81 heater winding**. For the first phono gain stages, compare balanced AC against filtered/regulated DC using actual noise calculations and prototype hum measurements; do not assume DC is automatically quieter.
+
+Any elevated heater reference must be calculated from the final cathode DC voltages and the exact tube polarity limits. The phono buffer and RCA output follower may require a separate elevated heater domain. The XLR driver reference depends on the selected transformer/driver circuit.
+
+No AC/DC heater choice is approved by this note.
+
+## 8. Required calculations and verification
+
+1. Confirm exact tube complement and datasheet revisions.
+2. Calculate each heater current and partition into windings.
+3. Calculate transformer secondary RMS current for AC heaters and rectifier/regulator input waveforms for DC heaters.
+4. Calculate heater voltage at the tube pins under low/high mains, cold start and full warm load.
+5. Calculate heater-to-cathode voltage for every tube in normal operation, startup, shutdown and relevant single faults.
+6. Calculate heater ripple and coupling into the first phono stage.
+7. Calculate DC regulator dissipation, ripple rejection, noise, startup and fault behavior if DC is used.
+8. Verify heater routing, twisting, shielding, return paths and physical separation.
+9. Measure residual hum/noise at the phono output with representative cartridge/source impedance and input shorted.
+10. Verify thermal rise of transformer windings, regulators, resistors and nearby components.
+
+No SPICE simulation, physical measurement or safety review has been performed.
+
+## 9. Sources
+
+- JJ ECC83S datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+- JJ E88CC datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/e88cc.pdf
+- JJ ECC99 datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf
+- JJ EZ81 datasheet: https://www.jj-electronic.com/images/stories/product/rectifying_tubes/pdf/ez81.pdf
+- RCA 6E5 sheet, 1944: https://rtellason.com/tubedata/6E5.PDF
+
+**Evidence classification:** Heater currents and H-K limits are sourced manufacturer data. Domain partition and AC/DC recommendation are engineering judgment. No winding design, simulation or measurement is complete.
