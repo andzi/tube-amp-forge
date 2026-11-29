@@ -12,6 +12,7 @@
 - [x] Separated confirmed requirements from research proposals and open decisions.
 - [x] Established engineering rules, workflow, decision register and status tracking.
 - [x] Created initial repository documentation.
+- [x] Added Stage 1 static SPICE model inventory utility and unit tests (9 tests passing; no third-party model files vendored).
 
 ## In progress / next
 
@@ -22,6 +23,7 @@
 - [ ] Confirm market/jurisdiction for safety assessment.
 - [ ] Close remaining system interfaces and approve G0.
 - [ ] Produce system block diagram and gain/power budget for G1.
+- [ ] Review SPICE Model Manager parser limitations and approve Stage 2 electrical model-validation fixtures.
 
 ## Evidence policy
 

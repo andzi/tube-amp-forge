@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "koren-tubes-25",
+      "description": "Community SPICE/LTspice vacuum-tube model library based on Norman Koren model work",
+      "repository_url": "https://github.com/smalcolmbrown/Koren_Tubes",
+      "source_path": "Koren_Tubes_25.cir",
+      "upstream_ref": "main",
+      "immutable_revision": null,
+      "reviewed_on": "2026-11-29",
+      "retrieved_on": null,
+      "license_status": "not_yet_verified",
+      "vendored": false,
+      "project_status": "candidate_source_only",
+      "notes": "Do not vendor or rely on this mutable branch until an immutable upstream commit is recorded and license/use conditions are reviewed. Inspect model definitions and pin order and validate against manufacturer data before simulation use."
+    }
+  ]
+}
