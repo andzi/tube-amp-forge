@@ -72,7 +72,7 @@ The preliminary operating-point calculation in `docs/G2_MM_STAGE_OPERATING_POINT
 | ECC83S final cathode follower into 100 kΩ | −0.24 dB |
 | **Net MM phono gain** | **+41.35 dB** |
 
-At 5.5 mV RMS this predicts approximately 0.642 V RMS at the phono output and 2.03 V RMS after the provisional +10 dB line stage. This is a small-signal gain budget, not an overload or THD result.
+At 5.5 mV RMS this predicts approximately 0.642 V RMS at the phono output, 1.89 V RMS at the RCA connector and 2.03 V RMS differential at the XLR connector using the current line/output-stage gain candidates. This is a small-signal gain budget, not an overload or THD result.
 
 ### Input-capacitance constraint
 
