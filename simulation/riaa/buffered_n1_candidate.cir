@@ -1,0 +1,23 @@
+* Tube Amp Forge — buffered passive RIAA N1 candidate
+* The E88CC interstage cathode follower is represented by a Thevenin source.
+* This passive-network netlist has NOT been run in LTspice in the current environment.
+*
+V1 SRC 0 AC 1
+Rsrc SRC BUF_OUT 90
+Csrc BUF_OUT 0 10p
+*
+* Coupling and passive N1 RIAA network:
+Cin BUF_OUT RIAA_IN 22u
+R1 RIAA_IN RIAA_OUT 10.2k
+R2 RIAA_OUT RIAA_MID 806
+C2 RIAA_OUT RIAA_MID 100n
+C1 RIAA_MID 0 293n
+*
+* Coupling to the second ECC83S grid:
+Cout RIAA_OUT GRID 2.2u
+Rgrid GRID 0 1Meg
+Cgrid GRID 0 100p
+*
+.ac dec 200 10 50k
+.save V(GRID)
+.end
