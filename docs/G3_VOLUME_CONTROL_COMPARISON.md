@@ -3,7 +3,7 @@
 **Revision:** 0.4  
 **Status:** Engineering proposal; not approved or frozen  
 **Gate:** G3 line/control/tone (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:44:19+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
