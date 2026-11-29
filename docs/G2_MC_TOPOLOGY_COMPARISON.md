@@ -1,6 +1,6 @@
 # G2 MC Input — SUT versus Active Tube Gain
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Engineering comparison; proposal only  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29
@@ -56,7 +56,7 @@ Ideal signal voltage and phono gain needed to produce 2.00 V RMS after a provisi
 | Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 38.0 dB |
 | Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 32.0 dB |
 
-For comparison, the required **net phono gain** without a SUT is approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V system output and 10 dB line gain. With the shared passive split-RIAA network, approximately 20.9 dB additional active gain is required to recover the network insertion loss at 1 kHz. Thus the active tube gain blocks would need roughly 87.4 dB (Denon) or 82.9 dB (Ortofon) aggregate gain at 1 kHz if no SUT is used. A dedicated active MC head amplifier can provide part of this gain before the shared MM/RIAA section, but it must be evaluated for input-referred noise, overload and stability. The SUT provides approximately 24.1 dB at 1:16 or 30.1 dB at 1:32 passively, reducing the active gain burden by the same amount.
+For comparison, the required **net phono gain** without a SUT is approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V system output and 10 dB line gain. With the preferred buffered N1 RIAA network, approximately 20.15 dB additional active gain is required to recover its calculated 1 kHz insertion loss. Thus the active tube gain blocks would need roughly 86.7 dB (Denon) or 82.2 dB (Ortofon) aggregate gain at 1 kHz if no SUT is used. A dedicated active MC head amplifier can provide part of this gain before the shared MM/RIAA section, but it must be evaluated for input-referred noise, overload and stability. The SUT provides approximately 24.1 dB at 1:16 or 30.1 dB at 1:32 passively, reducing the active gain burden by the same amount. Including the buffered N1 network's 20.15 dB insertion loss, the active tube stages need approximately 62.6 dB for Denon at 1:16, 58.2 dB for Ortofon at 1:16, or 52.2 dB for Ortofon at 1:32. The 1:32 Denon load is only 45.9 Ω and is below Denon's stated ≥100 Ω recommendation, so it is not a suitable setting for that example.
 
 These values are reference-level calculations only. They do not include RIAA gain variation, record velocity peaks, cartridge output tolerances, transformer insertion loss, loading losses or overload headroom.
 
@@ -148,9 +148,11 @@ The project has not yet approved a phono overload or noise acceptance value. Est
 
 ## 8. Preliminary recommendation
 
-Carry **a dual-ratio 1:16 / 1:32 SUT feeding a tube MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
-- 1:16 → 183.6 Ω cartridge load for the Denon.
-- 1:32 → 45.9 Ω cartridge load for the Ortofon.
+Carry **a dual-ratio 1:16 / 1:32 SUT feeding the buffered tube MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
+- 1:16 → 183.6 Ω cartridge load for the Denon; this also presents a permissible 183.6 Ω load to the cited Ortofon.
+- 1:32 → 45.9 Ω cartridge load for the Ortofon; do not use this ratio for the cited Denon because it is below the manufacturer's ≥100 Ω recommendation.
+
+The 1:32 ratio gives the Ortofon more signal relative to the MM stage's own noise, but it also raises the signal presented to the first ECC83S by 6 dB versus 1:16. The actual choice must be checked against groove-velocity overload and SUT low-frequency core limits. For a conservative shared default covering both cited cartridges, 1:16 is the candidate; 1:32 remains an optional high-gain setting for suitable low-impedance cartridges after overload analysis.
 
 The Lundahl LL1941 is the first transformer candidate to evaluate; LL1678 is a flexible alternative. Do not select either transformer until its actual loaded frequency response, winding resistance, noise, magnetic pickup, distortion and cost are compared. Keep a direct active tube MC stage as the alternative and calculate its input-referred noise before rejecting it.
 
