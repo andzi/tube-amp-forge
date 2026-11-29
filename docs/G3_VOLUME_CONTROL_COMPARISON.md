@@ -191,7 +191,7 @@ The reproducible script is analysis/volume_control/tpad_tracking_monte_carlo.py.
 
 If this exact attenuator is used, the maximum-volume setting is not unity gain; it is approximately −6.02 dB. For the provisional 10 dB connector-to-connector line gain target:
 - DIRECT mode requires approximately +16.02 dB active tube gain after the volume control (before output-stage gain corrections).
-- Tone-flat mode with approximately 20 dB provisional passive tone-network loss requires approximately +36.02 dB active tube gain after the volume control (before output-stage gain corrections).
+- Tone-flat mode with approximately 6 dB provisional passive tone-network loss requires approximately +22.02 dB active tube gain after the volume control (before output-stage gain corrections).
 
 This is a material dependency between G3 volume, G3 tone and G1 gain allocation. The 10 dB value remains a net gain candidate; it is not changed by this note. Exact gain must be recalculated separately for RCA and XLR once the final output-stage transfer functions are known.
 
