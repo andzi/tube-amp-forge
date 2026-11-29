@@ -1,0 +1,178 @@
+# G3 Dual 6E5 Channel-Level Indicators — Preliminary Design
+
+**Revision:** 0.1  
+**Status:** Engineering proposal; detector law and calibration not approved  
+**Gate:** G3 indicators (preliminary analysis)  
+**Date:** 2026-11-29
+
+## 1. Objective and affected requirements
+
+Design one 6E5 electron-ray indicator per stereo channel, with each indicator showing that channel's audio level without materially loading or contaminating the audio path.
+
+Affected requirements: IND-001, SYS-001/002, PERF-006/008/009, EMC-001, PSU-001/002 and SAFE-003.
+
+## 2. Confirmed requirement and open choices
+
+### Confirmed
+- Two 6E5 vacuum-tube indicators are required.
+- One indicator is dedicated to the left channel and one to the right channel.
+- Each indicates its channel's signal level.
+
+### Open design choices assigned to G3
+- Signal pickoff point and behavior in RCA versus XLR output modes.
+- Peak, average, RMS or quasi-peak detector law.
+- Calibration reference and scale.
+- Attack/release time constants.
+- Brightness/dimming and warm-up behavior.
+- Detector isolation, input impedance and noise coupling.
+- Target/plate supply voltage and current budget for the actual selected 6E5 manufacturer/revision.
+
+No choice in this note is an approved change to the requirements.
+
+## 3. 6E5 data and electrical implications
+
+The RCA 6E5 is an electron-ray tube with a triode control section and a fluorescent target. The target glows while the ray-control electrode creates a shadow; the shadow angle responds to the control-grid bias.
+
+RCA data gives the following representative characteristics:
+- Heater: 6.3 V, 0.30 A per tube.
+- Plate and target supply: maximum 250 V. The 1944 RCA sheet gives 125 V minimum target voltage and 90 V maximum DC heater-cathode potential.
+- Typical grid voltage for a 90° shadow: approximately 0 V.
+- Typical grid voltage for a near-closed 0° shadow: approximately −6.5 V at 200 V or −8 V at 250 V, depending on manual revision.
+- A 1 MΩ series triode-plate resistor is shown in typical operation.
+
+Target current varies materially among RCA data revisions and is stated to be subject to wide variation:
+- 1944 RCA sheet: approximately 0.8 mA at 125 V and 2 mA at 250 V.
+- RCA RC-17 (1954): approximately 3 mA at 200 V and 4 mA at 250 V.
+- Earlier RCA/Cunningham data: approximately 4.5 mA at 100, 200 and 250 V.
+
+For preliminary power budgeting, retain 4.5 mA per tube as the conservative published typical planning value, not as a guaranteed maximum. At 250 V, two indicators therefore require approximately 9.0 mA target current plus 0.38–0.48 mA total triode-plate current, or about 9.38–9.48 mA and 2.35–2.37 W DC. The 1954 RC-17 typical values would give approximately 8.38–8.48 mA total at 250 V. The selected tube data and actual operating point must replace these estimates before transformer sizing.
+
+The two heaters require 0.60 A at 6.3 V, or 3.78 VA nominal. The 90 V maximum heater-cathode potential from the 1944 RCA data must be checked against the actual heater reference and cathode potential.
+
+## 4. Signal pickoff options
+
+### A. After tone/DIRECT but before the output stages
+
+**Advantages**
+- One common detector source independent of RCA/XLR selection.
+- Simple routing and no need to select between single-ended and differential output signals.
+- Shows program level after the volume and tone controls.
+
+**Disadvantages**
+- Does not measure actual connector output if RCA and XLR stage gains differ.
+- Does not include output-stage clipping, gain variation or output-mode relay losses.
+- Calibration to a connector-level reference requires known and stable output-stage gain.
+
+### B. After the selected output stage, before the output mute/connectors
+
+**Advantages**
+- Tracks the signal actually delivered by the selected output stage.
+- Captures RCA/XLR stage gain differences and output-stage clipping/overload.
+- Calibration can be referenced to connector voltage.
+
+**Disadvantages**
+- RCA sense is single-ended; XLR sense must be differential between pins 2 and 3.
+- Requires a sense selector tied to output-mode selection.
+- Detector wiring is closer to output-stage switching and must not compromise balance, crosstalk or stability.
+- Must ensure that detector loading does not alter output impedance or phase balance.
+
+### Preliminary recommendation
+
+Carry **Option B, post-selected-output-stage sensing**, as the preferred candidate. It gives the most meaningful indication of actual channel output level. The sense selector must follow the RCA/XLR mode relay and select:
+- RCA: signal relative to the defined RCA signal return;
+- XLR: differential voltage between pins 2 and 3.
+
+Use a high-impedance buffer/detector input so the indicator circuit does not become a significant output load. The final sense point should be before the output mute only if the mute does not change the sensed level; otherwise place it after the mute or prove the equivalent behavior.
+
+## 5. Detector architecture
+
+### Leading candidate: high-impedance buffer plus precision full-wave envelope detector
+
+For each channel:
+1. High-impedance, low-capacitance sense input.
+2. Select RCA single-ended or XLR differential signal according to the output-mode relay.
+3. Auxiliary semiconductor precision rectifier / envelope detector.
+4. Adjustable scale and attack/release network.
+5. Negative DC control voltage applied to the 6E5 triode grid through a high-value protective resistor.
+6. Independent calibration trim for each 6E5.
+
+The detector is an auxiliary measurement/control function, not an active audio-path stage. Semiconductors are permitted for auxiliary functions under SYS-002. The detector must not feed back into or load the main audio path.
+
+A simple diode detector is not the preferred baseline because diode forward voltage and temperature variation can create substantial low-level error. A precision rectifier or a carefully characterized low-barrier detector is more suitable, but its offset/noise and recovery behavior must be measured.
+
+## 6. Display law and ballistics
+
+The 6E5 is fundamentally a DC-controlled visual indicator. It does not directly measure RMS or peak audio voltage. A rectifier and smoothing network determine what the eye displays.
+
+Candidate laws:
+- **Peak/envelope:** fast attack and slower release; visually emphasizes transients.
+- **Average responding:** smoother indication of sustained program level; less sensitive to brief peaks.
+- **RMS-like:** requires a suitable detector/averaging function and calibration; more complex than a simple envelope detector.
+
+For initial prototype work, compare a quasi-peak envelope with approximately 10 ms attack and 300 ms release against a slower average response. These are exploratory values only, not an approved meter standard. The final response should be selected from a measured demonstration with music and test signals.
+
+The 6E5's approximate control range is 0 to −6.5…−8 V depending on target voltage and tube revision. The grid voltage-to-shadow-angle relationship is nonlinear and tube-dependent. Therefore:
+- Do not assume linear voltage-to-angle mapping.
+- Calibrate each tube individually.
+- Define a connector-level reference voltage for a chosen shadow position.
+- Record tube type, target voltage, calibration trim and detector time constants.
+- Verify that no detector condition drives the 6E5 grid positive; include a protective series resistor and clamp/limiting behavior appropriate to the final design.
+
+## 7. Calibration proposal
+
+A useful calibration scheme should define:
+- A reference sine frequency (1 kHz).
+- A differential XLR reference or RCA reference at the output connector.
+- A selected RMS output voltage associated with a chosen shadow angle.
+- A full-scale/near-closed point associated with a higher output voltage.
+- Separate left/right trim so tube sensitivity variation does not create apparent channel imbalance.
+
+Because the 6E5 control characteristic is nonlinear, calibration should be performed by recording actual shadow angle versus applied detector DC voltage and connector RMS level. A single trim point may not make two tubes track across the entire range; if visual matching is required, use a second shape/range adjustment or matched tubes, and verify after warm-up.
+
+No numeric calibration point is approved in this note.
+
+## 8. Power, isolation and EMC
+
+- Budget two 6.3 V / 0.30 A heaters (0.60 A total).
+- Budget target current using the selected 6E5 revision; use 4.5 mA per tube as the initial conservative typical estimate until selected data is confirmed.
+- The target/plate supply must remain within the selected tube's voltage ratings. A 200 V candidate operating point reduces target current versus the 250 V case in the 1954 RCA table, but it also reduces the grid control span to approximately 6.5 V. It is not selected.
+- Use individual decoupling for each indicator's target/plate feed so target-current modulation cannot couple between channels.
+- Keep the detector low-voltage supply and returns segregated from phono and line audio grounds.
+- Keep 6E5 grid wiring short and away from heater, relay and B+ wiring.
+- The detector input must have sufficiently high impedance and low capacitance; verify its loading at the output connector and ensure it does not degrade PERF-007 or PERF-008.
+- The 6E5 bulb can become hot; chassis ventilation and physical clearance must be reviewed.
+- Heater-cathode potential must remain within the actual tube's limit. The 1944 RCA sheet lists 90 V maximum DC H-K potential.
+- The high-voltage target supply remains hazardous and must be designed, discharged and verified under the project's safety rules.
+
+## 9. Required calculations and verification
+
+1. Select the actual 6E5 manufacturer/revision and verify heater, target, plate, target-current and H-K limits.
+2. Calculate target supply current, plate resistor dissipation and total B+ load over component/tube tolerances.
+3. Calculate detector input loading, common-mode range, differential range, rectifier offset, grid resistor current and limiting.
+4. Calculate detector attack/release response and frequency-dependent sensitivity for the selected envelope law.
+5. Simulate detector response to sine bursts, music-like envelopes, silence, DC offset, clipping and overload.
+6. Check output-stage loading, XLR symmetry, common-mode and crosstalk with the detector connected.
+7. Measure shadow-angle calibration, repeatability, warm-up drift, channel matching, attack/release and low-level sensitivity on a prototype.
+8. Test startup/shutdown, loss of detector supply, open/shorted detector input, stuck sense relay and target-supply fault behavior.
+
+No SPICE simulation or physical measurement has been performed for this note.
+
+## 10. Preliminary recommendation
+
+Proceed with:
+- post-selected-output-stage sensing;
+- a high-impedance buffered precision full-wave detector for each channel;
+- adjustable negative grid-control voltage and independent calibration;
+- a separately filtered indicator target/plate supply with individual channel decoupling;
+- an initial quasi-peak response for evaluation, with slower average response as a comparison.
+
+Do not freeze the detector law, attack/release, calibration voltage, target supply voltage or dimming method until a prototype demonstrates stable and visually useful behavior. No user requirement is added or changed.
+
+## 11. Sources
+
+- RCA 6E5 data sheet, 15 December 1944: https://rtellason.com/tubedata/6E5.PDF
+- RCA Receiving Tube Manual RC-17 (1954), 6E5 typical operation: https://www.scribd.com/document/1036578977/RCA-Receiving-Tube-Manual-RC-17-1954
+- RCA/Cunningham 6E5 data extract and application information: https://www.r-type.org/pdfs/6e5.pdf
+- RCA 6E5 application description: https://www.r-type.org/articles/art-242.htm
+
+**Evidence classification:** Tube ratings/typical data are sourced from RCA documents, with revision differences explicitly identified. Detector architecture and timing values are proposals. No circuit simulation, prototype, measurement or safety review is claimed.
