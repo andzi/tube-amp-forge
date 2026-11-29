@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.20  
+**Revision:** 0.21  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -295,7 +295,7 @@ Verification sequence:
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.20.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.21.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
@@ -360,3 +360,6 @@ The same note identifies the unresolved rail-by-rail B+ budget, heater winding r
 
 
 **Revision 0.20:** Reconciled the Section 10 document revision-history line with the current architecture revision.
+
+
+**Revision 0.21 (2026-11-30T01:14:45+02:00):** Updated the document revision timestamp and verified that Section 13 points to integrated reconciliation revision 0.8.
