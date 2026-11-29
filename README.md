@@ -31,6 +31,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 20. [G6 safety architecture and hazard register](docs/G6_SAFETY_ARCHITECTURE_AND_HAZARD_REGISTER.md)
 21. [G2 passive RIAA network synthesis](docs/G2_RIAA_NETWORK_SYNTHESIS.md)
 22. [T-pad volume tracking Monte Carlo script](analysis/volume_control/tpad_tracking_monte_carlo.py)
+23. [Passive RIAA analytical AC check](analysis/riaa/passive_riaa_ac_check.py)
+24. [Passive RIAA LTspice-compatible netlist](simulation/riaa/passive_riaa_candidate.cir)
 
 ## Repository principles
 
