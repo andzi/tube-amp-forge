@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.2; standards/manufacturer interface scenarios and conditional gain arithmetic added. Candidate-based power budget and material architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal drafted in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.3; standards/manufacturer interface scenarios, conditional gain arithmetic, and the known dual-6E5 heater/typical B+ loads are documented. Audio-stage tube complement, total power budget and material architecture decisions remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: MM capacitance, MC loading, cartridge envelope, phono gain/noise/headroom and RIAA acceptance details.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -42,7 +42,8 @@
 
 ## G1 architecture work log
 
-- [x] Drafted preliminary system signal-routing architecture, interface schedule, conditional gain arithmetic, and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.1.
+- [x] Drafted preliminary system signal-routing architecture, interface schedule, sourced source/amplifier scenarios, conditional gain arithmetic and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.3.
+- [x] Calculated the known dual-6E5 heater load (3.78 VA nominal) and typical indicator B+ load from RCA data; this is only a partial power budget.
 - [ ] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements.
 - [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget.
 - [ ] Shortlist candidate tube functions and calculate B+/heater loads from exact manufacturer datasheets; no tube type or operating point selected yet.
