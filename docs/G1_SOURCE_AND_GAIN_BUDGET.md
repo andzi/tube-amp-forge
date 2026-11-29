@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.11  
+**Revision:** 0.12  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -203,7 +203,7 @@ This is preferable to assuming that the XLR transformer stage is unity gain open
 
 ## 11. Integrated line-stage reconciliation
 
-The integrated candidate's maximum-volume T-pad insertion loss is approximately 6.02 dB, not unity. Its nominal connector gain includes the T-pad loss, approximately 6 dB tone-flat loss (or matched DIRECT reference pad), the ECC83S gain/follower block and the proposed output-stage correction. The resulting current estimates are +9.36 dB RCA and +9.98 dB XLR. These are analytical proposals, not measured performance. See `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, revision 0.1.
+The integrated candidate's maximum-volume T-pad insertion loss is approximately 6.02 dB, not unity. Its nominal connector gain includes the T-pad loss, approximately 6 dB tone-flat loss (or matched DIRECT reference pad), the ECC83S gain/follower block and the proposed output-stage correction. The resulting current estimates are +9.36 dB RCA and +9.98 dB XLR. These are analytical proposals, not measured performance. See `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, revision 0.8.
 
 **Revision 0.8 correction:** Clarified that idealized unity-volume arithmetic in the source-level examples is not the integrated candidate's maximum-volume insertion factor.
 
@@ -232,3 +232,5 @@ The Denon DL-103 1:32 case is intentionally omitted from the candidate table: wi
 The MM/MC connector values are not new requirements and do not approve the SUT or cartridge loading. They are integrated comparison cases to guide the remaining G2/G3/G4 overload and noise analysis.
 
 **Revision 0.11:** Added connector-level MM/MC reference output estimates using the current RCA/XLR gain corrections. No phono or output-stage topology is approved.
+
+**Revision 0.12 (2026-11-30T01:14:45+02:00):** Corrected the Section 11 cross-reference to the current integrated reconciliation revision 0.8. The earlier reference to revision 0.1 was stale.
