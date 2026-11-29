@@ -1,6 +1,6 @@
 # G3 Dual 6E5 Channel-Level Indicators — Preliminary Design
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Engineering proposal; detector law and calibration not approved  
 **Gate:** G3 indicators (preliminary analysis)  
 **Date:** 2026-11-29
