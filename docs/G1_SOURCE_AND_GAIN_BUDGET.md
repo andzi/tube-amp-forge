@@ -155,3 +155,35 @@ With the provisional 10 dB net line gain at maximum volume:
 - To keep the output at or below 5 V RMS, the volume control would need at least 2.46 dB attenuation with flat tone, or approximately 8.46 dB attenuation at maximum boost.
 
 The relay ladder provides 0.5 dB steps, so these attenuation settings are available. This is not an additional maximum-output requirement: PERF-005 specifies a minimum capability of 5 V RMS at 1 kHz, not a 5 V ceiling. It does identify the need to verify clipping/headroom for high-level sources at high volume and tone boost. The final output stages must be checked at the required 5 V condition and at representative higher-level operating points; the transformer-coupled XLR stage's low-frequency saturation envelope is a separate constraint.
+
+
+## 13. Candidate line-stage gain distribution
+
+A practical tube allocation for the provisional 10 dB connector-to-connector line gain is one ECC83S per channel after the tone/DIRECT network:
+1. First triode: common-cathode voltage-gain stage.
+2. Second triode: cathode-follower buffer.
+3. A passive output pad sets the net gain presented to the RCA/XLR output stages.
+
+An illustrative first-triode calculation uses the JJ ECC83S typical parameters at 250 V / −2 V / 1.2 mA: \(\mu=100\), \(r_p=62.5\,k\Omega\), \(g_m=1.6\,mS\). With a 100 kΩ anode resistor, 1.5 kΩ unbypassed cathode resistor and approximately 1 MΩ following load, the small-signal gain estimate is:
+
+\[
+A_v\approx\frac{\mu R_L}{r_p+R_L+(\mu+1)R_k}
+=\frac{100\times90.9k}{62.5k+90.9k+151.5k}
+\approx29.8
+\]
+
+This is approximately 29.5 dB. At 1.2 mA, the DC cathode voltage is approximately 1.8 V and the plate voltage is approximately 130 V from a 250 V B+ rail; the resulting plate dissipation is approximately 0.15 W. These are first-order calculations from typical datasheet parameters, not a load-line solution.
+
+A second ECC83 section can be configured as a cathode follower at approximately 1.2 mA with a 10 kΩ cathode resistor (about 12 V cathode DC). With the proposed output-pad load, a first-order follower gain is about 0.93 (−0.65 dB), with output impedance on the order of 0.6 kΩ. A coupling capacitor is required to block the cathode DC from the pad/output-stage grid.
+
+A simple series resistor of approximately 59 kΩ feeding a 50 kΩ output-stage input termination gives about 6.8 dB attenuation from the cathode follower (including its approximate source impedance). The resulting line-gain-block net gain is approximately:
+
+\[
+29.5-0.65-6.8\approx22.1\,dB
+\]
+
+This is close to the required 22.02 dB net line block gain for the 10 dB system target after the 6.02 dB volume ladder and 6 dB tone-flat loss. The direct path uses a matched 6 dB reference pad in place of the tone network, leaving the tube gain unchanged.
+
+The RCA ECC99 output follower is expected to add approximately −0.45 dB at its candidate operating point; the XLR transformer stage gain must be established from its complete feedback circuit. Therefore, the final pad values may differ between RCA and XLR modes. Keep the output-stage gain corrections open until G4 analysis is complete.
+
+This is a candidate gain distribution only. Verify the actual ECC83S DC operating points, cathode-follower gain/source impedance, coupling-capacitor response, output-pad loading, tube spread and overload recovery in the complete schematic and SPICE model.
