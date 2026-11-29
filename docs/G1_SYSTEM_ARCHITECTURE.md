@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -103,7 +103,16 @@ The order of the volume and tone blocks is a system-level proposal. The detailed
 - Frequency response and THD acceptance levels are specified at 1 V RMS output into 10 kΩ (PERF-001…PERF-004).
 - Exact source output ranges and power-amplifier sensitivities are not specified in the approved baseline.
 
-### 4.2 Gain arithmetic
+### 4.2 Source and amplifier interface evidence
+
+The approved input/output requirements remain controlling. Manufacturer and standards evidence is used here to build representative design cases, not to redefine the requirements:
+
+- IEC 61938:2018's consumer audio-only interface table lists 0.5 V rated output, 2 V maximum output, a 22 kΩ rated load and source impedance no greater than 2.2 kΩ. This is a general interoperability reference, not a guarantee that every modern DAC is limited to 2 V. A publicly listed Audiolab 3000CD DAC specifies 2.1 V RMS RCA output at 0 dBFS. These support using 0.5 V and approximately 2.0–2.1 V as useful low/high line-source scenarios; they do not establish the entire source population. [IEC 61938:2018 catalog extract](https://www.iteh.fr/catalog/standards/iec/01bb6b1a-5eb4-45e2-8567-2610c5bd1e75/iec-61938-2018); [Audiolab 3000CD specifications](https://www.audiolab.co.uk/collections/cdt/products/3000cd).
+- Real amplifier inputs span materially different loads and sensitivities. Rotel RB-1552MKII specifies 12 kΩ unbalanced / 100 kΩ balanced and sensitivities 1.5 V / 2.5 V, respectively. McIntosh MXA60 specifies 20 kΩ unbalanced / balanced and sensitivities 0.3 V / 0.6 V. McIntosh MA/MAC6700 specifies 20 kΩ high-level input and 10 kΩ power-amp input, with 0.25 V unbalanced / 0.5 V balanced high-level sensitivity and 1.4 V power-amp-in sensitivity. These are representative examples, not universal limits. [Rotel RB-1552MKII official specification](https://rotel.com/sites/default/files/product/infosheets/RB-1552MKII_Specification-English.pdf); [McIntosh MXA60 owner's manual](https://www.mcintoshlabs.com/-/media/Files/mcintoshlabs/DocumentMaster/us/mxa60om01.pdf); [McIntosh MA/MAC6700 owner's manual](https://www.mcintoshlabs.com/-/media/Files/mcintoshlabs/DocumentMaster/us/Legacy/ma6700om01.pdf).
+
+**Initial load-envelope recommendation (proposal, not yet approved):** design and verify both output modes into 10 kΩ as the minimum resistive design load, with additional checks at 12 kΩ, 20 kΩ, 47 kΩ and 100 kΩ. The 10 kΩ point is already the approved performance-test load and is at or below the cited amplifier input examples. For XLR, specify the 10 kΩ load differentially between pins 2 and 3; per-leg/common-mode loading and output impedance must be separately defined at G4. Add capacitive-load cases only after selecting realistic cable lengths and capacitance data; do not invent a cable capacitance limit.
+
+### 4.3 Gain arithmetic
 
 Voltage gain is:
 [
@@ -125,7 +134,7 @@ G_{dB}=20log_{10}(5/2)=7.96 mathrm{dB}
 
 Thus, **if** a source can deliver 2.00 V RMS and the selected line path has no net insertion loss at the relevant setting, a gain of at least 7.96 dB is required to reach 5.00 V RMS. This is a conditional calculation, not a selected gain. A passive tone network may introduce insertion loss; the actual line-stage gain definition and measurement point must account for it.
 
-### 4.3 System gain model
+### 4.4 System gain model
 
 For each source, the maximum-volume output can be represented as:
 [
@@ -136,11 +145,13 @@ For LINE and Bluetooth sources, (A_{phono}=1). For MM/MC, the phono gain and RIA
 
 A complete source-by-source gain budget cannot yet be closed because source-level envelopes, phono cartridge output ranges, tone-network insertion loss and amplifier sensitivity are not yet established. These are engineering tasks, not reasons to ask the user to calculate anything.
 
-### 4.4 Recommendation
+### 4.5 Recommendation
 
-Do not select a single gain value from the 6–12 dB range yet. Carry **approximately 8 dB as the first analytical candidate** for comparison because it is the calculated gain needed to convert an illustrative 2 V RMS line source to 5 V RMS before tone-network loss. Evaluate 8 dB against the lowest expected source level, the highest source level, tone-control insertion loss, volume-control usable range, noise and clipping margin. If the passive tone network requires additional make-up gain, include it explicitly rather than hiding it in an assumed gain figure.
+Carry **10 dB net line gain as the leading analytical candidate**, not as an approved selection. It produces approximately 1.58 V RMS from a 0.50 V RMS source and 6.32 V RMS from a 2.00 V RMS source before tone-network loss. This is a more balanced starting point than 6 dB (which yields only 3.99 V from a 2 V source) or 12 dB (which yields 7.96 V and may create unnecessary output level with common digital sources). The 10 dB candidate has about 2.0 dB ideal voltage margin above the 5 V output target from a 2 V source; that margin must be reassessed after tone-network loss, output loading, tolerances and tube headroom are included.
 
-Power-amplifier sensitivity affects the system's preferred operating range and volume-control usage, but does not change the preamplifier's standalone PERF-005 output requirement. Use representative amplifier sensitivities as an analysis set in G1/G4; do not invent one universal value.
+A 0.50 V source with 10 dB gain produces only about 1.58 V RMS. This may not reach rated output into an amplifier requiring 2.5 V sensitivity; a 12 dB option produces about 1.99 V RMS but still does not cover every such case. Therefore the final gain choice must be checked against the selected source and amplifier compatibility envelope. The volume control must safely accommodate higher-level sources and prevent unintended overdrive in normal use.
+
+Power-amplifier sensitivity affects the system's preferred operating range and volume-control usage, but does not change the preamplifier's standalone PERF-005 output requirement. Use the cited 0.25–2.5 V sensitivity examples as a comparison set, not as a claim that all amplifiers lie within that range. The line gain must be finalized only after tone insertion loss and the volume-control law are known.
 
 ## 5. Preliminary power-domain architecture
 
@@ -254,6 +265,8 @@ Verification sequence:
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
-**Verification performed:** Requirements and approved decisions were cross-checked while drafting. Gain conversion arithmetic is analytical. No external datasheet values are used to select components in this preliminary system architecture. No SPICE simulation, physical measurement or safety assessment is claimed.
+**Verification performed:** Requirements and approved decisions were cross-checked while drafting. Gain conversion arithmetic is analytical. External standards/manufacturer product documents were reviewed for representative source/load cases; they do not select a component or amend an approved requirement. No SPICE simulation, physical measurement or safety assessment is claimed.
 
-**Next work:** Complete source/load scenario research and the candidate-based gain/power calculations, then update the system diagram/interface budget and propose architecture decisions. G1 remains OPEN.
+**Sources reviewed for interface scenarios:** IEC 61938:2018 (catalog extract; obtain the licensed applicable edition for normative use); Audiolab 3000CD published specifications; Rotel RB-1552MKII official specification sheet; McIntosh MXA60 and MA/MAC6700 owner's manuals. The exact revisions/editions and the relevant published values are identified in Section 4.2. No tube datasheets have yet been used because no tube type is selected.
+
+**Next work:** Complete candidate-based gain and power calculations, then update the system diagram/interface budget and propose architecture decisions. G1 remains OPEN.
