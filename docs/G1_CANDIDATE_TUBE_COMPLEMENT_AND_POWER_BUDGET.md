@@ -3,7 +3,7 @@
 **Revision:** 1.0  
 **Status:** Candidate architecture for analysis only; no tube type or operating point approved  
 **Gate:** G1 system architecture / G5 power sizing dependency  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:50:36+02:00 (initial Git commit)
 
 ## 1. Objective
 
@@ -148,4 +148,4 @@ A preliminary MM phono LTspice-compatible netlist exists, but no LTspice/SPICE s
 
 
 
-**Revision 1.0 clarification (2026-11-30):** Clarified that the MM E88CC input-gain triodes and RIAA cathode followers use separate candidate rails (250 V and 180 V respectively). The 27.31 mA stereo E88CC MM current must be split by function for rail-by-rail DC power calculations.
+**Revision 1.0 clarification (2026-11-30T01:04:07+02:00; Git commit timestamp):** Clarified that the MM E88CC input-gain triodes and RIAA cathode followers use separate candidate rails (250 V and 180 V respectively). The 27.31 mA stereo E88CC MM current must be split by function for rail-by-rail DC power calculations.
