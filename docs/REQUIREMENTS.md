@@ -17,6 +17,7 @@
 | CTRL-001 | Manual and remote stereo volume | Remote adjusts volume only | Confirmed | Control and tracking tests |
 | CTRL-002 | Volume architecture | Motorized pot vs relay attenuator | TBD | Comparative analysis and user decision |
 | CTRL-003 | Tone controls | Passive bass/treble plus physical DIRECT bypass | Confirmed | Frequency response and bypass-path review |
+| IND-001 | Stereo audio-level indicator | Two 6E5 vacuum-tube indicators, one per audio channel, indicating that channel's signal level | User-confirmed feature; detector/calibration/response/take-off point TBD | Schematic and interface review; channel-specific level-response test |
 | OUT-001 | Stereo RCA | Stereo unbalanced RCA output; current approved output-impedance target is PERF-007: ≤150 Ω from 20 Hz to 20 kHz. The historical ≤300 Ω figure is superseded. | Confirmed intent; detailed load/interface conditions remain open | Output impedance and load tests per PERF-007 and defined interface loads |
 | OUT-002 | True balanced stereo XLR | Both legs active differential or transformer secondary | Confirmed intent; topology TBD | Leg amplitude/phase/impedance, CMRR |
 | OUT-003 | RCA/XLR selection | Simultaneous operation not required | Confirmed | Switching and transient tests |
