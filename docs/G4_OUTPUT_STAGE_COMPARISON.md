@@ -231,35 +231,35 @@ The LL1970 datasheet schematic shows a B+ 270 V label for its ECC88 push-pull ap
 
 ## 13. First-order LL1970 output-impedance screen (analytical estimate)
 
-A rough differential output-impedance estimate can be made from the JJ E88CC typical point and LL1970 winding DCR, solely to determine whether feedback is likely necessary.
+A rough output-impedance estimate can be made from the JJ E88CC typical point and LL1970 winding DCR, solely to determine whether feedback is likely necessary.
 
 Assumptions:
 - Each E88CC triode is near the JJ typical point: \(r_p\approx2.6\,k\Omega\), \(g_m\approx12.5\,mS\).
-- The push-pull differential source impedance is approximated as two plate resistances in series: \(2r_p=5.2\,k\Omega\).
-- Both primary windings are in series: total primary DCR \(2\times660=1320\,\Omega\).
-- Balanced secondary uses both 18 Ω windings in series: 36 Ω DCR.
-- Differential turns ratio is 5.5:1.
+- Each primary half is driven by one triode; the two primary windings are 660 Ω each.
+- Each secondary half is 18 Ω and has a 5.5:1 half-winding turns ratio.
+- The secondary centre tap is the signal reference; the outer ends are XLR +Out and −Out.
 
-The approximate open-loop differential output impedance is:
+The approximate open-loop impedance of each secondary leg to the grounded secondary centre tap is:
 
 \[
-Z_{out,ol}\approx\frac{2r_p+2R_{pri}}{5.5^2}+2R_{sec}
-=\frac{5200+1320}{30.25}+36
-\approx252\,\Omega
+Z_{leg,ol}\approx\frac{r_p+R_{pri}}{5.5^2}+R_{sec}
+=\frac{2600+660}{30.25}+18
+\approx126\,\Omega
 \]
 
-For a 10 kΩ differential load, the reflected primary load is approximately \(10\,k\Omega\times30.25=302.5\,k\Omega\), so the output stage is lightly loaded in the ideal turns-ratio model.
+The differential impedance between the two output legs is approximately twice this value, or **252 Ω**.
 
-If PERF-007 is ultimately defined as ≤150 Ω differential, this rough open-loop estimate is above the target. A feedback factor of at least:
+For a 10 kΩ differential load connected between pins 2 and 3, each half-secondary sees approximately 5 kΩ to the grounded centre tap. Reflected through the 5.5:1 half-winding ratio, this is approximately 151 kΩ per primary half. The load is therefore light in the ideal turns-ratio model.
+
+If PERF-007 is defined per leg, this typical-point estimate is below 150 Ω. If it is defined differentially between pins 2 and 3, the estimate is above the target. A feedback factor of at least:
 
 \[
 T\geq\frac{252}{150}-1\approx0.68
 \]
 
-would be needed at the measurement frequency in this simplified model. The LL1970 tertiary feedback winding and Lundahl's mixed-feedback recommendation make this worth pursuing.
+would be needed at the measurement frequency in this simplified differential model. The LL1970 tertiary feedback winding and Lundahl's mixed-feedback recommendation make this worth pursuing.
 
 **Limitations:** This estimate uses the E88CC typical plate resistance at one operating point and adds winding DCR only. It omits transformer magnetizing/leakage inductance, winding capacitance, frequency dependence, tube spread, actual bias point, feedback winding ratio/polarity, load capacitance and common-mode termination. It is not a predicted or measured output impedance. The full circuit must be simulated and measured, and the differential/per-leg requirement definition must be resolved first.
-
 
 ## 14. Balanced secondary connection and output impedance definition
 
