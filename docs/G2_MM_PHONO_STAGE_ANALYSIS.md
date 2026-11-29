@@ -1,6 +1,6 @@
 # G2 MM Phono Stage — Preliminary Topology and Gain Analysis
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29
@@ -60,7 +60,7 @@ G_{MM}=20\log_{10}(0.6325/0.0055)=41.2\,dB
 Thus, **approximately 41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.
 
 ### Passive-network gain recovery
-A conventional split passive RIAA implementation can impose approximately 20 dB insertion loss in its 3180/318 µs shelving section; the 75 µs low-pass section adds approximately 0.9 dB attenuation at 1 kHz when treated as a first-order pole at 2122 Hz. This is a reference topology result, not a universal loss figure; actual loading and tube-stage impedances change it. For this provisional case, the two tube voltage-gain stages would therefore need about **62.1 dB aggregate gain at 1 kHz** before the unity-gain output buffer: 41.2 dB net required + approximately 20.9 dB passive-network loss. Two stages averaging roughly 31 dB each are a plausible starting point, but their actual gain and headroom must be calculated from the selected circuit.
+The impedance-aware N1 passive RIAA candidate in `docs/G2_RIAA_NETWORK_SYNTHESIS.md` revision 0.2 has a calculated 20.504 dB insertion loss at 1 kHz for its stated ECC83S source and following-grid load assumptions. For this candidate, the two tube voltage-gain stages therefore need approximately **61.7 dB aggregate gain at 1 kHz** before the unity-gain output buffer: 41.2 dB net required + 20.50 dB network loss. A first-stage gain near 29.5 dB would leave about 32.2 dB for the second stage. These are candidate gain allocations, not selected operating points. The earlier 20.9 dB / 62.1 dB estimate remains a rough conventional split-network comparison and is superseded for the re-synthesized N1 candidate only.
 
 The reference split arrangement places the 3180/318 µs shelving network between gain stages and the 75 µs low-pass section before the final buffer. It is attractive because the high-frequency pole can also reduce out-of-band noise before the output buffer. The exact component network must be synthesized with the real tube-stage source/load impedances and Miller capacitance.
 
@@ -72,7 +72,7 @@ For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the pho
 
 Per channel:
 1. High-input-impedance, low-noise tube voltage-gain stage.
-2. Passive RIAA equalization split between the first and second gain stages.
+2. A full three-time-constant passive N1 RIAA network between the first and second gain stages.
 3. Second tube voltage-gain stage.
 4. Tube output buffer to isolate the phono network from the line-level source selector and common volume control.
 
@@ -136,7 +136,7 @@ For the 2M Red's 1.3 kΩ DC coil resistance, the ideal resistor thermal-noise de
 
 ## 9. Preliminary recommendation
 
-Proceed with a **two-stage split-passive-RIAA tube MM stage followed by a tube output buffer** as the leading architecture. Use ECC83S as the first voltage-gain candidate and E88CC as the buffer candidate for calculations only. The representative 2M Red case indicates about 41.2 dB net phono gain at 1 kHz when paired with a provisional 10 dB line stage to produce 2 V RMS system output.
+Proceed with a **two-stage ECC83S tube MM stage using the re-synthesized full passive N1 RIAA network between gain stages, followed by a tube output buffer** as the leading architecture. Use ECC83S as the first voltage-gain candidate and E88CC as the buffer candidate for calculations only. The representative 2M Red case indicates about 41.2 dB net phono gain at 1 kHz when paired with a provisional 10 dB line stage to produce 2 V RMS system output.
 
 Do not freeze the tube types or circuit. The design must first demonstrate:
 - RIAA response and tolerance across the full frequency range;
