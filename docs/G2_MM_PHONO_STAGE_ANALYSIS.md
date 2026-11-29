@@ -57,7 +57,12 @@ For the 5.5 mV Ortofon 2M Red reference output:
 G_{MM}=20\log_{10}(0.6325/0.0055)=41.2\,dB
 \]
 
-Thus, **approximately 41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.\n\n### Passive-network gain recovery\nA conventional split passive RIAA implementation can impose approximately 20 dB insertion loss in its 3180/318 µs shelving section; the 75 µs low-pass section adds approximately 0.9 dB attenuation at 1 kHz when treated as a first-order pole at 2122 Hz. This is a reference topology result, not a universal loss figure; actual loading and tube-stage impedances change it. For this provisional case, the two tube voltage-gain stages would therefore need about **62.1 dB aggregate gain at 1 kHz** before the unity-gain output buffer: 41.2 dB net required + approximately 20.9 dB passive-network loss. Two stages averaging roughly 31 dB each are a plausible starting point, but their actual gain and headroom must be calculated from the selected circuit.\n\nThe reference split arrangement places the 3180/318 µs shelving network between gain stages and the 75 µs low-pass section before the final buffer. It is attractive because the high-frequency pole can also reduce out-of-band noise before the output buffer. The exact component network must be synthesized with the real tube-stage source/load impedances and Miller capacitance.
+Thus, **approximately 41.2 dB net phono gain at 1 kHz** is the starting reference for this cartridge and the provisional 10 dB line-stage gain. It is not a universal MM gain requirement.
+
+### Passive-network gain recovery
+A conventional split passive RIAA implementation can impose approximately 20 dB insertion loss in its 3180/318 µs shelving section; the 75 µs low-pass section adds approximately 0.9 dB attenuation at 1 kHz when treated as a first-order pole at 2122 Hz. This is a reference topology result, not a universal loss figure; actual loading and tube-stage impedances change it. For this provisional case, the two tube voltage-gain stages would therefore need about **62.1 dB aggregate gain at 1 kHz** before the unity-gain output buffer: 41.2 dB net required + approximately 20.9 dB passive-network loss. Two stages averaging roughly 31 dB each are a plausible starting point, but their actual gain and headroom must be calculated from the selected circuit.
+
+The reference split arrangement places the 3180/318 µs shelving network between gain stages and the 75 µs low-pass section before the final buffer. It is attractive because the high-frequency pole can also reduce out-of-band noise before the output buffer. The exact component network must be synthesized with the real tube-stage source/load impedances and Miller capacitance.
 
 For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the phono output, or approximately 49.2 dB gain from 5.5 mV. This is 8 dB above the 2 V reference case. It does not by itself establish the required groove-velocity overload margin; the maximum cartridge output and record velocity envelope must be defined and checked separately.
 
@@ -157,7 +162,8 @@ No SPICE simulation, physical measurement or safety review has been performed fo
 
 - JJ Electronic ECC83S manufacturer datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
 - JJ Electronic E88CC manufacturer datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/e88cc.pdf
-- Ortofon 2M Red official specifications: https://ortofon.com/products/2m-red\n- John Broskie, “Phono Preamps at Last” (split passive RIAA insertion-loss discussion and tube-stage topology; the article notes its displayed designs were not tested in hardware or SPICE): https://www.tubecad.com/2007/09/blog0118.htm
+- Ortofon 2M Red official specifications: https://ortofon.com/products/2m-red
+- John Broskie, “Phono Preamps at Last” (split passive RIAA insertion-loss discussion and tube-stage topology; the article notes its displayed designs were not tested in hardware or SPICE): https://www.tubecad.com/2007/09/blog0118.htm
 - IEC 60098:2020 record/reproduction characteristic background: https://standards.iteh.ai/catalog/standards/clc/a07ea2e9-9f5d-4943-86c6-99764f103a6f/en-iec-60098-2020
 
 **Evidence classification:** Tube and cartridge values are sourced manufacturer data. Gain and heater figures are analytical calculations. Topology and tube choices are proposals. No simulation or measurement is claimed.
