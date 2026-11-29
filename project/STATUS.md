@@ -56,13 +56,13 @@
 - [x] G2 MC SUT/active-stage comparison revision 0.2 created and verified; source-resistance noise baseline and passive-RIAA gain recovery added.
 - [x] G2 passive RIAA network synthesis study revision 0.1 created and verified; conventional split topology and unverified reference values documented.
 - [x] G3 passive tone-control analysis revision 0.3 created and verified; restricted-range passive topology with approximately 6 dB flat loss is the leading proposal.
-- [x] G4 output-stage comparison revision 0.5 created and verified; LL1970 feedback and output-impedance estimate added.
+- [x] G4 output-stage comparison revision 0.6 created and verified; LL1970 feedback and output-impedance estimate added.
 - [x] G5 B+ rectifier comparison revision 0.3 created and verified; 0D3 target-regulator current impact and conditional GZ34 preference added.
 - [x] G3 volume-control comparison revision 0.3 created and verified; 50 kΩ binary T-pad values and a 200,000-trial resistor-tolerance calculation added.
 - [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.
 - [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.
 - [x] G3 dual-6E5 detector/pickoff/calibration analysis revision 0.4 created and verified; includes an optional 0D3/VR150 150 V target-rail regulator and a conditional 5.6 kΩ sizing example.
-- [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.4 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–155 mA base estimate, or 112.7–182.3 mA if the optional 0D3/VR150 target regulator is used; all tube types/operating points remain proposals.
+- [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.5 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–155 mA base estimate, or 112.7–182.3 mA if the optional 0D3/VR150 target regulator is used; all tube types/operating points remain proposals.
 - [x] G5 tube-rectifier screening and power-domain comparison revision 0.1 created and verified; EZ81 is the leading candidate only if the final load fits its datasheet conditions.
 - [x] G5 heater AC/DC and reference analysis revision 0.2 created and verified; winding partition and heater elevations remain open.
 - [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.
