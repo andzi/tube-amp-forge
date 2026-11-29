@@ -34,11 +34,11 @@ All of the above are proposals from preliminary engineering notes, not approved 
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
 | XLR output driver | JJ E88CC | 2 | One dual-triode per channel in push-pull transformer drive; LL1970 candidate |
 | Level indicators | RCA 6E5 | 2 | One per channel |
-| B+ rectifier | JJ EZ81 | 1 | Full-wave tube rectifier candidate |
+| B+ rectifier | JJ EZ81 or GZ34S | 1 | EZ81 lower-current candidate; GZ34S higher-current alternative |\n| Optional 6E5 target regulator | 0D3 / VR150 | 1 | Cold-cathode 150 V regulator; no heater; optional depending on main B+ range |
 | MC step-up | Lundahl LL1941 | 2 | One transformer per channel; 1:16 / 1:32 ratio selection |
 | XLR output transformer | Lundahl LL1970 | 2 | One transformer per channel; push-pull ECC88 drive |
 
-This allocation does not include a separate active MC head amplifier, separate phono rectifier or standby tube; any additional gain/buffer section would increase the tube and power budget.
+This allocation does not include a separate active MC head amplifier, separate phono rectifier or standby tube; any additional gain/buffer section would increase the tube and power budget. The optional 0D3 regulator is not included in the 15-tube base count.
 
 ## 4. Heater current budget
 
@@ -112,7 +112,7 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum is approximately 39.1 VA across the required isolated heater winding(s). The illustrative B+ current range is approximately 107–131 mA. These values are useful for early transformer/rectifier screening but are not a completed power budget.
+The preliminary heater sum is approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The illustrative B+ current range is 107–131 mA without a 0D3 regulator, or 112–154 mA with the optional 0D3 target regulator under its assumed B+ envelope. These values are useful for early transformer/rectifier screening but are not a completed power budget.
 
 **Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
 
