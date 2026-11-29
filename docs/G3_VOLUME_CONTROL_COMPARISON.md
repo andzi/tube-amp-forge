@@ -170,21 +170,22 @@ A DPDT signal relay per pad can select either the matched T section or a bypass 
 
 ### Channel-tracking tolerance calculation
 
-A reproducible Python tolerance calculation was run for 200,000 trials:
+A reproducible Python tolerance calculation was run for 200,000 trials, evaluating all 128 attenuation codes:
 - Seven T-pad sections per channel.
-- Three resistors per pad (two equal series arms and one shunt resistor).
-- Each resistor independently varied uniformly over ±0.1%.
-- Ideal relay contacts and ideal 50 kΩ source/load terminations.
-- No temperature coefficient, ageing, contact resistance, parasitic capacitance, wiring or tube variation included.
+- Three resistors per pad (two series arms and one shunt resistor), plus the 50 kΩ source and 50 kΩ load termination resistors.
+- All 23 resistors per channel independently varied uniformly over ±0.1%.
+- Ideal relay contacts and a 50 kΩ nominal source/load termination.
+- For each trial, the maximum absolute left/right gain difference across all 128 codes was recorded.
+- External source output impedance, relay contact resistance/parasitics, wiring capacitance, temperature coefficients, resistor ageing, tube-buffer input impedance variation and layout leakage were omitted.
 
-The resulting absolute left/right attenuation difference was:
-- Median: 0.0077 dB.
-- 95th percentile: 0.0220 dB.
-- 99th percentile: 0.0285 dB.
-- 99.9th percentile: 0.0355 dB.
-- Largest value observed in the 200,000 trials: 0.0495 dB.
+The maximum channel-tracking error across the 128 codes had this distribution:
+- Median: 0.0140 dB.
+- 95th percentile: 0.0268 dB.
+- 99th percentile: 0.0333 dB.
+- 99.9th percentile: 0.0407 dB.
+- Largest value observed in 200,000 trials: 0.0527 dB.
 
-This is a numerical tolerance study of the ideal resistor network, not an LTspice simulation or physical measurement. It indicates that 0.1% resistors provide ample nominal tracking margin against the 0.5 dB requirement in this model. Real relay/contact and parasitic effects still require circuit analysis and prototype measurement.
+The reproducible script is analysis/volume_control/tpad_tracking_monte_carlo.py. This is a Python resistor-tolerance calculation, not an LTspice simulation or physical measurement. It indicates that 0.1% resistors provide ample nominal tracking margin against the 0.5 dB requirement in this model. Real relay/contact and parasitic effects still require circuit analysis and prototype measurement.
 
 ### Gain-budget consequence
 
