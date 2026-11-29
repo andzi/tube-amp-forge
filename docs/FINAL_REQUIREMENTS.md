@@ -1,8 +1,8 @@
 # Consolidated Requirements Baseline — Hi-Fi Tube Preamplifier
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Recorded:** 2026-11-29  
-**Status:** Consolidated review draft — **G0 remains OPEN**  
+**Status:** User-approved requirements baseline — **G0 PASSED** (approval recorded 2026-11-29)  
 **Authority:** User-approved requirements and decisions recorded in this repository  
 **Scope:** Two-channel tube preamplifier, including line, phono, control, output, power, safety and verification requirements
 
@@ -221,7 +221,7 @@ No tube type, operating point, output topology, rectifier, transformer, heater m
 
 ## 9. Gate status and acceptance of this baseline
 
-**G0 — Requirements closure: OPEN.**
+**G0 — Requirements closure: PASSED (2026-11-29).**
 
 The repository workflow defines G0 exit evidence as: **“Approved requirements matrix and measurement definitions.”** This is the controlling G0 definition. This consolidated document does not add extra G0 exit criteria.
 
@@ -231,11 +231,11 @@ G0 is a requirements-governance gate, not a circuit-design freeze. It closes whe
 2. Every requirement has an explicit status (confirmed/approved, proposed, excluded, or TBD) and a traceable verification approach appropriate to that requirement.
 3. Every measurable acceptance target has its acceptance value, operating conditions and measurement method defined sufficiently to make the requirement testable. Instrument selection or detailed test-procedure settings may remain controlled TBDs where they do not invalidate the stated method; they must remain visible and be closed before the relevant verification activity.
 4. Unresolved design choices, interface details and dependencies are explicitly recorded with their responsible later gate. They are not silently promoted to requirements or used to block G0 merely because engineering work remains.
-5. The user reviews and explicitly approves the requirements baseline.
+5. The user reviews and explicitly approves the requirements baseline. **Satisfied:** the user explicitly approved revision 0.4 on 2026-11-29; approval is recorded in D-021.
 
 **Not G0 exit conditions:** selecting phono cartridge/loading/gain details (G2); selecting output topology and completing power-amplifier load/interface analysis (G4); completing power-supply design (G5); identifying and completing the qualified safety/EMC review (G6); or completing circuit calculations, simulations or measurements. These remain mandatory work at their appropriate stages. Safety-critical design must not be frozen or construction undertaken before the applicable safety work and qualified review.
 
-**Current disposition:** G0 remains OPEN pending consistency review of the controlled requirements documents and the user's explicit approval. Drafting or committing this document is not gate approval and is not evidence that any design target has been achieved.
+**Current disposition:** G0 passed on 2026-11-29 after completion of the consistency review and the user's explicit approval of revision 0.4, recorded in D-021. This revision 0.5 updates governance status only; it does not change the approved technical requirements. G1 system architecture work is authorized. No design target is thereby claimed achieved or verified.
 
 Later gates remain subject to the staged workflow in [Architecture and Development Workflow](ARCHITECTURE_AND_WORKFLOW.md). No gate passes merely because a document or simulation artifact exists.
 
@@ -247,3 +247,4 @@ Later gates remain subject to the staged workflow in [Architecture and Developme
 | 0.2 | 2026-11-29 | Corrected G0 exit criteria to match the repository workflow: approved requirements matrix and measurement definitions. Reclassified downstream engineering work as later-gate dependencies, not additional G0 criteria. |
 | 0.3 | 2026-11-29 | Added user-confirmed dual 6E5 stereo audio-level indication (one indicator per channel), with implementation details left open; corrected the OUT-001 summary to match PERF-007. |
 | 0.4 | 2026-11-29 | Aligned the master prompt with IND-001; explicitly marked the historical ≤300 Ω figure as superseded; assigned indicator implementation details to G3. |
+| 0.5 | 2026-11-29 | Recorded the user's explicit approval of revision 0.4 (D-021), marked G0 passed, and authorized G1; no technical requirement values changed. |
