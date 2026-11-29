@@ -44,12 +44,12 @@
 
 - [x] Drafted preliminary system signal-routing architecture, interface schedule, sourced source/amplifier scenarios, conditional gain arithmetic and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.3.
 - [x] Calculated the known dual-6E5 heater load (3.78 VA nominal) and typical indicator B+ load from RCA data; this is only a partial power budget.
-- [ ] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements.
+- [x] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements. Preliminary cases and gain calculations are in `docs/G1_SOURCE_AND_GAIN_BUDGET.md`.
 - [ ] Compare candidate gain structures and complete source-by-source gain/headroom budget.
 - [ ] Shortlist candidate tube functions and calculate B+/heater loads from exact manufacturer datasheets; no tube type or operating point selected yet.
 - [ ] Complete architecture alternatives and submit material choices for explicit approval.
 
-## Output-stage engineering queue
+## Preliminary cross-gate engineering notes (not gate approvals)\n\n- [x] G1 source/gain note revision 0.1 created and verified.\n- [x] G2 MM phono topology/gain note revision 0.1 created and verified.\n- [x] G2 MC SUT/active-stage comparison revision 0.1 created and verified.\n- [x] G3 volume-control comparison revision 0.1 created and verified.\n- [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.\n- [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.\n\nThese are preliminary analytical documents only. No subsystem gate is passed, no material architecture decision is approved, and no circuit simulation or physical measurement has been performed.\n\n## Output-stage engineering queue
 
 - [ ] Compare tube-only active differential XLR implementations: dedicated differential tube stage versus single-ended voltage stage plus active tube phase splitter.
 - [ ] Compare active differential tube XLR against transformer-balanced XLR, retaining D-004's required alternatives.
