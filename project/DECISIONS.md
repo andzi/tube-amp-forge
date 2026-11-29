@@ -80,3 +80,41 @@
 **Scope and constraints:** This decision confirms the source interface and selection method only. It does not authorize remote input selection; remote control remains volume-only. Relay type, contact arrangement, control circuit, grounding, mute sequencing, and failure-state behavior remain engineering design items. The confirmed balanced XLR output requirement is unchanged.
 
 **Evidence:** Explicit user answers in the project conversation on 2026-11-29.
+
+
+## D-017 — Line preamplifier target performance specification
+
+**Recorded:** 2026-11-29T20:58:28+02:00 (Europe/Vilnius)  
+**Status:** Approved by user
+
+**Decision statement:** Adopt the user's “Tube Line Preamplifier — Target Performance” specification as the approved line-stage performance baseline. This decision does not declare any target achieved or verified.
+
+**Context and affected requirements:** PERF-001 through PERF-014; IN-007; OUT-001 through OUT-004; SYS-001/SYS-002. The targets apply to the line preamplifier. They do not automatically redefine MM/MC phono-stage performance requirements.
+
+**Approved target values and conditions:**
+- Frequency response: 10 Hz–50 kHz, +0/−0.5 dB, at 1 V RMS output into 10 kΩ.
+- THD: ≤0.01% at 1 kHz, 1 V RMS into 10 kΩ; ≤0.03% at 20 Hz and at 20 kHz, each at 1 V RMS into 10 kΩ.
+- Maximum output: ≥5 V RMS at 1 kHz into 10 kΩ at ≤0.1% THD.
+- S/N: ≥95 dB A-weighted, referred to 2 V RMS output; inputs shorted and volume at maximum.
+- Output impedance: ≤150 Ω from 20 Hz to 20 kHz.
+- Crosstalk: ≤−80 dB at 1 kHz, 1 V RMS into 10 kΩ.
+- Channel balance: ≤0.5 dB across the normal operating range of the volume control.
+- LINE input impedance: ≥47 kΩ per line input; 100 kΩ preferred.
+- Line-stage gain: 6–12 dB; exact gain to be selected based on source levels and power-amplifier sensitivity.
+- General conditions: THD uses a 1 kHz sine stimulus unless otherwise stated, with the stated output/load; nominal mains voltage after warm-up. User specified a 22 Hz–22 kHz THD measurement bandwidth and A-weighting for S/N.
+
+**Measurement-method conflict requiring resolution:** The specified 22 Hz–22 kHz THD bandwidth is not suitable for both edge-frequency THD tests as written. At 20 Hz, the fundamental lies below the 22 Hz lower cutoff. At 20 kHz, the 2nd and higher harmonics lie above the 22 kHz upper cutoff. Therefore, the numeric limits are approved, but the analyzer bandwidth / harmonic-integration method for PERF-003 and PERF-004 remains unresolved. Do not claim these tests pass using the stated bandwidth without an agreed technically valid method. This clarification does not change the approved THD limits.
+
+**Other implementation details left open:** exact gain within 6–12 dB; channel-balance range endpoints; crosstalk drive/termination convention; detailed S/N analyzer integration settings; confirmation whether 10 kΩ is the minimum required operating load for both RCA and XLR outputs.
+
+**Options considered:** Adopt the supplied target specification as written; defer performance baseline; alter or relax individual targets. The user explicitly supplied the specification as final, so the supplied numeric targets are adopted without relaxation. Measurement-method conflicts are recorded as unresolved rather than silently edited.
+
+**Technical evidence:** Explicit user specification in the project conversation dated 2026-11-29. No circuit calculations, simulation, or physical measurements are represented by this decision.
+
+**Implications:** These targets govern subsequent line-stage architecture, gain budgeting, output-stage selection, and verification planning. THD, bandwidth, noise, crosstalk, channel tracking, input/output impedance and headroom must be designed and verified against the stated conditions. Safety requirements are unchanged.
+
+**Affected files:** `docs/REQUIREMENTS.md` updated in the same change sequence. `docs/MASTER_PROMPT.md` remains the user-approved project mission prompt; this D-017 and the requirements matrix provide the detailed line-stage numerical baseline.
+
+**Approval evidence:** User message beginning “Final specification — Tube Line Preamplifier — Target Performance” on 2026-11-29.
+
+**Supersedes:** Replaces provisional/open line-stage performance conditions previously recorded in PERF-001 through PERF-010. It does not supersede phono-specific requirements or the overall project safety rules.
