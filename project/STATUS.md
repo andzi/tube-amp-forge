@@ -89,3 +89,5 @@ These are preliminary analytical documents only. No subsystem gate is passed, no
 ## Evidence policy
 
 A task is marked complete only when its output exists, is linked, and has been reviewed. Do not mark simulation, measurement, safety assessment, hardware build, backup, or certification complete without direct evidence.
+
+- [x] G3 volume-control comparison revision 0.4 adds a maximum-volume thermal-noise estimate for the fixed 50 kΩ/50 kΩ pad: approximately 16.6 µV RCA and 17.8 µV XLR at the output from that pad alone. This is not a full S/N result.
