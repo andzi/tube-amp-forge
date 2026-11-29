@@ -147,3 +147,38 @@
 **Approval evidence:** User message on 2026-11-29: “approve 10 Hz–200 kHz for the 20 Hz and 20 kHz THD tests, while retaining 22 Hz–22 kHz for the 1 kHz test?”
 
 **Supersedes:** Resolves the THD bandwidth-method conflict recorded in D-017. D-017's numeric performance targets remain unchanged.
+
+
+## D-019 — Unified harmonic-THD bandwidth and separate audio-band THD+N
+
+**Recorded:** 2026-11-29T21:14:00+02:00 (Europe/Vilnius)  
+**Status:** Approved by user
+
+**Decision statement:** Use the audio analyzer's standard THD function for all three line-stage harmonic-THD acceptance measurements, with a 10 Hz–200 kHz measurement bandwidth at 20 Hz, 1 kHz and 20 kHz. Include harmonic orders 2 through 10, provided each harmonic lies within the analyzer measurement bandwidth.
+
+**Approved acceptance limits and conditions:**
+- 1 kHz: THD ≤0.01%, at 1 V RMS output into 10 kΩ.
+- 20 Hz: THD ≤0.03%, at 1 V RMS output into 10 kΩ.
+- 20 kHz: THD ≤0.03%, at 1 V RMS output into 10 kΩ.
+
+**Separate audio-band characterization:** Report THD+N over 22 Hz–22 kHz at 1 kHz, 1 V RMS output into 10 kΩ. This is a separate characterization metric and is not used for the 20 Hz or 20 kHz harmonic-THD acceptance tests.
+
+**Reporting requirements:** For every harmonic-THD result, record the analyzer model, harmonic range actually included, measurement bandwidth, stimulus frequency, output level, load impedance and measured channel. The separate THD+N result must be identified as such and report its 22 Hz–22 kHz bandwidth and corresponding test conditions.
+
+**Context and affected requirements:** PERF-002 through PERF-004, PERF-013 and PERF-014; new characterization requirement PERF-015. Numeric THD acceptance limits and output/load conditions are unchanged.
+
+**Options considered:** Retain the former frequency-specific bandwidths; use 10 Hz–200 kHz for all three harmonic-THD tests; use 22 Hz–22 kHz only for a separately reported audio-band THD+N metric. The user explicitly approved the latter unified method.
+
+**Technical rationale and limitations:** A common 10 Hz–200 kHz bandwidth avoids excluding the 20 Hz fundamental and captures the broad harmonic range relevant to the 20 kHz test. The standard analyzer THD algorithm is specified, but the analyzer model is not yet selected. At 20 kHz, harmonic orders 2–10 span 40–200 kHz; the 10th harmonic lies at the nominal upper bandwidth boundary. Actual analyzer filter response, roll-off, residual/noise treatment and effective accuracy near 200 kHz must therefore be checked against the selected instrument's documentation. “Within bandwidth” does not guarantee equal measurement accuracy near a filter cutoff.
+
+**Open implementation details:** Select the analyzer model and document its THD algorithm, effective filter response, harmonic inclusion behavior, residual/noise treatment and relevant measurement limits. No analyzer, simulation or physical measurement has been performed by this decision.
+
+**Implications:** Apply 10 Hz–200 kHz to all three harmonic-THD acceptance tests. Report the 1 kHz / 22 Hz–22 kHz THD+N characterization separately; do not substitute it for harmonic THD or apply it as the 20 Hz/20 kHz acceptance metric. Safety requirements and project gate status are unchanged.
+
+**Affected files:** `docs/REQUIREMENTS.md` and this decision register.
+
+**Verification performed:** Current versions of both files were fetched from the repository before editing. The requirements matrix and decision register are updated in this change sequence; post-commit fetch verification is required. No test or instrument configuration was performed.
+
+**Approval evidence:** User's explicit “Question3 answer” message on 2026-11-29.
+
+**Supersedes:** Supersedes D-018's frequency-specific bandwidth selection. D-017's numeric performance targets remain unchanged; its historical measurement-method conflict is resolved by this record.
