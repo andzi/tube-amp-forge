@@ -59,7 +59,7 @@
 - [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.
 - [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.
 - [x] G3 dual-6E5 detector/pickoff/calibration analysis revision 0.1 created and verified; RCA target-current revision spread and 90 V heater-cathode limit are documented.
-- [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.1 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–135 mA B+ estimate; all tube types/operating points remain proposals.
+- [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.1 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–131 mA B+ estimate; all tube types/operating points remain proposals.
 - [x] G5 tube-rectifier screening and power-domain comparison revision 0.1 created and verified; EZ81 is the leading candidate only if the final load fits its datasheet conditions.
 - [x] G5 heater AC/DC and reference analysis revision 0.1 created and verified; winding partition and heater elevations remain open.
 - [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.
