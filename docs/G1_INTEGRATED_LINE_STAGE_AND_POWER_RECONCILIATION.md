@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
 **Revision:** 0.8  
-**Date:** 2026-11-29T23:02:23+02:00 (initial Git commit)  
+**Date:** 2026-11-30T01:02:23+02:00 (initial Git commit; converted from GitHub UTC timestamp)  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
