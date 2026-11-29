@@ -71,12 +71,10 @@ For a 5 V RMS system output, the same assumptions require 1.581 V RMS at the pho
 ### Leading candidate: two ECC83S gain stages, buffered N1 RIAA network and dual-use E88CC buffer
 
 Per channel:
-1. High-input-impedance, low-noise tube voltage-gain stage.
-2. An E88CC interstage cathode follower driving a low-impedance full three-time-constant passive N1 RIAA network.
-3. A second ECC83S voltage-gain stage.
+1. First ECC83S high-input-impedance, low-noise voltage-gain stage.
+2. E88CC interstage cathode follower driving the low-impedance full three-time-constant passive N1 RIAA network.
+3. Second ECC83S voltage-gain stage.
 4. The second triode in the same E88CC envelope as the final phono output buffer.
-3. Second tube voltage-gain stage.
-4. Tube output buffer to isolate the phono network from the line-level source selector and common volume control.
 
 A practical first candidate family for the two voltage-gain stages is JJ ECC83S / 12AX7. Its manufacturer datasheet gives a typical point of 250 V anode, −2 V grid, 1.2 mA anode current, 1.6 mA/V transconductance, 62.5 kΩ plate resistance and μ=100. These are typical datasheet conditions, not selected operating points. The relatively high plate resistance is why the preferred topology inserts an E88CC cathode follower before the RIAA network rather than driving it directly from the ECC83S plate.
 
