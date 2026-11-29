@@ -134,3 +134,14 @@ Verification plan:
 - Audiolab 3000CD published specification (2.1 V RMS) previously reviewed in G1; revalidate exact manual revision before final interface freeze.
 
 **Evidence classification:** All values in Sections 4–5 are analytical calculations from the cited manufacturer/reference values and stated assumptions. No SPICE simulation or physical measurement has been performed.
+
+
+## 11. Volume-control insertion-loss dependency
+
+The G3 candidate 50 kΩ binary T-pad ladder introduces a fixed 6.02 dB attenuation at its maximum-volume setting: a 50 kΩ source resistor feeding a 50 kΩ terminated ladder/buffer input. The variable ladder then provides 0–63.5 dB additional attenuation. This topology is a proposal only.
+
+If the 10 dB connector-to-connector line gain candidate is retained:
+- DIRECT mode requires approximately +16.02 dB active tube gain after the maximum-volume attenuator, before output-stage gain corrections.
+- Tone-flat mode, using the provisional 20.9 dB passive tone-network loss, requires approximately +36.92 dB active tube gain after the maximum-volume attenuator, before output-stage gain corrections.
+
+The 10 dB net gain examples in Section 4 remain valid as connector-to-connector arithmetic; they do not imply that the active tube gain block itself is 10 dB. The final gain must be separately reconciled for RCA and XLR output-stage transfer functions, tone/DIRECT mode, volume network, selector loading and source impedance. If a different volume topology is selected, recalculate these figures.
