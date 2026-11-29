@@ -1,7 +1,7 @@
 # Master Design Prompt — Hi-Fi Tube Preamplifier
 
 **Revision:** 1.0  
-**Status:** Working baseline; requirements requiring user confirmation are explicitly marked  
+**Status:** User-approved working baseline (approved 2026-11-29); requirements requiring separate technical confirmation remain explicitly marked  
 **Language:** English  
 **Project:** Tube Amp Forge
 
