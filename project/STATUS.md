@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T01:18:23+02:00  
+**Last updated:** 2026-11-30T01:19:58+02:00  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -159,3 +159,16 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 - [ ] Full per-triode operating-point, heater-cathode and fault checks remain open for all selected candidate circuits.
 
 This update records analytical reconciliation and identifies remaining evidence gaps. No SPICE simulation, physical measurement, transformer selection, qualified safety review or G1 approval is claimed. G1 remains OPEN.
+
+
+## Timestamp audit and metadata correction — 2026-11-30T01:19:58+02:00
+
+- [x] Changed this status file's **Last updated** field to a full ISO 8601 local date-time with the explicit Vilnius UTC offset.
+- [x] Replaced date-only document-creation metadata with the corresponding initial Git commit timestamp, converted from GitHub UTC to Europe/Vilnius local time, in the G1, G2, G3, G4, G5 and G6 engineering notes reviewed in this audit.
+- [x] Replaced date-only historical G1 revision entries with their corresponding Git commit timestamps where the revision-to-commit mapping was identifiable.
+- [x] Corrected the integrated G1 reconciliation's creation date across the UTC-to-local date boundary.
+- [x] Re-fetched affected documents and checked their timestamp metadata after the updates.
+- [x] Preserved date-only approval dates where the actual approval time is not evidenced. The decision-register rule explicitly prohibits inferring an approval time from a later Git commit; D-021 and other such approval records remain date-only and identify the missing time.
+- [x] Kept historical timestamps distinct from the current status update time. Git commit timestamps are identified as such; they are not represented as the time of the user's approval.
+
+This was a metadata and traceability correction only. No engineering requirement, circuit proposal, decision status, gate status or technical result was changed.
