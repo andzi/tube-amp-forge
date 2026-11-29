@@ -1,6 +1,6 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 0.5  
+**Revision:** 0.6  
 **Status:** Candidate architecture for analysis only; no tube type or operating point approved  
 **Gate:** G1 system architecture / G5 power sizing dependency  
 **Date:** 2026-11-29
@@ -12,7 +12,7 @@ Develop a coherent candidate tube-function allocation and preliminary heater/B+ 
 ## 2. Candidate system architecture used for this estimate
 
 This candidate combines the current preliminary recommendations:
-- MM phono: two ECC83S voltage-gain stages per channel, split passive RIAA between them, followed by a tube buffer.
+- MM phono: two ECC83S voltage-gain stages per channel, a low-impedance passive N1 RIAA network driven by an E88CC interstage cathode follower, and the second E88CC triode as the final phono buffer.
 - Volume: 50 kΩ matched T-pad relay ladder, terminated by a dedicated tube buffer before the passive tone network.
 - MC phono: one dual-ratio 1:16 / 1:32 SUT per channel feeding the MM/RIAA stage (G2 proposal).
 - LINE/tone: common volume control, passive tone network, tube gain-recovery stage; DIRECT mode switches to the lower tube gain condition so output level remains matched.
@@ -28,7 +28,7 @@ All of the above are proposals from preliminary engineering notes, not approved 
 | Function | Candidate tube | Quantity | Candidate use |
 |---|---|---:|---|
 | MM phono gain | JJ ECC83S | 2 | One dual-triode per channel; two gain sections with split passive RIAA |
-| Phono output buffer | JJ E88CC | 2 | One tube per channel; final section/buffer arrangement TBD |
+| Phono interstage/RIAA and output buffers | JJ E88CC | 2 | Both triodes per tube used: one interstage cathode follower drives the low-impedance N1 RIAA network; the second triode is the final phono output buffer |
 | Volume-control output buffer | JJ E88CC | 2 | One tube per channel; 50 kΩ attenuator termination and low-impedance drive to passive tone network |
 | Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; common-cathode gain stage plus cathode follower, with a matched 6 dB reference pad in DIRECT |
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
@@ -74,14 +74,14 @@ The following currents are explicit design assumptions for load-envelope screeni
 | Function | Assumed current basis | Stereo B+ current |
 |---|---|---:|
 | ECC83S MM + line stages | 4 tubes × 2 sections × 1.2 mA/section | 9.6 mA |
-| E88CC phono buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
+| E88CC phono buffers | 2 tubes × 2 active sections × 12 mA (candidate) | 48 mA |
 | E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
 | E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–13 mA/section | 20–52 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **107.0–155.1 mA** |
+| **Preliminary total** | — | **139.0–179.1 mA** |
 
-At a nominal 245 V B+ this current range corresponds to approximately 26.2–38.0 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+At a nominal 245 V B+ this current range corresponds to approximately 34.1–43.9 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -89,7 +89,7 @@ JJ's EZ81 datasheet gives capacitor-input examples of:
 - 160 mA DC at 2×250 V AC, 50 µF reservoir, 2×150 Ω effective series resistance, 245 V DC output;
 - 150 mA at 2×350 V AC, 50 µF, 2×230 Ω, 352 V DC.
 
-The provisional 107–155 mA load may exceed the 150 mA EZ81 example and leaves only about 5 mA below the 160 mA example at 2×250 V. That is not a robust design margin; transformer regulation, mains tolerance, tube variation and startup remain unaccounted for. Carry the GZ34S as the leading rectifier candidate until the XLR driver current and complete B+ load are calculated. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
+The revised 139–179 mA load fits below the 150–160 mA EZ81 examples only at the lower end and exceeds both at the upper end; no robust margin is demonstrated. Carry the GZ34S as the leading rectifier candidate. The GZ34S 250 mA examples offer more current headroom, subject to the actual transformer/filter conditions. The selected transformer voltage, winding resistance, first capacitor, effective series resistance, mains frequency, load regulation and no-load B+ must be checked. The target supply for the 6E5s must not exceed the actual tube's maximum rating under high-mains/no-load conditions.
 
 The GZ34S remains the alternative if the final operating points raise total B+ current or if the required rail voltage/filter topology cannot be supported by the EZ81 within its datasheet conditions.
 
@@ -113,7 +113,7 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum is approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The illustrative B+ current range is 107–155 mA without a 0D3 regulator. With the optional 0D3 target regulator, the indicator branch is approximately 15.1–36.7 mA under the assumed 240–350 V B+ envelope, giving a preliminary total of approximately 112.7–182.3 mA. The 0D3 scenario strongly favors the GZ34S. These values are useful for early transformer/rectifier screening but are not a completed power budget.
+The preliminary heater sum remains approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The revised base B+ current estimate is 139–179 mA, excluding the optional 0D3/VR150 target-regulator branch. This makes the GZ34S the leading rectifier candidate; EZ81 is not supported across the full estimated load range. The older optional-regulator totals are not relied upon: the 0D3 series-resistor value and branch-current arithmetic differ between preliminary notes and must be reconciled before PSU sizing. These values are early screening estimates, not a completed power budget.
 
 **Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
 
@@ -150,6 +150,6 @@ No schematic, SPICE simulation, physical measurement or safety review has been c
 
 For the optional 0D3 branch, the upper illustrative combination is approximately 350 V upstream B+ and 182 mA total B+ current, or about 63.7 W of DC load power. The lower illustrative combination is about 240 V and 113 mA, or about 27.1 W. These endpoint products are not a transformer VA rating and do not represent a complete worst-case combination; they show why the transformer cannot be selected from heater VA alone.
 
-The 0D3 branch itself can dissipate approximately 0.8–5.2 W in the regulator tube across the assumed 5.6–34.9 mA regulator-current range. Its 5.6 kΩ series resistor can dissipate approximately 7.5 W at the 350 V / 144.5 V endpoint. Both require explicit thermal, voltage-rating, spacing and ventilation analysis. A 15 W resistor is only a preliminary rating class; final derating and resistor-string working-voltage checks remain open.
+The optional 0D3 branch has not been reconciled across the current G1/G5 notes: one note uses a 5.6 kΩ series resistor and another uses 6.0 kΩ, and the stated regulator/branch currents are not consistently distinguished. Do not use the older 0D3 power or current totals for transformer sizing until the branch is recalculated from the actual 6E5 target/plate load, 0D3 minimum/maximum current, B+ envelope and selected series resistor. Thermal, voltage-rating, spacing and ventilation analysis will then be required.
 
 The GZ34S heater adds 9.5 VA, bringing the candidate heater total to approximately 42.3 VA. The complete mains transformer rating must additionally include rectifier/filter waveform RMS current, B+ winding regulation, control/Bluetooth supplies, startup, temperature rise and required isolation. No transformer VA selection is made here.
