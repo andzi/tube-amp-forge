@@ -141,3 +141,20 @@ Use a relay-based physical DIRECT bypass with controlled muting as the leading i
 - Original P. J. Baxandall, “Negative Feedback Tone Control”, Wireless World, October 1952; correction, November 1952 (historical active feedback circuit).
 
 **Evidence classification:** Published topology descriptions and equations are source-based. Insertion-loss examples are not universal circuit data. All project-specific choices remain proposals; no simulation or measurement is claimed.
+
+
+## 11. Critical DIRECT-mode gain matching
+
+A passive tone network with 20 dB flat-position loss cannot simply be bypassed while leaving the same +30 dB recovery gain in circuit. That would make DIRECT approximately 20 dB louder than the tone path, potentially overdriving the output stage and invalidating volume calibration.
+
+For the illustrative +10 dB net-gain case:
+- Tone mode: −20 dB passive network +30 dB tube gain recovery = +10 dB net.
+- DIRECT mode: tone network removed +10 dB tube gain = +10 dB net.
+
+Therefore, the DIRECT switch must coordinate two functions:
+1. physically bypass/isolate the passive tone network; and
+2. select the corresponding lower-gain condition in the downstream tube gain block (or an electrically equivalent tube-only gain path).
+
+This gain change is an architecture dependency, not an optional convenience. It must be implemented with a relay/mechanical arrangement whose default state is defined and whose switching is muted/controlled. It must be verified for gain matching, response, THD, noise, headroom and transient behavior in both modes. The final circuit must not introduce a semiconductor active audio gain element; relay-switched passive feedback/degeneration components or alternate tube gain paths are candidates.
+
+The net gain matching tolerance between tone-flat and DIRECT should be specified during G3 design review. No numeric tolerance is added to the approved requirements by this note.
