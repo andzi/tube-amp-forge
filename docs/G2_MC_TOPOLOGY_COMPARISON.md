@@ -168,5 +168,6 @@ No SPICE simulation, physical measurement or safety review has been performed fo
 - Lundahl LL1678 manufacturer datasheet: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1678.pdf
 - Ortofon MC Quintet Red official specifications: https://ortofon.com/products/mc-quintet-red
 - Denon DL-103 official owner's manual: https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf
+- John Broskie, “Phono Preamps at Last” (split passive-RIAA insertion-loss discussion): https://www.tubecad.com/2007/09/blog0118.htm
 
 **Evidence classification:** Manufacturer specifications and transformer data are source-based. Reflected-load and gain figures are analytical calculations. Architecture recommendation is engineering judgment. No simulation or measurement is claimed.
