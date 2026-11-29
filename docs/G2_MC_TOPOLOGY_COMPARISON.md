@@ -1,6 +1,6 @@
 # G2 MC Input — SUT versus Active Tube Gain
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Engineering comparison; proposal only  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29
@@ -47,14 +47,16 @@ With a provisional 47 kΩ secondary load:
 
 A 1:16 setting gives the Denon DL-103 a nominal 183.6 Ω load, above Denon's stated ≥100 Ω recommendation. A 1:32 setting gives the Ortofon Quintet Red a nominal 45.9 Ω load, above Ortofon's >20 Ω recommendation. This is a promising first-order match for those two examples, subject to the actual transformer's winding and loading behavior.
 
-Ideal signal voltage and phono gain needed to produce 2.00 V RMS after a provisional 10 dB line stage:
+Using the current candidate shared MM/RIAA stage's **41.35 dB net phono gain** and the provisional +10 dB line-stage gain, the idealized output levels are:
 
-| Cartridge | SUT ratio | Ideal SUT output | Remaining phono gain to 2 V system output |
-|---|---:|---:|---:|
-| Denon DL-103, 0.3 mV | 1:16 | 4.8 mV | 42.4 dB |
-| Denon DL-103, 0.3 mV | 1:32 | 9.6 mV | 36.4 dB |
-| Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 38.0 dB |
-| Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 32.0 dB |
+| Cartridge | SUT ratio | Ideal SUT output | Phono output | System output |
+|---|---:|---:|---:|---:|
+| Denon DL-103, 0.3 mV | 1:16 | 4.8 mV | 0.561 V | 1.77 V |
+| Denon DL-103, 0.3 mV | 1:32 | 9.6 mV | 1.121 V | 3.55 V |
+| Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 0.935 V | 2.96 V |
+| Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 1.869 V | 5.91 V |
+
+These are ideal-ratio/small-signal estimates and omit transformer insertion loss, winding resistance, loading and overload. The 2.00 V RMS value is an S/N reference, not a mandatory nominal output; the Denon 1:16 result being below 2 V is not itself a requirement failure. The 1:32 Denon case remains disallowed by the stated cartridge loading recommendation. The 1:32 Ortofon case produces a high level and must pass overload/headroom checks; volume attenuation cannot protect stages located before the volume control.
 
 For comparison, the required **net phono gain** without a SUT is approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V system output and 10 dB line gain. With the preferred buffered N1 RIAA network, approximately 20.15 dB additional active gain is required to recover its calculated 1 kHz insertion loss. Thus the active tube gain blocks would need roughly 86.7 dB (Denon) or 82.2 dB (Ortofon) aggregate gain at 1 kHz if no SUT is used. A dedicated active MC head amplifier can provide part of this gain before the shared MM/RIAA section, but it must be evaluated for input-referred noise, overload and stability. The SUT provides approximately 24.1 dB at 1:16 or 30.1 dB at 1:32 passively, reducing the active gain burden by the same amount. Including the buffered N1 network's 20.15 dB insertion loss, the active tube stages need approximately 62.6 dB for Denon at 1:16, 58.2 dB for Ortofon at 1:16, or 52.2 dB for Ortofon at 1:32. The 1:32 Denon load is only 45.9 Ω and is below Denon's stated ≥100 Ω recommendation, so it is not a suitable setting for that example.
 
@@ -82,14 +84,14 @@ The LL1678 offers 1:8, 1:16 and 1:32 termination alternatives and is specified f
 
 Lundahl recommends selecting SUT ratio according to cartridge output impedance, with higher ratios for low-impedance cartridges and lower ratios for higher-impedance cartridges. Its published ranges include approximately 24–32 for 1–10 Ω cartridges and 8–24 for 10–40 Ω cartridges. This guidance supports comparing 1:32 for the 7 Ω Ortofon and 1:16 for the 40 Ω Denon; it does not replace checking the manufacturer's transformer-specific termination table.
 
-## 5. Option A — SUT followed by tube MM/RIAA stage
+## 5. Option A — SUT followed by the E88CC/ECC83S tube MM/RIAA stage
 
 ### Advantages
 - Passive voltage step-up reduces the amount of active gain needed at the most noise-sensitive input.
 - A low-noise transformer can present a more manageable signal level to a tube MM stage.
 - A 1:16/1:32 ratio choice can cover the cited 40 Ω and 7 Ω cartridge examples.
 - Keeps all active audio amplification tube-based.
-- A shared MM/RIAA design may serve both MM and SUT-fed MC with different input loading/gain arrangements.
+- The current shared MM/RIAA candidate uses an E88CC input gain stage, E88CC RIAA follower and ECC83S post-RIAA gain/output buffer; SUT-fed MC can use this same stage with the selected transformer ratio.
 
 ### Disadvantages and risks
 - Transformer cost and physical size; magnetic shielding and placement away from power transformers/rectifier loops are critical.
@@ -132,7 +134,7 @@ This explains the SUT's principal advantage: it raises the cartridge signal rela
 A SUT does not improve the cartridge's own source-limited signal-to-noise ratio: it raises the cartridge signal and its source impedance/noise together. Its advantage is that it raises the signal relative to the following active stage's input-referred noise. Therefore, compare the complete input-referred noise of:
 1. cartridge resistance/impedance and cable;
 2. SUT winding resistance, loss, magnetic/core noise and environmental pickup;
-3. MM tube stage grid/input noise and RIAA network thermal noise;
+3. E88CC MM input stage grid/input noise and RIAA network thermal noise;
 4. direct active MC tube stage input noise and all following stages.
 
 Use the actual RIAA transfer function when integrating noise; do not assume a flat 20 kHz noise bandwidth for the phono stage.
@@ -148,11 +150,11 @@ The project has not yet approved a phono overload or noise acceptance value. Est
 
 ## 8. Preliminary recommendation
 
-Carry **a dual-ratio 1:16 / 1:32 SUT feeding the buffered tube MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
+Carry **a dual-ratio 1:16 / 1:32 SUT feeding the E88CC-input / buffered N1 / ECC83S-output MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
 - 1:16 → 183.6 Ω cartridge load for the Denon; this also presents a permissible 183.6 Ω load to the cited Ortofon.
 - 1:32 → 45.9 Ω cartridge load for the Ortofon; do not use this ratio for the cited Denon because it is below the manufacturer's ≥100 Ω recommendation.
 
-The 1:32 ratio gives the Ortofon more signal relative to the MM stage's own noise, but it also raises the signal presented to the first ECC83S by 6 dB versus 1:16. The actual choice must be checked against groove-velocity overload and SUT low-frequency core limits. For a conservative shared default covering both cited cartridges, 1:16 is the candidate; 1:32 remains an optional high-gain setting for suitable low-impedance cartridges after overload analysis.
+The 1:32 ratio gives the Ortofon more signal relative to the MM stage's own noise, but it also raises the signal presented to the E88CC input by 6 dB versus 1:16. The actual choice must be checked against groove-velocity overload and SUT low-frequency core limits. For a conservative shared default covering both cited cartridges, 1:16 is the candidate; 1:32 remains an optional high-gain setting for suitable low-impedance cartridges after overload analysis.
 
 The Lundahl LL1941 is the first transformer candidate to evaluate; LL1678 is a flexible alternative. Do not select either transformer until its actual loaded frequency response, winding resistance, noise, magnetic pickup, distortion and cost are compared. Keep a direct active tube MC stage as the alternative and calculate its input-referred noise before rejecting it.
 
