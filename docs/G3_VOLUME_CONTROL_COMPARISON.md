@@ -198,3 +198,14 @@ This is a material dependency between G3 volume, G3 tone and G1 gain allocation.
 ## 10. Recommendation update
 
 Carry the 50 kΩ binary T-pad ladder as a concrete implementation candidate alongside the broader relay-attenuator recommendation. It offers 0.5 dB resolution, 63.5 dB variable attenuation and a modeled resistor-tolerance tracking error far below 0.5 dB. Its fixed 6.02 dB maximum-setting loss is manageable but must be included in gain/headroom calculations. Do not approve the topology or component values until the source selector, phono buffer, tone buffer and line-stage impedances are finalized.
+
+
+### External source-impedance effect
+
+The fixed 50 kΩ series resistor and 50 kΩ ladder input make the nominal load seen by the source approximately 100 kΩ. A source with 2.2 kΩ output impedance (the IEC 61938 reference maximum) therefore adds approximately 0.19 dB of voltage loss at the volume-control input compared with an ideal zero-ohm source:
+
+\[
+20\log_{10}\left(\frac{100\,k\Omega}{100\,k\Omega+2.2\,k\Omega}\right)\approx-0.19\,dB
+\]
+
+This is a common level offset if both channels have equal source impedance; channel-to-channel source impedance mismatch must be included in the final balance analysis. The source impedance of the selected phono buffer and Bluetooth module must also be included. The 100 kΩ nominal input load satisfies IN-007's 100 kΩ preferred value, subject to the exact termination and source-selection wiring.
