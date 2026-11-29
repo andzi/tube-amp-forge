@@ -130,3 +130,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Corrected the B+ current case distinction in integrated reconciliation revision 0.7 and 6E5 analysis revision 0.7: 119.8–159.9 mA applies to the 8–12 mA/channel volume-buffer range; fixing the proposed buffer at 12.007 mA/channel gives 127.8–159.9 mA. With the optional regulated 6E5 branch, the corresponding ranges are 126.6–189.8 mA and 134.5–189.9 mA respectively.
+
+
+- [x] Added the conditional complete tube-load B+ schedule to integrated reconciliation revision 0.8: 250 V domain 59.772–59.872 mA, 180 V domain 48.028 mA, 270 V XLR domain 20–52 mA; total 127.8–159.9 mA with the proposed 12.007 mA/channel volume buffer and unregulated 250 V 6E5 case. Calculated tube-load rail power is 28.99–37.65 W before PSU losses. Optional 0D3 branch is separate.
