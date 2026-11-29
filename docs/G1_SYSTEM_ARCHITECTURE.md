@@ -67,7 +67,7 @@ BLUETOOTH RECEIVER ─> ANALOG LINE OUTPUT ────┘
                                          RCA L/R OR XLR L/R CONNECTORS
                                          (only selected output connected)
 
-     POST-SELECTED-OUTPUT-STAGE SENSE ─> L/R DETECTORS ─> 6E5 L/R
+     POST-MUTE OUTPUT SENSE ─> L/R DETECTORS ─> 6E5 L/R
      (RCA single-ended / XLR differential, high impedance)
      (isolated so indicators cannot materially load the audio path)
 ```
