@@ -144,3 +144,18 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 - [x] Corrected `docs/G1_SOURCE_AND_GAIN_BUDGET.md` Section 11 to reference integrated reconciliation revision 0.8; source/gain budget is now revision 0.12.
 - [x] Confirmed `docs/G1_SYSTEM_ARCHITECTURE.md` Section 13 references integrated reconciliation revision 0.8; architecture is now revision 0.21.
 - [x] Recorded the full local timestamp in ISO 8601 format with UTC offset: **2026-11-30T01:14:45+02:00** (Vilnius, UTC+02:00).
+
+
+## G1 remaining-work integrated review — 2026-11-30T01:15:00+02:00
+
+- [x] Created `docs/G1_REMAINING_WORK_REVIEW.md` revision 0.1, consolidating the five outstanding workstreams: loaded tone-network response/headroom, active versus LL1970 XLR, XLR impedance/feedback, heater/B+ partition and tube operating-point/dissipation checks.
+- [x] Recalculated the first-order ECC83S input load as 1 MΩ || 35.9 pF: approximately 975 kΩ at 1 kHz, 405 kΩ at 10 kHz, 216 kΩ at 20 kHz and 88.4 kΩ at 50 kHz. This corrects the rougher values in earlier notes; it is not the complete tone-network transfer function.
+- [x] Reconciled the candidate B+ branch schedule: 250 V 59.772–59.872 mA (14.943–14.968 W), 180 V 48.028 mA (8.645 W), 270 V CT 20–52 mA (5.40–14.04 W); aggregate candidate tube-load power 28.99–37.65 W before PSU losses.
+- [x] Reconciled nominal heater allocation: 5.20 A / 32.76 VA for audio and indicators; plus separate EZ81 6.3 V / 1 A winding (total nominal 39.06 VA) or GZ34S 5 V / 1.9 A winding (total nominal 42.26 VA).
+- [ ] Exact tone-network synthesis and integrated AC/headroom calculation remain open because exact component values and a complete loaded circuit are not yet controlled in the repository.
+- [ ] Active differential XLR candidate still needs a complete schematic and operating-point calculation; LL1970 needs actual winding/feedback model, low-frequency saturation clarification and stability analysis.
+- [ ] XLR impedance interpretation is recommended in the review but requires explicit user approval; no approved requirement was changed.
+- [ ] Transformer secondary voltage, rectifier/filter topology, reservoir capacitor, effective series resistance, RMS winding currents/VA, regulation and thermal margins remain uncalculated.
+- [ ] Full per-triode operating-point, heater-cathode and fault checks remain open for all selected candidate circuits.
+
+This update records analytical reconciliation and identifies remaining evidence gaps. No SPICE simulation, physical measurement, transformer selection, qualified safety review or G1 approval is claimed. G1 remains OPEN.
