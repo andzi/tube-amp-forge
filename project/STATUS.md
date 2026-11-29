@@ -51,9 +51,9 @@
 
 ## Preliminary cross-gate engineering notes (not gate approvals)
 
-- [x] G1 source/gain note revision 0.5 created and verified; output-stage gain corrections and the XLR mode-specific input-pad candidate are documented.
+- [x] G1 source/gain note revision 0.6 created and verified; output-stage gain corrections and the XLR mode-specific input-pad candidate are documented.
 - [x] G2 MM phono analysis revision 0.5 created and verified; leading proposal now uses an E88CC input gain triode and interstage RIAA follower, followed by ECC83S post-RIAA gain and output follower to control Miller input capacitance.
-- [x] G2 MC SUT/active-stage comparison revision 0.3 created and verified; gain recovery updated for the buffered N1 RIAA network, and 1:16 versus 1:32 loading/overload trade-offs clarified.
+- [x] G2 MC SUT/active-stage comparison revision 0.4 created and verified; updated output levels use the 41.35 dB shared MM/RIAA candidate gain. gain recovery updated for the buffered N1 RIAA network, and 1:16 versus 1:32 loading/overload trade-offs clarified.
 - [x] G2 passive RIAA network synthesis study revision 0.3 created and verified; includes direct-plate and buffered low-impedance N1 candidates. The buffered N1 is preferred provisionally; no LTspice run or physical RIAA measurement is claimed.
 - [x] G3 passive tone-control analysis revision 0.3 created and verified; restricted-range passive topology with approximately 6 dB flat loss is the leading proposal.
 - [x] G4 output-stage comparison revision 0.7 created and verified; LL1970 gain, tertiary-feedback bounds, XLR input-pad and common line-stage gain coordination added.
