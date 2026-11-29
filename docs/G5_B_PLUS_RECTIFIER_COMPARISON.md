@@ -1,6 +1,6 @@
 # G5 B+ Rectifier and Power-Domain Comparison
 
-**Revision:** 0.5  
+**Revision:** 0.6  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
 **Date:** 2026-11-29
@@ -165,7 +165,7 @@ The transformer must be selected only after the actual circuit load is known. Re
 ## 9. Preliminary recommendation and unresolved decisions
 
 - If the 6E5 target rail is supplied by a passive branch and the final XLR driver current is near the lower end of its 5–13 mA/triode envelope, the **JJ EZ81** may remain a lower-heater-burden candidate, but it is not the conservative choice.
-- Carry the **JJ GZ34S** as the leading rectifier candidate for the revised 139–179 mA base B+ load. If the optional 0D3/VR150 branch is adopted, the current 5.22 kΩ (2 × 2.61 kΩ) series-string scenario raises the total B+ load to approximately 146–209 mA; this is only a screening estimate and must be recalculated with the final 6E5 load and branch conditions.
+- Carry the **JJ GZ34S** as the leading rectifier candidate for the revised 119–159 mA base B+ load. If the optional 0D3/VR150 branch is adopted, the current 5.22 kΩ (2 × 2.61 kΩ) series-string scenario raises the total B+ load to approximately 125.7–188.9 mA; this is only a screening estimate and must be recalculated with the final 6E5 load and branch conditions.
 - Keep both candidates open until the actual transformer, first capacitor, effective series resistance, B+ envelope and complete tube operating points are calculated.
 - Do not select the 5Y3S unless a lower-current, higher-drop supply is justified by the final B+ operating point.
 - Use one tube rectifier initially, with separate filtered phono, line/output and 6E5 branches. A dedicated phono transformer/rectifier remains an alternative to be decided after ripple/noise calculations.
@@ -194,10 +194,10 @@ The updated G3 indicator analysis uses a provisional 240–350 V upstream B+ ran
 - With the 6E5 load disconnected, regulator current is 39.37 mA, below the 40 mA maximum for the nominal string; detailed resistor tolerance/fault analysis remains required.
 - Maximum total series-string dissipation: (350 − 144.5)² / 5.22 kΩ = **8.09 W**, approximately 4.05 W per resistor.
 
-The branch current is 16.19–39.37 mA and includes both 6E5 load and regulator current. The revised base B+ estimate of 139–179 mA already includes approximately 9.4 mA for the unregulated indicator load. Replacing that allowance with the regulated branch gives a screening total of approximately **146–209 mA**. Do not add the entire branch current on top of the existing 6E5 load.
+The branch current is 16.19–39.37 mA and includes both 6E5 load and regulator current. The revised base B+ estimate of 119–159 mA already includes approximately 9.38–9.48 mA for the unregulated indicator load. Replacing that allowance with the regulated branch gives a screening total of approximately **125.7–188.9 mA**. Do not add the entire branch current on top of the existing 6E5 load.
 
 Consequences:
-- The GZ34S remains the leading rectifier candidate. The 209 mA upper screening estimate is below its 250 mA capacitor-input examples, but transformer/filter conditions, startup and rectifier RMS current remain to be established.
+- The GZ34S remains the leading rectifier candidate. The 188.9 mA upper screening estimate is below its 250 mA capacitor-input examples, but transformer/filter conditions, startup and rectifier RMS current remain to be established.
 - The 5.22 kΩ series string requires voltage-rated, thermally derated resistors and physical clearance. The 2 × 2.61 kΩ / 10 W arrangement is a candidate class, not a final selection.
 - The 0D3 current must be checked against the actual 6E5 target/plate load at 150 V and tube variation. The 185 V minimum starting-supply condition must be checked at low mains and during cold start.
 - An open/removed regulator can allow the 6E5 target rail to rise toward upstream B+; the interlock feature alone is not assumed to protect against every internal failure. A separately analyzed overvoltage clamp/disconnect or equivalent single-fault protection is required.
