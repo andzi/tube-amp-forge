@@ -211,3 +211,40 @@ This is within the stated 0D3 current range under the assumed B+ and load envelo
 If the 0D3 fails open or is removed, the target rail may rise toward the upstream B+ and exceed the 6E5's 250 V maximum. The regulator's base interlock feature may interrupt the circuit when the tube is removed, but it does not prove protection against every internal failure. Add a separately analyzed overvoltage clamp/disconnect or ensure the upstream B+ cannot exceed the 6E5 limit under any single fault. The regulator's gas-discharge noise also requires local decoupling and a physical noise-coupling check.
 
 **Preliminary recommendation:** evaluate the 0D3/VR150 as the preferred target-rail regulator candidate because it provides a stable 150 V supply within the 6E5 target-voltage range without adding heater load. Do not select it until the main B+ range and single-fault protection are defined.
+
+
+## 13. Concrete detector scaling proposal
+
+The leading detector remains a buffered precision full-wave envelope detector. A first prototype can be scaled to the connector-level output rather than to an internal tube-stage node.
+
+### Input and scaling
+
+- Sense after the output mute relay and before the output connector.
+- RCA mode: single-ended input from RCA signal to signal reference.
+- XLR mode: differential input between pins 2 and 3, using a matched resistor network; do not sense only one XLR leg.
+- Target detector input impedance: at least 1 MΩ, with low input capacitance.
+- Provisional full-scale reference: 5.00 V RMS at the output connector.
+- A 1:10 input divider gives 0.500 V RMS at the rectifier for 5.00 V RMS connector output.
+- The average of a full-wave-rectified sine is \(0.9003\times V_{RMS}\); therefore the rectifier average is approximately 0.450 V at full scale.
+- An adjustable gain of approximately 10 then provides about 4.5 V DC for the 6E5 grid-control stage.
+
+This is a scale calculation, not a final op-amp circuit. The exact divider must account for the difference amplifier's input network, source impedance, output-stage impedance and common-mode range. The XLR divider resistors should be ratio-matched to preserve leg symmetry and avoid degrading the balanced output.
+
+### Envelope response
+
+Carry a quasi-peak envelope as the first prototype candidate:
+- Attack time constant: approximately 10 ms.
+- Release time constant: approximately 300 ms.
+- Example RC values: 10 µF with a 1 kΩ charge path and 30 kΩ discharge path.
+
+These are initial visual-response values, not a VU or broadcast peak-meter standard. Compare them with a slower average detector using speech, music, sine bursts and low-frequency signals. The final time constants should be chosen from a physical visual evaluation.
+
+### Calibration
+
+- Provisional full-scale mapping: 5.00 V RMS connector level to the 6E5's calibrated full-closure grid voltage.
+- The exact grid voltage at 150 V target supply is not assumed; record shadow angle versus applied grid voltage for each tube after warm-up.
+- Provide independent channel gain/zero trims.
+- Verify that the detector never drives the 6E5 control grid positive and that open/shorted detector inputs fail to a non-damaging indication.
+- Verify that the 1 MΩ detector load does not measurably degrade output impedance, crosstalk or XLR balance.
+
+The 5 V RMS full-scale reference is a proposal to align the indicators with PERF-005's connector-level output capability. It does not create a new performance requirement or imply that the 6E5 is a calibrated measurement instrument.
