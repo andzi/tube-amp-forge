@@ -1,6 +1,6 @@
 # Master Design Prompt — Hi-Fi Tube Preamplifier
 
-**Revision:** 1.1  
+**Revision:** 1.2  
 **Status:** User-approved working baseline (approved 2026-11-29), amended by approved output-stage clarifications D-020 (2026-11-29); requirements requiring separate technical confirmation remain explicitly marked  
 **Language:** English  
 **Project:** Tube Amp Forge
@@ -71,6 +71,12 @@ The digital/Bluetooth module may use semiconductors. Isolate, filter, shield, an
 - Physical DIRECT bypass that removes the tone-control network from the signal path.
 - No additional manual GAIN-mode selector is required.
 
+### Stereo audio-level indication
+
+- Provide two 6E5 vacuum-tube level indicators, one dedicated to the left audio channel and one to the right.
+- Each indicator shall visually indicate the signal level of its assigned channel.
+- Detector topology, signal take-off point, calibration/reference level, response/ballistics, dimming and indicator power supply remain engineering details to be defined; do not assume a peak, average or RMS indication until selected and justified.
+
 ### Outputs
 
 - Stereo unbalanced RCA.
@@ -95,7 +101,7 @@ The original prompt gives these initial goals:
 | Channels | 2 | Stereo |
 | Nominal output | 2 V RMS | Clarify RCA/XLR definition and load |
 | Maximum output | ≥5 V RMS | Specify frequency, THD limit and load |
-| Output impedance | ≤300 Ω | Verify across the audio band |
+| Output impedance | ≤300 Ω (historical initial target; superseded by approved PERF-007: ≤150 Ω from 20 Hz to 20 kHz) | Historical only; do not use as current acceptance criterion |
 | Minimum load | 10 kΩ | Confirm whether this applies to both outputs |
 | THD | ≤0.01% | Original target; define level, frequency, bandwidth and load |
 | Frequency range | 20 Hz–20 kHz | Flatness tolerance to be approved |
