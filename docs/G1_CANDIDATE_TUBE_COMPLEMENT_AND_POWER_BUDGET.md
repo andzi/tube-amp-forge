@@ -27,7 +27,7 @@ All of the above are proposals from preliminary engineering notes, not approved 
 
 | Function | Candidate tube | Quantity | Candidate use |
 |---|---|---:|---|
-| MM phono gain | JJ ECC83S | 2 | One dual-triode per channel; two gain sections with split passive RIAA |
+| MM phono gain | JJ ECC83S | 2 | One dual-triode per channel; two gain sections with buffered low-impedance N1 passive RIAA between them |
 | Phono interstage/RIAA and output buffers | JJ E88CC | 2 | Both triodes per tube used: one interstage cathode follower drives the low-impedance N1 RIAA network; the second triode is the final phono output buffer |
 | Volume-control output buffer | JJ E88CC | 2 | One tube per channel; 50 kΩ attenuator termination and low-impedance drive to passive tone network |
 | Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; common-cathode gain stage plus cathode follower, with a matched 6 dB reference pad in DIRECT |
