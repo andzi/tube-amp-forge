@@ -1,6 +1,6 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Date:** 2026-11-30  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
@@ -185,9 +185,9 @@ The branch-current reconciliation is:
 | 270 V CT candidate domain: E88CC XLR driver | 20–52 mA |
 | Unresolved indicator supply: 6E5 target + triode plates | 9.38–9.48 mA |
 | **Unresolved-rail current subtotal** | **9.38–9.48 mA** |
-| **Base B+ current envelope** | **119.8–159.9 mA** |
+| **Base B+ current with 12.007 mA/channel volume-buffer candidate** | **127.8–159.9 mA** |
 
-The unresolved subtotal is now limited to the unregulated 6E5 planning load, conditional on adopting the volume-buffer 180 V candidate above. The RCA ECC99 follower candidate is included on the 250 V domain at 18 mA per channel (36 mA stereo), consistent with G4 output-stage comparison revision 0.8. The volume-buffer operating point and rail remain a proposal, not a selection.
+The unresolved subtotal is now limited to the unregulated 6E5 planning load, conditional on adopting the volume-buffer 180 V candidate above. With that candidate fixed at 12.007 mA per channel, the base current range is 127.8–159.9 mA. The earlier 119.8–159.9 mA screening range remains applicable when the volume buffer is allowed to vary from 8 to 12 mA per channel. The RCA ECC99 follower candidate is included on the 250 V domain at 18 mA per channel (36 mA stereo), consistent with G4 output-stage comparison revision 0.8. The volume-buffer operating point and rail remain a proposal, not a selection.
 
 This is a partial rail-input DC power subtotal using the stated candidate B+ rail voltages and branch currents. It includes the illustrative ECC99 RCA follower load at 250 V and the conditional E88CC volume-buffer point at 180 V, but excludes indicators, any optional 0D3 regulator, filter/dropper losses and rectifier/transformer losses. The XLR 270 V value is an architecture label, not a finalized per-triode anode-to-cathode voltage; E88CC plate dissipation and heater-cathode limits must be checked in the actual push-pull bias circuit. The MM input-gain and post-RIAA stages share the 250 V domain in this candidate; the E88CC RIAA followers use the 180 V domain.
 
@@ -201,7 +201,7 @@ with each branch's actual rail voltage and current, then separately add resistor
 
 ### 7.1 Rectifier screen
 
-The current base load envelope is 119.8–159.9 mA before margin. The optional 0D3/VR150 target-regulator branch in G3 indicator analysis revision 0.6 replaces the unregulated 9.38–9.48 mA 6E5 allowance with a 16.19–39.37 mA branch, giving a screening system current of 126.6–189.8 mA. It is not additive to the existing indicator allowance. The regulator remains optional and unapproved; its regulator current, resistor dissipation, startup and single-fault overvoltage behavior remain open.
+The original broad base envelope is 119.8–159.9 mA when volume-buffer current is 8–12 mA per channel. With the proposed 12.007 mA/channel E88CC point, the corresponding base envelope is 127.8–159.9 mA. Replacing the 9.38–9.48 mA unregulated 6E5 allowance with the 16.19–39.37 mA 0D3/VR150 branch gives 126.6–189.8 mA for the broad 8–12 mA volume-buffer range, or approximately 134.5–189.9 mA if the 12.007 mA/channel candidate is used. The regulator branch replaces, rather than adds to, the unregulated indicator allowance. It remains optional and unapproved; regulator current, resistor dissipation, startup and single-fault overvoltage behavior remain open.
 
 The JJ EZ81 datasheet examples cited in the rectifier note include 150–160 mA capacitor-input operation only under specified transformer voltage, reservoir capacitance and effective series resistance. The upper end of the base estimate therefore has no demonstrated margin against those examples, and the optional regulated-indicator case is above those examples. The GZ34S examples offer more current capability but require a separate 5 V / 1.9 A heater winding and may produce excessive B+ if the transformer is not designed for the load.
 
@@ -282,3 +282,6 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 
 
 **Revision 0.6 update (2026-11-30):** Added a candidate E88CC volume-buffer cathode-follower point at 180 V / 12.007 mA per channel, based on the existing MM RIAA-follower model point. If adopted, it contributes 24.014 mA / 4.323 W to the 180 V branch and reduces the unresolved base current to the 6E5 indicator branch only (9.38–9.48 mA). This is an analytical proposal, not an approved circuit or rail.
+
+
+**Revision 0.7 correction (2026-11-30):** Separated the original 8–12 mA/channel volume-buffer screening range (119.8–159.9 mA base) from the proposed 12.007 mA/channel E88CC point (127.8–159.9 mA base). The corresponding optional 0D3 system range is 126.6–189.8 mA for the broad buffer range, or 134.5–189.9 mA at the proposed 12.007 mA/channel point. This prevents the upper-end buffer candidate from being combined with the lower-end current estimate.
