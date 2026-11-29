@@ -176,3 +176,36 @@ Do not freeze the detector law, attack/release, calibration voltage, target supp
 - RCA 6E5 application description: https://www.r-type.org/articles/art-242.htm
 
 **Evidence classification:** Tube ratings/typical data are sourced from RCA documents, with revision differences explicitly identified. Detector architecture and timing values are proposals. No circuit simulation, prototype, measurement or safety review is claimed.
+
+
+## 12. Candidate regulated 6E5 target supply — 0D3 / VR150
+
+A 0D3 / VR150 cold-cathode gas regulator is a candidate for a stable target/plate supply to the two 6E5s:
+- Nominal regulated voltage: 150 V.
+- Operating current: 5–40 mA.
+- Minimum applied supply to ensure striking/operation: approximately 185 V.
+- Datasheet values include about 145 V at 5 mA and 162 V at 40 mA.
+
+A 150 V target rail is within the RCA 6E5's 125–250 V target range. The 1944 RCA data indicates a grid-control span of approximately 0 to −4 V at 125 V and 0 to −7.5 V at 250 V; at 150 V the actual required detector range must be calibrated from the tube characteristic rather than linearly interpolated.
+
+### Illustrative series-resistor sizing (not a selected circuit)
+
+Assume, solely for screening:
+- Main B+ branch varies from 240 V to 350 V.
+- Total two-indicator load current is 1.8–9.5 mA (the range from published RCA target and triode current examples).
+- 0D3 current must remain at or above 5 mA and below 40 mA.
+
+A 6.2 kΩ series resistor gives:
+- At 240 V B+ and 9.5 mA indicator load: series current \((240-150)/6.2k=14.52\,mA\), leaving approximately 5.02 mA through the 0D3.
+- At 240 V B+ and 1.8 mA indicator load: approximately 12.72 mA through the 0D3.
+- At 350 V B+ and 9.5 mA indicator load: series current \((350-150)/6.2k=32.26\,mA\), leaving approximately 22.76 mA through the 0D3.
+- At 350 V B+ and 1.8 mA indicator load: approximately 30.46 mA through the 0D3.
+- Maximum series-resistor dissipation in this assumed range is \((350-150)^2/6.2k\approx6.45\,W\).
+
+This is within the stated 0D3 current range under the assumed B+ and load envelope. It is not a finished design: the B+ minimum/maximum, regulator voltage variation, actual 6E5 current at 150 V, startup, resistor voltage rating, thermal derating and regulator failure behavior must be checked. The resistor would require a high-voltage/power-rated implementation with suitable thermal clearance; do not treat 6.2 kΩ / 6.45 W as a final component specification.
+
+### Reliability limitation
+
+If the 0D3 fails open or is removed, the target rail may rise toward the upstream B+ and exceed the 6E5's 250 V maximum. The regulator's base interlock feature may interrupt the circuit when the tube is removed, but it does not prove protection against every internal failure. Add a separately analyzed overvoltage clamp/disconnect or ensure the upstream B+ cannot exceed the 6E5 limit under any single fault. The regulator's gas-discharge noise also requires local decoupling and a physical noise-coupling check.
+
+**Preliminary recommendation:** evaluate the 0D3/VR150 as the preferred target-rail regulator candidate because it provides a stable 150 V supply within the 6E5 target-voltage range without adding heater load. Do not select it until the main B+ range and single-fault protection are defined.
