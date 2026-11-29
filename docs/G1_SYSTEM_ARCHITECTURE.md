@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.10  
+**Revision:** 0.11  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -295,7 +295,7 @@ Verification sequence:
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.8.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.11.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
@@ -309,6 +309,7 @@ Verification sequence:
 ## 12. Linked detailed working notes
 
 The following documents expand the preliminary architecture. They are engineering proposals/analyses and do not close their respective gates:
+- Integrated line-stage and power reconciliation: docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md
 - Source and gain budget: docs/G1_SOURCE_AND_GAIN_BUDGET.md
 - Candidate tube complement and heater/B+ envelope: docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md
 - Preliminary line-stage operating point: docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md
@@ -325,3 +326,10 @@ The following documents expand the preliminary architecture. They are engineerin
 - Safety architecture and hazard register: docs/G6_SAFETY_ARCHITECTURE_AND_HAZARD_REGISTER.md
 
 The current candidate architecture includes a tube buffer after the volume ladder and before the passive tone network. The MM phono candidate uses one E88CC and one ECC83S per channel; the line stage uses one ECC83S per channel. The line gain budget includes the 6.02 dB maximum-volume T-pad insertion loss, approximately 6 dB tone-network loss, and separate RCA/XLR output-stage gain corrections. The preliminary tube complement and B+/heater envelope reflect these candidate functions.
+
+
+## 13. Integrated line-stage and power reconciliation
+
+Revision 0.1 of `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` reconciles the ECC83S line-stage candidate, maximum-volume T-pad loss, passive tone/DIRECT reference-pad loss, output-stage gain corrections, candidate tube allocation, nominal heater loads and partial B+ branch powers. It clarifies that the +22 dB ECC83S active block can coexist with the +6 to +12 dB connector-to-connector requirement because the candidate passive/attenuator losses reduce net gain to approximately +10 dB before output-stage correction.
+
+The same note identifies the unresolved rail-by-rail B+ budget, heater winding ratings/margins, volume/RCA operating points, output-stage alternatives and integrated 50 kHz loading analysis. All values remain preliminary analytical estimates; G1 remains OPEN.
