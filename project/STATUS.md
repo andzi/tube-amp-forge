@@ -124,3 +124,6 @@ This update is documentation and analytical arithmetic only. No SPICE simulation
 
 
 - [x] Integrated the G4 ECC99 RCA follower operating-point screen into G1 power accounting: 18 mA per channel at the 250 V candidate rail, 36 mA stereo and approximately 9.0 W B+ input power. The known partial branch-power subtotal is 22.32–30.96 W; volume-buffer and indicator rail voltages remain unresolved.
+
+
+- [x] Added a candidate E88CC volume-buffer point to integrated reconciliation revision 0.6: 180 V, 12.007 mA per channel, approximately 1.181 W plate dissipation and 89.7 Ω model-derived output resistance. Conditional stereo branch load is 24.014 mA / 4.323 W; this remains a proposal and requires integrated loading, tube-model and H-K verification.
