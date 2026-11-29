@@ -48,7 +48,7 @@ BLUETOOTH RECEIVER ─> ANALOG LINE OUTPUT ────┘
                                                         │
                                                         v
                                            TUBE LINE GAIN / RECOVERY
-                                           (gain switched for DIRECT)
+                                           (matched reference pad in DIRECT)
                                                         │
                                   ┌─────────────────────┴────────────────────┐
                                   │ OUTPUT-MODE RELAY (break-before-make)     │
@@ -79,7 +79,7 @@ This routing is a proposed functional architecture. It deliberately keeps the MM
 1. **Dedicated phono front ends before source selection.** MM and MC require different loading/noise/gain treatment. Their outputs should be brought to compatible line-level interfaces before joining the line selector. The MC-to-MM/SUT arrangement remains an option, not a selection.
 2. **One common stereo volume control after source selection.** The leading implementation candidate is a 50 kΩ matched T-pad relay ladder with manual encoder and remote control. It provides 0.5 dB steps and a modeled resistor-tolerance tracking error well below 0.5 dB. Its fixed 6.02 dB maximum-setting loss and 50 kΩ output termination are part of the gain/interface budget; the ladder remains a proposal.
 3. **A tube buffer after the volume control.** The T-pad ladder is designed around a 50 kΩ source and load termination. A tube buffer with a 50 kΩ input termination isolates the ladder and provides a low-impedance drive for the passive tone network. The exact tube and operating point remain open.
-4. **Passive tone network after the buffer, with physical DIRECT bypass.** DIRECT must remove the tone network from the signal path, not merely set its controls to nominal flat. The downstream tube gain must switch to a lower gain in DIRECT to compensate for the removed tone-network insertion loss; mute sequencing is required.
+4. **Passive tone network after the buffer, with physical DIRECT bypass.** DIRECT must remove the tone network from the signal path, not merely set its controls to nominal flat. The DIRECT path should bypass the tone network and insert a matched 6 dB reference pad in its place, keeping downstream tube gain fixed; mute sequencing is required. If impedance matching cannot be maintained, relay-switched tube gain is the fallback.
 5. **A tube line-gain/recovery block after the tone network.** The provisional 10 dB connector-to-connector line gain, the 6.02 dB maximum-volume attenuator loss and approximately 6 dB provisional passive tone-network loss imply about +22.02 dB active gain in tone-flat mode and +16.02 dB in DIRECT, before output-stage gain corrections. These are analytical proposals and must be reconciled separately for RCA and XLR.
 6. **Select the output mode before the output stages.** A break-before-make relay routes the common signal to either the dedicated RCA stage or the XLR stage. This avoids having the unselected output stage continuously loading the common signal node. Verify mute timing and relay sequencing before adopting a circuit.
 7. **Keep the RCA and XLR stages distinct as the starting architecture.** This respects OUT-004/D-003 while retaining the required comparison against shared-stage derivation. The XLR implementation must provide two equal-and-opposite driven legs or a suitable transformer secondary; impedance-balanced wiring is not acceptable.
