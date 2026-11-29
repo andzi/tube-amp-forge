@@ -1,6 +1,6 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Candidate architecture for analysis only; no tube type or operating point approved  
 **Gate:** G1 system architecture / G5 power sizing dependency  
 **Date:** 2026-11-29
