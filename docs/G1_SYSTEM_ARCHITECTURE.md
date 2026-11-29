@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
