@@ -144,3 +144,12 @@ No schematic, SPICE simulation, physical measurement or safety review has been c
 - Lundahl LL1970 tube line-output transformer: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1970.pdf
 
 **Evidence classification:** Heater figures and tube limits are sourced manufacturer data. Heater totals, B+ currents and DC power are analytical calculations from explicitly stated assumptions. Candidate topology and operating currents are engineering proposals only.
+
+
+## 9. Power and thermal implications of the high-current scenario
+
+For the optional 0D3 branch, the upper illustrative combination is approximately 350 V upstream B+ and 182 mA total B+ current, or about 63.7 W of DC load power. The lower illustrative combination is about 240 V and 113 mA, or about 27.1 W. These endpoint products are not a transformer VA rating and do not represent a complete worst-case combination; they show why the transformer cannot be selected from heater VA alone.
+
+The 0D3 branch itself can dissipate approximately 0.8–5.2 W in the regulator tube across the assumed 5.6–34.9 mA regulator-current range. Its 5.6 kΩ series resistor can dissipate approximately 7.5 W at the 350 V / 144.5 V endpoint. Both require explicit thermal, voltage-rating, spacing and ventilation analysis. A 15 W resistor is only a preliminary rating class; final derating and resistor-string working-voltage checks remain open.
+
+The GZ34S heater adds 9.5 VA, bringing the candidate heater total to approximately 42.3 VA. The complete mains transformer rating must additionally include rectifier/filter waveform RMS current, B+ winding regulation, control/Bluetooth supplies, startup, temperature rise and required isolation. No transformer VA selection is made here.
