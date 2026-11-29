@@ -1,6 +1,6 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.13  
+**Revision:** 0.14  
 **Date:** 2026-11-29  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
@@ -330,7 +330,7 @@ The current candidate architecture includes a tube buffer after the volume ladde
 
 ## 13. Integrated line-stage and power reconciliation
 
-Revision 0.3 of `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` reconciles the ECC83S line-stage candidate, maximum-volume T-pad loss, passive tone/DIRECT reference-pad loss, output-stage gain corrections, candidate tube allocation, nominal heater loads and partial B+ branch powers. It clarifies that the +22 dB ECC83S active block can coexist with the +6 to +12 dB connector-to-connector requirement because the candidate passive/attenuator losses reduce net gain to approximately +10 dB before output-stage correction.
+Revision 0.4 of `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` reconciles the ECC83S line-stage candidate, maximum-volume T-pad loss, passive tone/DIRECT reference-pad loss, output-stage gain corrections, candidate tube allocation, nominal heater loads and partial B+ branch powers. It clarifies that the +22 dB ECC83S active block can coexist with the +6 to +12 dB connector-to-connector requirement because the candidate passive/attenuator losses reduce net gain to approximately +10 dB before output-stage correction.
 
 The same note identifies the unresolved rail-by-rail B+ budget, heater winding ratings/margins, volume/RCA operating points, output-stage alternatives and integrated 50 kHz loading analysis. All values remain preliminary analytical estimates; G1 remains OPEN.
 
@@ -339,3 +339,6 @@ The same note identifies the unresolved rail-by-rail B+ budget, heater winding r
 
 
 **Revision 0.13:** Updated the integrated power reconciliation to include the corrected optional 0D3/VR150 indicator-rail load from G3 indicator analysis revision 0.6.
+
+
+**Revision 0.14:** The integrated reconciliation now separates known 250 V, 180 V and 270 V branch currents from the 61.38–69.48 mA unresolved volume/RCA/indicator supply current.
