@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.5  
+**Revision:** 0.6  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -82,6 +82,8 @@ G_{phono}=20\log_{10}(2.00/V_{cartridge})-10\text{ dB}
 | Denon DL-103 (MC) | 0.3 mV | 76.5 dB | 66.5 dB |
 
 These figures are nominal reference-signal gain arithmetic only. They are not overload or noise design values. Cartridge output varies with groove velocity and recording content; the design must allow peak groove signals above the 5 cm/s reference without clipping, and must calculate equivalent input noise using cartridge source resistance/impedance, input network, tube noise, hum and bandwidth. MM/MC gain selection belongs to G2.
+
+The current G2 MM candidate provides approximately **41.35 dB net phono gain** at 1 kHz, so the 5.5 mV 2M Red reference produces approximately 0.642 V RMS at the phono output and 2.03 V RMS after the provisional +10 dB line stage. This is an analytical candidate, not an approved gain or a measured result. The revised SUT-fed MC output-level cases are in `docs/G2_MC_TOPOLOGY_COMPARISON.md`.
 
 ### MC SUT implication (illustrative only)
 
