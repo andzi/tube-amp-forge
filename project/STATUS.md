@@ -23,7 +23,9 @@
 - [ ] Confirm market/jurisdiction for safety assessment.
 - [ ] Close remaining system interfaces and approve G0.
 - [ ] Produce system block diagram and gain/power budget for G1.
-- [ ] Review SPICE Model Manager parser limitations and approve Stage 2 electrical model-validation fixtures.
+- [x] Added a model-validation fixture contract and blank machine-readable template; no tube/model selected and no electrical validation claimed.
+- [ ] Review PR #1 and approve/close Stage 1 tooling increment.
+- [ ] Select a candidate tube/model and obtain immutable source revision, license review and exact datasheet reference data before model-specific validation.
 
 ## Evidence policy
 
