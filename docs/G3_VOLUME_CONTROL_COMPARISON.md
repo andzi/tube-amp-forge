@@ -1,6 +1,6 @@
 # G3 Volume Control — Comparison and Preliminary Recommendation
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Engineering proposal; not approved or frozen  
 **Gate:** G3 line/control/tone (preliminary analysis)  
 **Date:** 2026-11-29
@@ -209,3 +209,33 @@ The fixed 50 kΩ series resistor and 50 kΩ ladder input make the nominal load s
 \]
 
 This is a common level offset if both channels have equal source impedance; channel-to-channel source impedance mismatch must be included in the final balance analysis. The source impedance of the selected phono buffer and Bluetooth module must also be included. The 100 kΩ nominal input load satisfies IN-007's 100 kΩ preferred value, subject to the exact termination and source-selection wiring.
+
+
+## 11. Preliminary maximum-volume thermal-noise check
+
+At maximum volume, all variable T-pad sections are bypassed, leaving the fixed 50 kΩ series resistor feeding the 50 kΩ input termination of the E88CC volume buffer. With the source shorted as required by PERF-006, the output-node Thevenin resistance is:
+
+\[
+R_{th}=50\,k\Omega\parallel50\,k\Omega=25\,k\Omega
+\]
+
+At 290 K, the resistor-network noise density is:
+
+\[
+e_n=\sqrt{4kTR_{th}}\approx20.0\,nV/\sqrt{Hz}
+\]
+
+Integrated as white noise over 20 Hz–20 kHz (unweighted), this is approximately **2.83 µV RMS** at the volume-buffer input. The downstream gain from this node to the output connector is provisionally:
+- RCA: 21.995 dB active line gain −6.0 dB tone loss −0.62 dB RCA output-stage correction = +15.375 dB.
+- XLR: 21.995 dB active line gain −6.0 dB tone loss +0 dB net XLR output-stage correction = +15.995 dB.
+
+The resulting contribution from the fixed volume pad alone is:
+
+| Output | Pad noise contribution | S/N relative to 2 V RMS |
+|---|---:|---:|
+| RCA | 16.61 µV RMS | 101.6 dB |
+| XLR differential | 17.84 µV RMS | 101.0 dB |
+
+For PERF-006's 95 dB A-weighted requirement, the total output-noise limit at 2 V RMS is approximately 35.6 µV RMS. If the unweighted pad-noise estimates above are conservatively compared with that limit, the remaining root-sum-square budget for **all other** noise sources is approximately 31.4 µV RCA and 30.8 µV XLR. A-weighting will reduce the pad's integrated contribution relative to this unweighted estimate.
+
+This is only the fixed volume-pad resistor noise. It excludes the source selector, E88CC buffer tube and grid network, passive tone-control resistors, ECC83S line stage, dedicated RCA/XLR output stages, power-supply ripple, heater hum, magnetic coupling, relay leakage and layout effects. It is not a complete S/N prediction or a measurement. It indicates that the fixed 6.02 dB pad is not by itself disqualifying, but the complete noise budget still needs analysis and prototype measurement.
