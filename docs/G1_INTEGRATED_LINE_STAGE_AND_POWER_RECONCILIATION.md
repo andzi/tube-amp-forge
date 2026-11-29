@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
 **Revision:** 0.8  
-**Date:** 2026-11-30  
+**Date:** 2026-11-29T23:02:23+02:00 (initial Git commit)  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
@@ -268,22 +268,22 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 **Not performed:** LTspice/SPICE simulation, physical measurement, transformer sizing, component selection, qualified safety review or gate approval.
 
 
-**Revision 0.2 correction (2026-11-30):** Split the MM E88CC stereo current between its 250 V input-gain rail (3.294 mA) and 180 V RIAA-follower rail (24.014 mA), and added the MM ECC83S 250 V branch. Corrected the documented partial DC power subtotal from 11.74–20.38 W to 13.32–21.96 W. The earlier combined-rail multiplication was not a valid rail-by-rail calculation. No circuit or rail choice is approved by this correction.
+**Revision 0.2 correction (2026-11-30T01:02:23+02:00; Git commit timestamp):** Split the MM E88CC stereo current between its 250 V input-gain rail (3.294 mA) and 180 V RIAA-follower rail (24.014 mA), and added the MM ECC83S 250 V branch. Corrected the documented partial DC power subtotal from 11.74–20.38 W to 13.32–21.96 W. The earlier combined-rail multiplication was not a valid rail-by-rail calculation. No circuit or rail choice is approved by this correction.
 
 
-**Revision 0.3 correction (2026-11-30):** Added the reconciled optional 0D3/VR150 current case from G3 indicator analysis revision 0.6. The 126.6–189.8 mA range replaces the unregulated 6E5 allowance and is not an extra load added on top of the base estimate.
+**Revision 0.3 correction (2026-11-30T01:03:47+02:00; Git commit timestamp):** Added the reconciled optional 0D3/VR150 current case from G3 indicator analysis revision 0.6. The 126.6–189.8 mA range replaces the unregulated 6E5 allowance and is not an extra load added on top of the base estimate.
 
 
-**Revision 0.4 clarification (2026-11-30):** Added a current reconciliation showing 61.38–69.48 mA remains on unresolved volume-buffer, RCA-buffer and indicator supply branches. Their rail voltages and resulting DC power are not specified, so the total rail-by-rail DC power and transformer rating remain open.
+**Revision 0.4 clarification (2026-11-30T01:04:36+02:00; Git commit timestamp):** Added a current reconciliation showing 61.38–69.48 mA remains on unresolved volume-buffer, RCA-buffer and indicator supply branches. Their rail voltages and resulting DC power are not specified, so the total rail-by-rail DC power and transformer rating remain open.
 
 
-**Revision 0.5 update (2026-11-30):** Integrated the G4 ECC99 RCA cathode-follower operating-point screen (18 mA per channel, approximately 250 V B+, 100–101 V cathode, 150 V anode-to-cathode). Added 36 mA stereo / 9.0 W nominal B+ load to the 250 V candidate domain. The partial known branch-power subtotal is now 22.32–30.96 W, and the unresolved volume/indicator current is 25.38–33.48 mA. The ECC99 operating point remains a proposal and is not simulated or measured.
+**Revision 0.5 update (2026-11-30T01:06:21+02:00; Git commit timestamp):** Integrated the G4 ECC99 RCA cathode-follower operating-point screen (18 mA per channel, approximately 250 V B+, 100–101 V cathode, 150 V anode-to-cathode). Added 36 mA stereo / 9.0 W nominal B+ load to the 250 V candidate domain. The partial known branch-power subtotal is now 22.32–30.96 W, and the unresolved volume/indicator current is 25.38–33.48 mA. The ECC99 operating point remains a proposal and is not simulated or measured.
 
 
-**Revision 0.6 update (2026-11-30):** Added a candidate E88CC volume-buffer cathode-follower point at 180 V / 12.007 mA per channel, based on the existing MM RIAA-follower model point. If adopted, it contributes 24.014 mA / 4.323 W to the 180 V branch and reduces the unresolved base current to the 6E5 indicator branch only (9.38–9.48 mA). This is an analytical proposal, not an approved circuit or rail.
+**Revision 0.6 update (2026-11-30T01:07:05+02:00; Git commit timestamp):** Added a candidate E88CC volume-buffer cathode-follower point at 180 V / 12.007 mA per channel, based on the existing MM RIAA-follower model point. If adopted, it contributes 24.014 mA / 4.323 W to the 180 V branch and reduces the unresolved base current to the 6E5 indicator branch only (9.38–9.48 mA). This is an analytical proposal, not an approved circuit or rail.
 
 
-**Revision 0.7 correction (2026-11-30):** Separated the original 8–12 mA/channel volume-buffer screening range (119.8–159.9 mA base) from the proposed 12.007 mA/channel E88CC point (127.8–159.9 mA base). The corresponding optional 0D3 system range is 126.6–189.8 mA for the broad buffer range, or 134.5–189.9 mA at the proposed 12.007 mA/channel point. This prevents the upper-end buffer candidate from being combined with the lower-end current estimate.
+**Revision 0.7 correction (2026-11-30T01:07:42+02:00; Git commit timestamp):** Separated the original 8–12 mA/channel volume-buffer screening range (119.8–159.9 mA base) from the proposed 12.007 mA/channel E88CC point (127.8–159.9 mA base). The corresponding optional 0D3 system range is 126.6–189.8 mA for the broad buffer range, or 134.5–189.9 mA at the proposed 12.007 mA/channel point. This prevents the upper-end buffer candidate from being combined with the lower-end current estimate.
 
 
-**Revision 0.8 correction (2026-11-30):** Assigned the unregulated 6E5 planning load to the 250 V candidate domain for a complete conditional rail-current/power sum. With the proposed 12.007 mA/channel volume buffer, the candidate branch currents sum to 127.8–159.9 mA and tube-load rail power is 28.99–37.65 W before PSU losses. If the volume buffer remains at 8 mA/channel, the low-end rail-power estimate is approximately 27.55 W. The optional 0D3 case is separately treated as an upstream 240–350 V branch.
+**Revision 0.8 correction (2026-11-30T01:08:42+02:00; Git commit timestamp):** Assigned the unregulated 6E5 planning load to the 250 V candidate domain for a complete conditional rail-current/power sum. With the proposed 12.007 mA/channel volume buffer, the candidate branch currents sum to 127.8–159.9 mA and tube-load rail power is 28.99–37.65 W before PSU losses. If the volume buffer remains at 8 mA/channel, the low-end rail-power estimate is approximately 27.55 W. The optional 0D3 case is separately treated as an upstream 240–350 V branch.
