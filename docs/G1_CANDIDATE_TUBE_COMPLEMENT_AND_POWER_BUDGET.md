@@ -34,7 +34,8 @@ All of the above are proposals from preliminary engineering notes, not approved 
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
 | XLR output driver | JJ E88CC | 2 | One dual-triode per channel in push-pull transformer drive; LL1970 candidate |
 | Level indicators | RCA 6E5 | 2 | One per channel |
-| B+ rectifier | JJ EZ81 or GZ34S | 1 | EZ81 lower-current candidate; GZ34S higher-current alternative |\n| Optional 6E5 target regulator | 0D3 / VR150 | 1 | Cold-cathode 150 V regulator; no heater; optional depending on main B+ range |
+| B+ rectifier | JJ EZ81 or GZ34S | 1 | EZ81 lower-current candidate; GZ34S higher-current alternative |
+| Optional 6E5 target regulator | 0D3 / VR150 | 1 | Cold-cathode 150 V regulator; no heater; optional depending on main B+ range |
 | MC step-up | Lundahl LL1941 | 2 | One transformer per channel; 1:16 / 1:32 ratio selection |
 | XLR output transformer | Lundahl LL1970 | 2 | One transformer per channel; push-pull ECC88 drive |
 
