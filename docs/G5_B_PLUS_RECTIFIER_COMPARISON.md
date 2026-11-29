@@ -184,10 +184,10 @@ The transformer must be selected only after the actual circuit load is known. Re
 
 ## 11. Interaction with the optional 0D3 / VR150 indicator regulator
 
-The G3 6E5 analysis now evaluates a 150 V 0D3/VR150 target/plate regulator. Under the explicitly assumed 240–350 V upstream B+ range and 6.2 kΩ series resistor, the indicator branch draws approximately 14.5–32.3 mA from the main B+ source (6E5 load plus regulator current). This raises the provisional total B+ current from approximately 107–131 mA (unregulated target branch) to approximately 112–154 mA.
+The G3 6E5 analysis now evaluates a 150 V 0D3/VR150 target/plate regulator. Under the explicitly assumed 240–350 V upstream B+ range and 6.0 kΩ series resistor, the indicator branch draws approximately 14.7–33.7 mA from the main B+ source (6E5 load plus regulator current). This raises the provisional total B+ current from approximately 107–131 mA (unregulated target branch) to approximately 112–155 mA.
 
 Consequences:
-- With the 0D3 branch, the upper estimated load exceeds the EZ81's 150 mA capacitor-input example at 2×350 V and leaves only about 6 mA below its 160 mA example at 2×250 V. That is not a robust design margin.
+- With the 0D3 branch, the upper estimated load exceeds the EZ81's 150 mA capacitor-input example at 2×350 V and leaves only about 5 mA below its 160 mA example at 2×250 V. That is not a robust design margin.
 - The GZ34S 250 mA capacitor-input examples are more comfortable for this scenario, subject to the actual transformer/filter conditions.
 - If the 0D3 is not used and the main B+ is guaranteed to keep the 6E5 target branch within 125–250 V under all conditions, the EZ81 may remain a candidate.
 
