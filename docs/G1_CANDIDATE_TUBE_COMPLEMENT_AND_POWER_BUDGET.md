@@ -113,7 +113,7 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum is approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The illustrative B+ current range is 107–131 mA without a 0D3 regulator, or 112–154 mA with the optional 0D3 target regulator under its assumed B+ envelope. These values are useful for early transformer/rectifier screening but are not a completed power budget.
+The preliminary heater sum is approximately 39.1 VA with EZ81 (42.3 VA with GZ34S) across the required isolated heater winding(s). The illustrative B+ current range is 107–131 mA without a 0D3 regulator, or 112–155 mA with the optional 0D3 target regulator under its assumed B+ envelope. These values are useful for early transformer/rectifier screening but are not a completed power budget.
 
 **Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
 
