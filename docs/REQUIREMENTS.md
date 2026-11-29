@@ -73,6 +73,7 @@ The items below are not all G0 blockers. Their responsible stage is identified s
 9. **G2/G5 engineering comparison:** determine whether separate PHONO rectifier or transformer is justified after analysis.
 10. **G4 output interface:** define representative power-amplifier input resistance/capacitance and cable-load envelope; do not infer this from “tube-based or solid-state”.
 11. **G4 output interface:** define XLR per-leg and differential output impedance, balance and CMRR acceptance separately. PERF-007 remains ≤150 Ω from 20 Hz–20 kHz; it is not automatically a per-leg XLR limit.
+12. **G3 line/control engineering:** define the dual 6E5 indicator detector, per-channel signal take-off, calibration/reference, response/ballistics, dimming, supply, isolation and audio-loading/noise implications. The two-indicator feature itself is confirmed; implementation details are not.
 
 The line-preamplifier performance targets in PERF-001 through PERF-014 are user-approved design targets, not verified product performance. Do not mark them Verified without evidence.
 
