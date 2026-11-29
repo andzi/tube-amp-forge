@@ -99,7 +99,7 @@ All points below are Koren-model analytical solutions, not measured tube points.
 | rp | 6.95 kΩ |
 | Plate dissipation | 0.136 W |
 | Small-signal gain at 1 kHz | 25.62 dB |
-| Output resistance estimate | 33.9 kΩ |
+| Output resistance estimate | 35.1 kΩ |
 | Miller input capacitance estimate | 49.9 pF |
 
 ### E88CC interstage cathode follower
