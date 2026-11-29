@@ -49,12 +49,24 @@
 - [ ] Shortlist candidate tube functions and calculate B+/heater loads from exact manufacturer datasheets; no tube type or operating point selected yet.
 - [ ] Complete architecture alternatives and submit material choices for explicit approval.
 
-## Preliminary cross-gate engineering notes (not gate approvals)\n\n- [x] G1 source/gain note revision 0.1 created and verified.\n- [x] G2 MM phono topology/gain note revision 0.1 created and verified; passive RIAA insertion loss and Ortofon cartridge capacitance/source-noise constraints added.\n- [x] G2 MC SUT/active-stage comparison revision 0.1 created and verified; source-resistance noise baseline and passive-RIAA gain recovery added.\n- [x] G3 volume-control comparison revision 0.1 created and verified; 50 kΩ binary T-pad values and a 200,000-trial resistor-tolerance calculation added.\n- [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.\n- [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.
+## Preliminary cross-gate engineering notes (not gate approvals)
+
+- [x] G1 source/gain note revision 0.1 created and verified.
+- [x] G2 MM phono topology/gain note revision 0.1 created and verified; passive RIAA insertion loss and Ortofon cartridge capacitance/source-noise constraints added.
+- [x] G2 MC SUT/active-stage comparison revision 0.1 created and verified; source-resistance noise baseline and passive-RIAA gain recovery added.
+- [x] G2 passive RIAA network synthesis study revision 0.1 created and verified; conventional split topology and unverified reference values documented.
+- [x] G3 volume-control comparison revision 0.1 created and verified; 50 kΩ binary T-pad values and a 200,000-trial resistor-tolerance calculation added.
+- [x] G3 passive tone-control analysis revision 0.1 created and verified; DIRECT-mode gain matching dependency identified.
+- [x] G4 RCA/XLR output-stage comparison revision 0.1 created and verified, including a Lundahl LL1970 candidate review.
 - [x] G3 dual-6E5 detector/pickoff/calibration analysis revision 0.1 created and verified; RCA target-current revision spread and 90 V heater-cathode limit are documented.
 - [x] G1 candidate tube-function allocation and preliminary heater/B+ current envelope revision 0.1 created and verified; includes the added line-volume buffer, 39.1 VA heater estimate and 107–135 mA B+ estimate; all tube types/operating points remain proposals.
 - [x] G5 tube-rectifier screening and power-domain comparison revision 0.1 created and verified; EZ81 is the leading candidate only if the final load fits its datasheet conditions.
 - [x] G5 heater AC/DC and reference analysis revision 0.1 created and verified; winding partition and heater elevations remain open.
-- [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.\n\nThese are preliminary analytical documents only. No subsystem gate is passed, no material architecture decision is approved, and no circuit simulation or physical measurement has been performed.\n\n## Output-stage engineering queue
+- [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.
+
+These are preliminary analytical documents only. No subsystem gate is passed, no material architecture decision is approved, and no circuit simulation or physical measurement has been performed.
+
+## Output-stage engineering queue
 
 - [ ] Compare tube-only active differential XLR implementations: dedicated differential tube stage versus single-ended voltage stage plus active tube phase splitter.
 - [ ] Compare active differential tube XLR against transformer-balanced XLR, retaining D-004's required alternatives.
