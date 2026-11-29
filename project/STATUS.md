@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-29  
 **Overall phase:** Requirements reconciliation and architecture definition  
-**Gate:** G0 not yet passed  
+**Gate:** G0 not yet passed (master prompt approved; technical requirements closure remains open)  
 **Hardware status:** No circuit design, simulation, prototype, or measurement is claimed by this repository initialization.
 
 ## Completed in repository baseline
@@ -15,7 +15,8 @@
 
 ## In progress / next
 
-- [ ] User review of revised master prompt and requirements matrix.
+- [x] User approved revised master prompt on 2026-11-29.
+- [ ] User review/closure of remaining technical requirements.
 - [ ] Confirm numeric performance test conditions and whether research proposals are adopted.
 - [ ] Confirm phono MM capacitance and MC load/gain requirements.
 - [ ] Confirm market/jurisdiction for safety assessment.
