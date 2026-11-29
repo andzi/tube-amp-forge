@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
 **Revision:** 0.21  
-**Date:** 2026-11-29  
+**Date:** 2026-11-29T22:35:57+02:00 (initial Git commit)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -362,4 +362,4 @@ The same note identifies the unresolved rail-by-rail B+ budget, heater winding r
 **Revision 0.20:** Reconciled the Section 10 document revision-history line with the current architecture revision.
 
 
-**Revision 0.21 (2026-11-30T01:14:45+02:00):** Updated the document revision timestamp and verified that Section 13 points to integrated reconciliation revision 0.8.
+**Revision 0.21 (2026-11-30T01:14:59+02:00; Git commit timestamp):** Updated the document revision timestamp and verified that Section 13 points to integrated reconciliation revision 0.8.
