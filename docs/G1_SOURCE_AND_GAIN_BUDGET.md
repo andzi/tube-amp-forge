@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.10  
+**Revision:** 0.11  
 **Status:** Analytical working note; proposals only  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29
@@ -212,3 +212,23 @@ The integrated candidate's maximum-volume T-pad insertion loss is approximately 
 
 
 **Revision 0.10:** Updated cross-reference to the integrated reconciliation revision 0.4, which includes the corrected MM rail split and unresolved B+ branch-current schedule.
+
+
+## 12. Phono-to-connector levels using the current output-gain candidates
+
+The following combines the G2 candidate phono output levels with the current G1/G4 connector gains: +9.36 dB RCA and +9.98 dB differential XLR. The corresponding voltage factors are approximately 2.938 and 3.155. Values are maximum-volume, nominally flat/DIRECT small-signal estimates.
+
+| Source case | Phono-stage output at 1 kHz | RCA connector estimate | XLR differential connector estimate |
+|---|---:|---:|---:|
+| Ortofon 2M Red MM, 5.5 mV reference | 0.642 V RMS | 1.89 V RMS | 2.03 V RMS |
+| Denon DL-103, 1:16 SUT | 0.561 V RMS | 1.65 V RMS | 1.77 V RMS |
+| Ortofon MC Quintet Red, 1:16 SUT | 0.935 V RMS | 2.75 V RMS | 2.95 V RMS |
+| Ortofon MC Quintet Red, 1:32 SUT | 1.869 V RMS | 5.49 V RMS | 5.90 V RMS |
+
+The Denon DL-103 1:32 case is intentionally omitted from the candidate table: with a provisional 47 kΩ secondary load it reflects approximately 45.9 Ω to the cartridge, below Denon's stated ≥100 Ω recommendation. The 1:16 Denon case reflects approximately 183.6 Ω; the Ortofon 1:32 case reflects approximately 45.9 Ω, above the Quintet Red's stated >20 Ω recommendation. These are ideal turns-ratio loading estimates, not final transformer loading results.
+
+**Important overload distinction:** The table is reference-signal gain arithmetic, not proof of phono-stage or line-stage headroom. The Ortofon 1:32 case predicts 1.869 V RMS at the phono output before the volume attenuator. The phono stages, volume-buffer input, tone network and following line stage must tolerate this level plus record-velocity peaks without clipping. The volume control can reduce downstream level but cannot prevent overload in stages ahead of it. Transformer insertion loss, winding resistance, loading and frequency response are omitted.
+
+The MM/MC connector values are not new requirements and do not approve the SUT or cartridge loading. They are integrated comparison cases to guide the remaining G2/G3/G4 overload and noise analysis.
+
+**Revision 0.11:** Added connector-level MM/MC reference output estimates using the current RCA/XLR gain corrections. No phono or output-stage topology is approved.
