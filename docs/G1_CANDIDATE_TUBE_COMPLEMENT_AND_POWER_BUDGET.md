@@ -12,7 +12,7 @@ Develop a coherent candidate tube-function allocation and preliminary heater/B+ 
 ## 2. Candidate system architecture used for this estimate
 
 This candidate combines the current preliminary recommendations:
-- MM phono: two ECC83S voltage-gain stages per channel, split passive RIAA between them, followed by a tube buffer.
+- MM phono: two ECC83S voltage-gain stages per channel, split passive RIAA between them, followed by a tube buffer.\n- Volume: 50 kΩ matched T-pad relay ladder, terminated by a dedicated tube buffer before the passive tone network.
 - MC phono: one dual-ratio 1:16 / 1:32 SUT per channel feeding the MM/RIAA stage (G2 proposal).
 - LINE/tone: common volume control, passive tone network, tube gain-recovery stage; DIRECT mode switches to the lower tube gain condition so output level remains matched.
 - RCA: dedicated single-ended tube output buffer.
@@ -28,6 +28,7 @@ All of the above are proposals from preliminary engineering notes, not approved 
 |---|---|---:|---|
 | MM phono gain | JJ ECC83S | 2 | One dual-triode per channel; two gain sections with split passive RIAA |
 | Phono output buffer | JJ E88CC | 2 | One tube per channel; final section/buffer arrangement TBD |
+| Volume-control output buffer | JJ E88CC | 2 | One tube per channel; 50 kΩ attenuator termination and low-impedance drive to passive tone network |
 | Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; switched gain for tone/DIRECT matching |
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
 | XLR output driver | JJ E88CC | 2 | One dual-triode per channel in push-pull transformer drive; LL1970 candidate |
@@ -50,12 +51,12 @@ Manufacturer datasheet heater ratings used:
 | Tube family | Qty | Heater current each | Total heater current | Nominal heater VA |
 |---|---:|---:|---:|---:|
 | ECC83S | 4 | 0.30 A | 1.20 A | 7.56 VA |
-| E88CC | 4 | 0.30 A | 1.20 A | 7.56 VA |
+| E88CC | 6 | 0.30 A | 1.80 A | 11.34 VA |
 | ECC99 | 2 | 0.80 A | 1.60 A | 10.08 VA |
 | 6E5 | 2 | 0.30 A | 0.60 A | 3.78 VA |
-| **Audio + indicators subtotal** | **12** | — | **4.60 A** | **28.98 VA** |
+| **Audio + indicators subtotal** | **14** | — | **5.20 A** | **32.76 VA** |
 | EZ81 rectifier | 1 | 1.00 A | 1.00 A | 6.30 VA |
-| **Total across isolated heater winding(s)** | **13** | — | **5.60 A** | **35.28 VA** |
+| **Total across isolated heater winding(s)** | **15** | — | **6.20 A** | **39.06 VA** |
 
 This is a nominal heater load sum only. It is not a transformer rating. Winding partition and heater reference are not selected:
 - EZ81 requires a separate heater winding because its cathode is at B+ potential; do not casually share its heater with low-voltage audio heaters.
@@ -72,12 +73,13 @@ The following currents are explicit design assumptions for load-envelope screeni
 |---|---|---:|
 | ECC83S MM + line stages | 4 tubes × 2 sections × 1.2 mA/section | 9.6 mA |
 | E88CC phono buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
+| E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
 | ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
 | E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–8 mA/section | 20–32 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **91.0–111.1 mA** |
+| **Preliminary total** | — | **107.0–135.1 mA** |
 
-At a nominal 245 V B+ this current range corresponds to approximately 22.3–27.2 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
+At a nominal 245 V B+ this current range corresponds to approximately 26.2–33.1 W DC. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
 ### Rectifier screening implication
 
@@ -109,7 +111,7 @@ Carry this candidate complement forward for detailed circuit analysis because it
 - two 6E5 channel indicators;
 - a single tube B+ rectifier and separate downstream filter branches.
 
-The preliminary heater sum is approximately 35.3 VA across the required isolated heater winding(s). The illustrative B+ current range is approximately 91–111 mA. These values are useful for early transformer/rectifier screening but are not a completed power budget.
+The preliminary heater sum is approximately 39.1 VA across the required isolated heater winding(s). The illustrative B+ current range is approximately 107–135 mA. These values are useful for early transformer/rectifier screening but are not a completed power budget.
 
 **Do not approve or freeze this tube complement.** The active XLR alternative, actual RCA buffer, phono output buffer, tube operating points, B+ voltage, heater references, tone-network gain recovery and indicator supply still require analysis.
 
