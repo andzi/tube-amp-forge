@@ -3,7 +3,7 @@
 **Revision:** 0.7  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
-**Date:** 2026-11-29
+**Date:** 2026-11-29T22:49:22+02:00 (initial Git commit)
 
 ## 1. Objective and affected requirements
 
