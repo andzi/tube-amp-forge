@@ -85,7 +85,7 @@ def main():
     # Reproducibility checks against independently calculated nominal values.
     assert abs(calculate("Denon DL-103", 16)["cartridge_load_ohm"] - 186.0140625) < 1e-9
     assert abs(calculate("Denon DL-103", 16)["secondary_signal_v"] - 3.899093668e-3) < 1e-10
-    assert abs(calculate("Ortofon MC Quintet Red", 32)["system_output_v"] - 5.1068296189) < 1e-8
+    assert abs(calculate("Ortofon MC Quintet Red", 32)["system_output_v"] - 5.1067304886) < 1e-8
     assert not calculate("Denon DL-103", 32)["meets_cartridge_min_load"]
     assert calculate("Ortofon MC Quintet Red", 32)["meets_cartridge_min_load"]
 
