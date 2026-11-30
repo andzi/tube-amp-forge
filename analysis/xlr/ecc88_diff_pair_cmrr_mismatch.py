@@ -80,8 +80,8 @@ def mismatch_limit(target_db, parameter, gm, rp, ra, ztail=122_600.0):
     return (low + high) / 2.0
 
 def main():
-    gm = 9.745e-3       # S, JJ E88CC Koren local value at candidate point
-    rp = 3497.0         # ohm, same Koren local point
+    gm = 10.0007876e-3 # S, corrected Koren local value at candidate point
+    rp = 3423.786       # ohm, same Koren local point
     ra = 10_000.0       # ohm, proposed plate load
     cases = {
         "matched": (gm, rp, ra, gm, rp, ra),
