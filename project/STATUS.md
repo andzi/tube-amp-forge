@@ -324,3 +324,14 @@ Analytical sizing only. No physical tail circuit, SPICE simulation, curve digiti
 - [ ] Re-solve the ECC88 pair with a realizable high-output-impedance tail source.
 
 Analytical candidate screen only. The +12 V rail, reference, transistor topology and all component values remain unapproved. No SPICE simulation, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 ECC88 tail-source polarity correction and NPN sink screen — 2026-11-30
+
+- [x] Identified and documented a polarity error in the prior MPSA92 high-side PNP candidate: it sources current into the ECC88 common-cathode node and is not the required tail-current sink. The prior calculation is retained for auditability and is no longer treated as a valid tail topology.
+- [x] Created `docs/G1_ECC88_TAIL_SINK_POLARITY_CORRECTION_AND_NPN_SCREEN_REV0_1.md`: corrected low-side NPN sink polarity; calculated an illustrative MPSA42 emitter-degenerated sink at 16.227 mA; estimated the intrinsic transistor output-resistance requirement for 51.3 kΩ and 0.5 MΩ tail targets; compared Wilson/cascode compliance qualitatively.
+- [ ] Obtain validated MPSA42 output characteristics/model and determine actual small-signal output resistance near 16.2 mA and 2.03 V VCE.
+- [ ] Define, without assuming approval, a candidate negative auxiliary rail and base-reference architecture; calculate tolerance, temperature, noise, startup and single-fault behavior.
+- [ ] Draw explicit Wilson/cascode candidates only after proving minimum compliance against the full tail-node range.
+- [ ] Re-solve the complete ECC88 differential stage and calculate CMRR with device/tube/resistor mismatch.
+- [ ] No SPICE simulation, curve digitization, physical measurement, safety review, component selection, PSU architecture selection, or topology approval has occurred. G1 remains OPEN.
