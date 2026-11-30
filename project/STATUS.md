@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:01:27+02:00  
+**Last updated:** 2026-11-30T09:03:35+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -224,3 +224,13 @@ This was a metadata and traceability correction only. No engineering requirement
 - [ ] Run and inspect LTspice nonlinear transient/AC analyses only after complete candidate circuits and model limitations are documented.
 
 This is an analytical calculation update only. No SPICE simulation, physical measurement, transformer selection, qualified safety review or gate closure is claimed. G1 remains OPEN.
+
+
+## G1 line-stage coupling-capacitor calculation — 2026-11-30T09:03:35+02:00
+
+- [x] Added first-order low-frequency pole calculations for the three 22 µF coupling capacitors in `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md`.
+- [x] Calculated input/interstage poles at approximately 0.00723 Hz / 0.00704 Hz and output pole at 0.1433 Hz into the 50 kΩ stress load (0.0720 Hz at 100 kΩ; 0.00723 Hz at 1 MΩ).
+- [x] Combined idealized three-pole attenuation is approximately −0.000896 dB at 10 Hz and −0.000224 dB at 20 Hz.
+- [ ] Complete loaded 10 Hz–50 kHz system response with the actual tone network, tube parasitics, output stages and final loads.
+
+Analytical RC screening only; no SPICE simulation, physical measurement, approval or G1 closure is claimed. G1 remains OPEN.
