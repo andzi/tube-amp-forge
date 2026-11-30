@@ -1,6 +1,6 @@
 # G2 MM Phono — Preliminary Input, RIAA and Output Stage Operating Point
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G2 phono  
 **Date:** 2026-11-30T00:09:13+02:00 (initial Git commit)
@@ -91,13 +91,13 @@ All points below are Koren-model analytical solutions, not measured tube points.
 | B+ | 250 V |
 | Plate resistor | 100 kΩ |
 | Cathode resistor | 1.5 kΩ, unbypassed |
-| Ia | 1.647 mA |
-| Plate voltage | 85.27 V |
-| Cathode voltage | 2.47 V |
-| Plate-to-cathode voltage | 82.80 V |
-| gm | 4.381 mA/V |
-| rp | 6.95 kΩ |
-| Plate dissipation | 0.136 W |
+| Ia | 1.631 mA |
+| Plate voltage | 86.87 V |
+| Cathode voltage | 2.45 V |
+| Plate-to-cathode voltage | 84.43 V |
+| gm | 4.378 mA/V |
+| rp | 6.96 kΩ |
+| Plate dissipation | 0.138 W |
 | Small-signal gain at 1 kHz | 25.62 dB |
 | Output resistance estimate | 35.1 kΩ |
 | Miller input capacitance estimate | 49.9 pF |
@@ -129,13 +129,13 @@ The 1.181 W plate dissipation is below the JJ E88CC 1.5 W per-triode limit by ap
 | Plate resistor | 180 kΩ |
 | Cathode resistor | 1.5 kΩ |
 | Cathode bypass | 470 µF |
-| Ia | 0.702 mA |
-| Plate voltage | 123.58 V |
-| Cathode voltage | 1.05 V |
-| Plate-to-cathode voltage | 122.53 V |
-| gm | 1.418 mA/V |
-| rp | 68.62 kΩ |
-| Plate dissipation | 0.086 W |
+| Ia | 0.700 mA |
+| Plate voltage | 124.06 V |
+| Cathode voltage | 1.049 V |
+| Plate-to-cathode voltage | 123.01 V |
+| gm | 1.417 mA/V |
+| rp | 68.70 kΩ |
+| Plate dissipation | 0.0861 W |
 | Small-signal gain at 1 kHz | 36.54 dB |
 
 The 470 µF bypass capacitor gives a calculated stage gain variation of less than 0.01 dB from 10 Hz to 50 kHz in the first-order small-signal model. The actual tube model and layout parasitics must be checked in LTspice.
@@ -172,7 +172,7 @@ The first-order loaded gains are:
 | Buffered N1 RIAA network (absolute 1 kHz transfer) | −20.15 dB |
 | ECC83S post-RIAA gain stage | +36.54 dB |
 | ECC83S final follower into 100 kΩ | −0.24 dB |
-| **Net MM phono gain** | **+41.35 dB** |
+| **Net MM phono gain** | **+41.34 dB** |
 
 At 5.5 mV RMS cartridge output:
 - Calculated phono output: approximately 0.642 V RMS.
@@ -189,7 +189,7 @@ Per stereo pair:
 - E88CC interstage followers: approximately 24.01 mA.
 - ECC83S post-RIAA gain triodes: approximately 1.40 mA.
 - ECC83S final followers: approximately 4.02 mA.
-- **Total phono B+ current: approximately 32.73 mA stereo.**
+- **Total phono B+ current: approximately 32.69 mA stereo.**
 
 The two E88CC and two ECC83S heaters draw 4 × 0.30 A = 1.20 A at 6.3 V, or 7.56 VA. This heater load is unchanged from the prior one-ECC83/one-E88CC-per-channel candidate.
 
@@ -218,3 +218,8 @@ No LTspice simulation, physical measurement or qualified safety review has been 
 - Curated JJ Koren model source and CC0 license: https://github.com/smalcolmbrown/Koren_Tubes
 
 **Evidence classification:** DC operating points, small-signal gains, Miller capacitance and gain budget are analytical Koren-model calculations. The passive RIAA network is an analytical linear-network calculation. No LTspice run, nonlinear transient simulation, physical measurement or gate approval is claimed.
+
+
+## 11. Koren common-cathode voltage-reference correction — 2026-11-30T09:46:00+02:00
+
+The common-cathode solver previously used plate-to-ground voltage as the Koren equation's anode input. The subcircuit uses plate-to-cathode voltage. The input E88CC and post-RIAA ECC83S points above have been recalculated using Vpk = Vplate − Vk. The E88CC and ECC83S follower calculations were already using plate-to-cathode voltage and remain unchanged. The corrected total stereo phono B+ current is 32.69 mA and corrected net 1 kHz gain is 41.34 dB. The previous figures are superseded. No SPICE run or physical measurement is implied.
