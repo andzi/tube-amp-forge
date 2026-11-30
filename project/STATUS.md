@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:41:32+02:00
+**Last updated:** 2026-11-30T09:49:38+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -385,3 +385,19 @@ Analytical comparison only. All bias topologies and auxiliary rails remain propo
 - [ ] No SPICE simulation, Monte Carlo, physical measurement, safety review, tube matching, component selection, topology approval or G1 closure has occurred.
 
 Analytical small-signal mismatch screen only. The tail circuit, output topology and CMRR acceptance limit remain open; G1 remains OPEN.
+
+
+## Koren common-cathode voltage-reference correction — 2026-11-30T09:49:38+02:00
+
+- [x] Identified and corrected a calculation error: two common-cathode helpers used plate-to-ground voltage in the Koren current equation, which requires plate-to-cathode voltage.
+- [x] Corrected `analysis/models/validate_jj_koren_models.py` and `analysis/phono/mm_stage_operating_point.py`; the JJ published typical-point comparisons and the follower solvers were already using the correct reference.
+- [x] Corrected the active ECC88 differential-pair candidate at the unchanged ideal 16.2272 mA tail current / 180 V B+ / 10 kΩ plate-load assumptions: common cathode 1.9708 V, Vpk 96.8932 V, Vgk −1.9708 V, gm 10.001 mA/V, rp 3.424 kΩ and plate dissipation 0.7862 W per triode.
+- [x] Recalculated the tail screen: equivalent resistor 121.5 Ω / 31.96 mW; first-order 60 dB and 80 dB tail impedance screens 50 kΩ and 500 kΩ. The MPSA42 third-party-model screen is revised to approximately 135.2 kΩ at low frequency and 122.0 kΩ at 20 kHz.
+- [x] Updated the ECC88 mismatch calculation and document. At 122.0 kΩ, the illustrative ±1% gm mismatch result is 60.23 dB (not the superseded 64.43 dB); ±5% gm mismatch is 46.23 dB (not 50.43 dB).
+- [x] Recalculated the affected G2 MM common-cathode points. Net 1 kHz phono gain is 41.34 dB and stereo phono B+ current approximately 32.69 mA; the overall gain allocation is essentially unchanged.
+- [x] Created `docs/G1_KOREN_COMMON_CATHODE_VOLTAGE_REFERENCE_CORRECTION_REV0_1.md` and linked it from README.
+- [ ] Numerically digitize JJ E88CC plate/transfer curves and assess model residuals over the actual candidate operating regions; the published typical-point comparison alone is not curve validation.
+- [ ] Re-run all affected calculations with a validated model or digitized curves, then perform reproducible LTspice DC/AC/transient analyses when the circuit is specified.
+- [ ] No LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1/G2 closure has occurred.
+
+The previous affected analytical operating-point and mismatch values are superseded by the corrected values. No approved requirement or architecture decision has changed; G1 remains OPEN.
