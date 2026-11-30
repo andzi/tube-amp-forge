@@ -24,7 +24,7 @@ Per channel, from the parent proposed operating-point screen:
 | Quantity | Value | Status |
 |---|---:|---|
 | ECC88 pair tail current | 16.227 mA | Model-derived candidate requirement |
-| Common-cathode node | 2.0284 V | Model-derived candidate DC point |
+| Common-cathode node | 1.9708 V | Model-derived candidate DC point |
 | Both grid DC references | 0 V | Parent-circuit assumption |
 | Main B+ | 180 V | Unapproved candidate assumption |
 | Candidate transistor | onsemi MPSA42 NPN | Device under investigation only |
@@ -64,8 +64,8 @@ R_E=\frac{V_E-V_{NEG}}{I_E}
 At this illustrative point:
 - (I_B=I_C/\beta=0.649\;mA);
 - emitter-resistor dissipation (P_{RE}=5.00\;V\times16.876\;mA=84.4\;mW);
-- transistor dissipation (P_Q\approx V_{CE}I_C=2.0284\;V\times16.227\;mA=32.9\;mW);
-- nominal collector-emitter voltage is 2.0284 V.
+- transistor dissipation (P_Q\approx V_{CE}I_C=1.9708\;V\times16.227\;mA=31.96\;mW);
+- nominal collector-emitter voltage is 1.9708 V.
 
 The arithmetic uses ideal reference voltages and assumed VBE. A practical base reference must supply base current, have sufficiently low AC impedance, and be evaluated for noise, startup, temperature coefficient, tolerance and open/short faults. A base-reference fault can change tail current or turn the sink off/on.
 
@@ -169,3 +169,8 @@ The tail-source circuit is inside a hazardous high-voltage assembly even though 
 **Not performed:** transistor curve digitization, model validation, SPICE simulation, Monte Carlo, nonlinear transient/THD, physical measurement, hardware work, safety review, component selection, PSU architecture selection, topology approval or G1 closure.
 
 G1 remains OPEN.
+
+
+## Operating-point correction — 2026-11-30T09:46:00+02:00
+
+The ECC88 common-cathode voltage was recalculated with the Koren equation evaluated at plate-to-cathode voltage. The corrected candidate node is 1.9708 V at 16.2272 mA total tail current. Any earlier 2.0284 V references in this note are superseded. These tail-device calculations remain preliminary model-based screens and do not approve a topology or PSU rail.
