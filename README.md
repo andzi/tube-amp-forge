@@ -141,3 +141,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 100. [G2 RIAA-weighted MM input passive-network noise screen](docs/G2_MM_INPUT_RIAA_WEIGHTED_NOISE_REV0_1.md)
 101. [Reproducible RIAA-weighted MM input noise calculation](analysis/phono/mm_input_riaa_weighted_noise.py)
+
+102. [G2 passive N1 RIAA network resistor-noise screen](docs/G2_MM_RIAA_NETWORK_NOISE_REV0_1.md)
+103. [Reproducible N1 RIAA resistor-noise calculation](analysis/phono/mm_riaa_network_noise.py)
