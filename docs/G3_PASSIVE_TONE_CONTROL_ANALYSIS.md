@@ -1,9 +1,9 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
-**Date:** 2026-11-30T18:32:09+02:00 (revision 0.8)
+**Date:** 2026-11-30T18:41:45+02:00 (revision 0.9)
 
 ## 1. Objective and affected requirements
 
@@ -301,26 +301,25 @@ The exact Figure 3 schematic component labels/values are not transcribed in the 
 **Evidence class:** Complex impedance and divider calculations above are analytical. No network SPICE simulation, physical measurement or design approval is claimed.
 
 
-## 15. Following-stage input-load update after D-026 — 2026-11-30T18:27:22+02:00
+## 15. Following-stage input-load update after D-026 — 2026-11-30T18:41:45+02:00
 
-Section 14's 35.9 pF / 1 MΩ ECC83S load is the historical estimate for the D-023-rejected one-gain-stage/follower circuit. The current D-026 candidate is a two-gain-stage ECC83S global-feedback amplifier plus ECC83S follower. Its quasi-static Koren calculation gives first-stage plate gain with feedback closed of approximately −0.771 V/V. Using Cgk=1.6 pF and Cga=1.7 pF, the first-order Miller estimate becomes:
+Section 14's 35.9 pF / 1 MΩ ECC83S load is the historical estimate for the D-023-rejected one-gain-stage/follower circuit. D-026 is a two-gain-stage ECC83S global-feedback amplifier plus ECC83S follower, with a provisional 22 pF local compensation capacitor across the second-stage grid and plate.
 
-\[
-C_{in}\approx C_{gk}+C_{ga}(1-A_{v,plate})
-=1.6+1.7(1+0.771)=4.61\,pF.
-\]
+The D-026 static first-order Miller estimate is 4.61 pF intrinsic input capacitance. A separate small-signal MNA including the 22 pF compensation, tube inter-electrode capacitances, coupling networks, grid stoppers and stated stray/source/load assumptions gives the following effective input capacitances:
 
-For a provisional 1 MΩ grid-return resistor in parallel with 4.61 pF, the first-order complex-load estimates are:
+| Result | Nominal case | Stress case |
+|---|---:|---:|
+| Effective input capacitance at 1 kHz | 8.146 pF | 17.840 pF |
+| Effective input capacitance at 50 kHz | 8.309 pF | 18.529 pF |
+| Input impedance magnitude at 50 kHz | 365.5 kΩ | 170.2 kΩ |
+| Input impedance phase at 50 kHz | −72.57° | −82.26° |
 
-| Frequency | Impedance magnitude | Phase |
-|---:|---:|---:|
-| 1 kHz | 0.9996 MΩ | −1.66° |
-| 10 kHz | 960.5 kΩ | −16.15° |
-| 20 kHz | 865.3 kΩ | −30.08° |
-| 50 kHz | 568.2 kΩ | −55.38° |
+The nominal case assumes 1 kΩ source resistance, 1 kΩ grid stoppers, 5 pF lumped stray capacitance at each internal node and 10 pF output-stage input capacitance. The stress case assumes 5 kΩ source resistance, 4.7 kΩ grid stoppers, 15 pF lumped stray capacitance and 50 pF output-stage input capacitance. Both use a 1 MΩ grid return and 100 kΩ output-stage input resistance.
 
-This is a static Miller estimate from the D-026 quasi-static model, not the complete frequency-dependent input admittance. It assumes the feedback loop remains effective at the frequency of interest; loop gain/phase, tube capacitances at all nodes, interstage coupling, wiring/socket capacitance and parasitics can change the result. Do not use the 4.61 pF estimate as a substitute for an AC simulation of the complete D-026 circuit.
+For G3 tone-network synthesis, use **1 MΩ || 8.15 pF nominal** and **1 MΩ || 17.84 pF stress** as the current screening loads. Retain **1 MΩ || 35.9 pF** as an additional historical stress/reference case for the rejected D-023 stage until the complete frequency-dependent D-026 input admittance is available. The 4.61 pF value is not the full input capacitance and must not be used alone as the loaded-network model.
 
-For the next tone-network synthesis iteration, replace the 35.9 pF historical load with the **D-026 provisional 1 MΩ || 4.61 pF screening load**, but run sensitivity cases including 35.9 pF as a stress/reference case until the full AC input admittance is available. Recompute the complete tone/DIRECT transfer with actual source impedance and network values. No exact tone-network values or response compliance are established by this update.
+The same MNA with 22 pF stage-2 compensation predicts line-stage-only response of 0 to −0.368 dB nominal and 0 to −0.155 dB stress from 10 Hz to 50 kHz, with phase margin 85.80° / 72.29° and gain margin 29.24 / 22.26 dB. These are linearized model estimates, not SPICE or physical results. Full two-channel LTspice with exact layout parasitics, tone network, output-stage input admittance and tube/component corners remains required.
 
-D-026 line-stage details: `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_1.md`. The stage remains an engineering-selected candidate; G3 remains OPEN.
+Supporting files: `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`, `analysis/line_stage/ecc83_global_feedback_ac_mna.py`, and `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`.
+
+D-026 remains an engineering-selected candidate; G3 remains OPEN.
