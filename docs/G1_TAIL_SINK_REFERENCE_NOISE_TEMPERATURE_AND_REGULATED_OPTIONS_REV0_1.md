@@ -141,7 +141,7 @@ The loop must be designed and verified as a complete circuit. No generic op-amp 
 
 The prior note correctly identified that Wilson and cascode labels cover multiple circuits. No exact Wilson schematic, device count, bias network or transistor assignment has yet been frozen. Consequently, a numerical minimum-compliance claim would be false precision.
 
-At a nominal 2.028 V collector/tail node, a multi-junction stack may consume a significant fraction of available voltage. Whether a particular Wilson arrangement can operate is topology- and device-dependent; it cannot be decided by simply counting nominal VBE values. A valid next calculation must draw the complete topology and solve:
+At a nominal 1.971 V collector/tail node, a multi-junction stack may consume a significant fraction of available voltage. Whether a particular Wilson arrangement can operate is topology- and device-dependent; it cannot be decided by simply counting nominal VBE values. A valid next calculation must draw the complete topology and solve:
 1. every transistor's VBE and VCE at 16.227 mA;
 2. minimum compliance at low tail-node voltage and worst-case device/temperature corners;
 3. bias-current error and matching;
