@@ -1,6 +1,6 @@
 # G1 ECC88 Curve-Digitization and Koren-Validation Protocol
 
-**Created:** 2026-11-30T10:08:00+02:00  
+**Created:** 2026-11-30T10:06:43+02:00  
 **Revision:** 0.1  
 **Status:** Validation procedure and fitting utility prepared; curve digitization NOT performed  
 **Gate:** G1 OPEN  
