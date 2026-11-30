@@ -54,6 +54,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 44. [Active ECC88 differential proposed operating point](docs/G1_ACTIVE_ECC88_DIFFERENTIAL_PROPOSED_OPERATING_POINT_REV0_1.md)
 45. [ECC88 differential tail-source requirements](docs/G1_ECC88_DIFFERENTIAL_TAIL_SOURCE_REQUIREMENTS_REV0_1.md)
 46. [MPSA92 PNP tail-source candidate screen](docs/G1_MPSA92_PNP_TAIL_SOURCE_CANDIDATE_SCREEN_REV0_1.md)
+47. [ECC88 tail-sink polarity correction and NPN candidate screen](docs/G1_ECC88_TAIL_SINK_POLARITY_CORRECTION_AND_NPN_SCREEN_REV0_1.md)
 
 ## Repository principles
 
