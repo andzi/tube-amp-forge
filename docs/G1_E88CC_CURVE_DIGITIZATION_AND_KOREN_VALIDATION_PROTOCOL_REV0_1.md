@@ -96,3 +96,13 @@ This work does not select or approve the active XLR topology, tube operating poi
 **Not performed:** raw-PDF acquisition into the calculation runtime, curve digitization, model fitting, independent validation, script execution, LTspice/SPICE simulation, Monte Carlo, physical measurement or G1 closure.
 
 G1 remains OPEN.
+
+
+## Fitting-utility independence safeguard — 2026-11-30T17:29:00+02:00
+
+- [x] Updated `analysis/xlr/fit_e88cc_koren_from_digitized_curves.py` to require training and validation curve IDs to be disjoint, preventing points from the same traced curve appearing in both sets.
+- [x] Required both plate and transfer families in each split; added rejection of empty curve IDs and non-finite numeric inputs.
+- [x] Re-fetched the committed utility and statically checked that all safeguards are present.
+- [x] Syntax-compiled and exercised a local mirror of the validation logic with synthetic split fixtures: valid disjoint split accepted; overlapping curve IDs and missing validation family rejected. This tests the validation logic only, not the curve-fitting model or the committed script from a clean checkout.
+- [ ] Execute the exact committed utility from a clean checkout with a controlled test fixture, then with calibrated JJ curve data.
+- [ ] No curve digitization, model fitting, independent model validation, SPICE simulation, physical measurement or G1 closure occurred.
