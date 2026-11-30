@@ -2,11 +2,11 @@
 
 **Revision:** 0.1  
 **Recorded:** 2026-11-30T21:05:00+02:00 (Europe/Vilnius)  
-**Status:** Engineering recommendation submitted for user review; G1 OPEN  
-**Authority:** Approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4; decision register through D-026  
+**Status:** User-approved G1 system architecture baseline; downstream implementation gates remain open  
+**Authority:** Approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4; user-approved G1 architecture decision D-027  
 **Purpose:** Consolidate the system-level architecture, interfaces, conditional gain allocation, power-domain envelope, unresolved interfaces and recommended architecture choices into one G1 review artifact.
 
-> This package is a recommendation, not an approval record. It does not amend requirements, freeze component choices, close subsystem gates, authorize construction or claim simulation/measurement/safety verification.
+> **Approval recorded:** The user explicitly approved this package revision 0.1 on 2026-11-30. The approval is recorded as D-027 in `project/DECISIONS.md`. It passes G1 only; it does not amend requirements, freeze detailed component choices, close subsystem gates, authorize construction or claim simulation/measurement/safety verification.
 
 ## 1. G1 scope and disposition
 
@@ -19,7 +19,7 @@ G1 evidence assembled here:
 - Rail-separated B+ and heater load envelope, with unknown supply ratings left open.
 - Architecture recommendations, alternatives, risks and downstream ownership.
 
-G1 remains OPEN until this package is reviewed and the user explicitly approves the architecture gate. Approval of G1 would not approve detailed G2–G8 designs or their verification.
+**G1 gate state: PASSED by explicit user approval on 2026-11-30 (D-027).** Approval covers the system-level architecture statements in Section 8 only; it does not approve detailed G2–G8 designs or their verification.
 
 ## 2. Recommended functional architecture
 
@@ -247,7 +247,7 @@ No transformer VA, secondary RMS current, mains range, reservoir capacitance, re
 
 The engineering recommendation is to accept the functional architecture in Section 2 as the G1 system-level baseline, with the candidate status and unresolved details explicitly preserved.
 
-The user review should cover these material architecture statements:
+The user-approved material architecture statements are:
 1. Dedicated preamplifier PSU, not shared with a power amplifier; internally segregated PHONO, line/output, indicator and low-voltage/digital domains.
 2. Dedicated RCA and true-balanced XLR output stages, selectable so only the selected mode is connected.
 3. D-026/D-025/D-022 remain the working line/RCA/XLR candidate blocks for downstream engineering, not frozen circuits.
@@ -255,7 +255,7 @@ The user review should cover these material architecture statements:
 5. Approximately +10 dB net connector-to-connector line gain is the recommended design target within PERF-011, subject to complete loaded analysis.
 6. 10 kΩ remains the mandatory performance-test load; no minimum normal operating load is silently introduced.
 
-The user is not being asked to approve detailed circuit values, transformer ratings, safety construction or later-gate verification at G1. Any unapproved statement remains a proposal. G1 does not pass until explicit approval is recorded.
+The approval does not extend to detailed circuit values, transformer ratings, safety construction or later-gate verification. Any unapproved implementation detail remains a proposal.
 
 ## 9. Gate ownership and next work
 
@@ -288,4 +288,4 @@ The user is not being asked to approve detailed circuit values, transformer rati
 - `docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md` — candidate tube and heater loads.
 - `docs/G1_REMAINING_WORK_REVIEW.md` — G1 exit evidence and downstream gate ownership.
 
-**Disposition:** This package assembles the G1 review evidence and recommendations. G1 remains OPEN pending explicit user approval and any resulting corrections. No requirements baseline, circuit topology or detailed component value is approved by creating this document.
+**Disposition:** This package is the user-approved G1 system-architecture baseline (D-027). Approval is limited to the functional architecture and six statements in Section 8. No requirements baseline amendment, detailed circuit topology, component value, transformer rating, construction authorization or downstream-gate approval is implied.
