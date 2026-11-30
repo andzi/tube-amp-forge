@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:17:33+02:00
+**Last updated:** 2026-11-30T10:21:50+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -505,3 +505,14 @@ This is an analytical constraint calculation only. The previous static +21.07 V 
 - [ ] No SPICE/LTspice simulation, Monte Carlo, physical measurement or qualified safety review has occurred. G1 remains OPEN.
 
 Analytical voltage-boundary calculation only. The 0 V loss-of-elevation case passes this limited screen; the illustrative high/low faults do not. No topology or safety approval is implied.
+
+## G1 ECC83S line-stage 5 V RMS internal-swing screen — 2026-11-30T10:21:50+02:00
+
+- [x] Re-executed the repository quasi-static ECC83S Koren phase solver and searched the input level for 5.000 V RMS follower output into the existing 50 kΩ internal stress load.
+- [x] Calculated 0.39785 V RMS first-triode grid drive, 0.4880% H2–H10 THD, follower Vgk range −1.0023 V to −0.5399 V, gain-stage plate range 203.647–218.836 V, and follower cathode range 73.627–87.765 V.
+- [x] Recorded the result and limitations in `docs/G1_ECC83S_LINE_STAGE_5V_INTERNAL_SWING_SCREEN_REV0_1.md`.
+- [ ] Validate the ECC83S model over the complete signal trajectory and run the complete tone/line/output circuit in LTspice with the 10 kΩ connector load and actual feedback boundaries.
+- [ ] Recalculate maximum-boost headroom after the exact passive tone network and potentiometer tracks are defined.
+- [ ] No SPICE simulation, Monte Carlo, physical measurement or performance verification has occurred. G1 remains OPEN.
+
+The 0.4880% result is an internal-node, 50 kΩ-load quasi-static model result, not a measured or directly comparable connector THD result. It is a substantial distortion warning; no architecture choice is made.
