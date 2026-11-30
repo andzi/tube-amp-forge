@@ -973,3 +973,16 @@ The resistor-dropper is a conditional screen only and is not recommended as a fi
 - [ ] Run the exact updated scripts from a clean checkout and compare their output with the independently evaluated calculations.
 
 The largest newly included term is the Q1 1.5 kΩ unbypassed cathode resistor at 37.3069 µV RMS output-referred. The new totals remain partial and model-dependent; no S/N compliance, SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
+
+## G2 PHONO noise versus PERF-006 compatibility screen — 2026-11-30T23:14:54+02:00
+
+- [x] Calculated the A-weighted 200 Hz–20 kHz phono-stage noise with the MM input connector shorted, including Blencowe tube noise, stage plate/cathode/output-load resistor noise, N1 RIAA resistor noise and the input grid-return resistor.
+- [x] Calculated 71.4235 µV RMS A-weighted at the phono output. With the provisional +10 dB line gain, this is 225.86 µV RMS at the system output.
+- [x] Compared against PERF-006's 2 V / 95 dB A-weighted limit of 35.57 µV RMS; if PERF-006 applies to a shorted PHONO input, the present model estimates only 78.94 dB S/N, approximately 16.06 dB below target before adding line-stage noise.
+- [x] Added docs/G2_PHONO_NOISE_VS_PERF006_SCREEN_REV0_1.md and linked it from README.
+- [ ] Resolve whether PERF-006 applies to the PHONO MM/MC inputs when shorted, or is a line-input/system target with a separate PHONO noise specification.
+- [ ] If PERF-006 applies to PHONO, redesign/recalculate the phono noise architecture and obtain representative tube-noise measurements; do not silently relax the approved target.
+- [ ] If PERF-006 applies only to line inputs, define a separate PHONO noise/SNR criterion and measurement method.
+- [ ] Include bias-reference, grid-stopper, capacitor, B+ ripple, heater and line-stage noise; extend to the approved bandwidth.
+
+This is a model-based compatibility screen, not a measured S/N result. The A-weighting transfer is based on IEC 61672-1:2013; no analyzer conformity is claimed. No SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
