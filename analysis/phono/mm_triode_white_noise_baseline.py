@@ -66,7 +66,7 @@ def calculate():
 
     output = [sqrt(trapz(frequencies, psd)) for psd in spectra]
     total = sqrt(sum(x*x for x in output))
-    gain_1k = abs(stage_transfer(1_000.0)))
+    gain_1k = abs(stage_transfer(1_000.0))
     return {
         "equivalent_input_noise_nV_rtHz": [x*1e9 for x in en],
         "gm_mS": [x*1e3 for x in GMS],
