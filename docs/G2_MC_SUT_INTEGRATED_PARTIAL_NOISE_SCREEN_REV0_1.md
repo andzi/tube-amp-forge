@@ -163,3 +163,8 @@ No SPICE simulation, transformer measurement, physical noise measurement, qualif
 3. Denon, DL-103 owner's manual: https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf
 4. Ortofon, MC Quintet Red official product page: https://ortofon.us/products/mc-quintet-red
 5. Merlin Blencowe, “Noise in Triodes with Particular Reference to Phono Preamplifiers,” JAES, Vol. 61, No. 11, pp. 911–916, November 2013 (user-supplied PDF; repository binary archive still outstanding).
+
+
+## Stage-resistor thermal-noise correction — 2026-11-30T23:14:54+02:00
+
+The partial SUT-fed noise totals in Section 5.3 omitted MM stage plate/cathode resistor noise and the 100 kΩ output-load resistor. The follow-on in docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md adds 37.7237 µV RMS RSS, updating the partial totals to 122.7671 µV (DL-103 1:16), 97.2597 µV (Quintet Red 1:16) and 115.0648 µV (Quintet Red 1:32). Corresponding partial unweighted ratios are 71.37 dB, 79.26 dB and 82.89 dB. The earlier totals are superseded; these remain incomplete estimates.
