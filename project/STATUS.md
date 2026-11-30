@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T18:54:58+02:00
+**Last updated:** 2026-11-30T20:48:00+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.32. D-022/D-025 carry the active ECC88 XLR and parallel-section ECC99 RCA candidates; D-026 carries the two-stage ECC83S global-feedback line-stage candidate. The earlier +9.36/+9.98 dB figures are superseded. D-026 gives +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA RCA connector-gain allocations; XLR mode matching requires a −0.612 dB D-022 closed-loop target. The preferred candidate includes 22 pF local compensation across the second-stage grid and plate; MNA phase/gain margins are 85.80°/29.24 dB nominal and 72.29°/22.26 dB stress. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters. Full LTspice, tone-network, interface, tolerance, source/headroom and output-stage verification remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.34; G1 remaining-work review is revision 0.8. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. G1 still requires a consistent block diagram/interface schedule, conditional source-to-output gain budget, rail-separated power envelope, cross-document consistency and explicit user approval of the architecture package. D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -635,3 +635,14 @@ No G1 gate closure, complete circuit, SPICE simulation, physical measurement, tr
 - [ ] Validate the ECC83S Koren model against JJ manufacturer curves across the actual operating trajectories; perform tolerance/tube-spread analysis and physical measurements later.
 
 D-026 is an engineering-selected working candidate under delegated authority, not a frozen schematic or user-approved gate closure. G1 remains OPEN. No SPICE simulation, physical measurement or qualified safety review is claimed.
+
+
+## G1 gate-scope correction — 2026-11-30T20:48:00+02:00
+
+- [x] Compared the G1 exit definition in `docs/ARCHITECTURE_AND_WORKFLOW.md` against the G1 scope boundary and continuation order in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.33 and the blocker list in `docs/G1_REMAINING_WORK_REVIEW.md` revision 0.7.
+- [x] Found and corrected a scope inconsistency: detailed G3 tone synthesis, G4 XLR feedback/CMRR/load design, G5 transformer/heater design, G6 qualified safety review and G7/G8 integrated simulation had been listed as G1 exit blockers despite being assigned to later gates.
+- [x] Updated `docs/G1_REMAINING_WORK_REVIEW.md` to revision 0.8, separating G1 exit evidence from downstream dependencies.
+- [x] Updated `docs/G1_SYSTEM_ARCHITECTURE.md` to revision 0.34 and aligned its immediate continuation sequence with the staged gate definitions.
+- [ ] Complete the actual G1 evidence package: coherent functional diagram, source/load interface schedule, conditional source/gain budget, rail-separated B+/heater budget, cross-document consistency and explicit user gate approval.
+
+This is a workflow/document-control correction only. No technical requirement, circuit topology, component value or approval status was changed. No simulation, measurement, transformer sizing or safety review was performed.
