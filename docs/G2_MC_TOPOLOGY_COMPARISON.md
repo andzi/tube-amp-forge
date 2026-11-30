@@ -222,3 +222,10 @@ Carry 1:16 as the default LL1941 ratio for both reference cartridges. Do not car
 The existing ECC83S final follower is overloaded even at the 2M Red MM reference level and Quintet Red LL1941 1:16 reference level. The detailed 1 kHz boundary calculation is in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. Its approximate Q4 grid limit is 0.541 V RMS, corresponding to 0.526 V RMS phono output. The present MM and MC reference levels exceed this boundary, so the shared MM/RIAA chain cannot be carried forward with the existing Q4 operating point.
 
 The previous 1:16 SUT ratio recommendation remains only a loading/first-follower screen; it does not establish full-chain overload capability. Redesign the final follower first, then repeat the ratio and full-chain overload comparison. No replacement tube or operating point is approved.
+
+
+## LL1941 ratio disposition after ECC99 Q4 redesign — 2026-11-30T23:59:58+02:00
+
+With the exploratory ECC99 Q4 at Vgk=−7.5 V, the 1 kHz 5× Quintet Red / LL1941 1:16 chain screen gives Q1/Q2/Q3/Q4 peak Vgk values of approximately −2.393/−0.619/−0.953/−0.994 V. Q2 is now the limiting stage but remains below the approximate Vgk=0 boundary. Quintet Red 1:32 at 5× still exceeds the Q2 and Q4 boundaries. See docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
+
+Carry LL1941 1:16 as the default MC ratio candidate; do not carry 1:32 as the default. This is still a 1 kHz Koren-based boundary screen with an assumed 5× signal multiplier, not final nonlinear or frequency-dependent overload validation.
