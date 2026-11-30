@@ -99,7 +99,7 @@ def main():
             db, vcm, vd = cmrr_db(*values, ztail)
             result = "ideal (matched)" if db == float("inf") else f"{db:8.2f} dB"
             print(f"{label:27s} {result:>16s}  Vcm->Vdiff={vcm:+.6g} V")
-    print("\\nSymmetric +/- single-parameter mismatch limits at 122.6 kΩ:")
+    print("\nSymmetric +/- single-parameter mismatch limits at 122.6 kΩ:")
     for target in (60.0, 70.0, 80.0):
         limits = {}
         for name in ("gm", "rp", "ra"):
