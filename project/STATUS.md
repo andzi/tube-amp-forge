@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:50:31+02:00
+**Last updated:** 2026-11-30T10:52:03+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -541,3 +541,14 @@ The 0.4880% result is an internal-node, 50 kΩ-load quasi-static model result, n
 - [ ] No simulation, measurement, safety review, output topology freeze or G1/G4 closure occurred.
 
 The target is an engineering design basis under delegated authority, not a verified circuit result. G1 remains OPEN.
+
+
+## Line-stage candidate disposition — 2026-11-30T10:52:03+02:00
+
+- [x] Under the user's delegated engineering authority, rejected the present unbypassed ECC83S gain-stage plus cathode-follower candidate as the final design baseline; retained it only as a reference.
+- [x] Recorded D-023. The decision is based on the analytical model warning of 0.09885% H2–H10 THD at 1 V RMS and 0.50165% at 5 V RMS at the internal follower node. These are not connector-level results and the tube model remains unvalidated.
+- [ ] Develop and calculate a lower-distortion tube-only line-stage candidate with explicit feedback boundaries, tone-network loading and connector-level output tests.
+- [ ] Validate the JJ ECC83S model and compare with manufacturer curves before using its distortion estimates as definitive.
+- [ ] No requirements changed; no SPICE simulation, physical measurement, safety review or G1 closure occurred.
+
+The existing ECC83S circuit remains a useful analytical reference, but is no longer the preferred final line-stage candidate. G1 remains OPEN.
