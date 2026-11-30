@@ -467,3 +467,14 @@ The model-validation work is at procedure/tooling stage only. The original and o
 - [ ] No Koren fit, model validation, circuit simulation, physical measurement, safety review, topology approval or G1 closure is claimed.
 
 This is a manufacturer-data transcription only. It does not approve any E88CC operating point or project design choice. G1 remains OPEN.
+
+
+## JJ E88CC datasheet transcription pinout correction — 2026-11-30T10:11:18+02:00
+
+- [x] Rechecked the manufacturer's page-1 base diagram and cross-checked E88CC/6922 pin functions against established tube-base references.
+- [x] Corrected the initial Markdown transcription: pins 4 and 5 are the heater terminals; pin 9 is the internal electrostatic screen, not a heater terminal or heater centre tap.
+- [x] Clarified the primed triode section on pins 1–3 (a′, g′, k′) and unprimed section on pins 6–8 (a, g, k).
+- [x] Updated the transcription's verification record to disclose the correction.
+- [ ] Before any socket wiring or PCB footprint is released, verify the manufacturer's base diagram, pin numbering/view orientation and the actual tube/socket documentation as part of the design review.
+
+This correction supersedes the pin-9 heater assignment in the initial transcription. No circuit wiring or heater design has been approved or changed. G1 remains OPEN.
