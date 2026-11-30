@@ -135,3 +135,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 96. [G2 integrated MM phono four-triode 1 kHz screen](docs/G2_MM_FULL_CHAIN_1KHZ_SCREEN_REV0_1.md)
 97. [Reproducible integrated MM phono chain calculation](analysis/phono/mm_full_chain_1khz_screen.py)
+
+98. [G2 integrated MM phono full-chain AC response screen](docs/G2_MM_FULL_CHAIN_AC_RESPONSE_REV0_1.md)
+99. [Reproducible integrated MM AC response calculation](analysis/phono/mm_full_chain_ac_response.py)
