@@ -1,7 +1,7 @@
 # G1 ECC83S Two-Stage Global-Feedback Line-Stage Candidate
 
 **Created:** 2026-11-30T18:24:18+02:00
-**Updated:** 2026-11-30T18:41:45+02:00  
+**Updated:** 2026-11-30T18:48:27+02:00  
 **Revision:** 0.4  
 **Status:** Engineering-selected candidate under delegated authority; analytical screening only; not a frozen or approved circuit  
 **Gate:** G1 OPEN  
@@ -76,10 +76,7 @@ At 1 kHz, finite-difference evaluation around the Q point with the 30.0 kΩ feed
 - Active line-stage gain: **13.558 V/V = +22.644 dB**.
 - First-stage plate gain with feedback closed: **−0.771 V/V**.
 - First-stage input capacitance estimate using Cgk = 1.6 pF and Cga = 1.7 pF:
-  [
-  C_{in}approx C_{gk}+C_{ga}(1-A_{v,plate})
-  =1.6+1.7(1+0.771)=4.61 mathrm{pF}.
-  ]
+  `Cin ≈ Cgk + Cga(1 − Av,plate) = 1.6 + 1.7(1 + 0.771) = 4.61 pF`.
 
 For comparison, the same first-stage Q point without the global feedback action has a static plate gain of approximately −18.34 V/V and a first-order Miller estimate of approximately 34.48 pF. The feedback therefore materially reduces the first-stage Miller estimate in this idealized static calculation.
 
@@ -170,7 +167,7 @@ These are conditional sums across provisional 250 V and 180 V domains, not trans
 
 The nonlinear THD result is a quasi-static Koren-model calculation. The separate frequency-domain result is a custom small-signal MNA calculation. Neither is LTspice/SPICE, a nonlinear transient simulation, Monte Carlo, measured performance, tube-production guarantee, physical stability proof or safety assessment. The Koren model is a third-party fit and has not been validated against JJ curves throughout the operating trajectory. The calculation omits noise, hum, microphonics, heater effects, tube spread, ageing, section mismatch, grid current and all capacitor parasitics.
 
-**Disposition:** Carry this two-stage ECC83S global-feedback topology as the preferred replacement line-stage candidate for the next design iteration. Keep the 68 kΩ / 2.26 kΩ gain-stage values, 40.2 kΩ follower cathode resistor, +80 V follower grid reference and 30.0 kΩ / 22 µF feedback path as provisional values. Do not freeze the schematic or close G1/G3 until the full AC/stability, tone-network loading, tolerance and system-level verification work is completed.
+**Disposition:** Carry this two-stage ECC83S global-feedback topology as the preferred replacement line-stage candidate for the next design iteration. Keep the 68 kΩ / 2.26 kΩ gain-stage values, 40.2 kΩ follower cathode resistor, +80 V follower grid reference, 30.0 kΩ / 22 µF global feedback path and 22 pF stage-2 grid-to-plate compensation as provisional values. Do not freeze the schematic or close G1/G3 until the full AC/stability, tone-network loading, tolerance and system-level verification work is completed.
 
 
 ## 10. Small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
@@ -181,7 +178,7 @@ For the stated nominal/stress cases, the MNA gives:
 - Phase margin: **85.80° nominal / 72.29° stress**.
 - Gain margin: **29.24 dB nominal / 22.26 dB stress**.
 - 10 Hz–50 kHz response relative to 1 kHz: **0 to −0.368 dB nominal / 0 to −0.155 dB stress**.
-- Effective input capacitance at 1 kHz: **8.146 pF nominal / 17.840 pF stress**.
+- Effective input capacitance at 1 kHz: **8.162 pF nominal / 18.018 pF stress**.
 - Active gain at 1 kHz: **+22.586 dB nominal / +22.517 dB stress**, versus +22.644 dB in the ideal-source quasi-static calculation.
 
 The 22 pF local Miller-compensation capacitor is now the preferred compensation candidate for the next schematic iteration. It is not a released component choice. The full two-channel LTspice model, exact layout parasitics, output-stage dynamic input impedance, tube/component corners, physical measurement and qualified safety review remain mandatory. G1/G3 remain OPEN.
