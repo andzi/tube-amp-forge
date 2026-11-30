@@ -138,3 +138,73 @@ No LTspice simulation, physical measurement or qualified safety review has been 
 - Project gain and output-stage integration: `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, `docs/G4_OUTPUT_STAGE_COMPARISON.md`, `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md`, `docs/G3_VOLUME_CONTROL_COMPARISON.md`
 
 **Evidence classification:** Operating points, small-signal gain, Miller capacitance and heater/B+ current are analytical Koren-model calculations. No SPICE simulation, physical measurement or gate approval is claimed.
+
+
+## 11. Coupling-capacitor low-frequency pole screen — 2026-11-30T09:03:35+02:00
+
+The existing LTspice-compatible candidate netlist uses three 22 µF series coupling capacitors. A first-order RC screen was added to determine whether these capacitors materially affect the 10 Hz lower response limit. This calculation is analytical and does not replace the complete loaded AC model.
+
+### 11.1 Input coupling capacitor
+
+The 22 µF input capacitor drives the 1 MΩ grid-return resistor through the 90 Ω source resistance:
+
+\\[
+f_{c,in}=\\frac{1}{2\\pi C(R_s+R_g)}
+\\]
+
+With C = 22 µF, Rs = 90 Ω and Rg = 1 MΩ:
+
+- Equivalent resistance: 1.00009 MΩ
+- First-order pole: **0.007234 Hz**
+
+### 11.2 Interstage coupling capacitor
+
+The 22 µF capacitor between the gain-stage plate and the cathode-follower grid sees, in the simplified small-signal model, the gain-stage output resistance in series with the 1 MΩ follower-grid return:
+
+\\[
+R_{eq}=1\\;M\\Omega +(47\\;k\\Omega \\parallel 66.77\\;k\\Omega)
+\\]
+
+- Gain-stage plate resistance model: 47 kΩ || 66.77 kΩ = 27.70 kΩ
+- Equivalent resistance: approximately 1.0277 MΩ
+- First-order pole: **0.007040 Hz**
+
+This excludes frequency dependence of the tube stage and any parasitic capacitance.
+
+### 11.3 Output coupling capacitor
+
+The 22 µF output capacitor sees the estimated 500 Ω cathode-follower output resistance in series with the external resistive load:
+
+\\[
+f_{c,out}=\\frac{1}{2\\pi C(R_{out}+R_L)}
+\\]
+
+| Resistive load | Equivalent resistance | First-order pole |
+|---:|---:|---:|
+| 50 kΩ | 50.5 kΩ | 0.1433 Hz |
+| 100 kΩ | 100.5 kΩ | 0.0720 Hz |
+| 1 MΩ | 1.0005 MΩ | 0.007231 Hz |
+
+The 500 Ω output resistance is the existing preliminary estimate, not a measured value. The actual output-stage input impedance and protection/relay resistance must replace this simplified load model when known.
+
+### 11.4 Combined lower-band attenuation
+
+For the conservative 50 kΩ load, treating the three coupling sections as independent first-order high-pass sections gives:
+
+\\[
+|H(f)|=\\prod_{i=1}^{3}\\frac{1}{\\sqrt{1+(f_{c,i}/f)^2}}
+\\]
+
+- Combined attenuation at 10 Hz: **−0.000896 dB**
+- Combined attenuation at 20 Hz: **−0.000224 dB**
+
+Thus, in this simplified model, the 22 µF coupling capacitors do not materially limit the 10 Hz–20 Hz response. The tone network, tube-stage parasitics, output-stage coupling and actual loads remain the dominant unresolved response dependencies. The calculation does not establish PERF-001 compliance.
+
+### 11.5 Limitations and verification
+
+- Assumes linear resistive source/load equivalents and ideal 22 µF capacitors.
+- Excludes capacitor tolerance, ESR, leakage, dielectric absorption and voltage dependence.
+- Excludes tube-model frequency dependence, grid current, Miller capacitance outside the separately identified 35.9 pF input estimate, and all wiring/relay parasitics.
+- Verify the full assembled AC response with actual component tolerances and the final output-stage load; confirm the lower corner with measurement on a safely constructed prototype.
+
+**Evidence classification:** first-order analytical RC calculation only. No SPICE run, physical measurement, topology approval or gate closure is claimed.
