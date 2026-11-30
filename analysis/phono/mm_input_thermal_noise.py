@@ -10,7 +10,6 @@ It is not an RIAA-weighted noise result, tube-noise model, SPICE simulation,
 or complete phono-stage S/N prediction.
 """
 from math import pi, sqrt
-import cmath
 
 K_B = 1.380649e-23
 TEMPERATURE_K = 293.15
