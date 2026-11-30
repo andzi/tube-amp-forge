@@ -722,3 +722,15 @@ No LTspice/SPICE simulation, physical noise measurement, qualified safety review
 - [ ] Validate E88CC Koren capacitance and current parameters against manufacturer curves; datasheet capacitances are typical values without stated tolerances.
 
 This correction supersedes the earlier status wording that called 99.9 pF the nominal estimate. No circuit value, requirement or design approval was changed.
+
+
+## G2 E88CC heater-cathode rating correction — 2026-11-30T21:10:00+02:00
+
+- [x] Cross-checked the JJ E88CC heater-cathode polarity limits against the official manufacturer datasheet: cathode positive relative to heater maximum 120 V; cathode negative relative to heater maximum 60 V.
+- [x] Found a material violation in the MM proposal: E88CC input cathode ≈2.45 V with +80 V heater elevation gives Vk−Vh≈−77.55 V, exceeding the negative limit by 17.55 V. The earlier statement that all nominal H-K differences were compliant was incorrect.
+- [x] Replaced the +80 V heater-elevation proposal with a +40 V static working candidate, while keeping the +80 V follower grid-bias reference electrically separate. Calculated nominal Vk−Vh for all four phono triode sections and a center-referenced 6.3 V RMS heater-waveform peak screen; worst E88CC input magnitude is approximately 42.0 V against the 60 V limit.
+- [x] Updated `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` to revision 0.4, `docs/G2_MM_PHONO_STAGE_ANALYSIS.md` to revision 0.8, `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md` to revision 0.4, and clarified that the LTspice netlist's 80 V VREF is grid bias only, not heater elevation.
+- [ ] Complete heater supply topology, startup/shutdown waveforms, loss-of-reference, open/short heater, B+ sequencing and single-fault analysis before treating the +40 V candidate as compliant.
+- [ ] Recheck the heater reference against the complete preamplifier tube complement and separate heater domains.
+
+This correction invalidates the former +80 V MM heater-elevation proposal. The +40 V value is an engineering candidate only; it is not a user-approved design decision or a qualified safety clearance.
