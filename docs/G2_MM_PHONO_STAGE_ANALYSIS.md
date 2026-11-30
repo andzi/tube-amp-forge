@@ -1,6 +1,6 @@
 # G2 MM Phono Stage — Preliminary Topology and Gain Analysis
 
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:54+02:00 (initial Git commit)
@@ -201,3 +201,12 @@ The separate analytical RIAA-network calculations are documented in `docs/G2_MM_
 ## 8. Koren common-cathode operating-point correction — 2026-11-30T09:46:00+02:00
 
 The common-cathode calculation helper was corrected to pass plate-to-cathode voltage into the Koren equation. The MM input and post-RIAA gain operating points are updated in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.2. The overall 1 kHz gain changes from +41.35 dB to +41.34 dB; the topology/gain-allocation conclusion is unchanged. These remain analytical model estimates, not measured tube results.
+
+
+## 12. E88CC input-capacitance manufacturer-data correction — 2026-11-30T21:10:00+02:00
+
+The earlier 49.9 pF Miller estimate used the third-party Koren model's Cgk=3.7 pF and Cga=2.3 pF. The JJ E88CC datasheet typical values are Cgk=3.1 pF and Cga=1.4 pF. At the candidate |Av|=19.1 V/V, the corresponding first-order Miller estimates are 31.24 pF (JJ typical data) and 49.93 pF (Koren parameters). With the candidate 50 pF fixed input shunt capacitance, total first-order estimates are 81.2 pF and 99.9 pF respectively.
+
+The 99.9 pF estimate must not be described as the nominal manufacturer-data result. Neither estimate is a guaranteed maximum: the JJ datasheet values are typical without tolerances, and the third-party model capacitances are not validated. Actual tube, socket, relay, grid-stopper and layout capacitance must be budgeted and measured. The 100 pF preamplifier input-capacitance figure remains a proposal, not an approved PH-002 value.
+
+The detailed calculation and correction history are recorded in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.3 and `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` revision 0.2.
