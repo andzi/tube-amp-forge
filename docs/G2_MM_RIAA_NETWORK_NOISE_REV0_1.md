@@ -2,6 +2,7 @@
 
 **Revision:** 0.1  
 **Status:** Analytical noise-source calculation; proposal only  
+**Recorded:** 2026-11-30T22:40:34+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Gate:** G2 PHONO MM/MC
 
 ## 1. Objective and scope
@@ -31,7 +32,7 @@ The calculation integrates 20 Hz–20 kHz at 293.15 K.
 
 ## 3. Results
 
-<text>All values are RMS phono-output noise over 20 Hz–20 kHz.</text>
+All values are RMS phono-output noise over 20 Hz–20 kHz.
 
 | Noise source | Phono-output noise |
 |---|---:|
@@ -50,8 +51,8 @@ Combining this N1 resistor noise with the previously calculated cartridge/input 
 
 | Total cartridge capacitance | Input passive-network noise | N1 resistor noise | Combined known passive noise |
 |---:|---:|---:|---:|
-| 150 pF | 84.197 µV | 14.298 µV | 85.402 µV |
-| 200 pF | 85.547 µV | 14.298 µV | 86.734 µV |
+| 150 pF | 84.197 µV | 14.298 µV | 85.403 µV |
+| 200 pF | 85.547 µV | 14.298 µV | 86.733 µV |
 | 250 pF | 86.355 µV | 14.298 µV | 87.531 µV |
 | 300 pF | 86.807 µV | 14.298 µV | 87.977 µV |
 
