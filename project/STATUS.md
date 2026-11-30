@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:50:50+02:00
+**Last updated:** 2026-11-30T09:56:32+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -401,3 +401,17 @@ Analytical small-signal mismatch screen only. The tail circuit, output topology 
 - [ ] No LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1/G2 closure has occurred.
 
 The previous affected analytical operating-point and mismatch values are superseded by the corrected values. No approved requirement or architecture decision has changed; G1 remains OPEN.
+
+
+## G1 active ECC88 XLR nonlinear headroom and THD screen — 2026-11-30T09:56:32+02:00
+
+- [x] Created `docs/G1_ACTIVE_ECC88_XLR_NONLINEAR_HEADROOM_SCREEN_REV0_1.md` revision 0.1 and `analysis/xlr/active_ecc88_nonlinear_headroom_screen.py`.
+- [x] Executed the analytical quasi-static Koren-model calculation at 1.000 V RMS and 5.000 V RMS differential output into the 10 kΩ XLR test load.
+- [x] Calculated H2–H10 differential THD of 0.000269% at 1 V RMS and 0.006727% at 5 V RMS; both are below the respective PERF-002 and PERF-005 numerical limits in this idealized model only.
+- [x] Calculated 5 V RMS signal excursions, instantaneous tube currents and plate dissipation. Maximum modelled follower current is 11.081 mA and maximum follower plate dissipation is 0.8455 W.
+- [x] Identified that each individual leg has approximately 0.02154% H2–H10 THD at the 5 V RMS condition, with approximately 0.511 mV RMS second harmonic; ideal differential symmetry cancels this component, so mismatch sensitivity remains a major open item.
+- [ ] Curve-digitize and validate the JJ E88CC model; replace the ideal tail source and add tube/resistor mismatch, output parasitics and realistic feedback before any design conclusion.
+- [ ] Run reproducible LTspice DC/AC/transient analyses and later verify with the approved analyzer procedure.
+- [ ] No LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, topology approval, PSU architecture selection or G1 closure has occurred.
+
+Analytical model screen only. The 180 V candidate rail, tube complement, tail current source, component values and active XLR architecture remain unapproved. G1 remains OPEN.
