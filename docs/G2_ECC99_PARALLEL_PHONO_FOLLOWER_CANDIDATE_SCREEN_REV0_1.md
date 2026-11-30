@@ -1,0 +1,111 @@
+# G2 — Exploratory ECC99 Parallel Final Follower Candidate
+
+**Revision:** 0.1  
+**Recorded:** 2026-11-30T23:59:00+02:00 (Europe/Vilnius)  
+**Status:** Exploratory Koren-model candidate only; manufacturer-curve validation required  
+**Gate:** G2 PHONO / G5 power budget — OPEN
+
+## 1. Objective
+
+Develop a higher-headroom final cathode follower after the existing ECC83S Q4 candidate was found to exceed its positive-grid boundary at normal MM/MC reference levels. The candidate must support the 4.6 V RMS Q4 grid-drive stress case associated with Quintet Red / LL1941 1:16 at the assumed 5× cartridge-output multiplier.
+
+## 2. Proposed exploratory topology
+
+One JJ ECC99 per channel, both triode sections paralleled:
+- B+ = 250 V to both plates.
+- Grid DC reference = +80 V, distinct from the +40 V heater elevation.
+- Target quiescent grid-to-cathode voltage = −7.0 V.
+- Each section cathode connected to the common output node through 22 Ω ballast.
+- Common cathode return resistor calculated from the Koren-model current.
+- 22 µF output coupling into the existing 100 kΩ analysis load.
+- Proposed Q4 grid-return resistor = 200 kΩ, not 1 MΩ, to control the ECC99's larger input capacitance.
+
+This is a candidate for further engineering, not an approved circuit.
+
+## 3. Koren-model operating point
+
+Using the curated third-party JJ-ECC99 Koren parameters (MU=23.21, EX=1.482, KG1=460.3, KP=178.32, KVB=300, VCT=0), the target point gives:
+
+| Parameter | Per triode section / common node |
+|---|---:|
+| Grid reference | +80.0 V |
+| Target Vgk | −7.0 V |
+| Cathode voltage, per section | 87.0 V |
+| Plate-to-cathode voltage | 163.0 V |
+| Anode current per section | 2.3743 mA |
+| Total current per channel | 4.7487 mA |
+| gm per section | 2.7195 mS |
+| rp per section | 7.295 kΩ |
+| Plate dissipation per section | 0.387 W |
+| Common cathode node | 86.9478 V |
+| Calculated common cathode resistor | 18.310 kΩ |
+| Common resistor dissipation | 0.413 W |
+
+The two 22 Ω ballast resistors dissipate only about 0.12 mW each at this modelled quiescent current. Component ratings, thermal derating and startup stress are not selected.
+
+The model-derived small-signal output resistance, including the two 22 Ω ballast resistors and common cathode resistor, is approximately 184 Ω before wiring and contact resistance. Small-signal gain into 100 kΩ at 1 kHz is 0.9407 V/V (−0.53 dB).
+
+## 4. Quasi-static overload screen
+
+The Koren equations were solved over 8192 equally spaced phases for a 4.600 V RMS sine at the follower grid. The 100 kΩ output load was included as an AC load around the quiescent output node.
+
+| Result | Model estimate |
+|---|---:|
+| Grid input | 4.600 V RMS |
+| Output | 4.3272 V RMS |
+| Output peak | −6.12 V to +6.12 V |
+| Per-section current range | 2.1768–2.5722 mA |
+| Vgk range | approximately −13.51 V to −0.49 V |
+| H2–H10 THD | 0.03741% |
+
+The model predicts that the candidate remains below Vgk=0 for this stress case. It does not model grid current, grid conduction or realistic clipping recovery. The result is not a validated overload or THD prediction.
+
+## 5. Grid-return resistor and capacitance
+
+JJ's ECC99 datasheet gives typical Cgk=5.8 pF and Cga=5.1 pF. With the modelled follower gain close to unity, the first-order input-capacitance estimate is approximately 6.10 pF.
+
+A 1 MΩ grid-return resistor would produce an approximate 26 kHz RC pole and about −1.8 dB attenuation at 20 kHz. A 200 kΩ candidate gives:
+- RC pole approximately 130.4 kHz.
+- Grid-resistor-only attenuation approximately −0.101 dB at 20 kHz.
+- Johnson-noise contribution approximately 7.50 µV RMS, output-referred, 200 Hz–20 kHz at 293.15 K.
+
+The 200 kΩ value is a proposal. The reference-source noise and output impedance, actual tube/socket capacitance, and the complete high-frequency response still require calculation.
+
+## 6. Power and heater impact
+
+Replacing the existing ECC83S Q4 section with one ECC99 per channel (both sections paralleled) changes the preliminary phono budget as follows:
+
+- ECC99 heater: 0.8 A at 6.3 V per tube.
+- Stereo ECC99 heater addition: 1.6 A at 6.3 V = 10.08 VA.
+- Existing stereo PHONO heater load: 7.56 VA.
+- Revised candidate stereo PHONO heater load: approximately 17.64 VA.
+- Existing Q4 B+ current: approximately 4.018 mA stereo.
+- New ECC99 Q4 B+ current: approximately 9.497 mA stereo.
+- Revised preliminary total PHONO B+ current: approximately 38.17 mA stereo, an increase of approximately 5.48 mA.
+
+These are model-derived nominal DC loads only. Transformer RMS current, heater wiring, inrush, regulation, ripple, thermal margin and safety are not calculated here.
+
+## 7. Critical model limitation
+
+The candidate operating point is at Vgk=−7 V and Vpk=163 V, well away from the single JJ typical point (150 V, −4 V, 18 mA) used in the existing model-validation report. The Koren model's agreement at its typical point does not validate this low-current operating region.
+
+JJ's official ECC99 datasheet includes transfer and plate-characteristic curves, but the project has not yet digitized those curves at this operating region. The modelled 2.374 mA per section must therefore not be treated as a reliable JJ current prediction. The exact cathode resistor, current, gm, output impedance and distortion remain unresolved until the curves are extracted, calibrated and compared against the model.
+
+ECC99-specific noise at this operating point is also not established by the current Blencowe table; no tube-noise prediction is made.
+
+## 8. Engineering disposition
+
+Carry this parallel ECC99 follower as the leading **exploratory** Q4 redesign candidate because the Koren calculation indicates materially greater voltage headroom than the rejected ECC83S follower, while maintaining a manageable output impedance and dissipation. Do not freeze the Q-point or resistor values until:
+1. JJ ECC99 transfer and plate curves are digitized with axis calibration and extraction uncertainty.
+2. The Koren model is compared against multiple points around Vpk≈160–170 V and Vgk≈−6 to −14 V.
+3. The operating point is recalculated from validated manufacturer-curve data.
+4. The full nonlinear waveform and distortion are recalculated with a validated model or measurement evidence.
+5. The updated tube-noise, heater, B+, reference-supply, thermal and single-fault budgets are integrated.
+
+## 9. Reproducible calculation
+
+- analysis/phono/ecc99_parallel_phono_follower_screen.py — exploratory Koren-model DC, quasi-static waveform, output impedance and grid-resistor noise screen.
+- JJ ECC99 official datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf
+- Existing model provenance/typical-point comparison: docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md and analysis/models/validate_jj_koren_models.py.
+
+No SPICE simulation, physical measurement, curve digitization, safety review or G2 gate closure is claimed.
