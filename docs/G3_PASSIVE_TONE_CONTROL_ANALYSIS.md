@@ -1,9 +1,9 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.5  
+**Revision:** 0.6  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
-**Date:** 2026-11-29T22:44:46+02:00 (initial Git commit)
+**Date:** 2026-11-29T22:44:46+02:00 (initial Git commit); revision 0.6 update 2026-11-30T09:01:27+02:00
 
 ## 1. Objective and affected requirements
 
@@ -228,11 +228,11 @@ The first-order load is:
 Z_{load}(f)=\left(\frac{1}{1\,M\Omega}+j2\pi f\cdot35.9\,pF\right)^{-1}
 \]
 
-Approximate magnitudes:
-- 1 kHz: 0.82 MΩ
-- 10 kHz: 0.31 MΩ
-- 20 kHz: 0.18 MΩ
-- 50 kHz: 0.081 MΩ
+Corrected complex-load results (the earlier approximate magnitudes in this section were inaccurate):
+- 1 kHz: |Z| = 0.9755 MΩ, phase = −12.71°
+- 10 kHz: |Z| = 405.3 kΩ, phase = −66.09°
+- 20 kHz: |Z| = 216.4 kΩ, phase = −77.50°
+- 50 kHz: |Z| = 88.32 kΩ, phase = −84.93°
 
 ESP reports that its Figure 3 flat-position deviation is approximately 0.03 dB with a 1 MΩ load, increasing to about 0.3 dB with a 100 kΩ load. The candidate line-stage load approaches 81 kΩ at 50 kHz, so the 1 MΩ response statement cannot be applied directly. The actual flat-position response may be materially worse at the upper end of the required 10 Hz–50 kHz band.
 
@@ -243,3 +243,59 @@ This is an integration risk for PERF-001 and for tone-flat/DIRECT gain matching.
 - the DIRECT reference pad and its actual source/load terminations.
 
 If the resulting response error consumes too much of the ±0.5 dB line-stage allowance, revise the line-stage input capacitance/gain distribution or select a different passive network. The 35.9 pF value is a model estimate, not a measured input capacitance.
+
+
+## 15. Corrected ECC83S input-load calculation and tone-network loading boundary
+
+Revision 0.5 contained incorrect approximate magnitudes for the 1 MΩ || 35.9 pF line-stage input. Recalculation gives:
+
+\[
+Z_L(f)=\left(\frac{1}{1\,M\Omega}+j2\pi f(35.9\,pF)\right)^{-1}
+\]
+
+| Frequency | \(|Z_L|\) | Phase |
+|---:|---:|---:|
+| 10 Hz | 1.000 MΩ | −0.129° |
+| 20 Hz | 1.000 MΩ | −0.258° |
+| 100 Hz | 0.9997 MΩ | −1.292° |
+| 1 kHz | 975.5 kΩ | −12.71° |
+| 10 kHz | 405.3 kΩ | −66.09° |
+| 20 kHz | 216.4 kΩ | −77.50° |
+| 50 kHz | 88.32 kΩ | −84.93° |
+
+The earlier values 0.82 MΩ at 1 kHz, 0.31 MΩ at 10 kHz, 0.18 MΩ at 20 kHz and 0.081 MΩ at 50 kHz are withdrawn.
+
+For a first-order tone-network Thevenin model, if its output impedance is approximated as a **pure resistance** \(R_{th}\), then:
+
+\[
+H_{load}(f)=\frac{Z_L(f)}{R_{th}+Z_L(f)}
+\]
+
+This isolates the effect of the following ECC83S input load; it does not represent the complete tone-network transfer. Calculated additional loading loss:
+
+| Assumed tone-network \(R_{th}\) | 1 kHz | 10 kHz | 20 kHz | 50 kHz |
+|---:|---:|---:|---:|---:|
+| 150 Ω | −0.0013 dB | −0.0013 dB | −0.0013 dB | −0.0013 dB |
+| 1 kΩ | −0.0087 dB | −0.0087 dB | −0.0088 dB | −0.0092 dB |
+| 5 kΩ | −0.0433 dB | −0.0439 dB | −0.0455 dB | −0.0570 dB |
+| 10 kΩ | −0.0864 dB | −0.0886 dB | −0.0951 dB | −0.1402 dB |
+| 24 kΩ | −0.2061 dB | −0.2181 dB | −0.2543 dB | −0.4993 dB |
+
+Under this simplified resistive-output-impedance model, approximately 24.0 kΩ is the maximum \(R_{th}\) that causes 0.5 dB loading loss at 50 kHz. This is **not** a recommended design target: PERF-001's total ±0.5 dB response allowance must also cover the tone network's own response, source impedance, coupling components, output-stage input, tolerances and other stages. A lower output impedance provides useful margin.
+
+The existing E88CC volume-buffer estimate of 89.7 Ω is its output resistance at the buffer output; it is not the tone network's output Thevenin impedance. The network's actual complex \(Z_{out}(f)\) must be derived from its exact component values and control settings. The 89.7 Ω source impedance must be included at the network input, and the 1 MΩ || 35.9 pF load at its output.
+
+### Consequence for synthesis
+
+The project-specific network cannot be assigned a verified transfer function from the published flat-loss statement alone. The ESP Figure 3 reference describes approximately 6 dB center loss, under-6 dB maximum boost, linear controls and near-flat centre response, but its performance is conditional on low source impedance and high load impedance. The 100 kΩ versus 1 MΩ loading examples are not a substitute for the actual project load model. See https://sound-au.com/articles/eq.htm (Figure 3 discussion).
+
+Before claiming the 100 Hz / 10 kHz project turnover proposals, synthesize or transcribe a complete circuit and compute the exact nodal transfer with:
+- 89.7 Ω candidate source resistance (plus buffer output capacitance and coupling network);
+- both actual potentiometer track sections and wiper positions;
+- all fixed R/C elements;
+- 1 MΩ || 35.9 pF following-stage input;
+- DIRECT/reference-pad path and switch parasitics.
+
+The exact Figure 3 schematic component labels/values are not transcribed in the project source note, and the project has not yet controlled an independently specified circuit. Therefore this revision deliberately does not invent a purported exact component set or claim an exact tone-control response.
+
+**Evidence class:** Complex impedance and divider calculations above are analytical. No network SPICE simulation, physical measurement or design approval is claimed.
