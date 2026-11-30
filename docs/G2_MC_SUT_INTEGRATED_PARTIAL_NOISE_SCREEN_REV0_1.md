@@ -168,3 +168,8 @@ No SPICE simulation, transformer measurement, physical noise measurement, qualif
 ## Stage-resistor thermal-noise correction — 2026-11-30T23:14:54+02:00
 
 The partial SUT-fed noise totals in Section 5.3 omitted MM stage plate/cathode resistor noise and the 100 kΩ output-load resistor. The follow-on in docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md adds 37.7237 µV RMS RSS, updating the partial totals to 122.7671 µV (DL-103 1:16), 97.2597 µV (Quintet Red 1:16) and 115.0648 µV (Quintet Red 1:32). Corresponding partial unweighted ratios are 71.37 dB, 79.26 dB and 82.89 dB. The earlier totals are superseded; these remain incomplete estimates.
+
+
+## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
+
+The previous SUT-fed partial totals omitted Q2/Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 51.6576 µV RMS RSS, updating the partial totals to 133.1926 µV (DL-103 1:16), 110.1270 µV (Quintet Red 1:16) and 126.1286 µV (Quintet Red 1:32). The corresponding 1 kHz signal / 200 Hz–20 kHz unweighted partial-noise ratios are 70.66 dB, 78.18 dB and 82.09 dB. The prior partial totals are superseded. The real +80 V reference source noise/output impedance remain excluded.
