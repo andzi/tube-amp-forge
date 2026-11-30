@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:55:00+02:00
+**Last updated:** 2026-11-30T23:58:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1045,3 +1045,14 @@ Provisional supply-design targets are ±0.5 V DC regulation and ≤10 nV/√Hz e
 - [ ] Check RIAA low-frequency boost, warp/subsonic overload, high-frequency groove velocity and downstream stage headroom.
 
 The Vgk=0 boundary is a first-order warning only; the Koren model used here does not model grid current. No SPICE simulation, physical measurement or gate closure is claimed.
+
+## G2 MM/MC final follower headroom failure — 2026-11-30T23:58:00+02:00
+
+- [x] Calculated the ECC83S Q4 positive-grid boundary at approximately 0.541 V RMS grid input / 0.526 V RMS phono output.
+- [x] Compared against nominal reference outputs: 2M Red MM 0.647 V RMS, DL-103 LL1941 1:16 0.459 V RMS, Quintet Red 1:16 0.895 V RMS, Quintet Red 1:32 1.615 V RMS.
+- [x] Found that the 2M Red and Quintet Red 1:16 reference cases exceed the approximate positive-grid boundary; DL-103 1:16 is marginal.
+- [x] Rejected the existing ECC83S Q4 operating point as the phono final-follower baseline and documented the evidence in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md.
+- [ ] Develop and validate a higher-headroom tube final follower using manufacturer curve data; recalculate full-chain noise, gain, overload, B+ and heater budgets.
+- [ ] Re-run LL1941 ratio comparison after the shared MM/RIAA final follower is redesigned.
+
+This is a first-order Vgk=0 boundary screen, not a grid-current/transient model. No replacement circuit is approved; no SPICE simulation, physical measurement or safety review is claimed.
