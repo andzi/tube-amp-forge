@@ -1,7 +1,7 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.12  
-**Status:** Analytical working note; proposals only  
+**Revision:** 0.13  
+**Status:** Historical analytical working note; previous connector-gain results superseded by D-023  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29T22:43:35+02:00 (initial Git commit)
 
@@ -234,3 +234,14 @@ The MM/MC connector values are not new requirements and do not approve the SUT o
 **Revision 0.11:** Added connector-level MM/MC reference output estimates using the current RCA/XLR gain corrections. No phono or output-stage topology is approved.
 
 **Revision 0.12 (2026-11-30T01:14:56+02:00; Git commit timestamp):** Corrected the Section 11 cross-reference to the current integrated reconciliation revision 0.8. The earlier reference to revision 0.1 was stale.
+
+
+## 8. Supersession after D-022 through D-025 — 2026-11-30T18:08:55+02:00
+
+The +9.36 dB RCA and +9.98 dB XLR connector-gain figures in Sections 4 and 7 are historical candidate arithmetic, not current-system predictions. They rely on the ECC83S gain-stage/cathode-follower circuit rejected as the final line-stage candidate by D-023 and on earlier XLR gain assumptions that do not represent the D-022 active ECC88 differential stage with its as-yet-undefined feedback network.
+
+The representative source and amplifier data in this note remain useful as comparison cases, subject to their stated provenance and limitations. The approved 6–12 dB line-stage gain range, 5 V RMS minimum output capability, 10 kΩ performance test load and line-input impedance requirement are unchanged. No exact connector gain can currently be calculated from the approved requirements alone: the replacement tube-only line/tone recovery stage and active XLR closed-loop gain are not yet defined.
+
+Recalculate the complete source-by-source gain and headroom budget after those two blocks have candidate schematics and operating points. Include the 50 kΩ T-pad's proposed 6.02 dB maximum-setting loss, the actual loaded tone/DIRECT transfer, the D-025 RCA stage gain, D-022 XLR differential feedback gain, and source/output impedances. Keep the 0.5 V and 2.0–2.1 V LINE cases as illustrative scenarios, not guaranteed source limits. The phono gain figures remain G2 candidate calculations and must retain their cartridge, overload and noise qualifications.
+
+No approved requirement or decision is changed by this correction. G1 remains OPEN. No integrated simulation, physical measurement or performance verification is claimed.
