@@ -86,3 +86,8 @@ This must be resolved before G2 can claim noise compliance or select the phono a
 - Repeat the calculation with a clean-checkout execution of the committed scripts and independent verification of the full A-weighting integration.
 
 No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
+
+
+## A-weighting reference — 2026-11-30
+
+The frequency-weighting curve used is the standard A-weighting transfer associated with IEC 61672-1:2013. The IEC standard specifies frequency-weighted sound-level meter response; the present calculation applies the A-weighting transfer to electrical noise PSD as an audio measurement weighting. It does not claim that the complete analyzer/measurement chain conforms to IEC 61672-1.
