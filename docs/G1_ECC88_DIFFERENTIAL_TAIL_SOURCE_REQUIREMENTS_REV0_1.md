@@ -44,7 +44,7 @@ Its nominal dissipation is:
 P_R=V_k I_{tail}=1.9708(0.016227)=31.96\;\text{mW}
 \]
 
-This resistor can reproduce the nominal DC current at one operating point, but it is not a high-impedance current source. Its current changes with cathode-node voltage, tube parameters, grid common-mode voltage and temperature. A practical resistor rating cannot be selected from the 32.9 mW nominal value alone; fault and transient stress plus derating remain to be assessed.
+This resistor can reproduce the nominal DC current at one operating point, but it is not a high-impedance current source. Its current changes with cathode-node voltage, tube parameters, grid common-mode voltage and temperature. A practical resistor rating cannot be selected from the 31.96 mW nominal value alone; fault and transient stress plus derating remain to be assessed.
 
 ## 4. First-order common-mode rejection screen
 
@@ -73,7 +73,7 @@ Using the candidate model local gm of 10.001 mS, the corresponding impedance req
 | 60 dB | 50.0 kΩ |
 | 80 dB | 500 kΩ |
 
-The simple 125 Ω resistor is therefore inadequate if the design is to pursue high CMRR. The result is not a claim that the complete XLR stage achieves any listed CMRR value.
+The simple 121.5 Ω resistor is therefore inadequate if the design is to pursue high CMRR. The result is not a claim that the complete XLR stage achieves any listed CMRR value.
 
 ## 5. Tail-current-source electrical requirements
 
