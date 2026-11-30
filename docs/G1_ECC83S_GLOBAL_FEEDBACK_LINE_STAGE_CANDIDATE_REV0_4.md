@@ -107,12 +107,9 @@ Using provisional losses:
 - 50 kΩ T-pad at maximum setting: −6.02 dB.
 - Passive tone network flat loss / matched DIRECT reference pad: −6.00 dB (not synthesized or verified).
 - D-025 parallel ECC99 RCA stage: approximately −0.612 dB (1.000 V output / 1.073 V input; 5.000 V output / 5.365 V input).
-- Proposed active line-stage gain: +22.644 dB.
+- Ideal-source quasi-static active line-stage gain: +22.644 dB. The MNA with explicit source/grid-stopper cases gives +22.586 dB nominal and +22.517 dB stress.
 
-Conditional net RCA gain:
-[
-22.644 − 6.02 − 6.00 − 0.612 = +10.012 dB.
-]
+Conditional net RCA gain: **+10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA.**
 
 For matched XLR gain, carry a D-022 closed-loop differential-stage target of approximately −0.612 dB, so the common line-stage gain allocation can remain the same. The D-022 feedback network is not yet designed; this is a target, not a result.
 
