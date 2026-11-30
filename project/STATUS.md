@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:03:35+02:00
+**Last updated:** 2026-11-30T09:05:56+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -234,3 +234,15 @@ This is an analytical calculation update only. No SPICE simulation, physical mea
 - [ ] Complete loaded 10 Hz–50 kHz system response with the actual tone network, tube parasitics, output stages and final loads.
 
 Analytical RC screening only; no SPICE simulation, physical measurement, approval or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 ECC83S line-stage nonlinear screening — 2026-11-30T09:05:56+02:00
+
+- [x] Added reproducible standard-library numerical quasi-static Koren analysis at `analysis/line_stage/ecc83_line_stage_quasistatic.py`; this is not an LTspice or transient simulation.
+- [x] Cross-checked candidate DC operating points: gain triode 0.8230 mA / 211.320 V plate / 1.860 V cathode; follower 2.0091 mA / 80.765 V cathode.
+- [x] Correctly included gain-stage cathode degeneration in the interstage source resistance: 40.34 kΩ, not the earlier 27.70 kΩ simplification; corrected Section 11.2 coupling-pole calculation accordingly.
+- [x] At 1.050 V RMS gain-grid input and 50 kΩ follower load, calculated 13.121 V RMS fundamental, 1.4175% H2–H10 model THD, maximum Vgk −0.199 V and zero modeled grid current.
+- [x] At 0.080 V RMS input, calculated 1.006 V RMS follower fundamental and 0.0967% H2–H10 model THD. This is an internal-node model warning, not a connector THD acceptance result.
+- [ ] Validate model distortion against JJ curves and independent SPICE transient/FFT before design conclusions; complete source/tone network and output-stage loop are not included.
+
+Numerical quasi-static model analysis only. No SPICE transient, physical measurement, topology approval, safety review or G1 closure is claimed. G1 remains OPEN.
