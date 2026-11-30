@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:59:50+02:00
+**Last updated:** 2026-11-30T23:59:55+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1106,3 +1106,9 @@ The official PDF was visually inspected via web rendering, but raw PDF acquisiti
 - [ ] Recalculate after ECC99 manufacturer-curve validation and final operating-point selection; include transformer winding RMS current, rectifier charging pulses, heater regulation, startup and thermal margins.
 
 These are conditional DC/heater planning sums only. No transformer, rectifier, winding, filter or heater topology is selected; G5 remains OPEN.
+
+## G2 candidate tube-complement reconciliation — 2026-11-30T23:59:55+02:00
+
+- [x] Updated docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md to record two additional ECC99 tubes for the exploratory PHONO final-follower candidate, in addition to the two ECC99 RCA output tubes.
+- [x] Reconciled the candidate total to four ECC99 envelopes and added 10.08 VA stereo heater load for the PHONO pair.
+- [ ] Revisit the tube complement after manufacturer-curve validation and full noise/overload design; this remains a proposal, not an approved architecture.
