@@ -1,6 +1,6 @@
 # G2 MC Input — SUT versus Active Tube Gain
 
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Status:** Engineering comparison; proposal only  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:21+02:00 (initial Git commit)
@@ -47,14 +47,14 @@ With a provisional 47 kΩ secondary load:
 
 A 1:16 setting gives the Denon DL-103 a nominal 183.6 Ω load, above Denon's stated ≥100 Ω recommendation. A 1:32 setting gives the Ortofon Quintet Red a nominal 45.9 Ω load, above Ortofon's >20 Ω recommendation. This is a promising first-order match for those two examples, subject to the actual transformer's winding and loading behavior.
 
-Using the current candidate shared MM/RIAA stage's **41.35 dB net phono gain** and the provisional +10 dB line-stage gain, the idealized output levels are:
+Using the current candidate shared MM/RIAA stage's **41.41 dB net phono gain** and the provisional +10 dB line-stage gain, the idealized output levels are:
 
 | Cartridge | SUT ratio | Ideal SUT output | Phono output | System output |
 |---|---:|---:|---:|---:|
-| Denon DL-103, 0.3 mV | 1:16 | 4.8 mV | 0.561 V | 1.77 V |
-| Denon DL-103, 0.3 mV | 1:32 | 9.6 mV | 1.121 V | 3.55 V |
-| Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 0.935 V | 2.96 V |
-| Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 1.869 V | 5.91 V |
+| Denon DL-103, 0.3 mV | 1:16 | 4.8 mV | 0.565 V | 1.786 V |
+| Denon DL-103, 0.3 mV | 1:32 | 9.6 mV | 1.129 V | 3.572 V |
+| Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 0.941 V | 2.976 V |
+| Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 1.882 V | 5.953 V |
 
 These are ideal-ratio/small-signal estimates and omit transformer insertion loss, winding resistance, loading and overload. The 2.00 V RMS value is an S/N reference, not a mandatory nominal output; the Denon 1:16 result being below 2 V is not itself a requirement failure. The 1:32 Denon case remains disallowed by the stated cartridge loading recommendation. The 1:32 Ortofon case produces a high level and must pass overload/headroom checks; volume attenuation cannot protect stages located before the volume control.
 
@@ -196,9 +196,14 @@ The ideal turns-ratio output estimates in Sections 3 and 8 are superseded for th
 
 Key corrected results:
 - LL1941 effective cartridge load: approximately 186.0 Ω at 1:16 and 46.5 Ω at 1:32.
-- DL-103 at 1:16: 3.899 mV loaded secondary signal, approximately 0.455 V phono output and 1.439 V system output under the provisional gain assumptions.
-- Quintet Red at 1:32: 13.726 mV loaded secondary signal, approximately 1.602 V phono output and 5.064 V system output under the same assumptions.
+- DL-103 at 1:16: 3.899 mV loaded secondary signal, approximately 0.459 V phono output and 1.451 V system output under the provisional gain assumptions.
+- Quintet Red at 1:32: 13.726 mV loaded secondary signal, approximately 1.615 V phono output and 5.107 V system output under the same assumptions.
 - The 1:32 DL-103 configuration remains unsuitable because 46.5 Ω is below its manufacturer's ≥100 Ω recommendation.
 - The follow-on also includes a source-plus-transformer DCR/load thermal-noise screen. It is not a full phono S/N prediction.
 
 The LL1941 loaded calculations remain first-order resistive estimates: no magnetizing/leakage inductance, winding capacitance, core nonlinearity, frequency-dependent cartridge impedance, tube noise, SPICE simulation or physical measurement is included. No transformer, load or MC topology is approved.
+
+
+## 12. Shared MM/RIAA gain correction — 2026-11-30
+
+The integrated shared MM/RIAA gain is corrected from approximately 41.35 dB to 41.41 dB. The former gain calculation counted the E88CC follower's approximately 90 Ω output resistance twice. The loaded LL1941 values above are updated in `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` revision 0.3. Ideal-ratio outputs in Section 3 are also updated to the corrected 41.412 dB gain. Cartridge loading conclusions and the LL1941 loaded secondary signal calculations are unchanged.
