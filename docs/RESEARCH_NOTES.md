@@ -86,3 +86,16 @@ Important model-discipline notes:
 3. Koren_Tubes_25.cir is a **simulation aid**, not a component specification or proof of circuit performance. Use it only after model-to-datasheet validation.
 4. No tube type, rectifier, topology, or component has been selected or approved by adding these references. Tube selection remains open pending requirements, operating-point calculations, availability/cost comparison and verification.
 
+
+
+## Blencowe triode-noise paper — user-supplied primary literature (2026-11-30)
+
+Merlin Blencowe, “Noise in Triodes with Particular Reference to Phono Preamplifiers,” Journal of the Audio Engineering Society, Vol. 61, No. 11, pp. 911–916, November 2013. Complete six-page PDF supplied by the user in the project conversation.
+
+Applied to the MM candidate in:
+- docs/G2_MM_BLENCOWE_NOISE_SCREEN_REV0_1.md
+- analysis/phono/mm_blencowe_noise_screen.py
+
+The paper supplies Eqs. (1)–(7), measured 200 Hz–20 kHz noise data and Table 1 empirical constants for ECC81, ECC82, ECC83, ECC88 and 6J52P. The constants represent averaged historical samples, not current JJ-specific guaranteed data. The ECC83 averaged data use both triodes in parallel; the author states that one section alone is approximately 3 dB noisier. The G2 screen applies this correction to the two single-section ECC83S stages.
+
+The paper's conclusions on optimum anode current, passive loading, microphonics/grid-current trade-offs and heater-voltage effects are literature findings, not project design approvals. The paper does not establish a complete noise floor for this circuit or replace measurements on representative production tubes.
