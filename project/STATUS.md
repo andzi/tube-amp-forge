@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:11:42+02:00
+**Last updated:** 2026-11-30T09:12:43+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -258,3 +258,15 @@ Numerical quasi-static model analysis only. No SPICE transient, physical measure
 - [ ] Independently run and preserve a complete LTspice transient/FFT and compare harmonic results before any THD conclusion or topology change.
 
 This is manufacturer-source review and analytical quasi-static sensitivity work only. No curve digitization, SPICE simulation, physical measurement, topology approval, safety review or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 LL1970 loaded-output and flux calculation — 2026-11-30T09:12:43+02:00
+
+- [x] Created and linked `docs/G1_LL1970_LOADED_OUTPUT_AND_FLUX_CALCULATIONS_REV0_1.md`.
+- [x] Calculated the 5 V RMS differential / 10 kΩ condition: 27.5 V RMS total primary, 13.75 V RMS per primary half, 302.5 kΩ reflected differential load and 151.25 kΩ per primary half.
+- [x] Included primary/secondary winding DCR: approximately 0.0312 dB secondary copper-divider loss, 9.0 µW secondary copper loss and 10.91 µW primary copper loss in the idealized 5 V / 10 kΩ case.
+- [x] Screened the 1 V RMS frequency-response level against the datasheet's 90 V RMS / 50 Hz saturation reference using a clearly labelled constant-V/f extrapolation; this is not a manufacturer low-frequency guarantee.
+- [ ] Obtain the complete ECC88 push-pull application schematic and component values before calculating a real feedback network, DC operating point, loop gain/phase or stability.
+- [ ] Transformer magnetizing/leakage inductance and winding capacitances remain unavailable in the controlled source set; do not claim full frequency response or THD from the idealized transformer model.
+
+Manufacturer-datasheet arithmetic only. No SPICE simulation, transformer characterization, physical measurement, safety review, topology approval or G1 closure is claimed. G1 remains OPEN.
