@@ -89,7 +89,7 @@ For an intentionally conservative arithmetic illustration, add the magnitudes of
 - emitter-resistor tolerance: 1.00%;
 - temperature-induced (V_{BE}) shift for ±50 °C: 2.00%.
 
-The sum is approximately 7.66% worst-direction deviation from the nominal set point, before interactions and other omitted effects. It is not a statistical confidence interval or a guaranteed production worst case because the assumed VBE and temperature bounds are not manufacturer guarantees. It demonstrates that the simple fixed-reference bias is not yet a controlled-current design.
+The sum is approximately 6.66% worst-direction deviation from the nominal set point, before interactions and other omitted effects. It is not a statistical confidence interval or a guaranteed production worst case because the assumed VBE and temperature bounds are not manufacturer guarantees. It demonstrates that the simple fixed-reference bias is not yet a controlled-current design.
 
 ## 7. Design implications
 
