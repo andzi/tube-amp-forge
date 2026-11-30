@@ -159,3 +159,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 112. [Reproducible LL1941 SUT integrated partial noise calculation](analysis/phono/sut_integrated_partial_noise.py)
 
 113. [G2 JJ E88CC Koren typical-point mismatch](docs/G2_E88CC_KOREN_TYPICAL_POINT_MISMATCH_REV0_1.md)
+
+114. [G2 active MC E88CC input-noise feasibility screen](docs/G2_ACTIVE_MC_E88CC_INPUT_NOISE_FEASIBILITY_REV0_1.md)
