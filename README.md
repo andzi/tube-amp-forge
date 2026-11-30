@@ -177,3 +177,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 122. [G2 LL1941 MC input overload screen](docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md)
 
 123. [G2 MM/MC final follower headroom failure screen](docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md)
+
+124. [G2 exploratory ECC99 parallel phono final-follower screen](docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md)
+125. [Reproducible exploratory ECC99 phono follower calculation](analysis/phono/ecc99_parallel_phono_follower_screen.py)
