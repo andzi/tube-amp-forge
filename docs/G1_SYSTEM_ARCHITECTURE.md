@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.31  
-**Date:** 2026-11-30T18:48:27+02:00 (revision 0.31)  
+**Revision:** 0.32  
+**Date:** 2026-11-30T18:48:27+02:00 (revision 0.32)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -409,7 +409,7 @@ G1 shall close the coherent functional architecture, interface schedule, evidenc
 
 ### Immediate continuation order
 
-1. Complete D-026 candidate verification: frequency response, feedback stability, actual input/output admittance, tube-curve validation, tolerance sensitivity and maximum-boost headroom.
+1. Run the full two-channel LTspice model for D-026 with the 22 pF stage-2 compensation, exact tube models, layout parasitics and actual D-022/D-025 input networks; complete frequency-response, loop-stability, input/output-admittance, tube-curve, tolerance and maximum-boost headroom checks.
 2. Recalculate connector gain and source-by-source level/headroom using the replacement line block, current D-025 RCA candidate and D-022 active XLR candidate, explicitly including the XLR differential feedback gain.
 3. Reconcile source/load interface assumptions and state which are test conditions versus normal operating envelopes.
 4. Keep power reporting separated by provisional rail domain; current D-026 screening totals are 203.404–222.904 mA and 43.374–46.891 W B+ across the provisional 250 V / 180 V rails, with 40.32 VA audio/indicator heaters. Defer transformer VA and rectifier/filter sizing to G5.
