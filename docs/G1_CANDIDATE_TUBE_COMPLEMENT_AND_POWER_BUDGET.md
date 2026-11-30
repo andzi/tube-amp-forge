@@ -197,3 +197,8 @@ The exploratory G2 redesign adds one JJ ECC99 per channel for the phono final ca
 The phono stage's nominal B+ load becomes 14.1592 mA at 250 V and 24.0137 mA at 180 V (38.1729 mA mixed-rail total), subject to the exploratory ECC99 Q-point. See docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md.
 
 This is a candidate complement update only. The ECC99 Q-point is not validated against manufacturer curves; no tube count, operating point, heater winding or B+ architecture is approved by this note. G2/G5 remain open.
+
+
+## ECC99 PHONO follower bias-sweep correction — 2026-11-30T23:59:58+02:00
+
+The exploratory PHONO ECC99 Q4 bias target is now −7.5 V rather than the initial −7.0 V. The modelled stereo Q4 B+ current is 5.00496 mA, and the PHONO rail loads are 9.66683 mA at 250 V and 24.01368 mA at 180 V. The two additional ECC99 envelopes and 10.08 VA heater addition are unchanged. See docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_2.md. This remains an unapproved, curve-unvalidated proposal.
