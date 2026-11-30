@@ -1,9 +1,9 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.16  
+**Revision:** 0.17  
 **Status:** Historical source/gain scenarios; current conditional D-026 gain allocation is recorded in Section 9; earlier connector-gain figures are superseded  
 **Gate:** G1 system architecture (OPEN)  
-**Date:** 2026-11-30T18:32:09+02:00 (revision 0.16)
+**Date:** 2026-11-30T18:41:45+02:00 (revision 0.17)
 
 ## 1. Objective and affected requirements
 
@@ -261,6 +261,6 @@ The conditional source arithmetic is:
 
 The gain needed to obtain 5.00 V RMS from 2.00 V RMS is 7.96 dB; from 2.10 V RMS it is 7.54 dB. Thus +10 dB provides 2.04 dB and 2.46 dB of ideal voltage margin respectively. A 0.50 V source reaches only 1.58 V; even +12 dB gives 1.99 V, so this source case cannot cover every amplifier sensitivity example. The 5 V RMS PERF-005 requirement remains a preamplifier output capability test, not a promise that every source/amplifier combination reaches rated amplifier power.
 
-D-026 now provides a modelled +22.644 dB active line-stage gain into 100 kΩ. If the provisional 50 kΩ T-pad loss is 6.02 dB, the passive tone network's flat loss is 6.00 dB, and the D-025 RCA stage transfer is −0.612 dB, the conditional net RCA connector gain is **+10.012 dB**. For XLR mode matching, carry **−0.612 dB** as the D-022 closed-loop differential-stage transfer target. The 6 dB tone loss and DIRECT reference matching are not synthesized or verified; the XLR feedback network is not designed. This is a gain-allocation calculation, not a loaded-system performance result.
+D-026 gives +22.644 dB active gain in the ideal-source quasi-static calculation into 100 kΩ. The MNA model with explicit source/grid-stopper cases gives +22.586 dB nominal and +22.517 dB stress. With the provisional 50 kΩ T-pad loss of 6.02 dB, tone-flat / matched DIRECT loss of 6.00 dB and D-025 RCA transfer of −0.612 dB, the conditional net RCA connector gain is **+10.012 dB ideal-source**, **+9.954 dB nominal MNA**, or **+9.885 dB stress MNA**. For XLR mode matching, carry **−0.612 dB** as the D-022 closed-loop differential-stage transfer target. The 6 dB tone loss and DIRECT reference matching are not synthesized or verified; the XLR feedback network is not designed. These are gain-allocation calculations, not a loaded-system performance result. The D-026 22 pF stage-2 grid-to-plate compensation and MNA results are documented in `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`.
 
 The replacement line stage must demonstrate adequate headroom at the highest source level and maximum tone boost, while the output stages must independently satisfy their connector-level THD, output voltage and load requirements. No circuit is approved by this recommendation.
