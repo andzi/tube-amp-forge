@@ -286,3 +286,27 @@
 **Affected files:** `project/DECISIONS.md`, `project/STATUS.md`, and the evidence report `docs/G1_ECC83S_LINE_STAGE_GAIN_AND_TONE_EXTREMA_SCREEN_REV0_1.md`.
 
 **Verification performed:** The supporting calculation report and current governing documents were fetched from the repository before recording this decision. The decision and status updates require post-write fetch verification. No SPICE simulation, physical measurement or safety review occurred.
+
+
+## D-024 — Carry the ECC99 single-ended cathode follower as the preferred RCA output candidate
+
+**Recorded:** 2026-11-30T10:56:22+02:00 (Europe/Vilnius)  
+**Status:** Engineering-selected candidate under delegated authority; complete circuit and verification open
+
+**Decision statement:** Carry one JJ ECC99 per channel, one triode section per channel, as the dedicated RCA cathode-follower output stage. Working point: B+=250 V, Rk=5.6 kΩ, grid reference=+96 V, nominal Ia≈17.85 mA, Vk≈99.94 V, and 220 µF output coupling into the defined 10 kΩ acceptance load. Keep the second triode section's disposition explicitly open until the complete schematic is drawn.
+
+**Context and affected requirements:** OUT-001, OUT-003, OUT-004, OUT-006, OUT-007, OUT-008, PERF-001…005, PERF-007, PERF-011.
+
+**Options considered:** Dedicated ECC99 follower; E88CC follower; shared output-stage derivation; paralleling both ECC99 sections. ECC99 is selected for further work because its JJ typical point provides a relatively high gm/current driver, its model agrees closely with the JJ typical-point gm/rp values, and the single-section candidate avoids doubling the B+ current by paralleling both sections. A dedicated stage preserves the separate-output architecture preference.
+
+**Technical rationale and evidence:** Quasi-static Koren calculation at 1 kHz and 10 kΩ gives 0.00858% H2–H10 THD at 1 V RMS and 0.04315% at 5 V RMS. Model-derived small-signal stage output resistance is about 97.4 Ω; with 220 µF output coupling the first-order magnitude at 20 Hz is about 103.9 Ω. The Q-point is approximately 17.85 mA, 150.06 V anode-to-cathode, 2.678 W plate dissipation. The model's gm=9.66 mA/V and rp=2.345 kΩ are close to JJ's 9.5 mA/V and 2.3 kΩ typical values. These are analytical estimates, not connector-level system compliance evidence.
+
+**Assumptions and limitations:** Ideal 1 kHz coupling-capacitor short; 10 kΩ load; Koren model with no tube spread, noise, ageing, capacitance effects, grid current or parasitics in the nonlinear calculation. The 1 V THD estimate has narrow margin to PERF-002. Heater reference, unused triode termination, DC fault protection, feedback boundary and thermal/single-fault analysis remain open.
+
+**Implications:** Stereo B+ current for this stage is approximately 35.7 mA; heater demand is 1.60 A at 6.3 V (10.08 VA). A 220 µF output capacitor and fail-safe post-capacitor mute/DC monitor must be included in the eventual safety design. Preserve the 10 kΩ acceptance load; do not assume it is the only possible real-world load.
+
+**Approval / delegation evidence:** User instructed on 2026-11-30: “Make decisions yourself to reach the final requirements.” This is a working engineering selection, not approval of a complete schematic, safety review or phase gate.
+
+**Affected files:** `docs/G4_OUTPUT_STAGE_COMPARISON.md`, `docs/G4_RCA_ECC99_CATHODE_FOLLOWER_SCREEN_REV0_1.md`, `analysis/rca/ecc99_cathode_follower_screen.py`, `README.md`, `project/STATUS.md`.
+
+**Verification performed:** Analytical calculation script was executed with Python/NumPy/SciPy. The script, report and repository records are to be fetched after commit for content verification. No SPICE simulation, physical measurement or safety review occurred.
