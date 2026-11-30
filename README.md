@@ -126,3 +126,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 90. [G2 MM input passive-network thermal-noise screen](docs/G2_MM_INPUT_THERMAL_NOISE_REV0_1.md)
 91. [Reproducible MM input thermal-noise calculation](analysis/phono/mm_input_thermal_noise.py)
+
+92. [G2 E88CC MM input-triode quasi-static headroom screen](docs/G2_E88CC_MM_INPUT_QUASISTATIC_SCREEN_REV0_1.md)
+93. [Reproducible E88CC MM input headroom calculation](analysis/phono/e88cc_mm_input_quasistatic.py)
