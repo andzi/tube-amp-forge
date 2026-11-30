@@ -360,7 +360,7 @@ A 512-phase quasi-static calculation gives line-stage H2–H10 THD of 0.002390% 
 
 **Approval / delegation evidence:** User's instruction in this project conversation: “Make decisions yourself to reach the final requirements.” This is an engineering-selected working candidate under delegated authority, not user approval of a complete circuit, safety review or G1/G3 gate closure.
 
-**Affected files:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_2.md`, `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`, `docs/G1_SYSTEM_ARCHITECTURE.md`, `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, `project/STATUS.md`, `README.md`.
+**Affected files:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`, `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`, `docs/G1_SYSTEM_ARCHITECTURE.md`, `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, `project/STATUS.md`, `README.md`.
 
 **Verification performed:** The analytical model was evaluated in Python/NumPy/SciPy at 512 and 1024 phase samples. The report and script were created and fetched from the repository for content inspection. The committed script was not separately executed from a checkout in this runtime. No LTspice/SPICE simulation, physical measurement or qualified safety review occurred.
 
