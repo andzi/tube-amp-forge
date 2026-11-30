@@ -334,7 +334,7 @@ Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-
 
 ## 11. D-026 line-stage candidate and updated G1 load budget — 2026-11-30T18:25:52+02:00
 
-Section 10 records the corrected known-load subtotal before a replacement line stage was selected. D-026 now carries a two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower inside global negative feedback. The supporting report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`; the calculation script is `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`.
+Section 10 records the corrected known-load subtotal before a replacement line stage was selected. D-026 now carries a two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower inside global negative feedback. The supporting report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md`; the calculation script is `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`.
 
 The D-026 line-stage candidate adds **7.114 mA stereo** on the provisional 250 V domain and **7.56 VA** heater load. Its ideal-source quasi-static 1 kHz active gain is +22.644 dB into 100 kΩ; MNA with explicit source/grid-stopper cases gives +22.586 dB nominal and +22.517 dB stress. The preferred compensation candidate is 22 pF across the second-stage grid and plate. The conditional connector-gain allocation is +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA. It uses the provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss and D-025 RCA transfer of −0.612 dB; carry −0.612 dB as the D-022 XLR closed-loop transfer target. The tone-network loss and XLR feedback target remain unverified.
 
@@ -355,7 +355,7 @@ The D-026 nonlinear screen remains quasi-static. A separate small-signal MNA sta
 
 ## 12. D-026 small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
 
-The separate MNA report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md`; its calculation script is `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. The model includes tube inter-electrode capacitances, 0.47 µF input/interstage coupling, 220 µF output coupling, 30 kΩ / 22 µF global feedback, 22 pF stage-2 grid-to-plate compensation, 1 MΩ grid returns, grid stoppers, source resistance, 100 kΩ output-stage input and explicit nominal/stress stray-capacitance assumptions.
+The separate MNA report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`; its calculation script is `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. The model includes tube inter-electrode capacitances, 0.47 µF input/interstage coupling, 220 µF output coupling, 30 kΩ / 22 µF global feedback, 22 pF stage-2 grid-to-plate compensation, 1 MΩ grid returns, grid stoppers, source resistance, 100 kΩ output-stage input and explicit nominal/stress stray-capacitance assumptions.
 
 | MNA result | Nominal | Stress |
 |---|---:|---:|
