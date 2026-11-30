@@ -1,9 +1,9 @@
 # G5 B+ Rectifier and Power-Domain Comparison
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
-**Date:** 2026-11-29T22:49:22+02:00 (initial Git commit)
+**Date:** 2026-11-30T18:27:22+02:00 (revision 0.9)
 
 ## 1. Objective and affected requirements
 
@@ -218,3 +218,14 @@ Keeping the other prior branch estimates (ECC83S MM+line 11.10 mA, E88CC MM 27.3
 The optional 0D3/VR150 branch is not included in the baseline candidate. Substituting its prior 16.19–39.37 mA branch envelope for the 9.38–9.48 mA indicator load produces a screening total of **208.78–251.36 mA**. That reaches/exceeds the 250 mA GZ34S examples and has no acceptable margin; do not adopt the regulator without redesigning and revalidating the supply.
 
 No PSU architecture, rectifier operating point, transformer secondary, reservoir capacitor or transformer VA is selected by this arithmetic update.
+
+
+## 13. Rectifier-current screen update after D-026 — 2026-11-30T18:27:22+02:00
+
+D-026 adds a two-stage ECC83S global-feedback line stage with ECC83S cathode follower, contributing **7.114 mA stereo** on the provisional 250 V domain. The updated conditional system B+ current is therefore **203.404–222.904 mA**, split across provisional rails as 96.590–96.690 mA at 250 V and 106.814–126.214 mA at 180 V. These are summed DC load currents, not rectifier RMS current or transformer VA.
+
+The cited GZ34S 250 mA capacitor-input examples are 27.096 mA above the upper DC screening current. This difference is not a design margin: transformer regulation, high mains, tube spread, startup, first-capacitor charging, effective series resistance, rectifier peak current and temperature remain uncalculated. EZ81 remains unsupported at this load. Carry GZ34S as the leading rectifier candidate for G5 calculations only; do not approve or rate it from this current comparison.
+
+If the optional 0D3/VR150 branch replaces the 9.38–9.48 mA unregulated indicator load, the updated screening range becomes approximately **210.21–252.79 mA**. Its upper case exceeds the cited 250 mA GZ34S examples, before design margin. Keep the regulator excluded from the baseline candidate unless the complete supply is redesigned and revalidated.
+
+No rectifier operating point, transformer secondary, reservoir capacitor, filter topology, winding RMS current, transformer VA or safety behavior is selected by this update. G5 remains OPEN.
