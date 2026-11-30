@@ -67,6 +67,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 57. [Active ECC88 XLR nonlinear mismatch calculation script](analysis/xlr/active_ecc88_nonlinear_mismatch_screen.py)
 58. [ECC88 Koren one-point normalization sensitivity](docs/G1_E88CC_KOREN_ONE_POINT_NORMALIZATION_SENSITIVITY_REV0_1.md)
 59. [ECC88 Koren one-point normalization calculation script](analysis/xlr/e88cc_koren_one_point_normalization.py)
+60. [ECC88 curve digitization and Koren validation protocol](docs/G1_E88CC_CURVE_DIGITIZATION_AND_KOREN_VALIDATION_PROTOCOL_REV0_1.md)
+61. [ECC88 Koren curve-fit validation utility](analysis/xlr/fit_e88cc_koren_from_digitized_curves.py)
 
 ## Repository principles
 
