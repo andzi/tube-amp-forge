@@ -89,3 +89,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 66. [ECC83S line-stage 5 V RMS internal-swing screen](docs/G1_ECC83S_LINE_STAGE_5V_INTERNAL_SWING_SCREEN_REV0_1.md)
 
 67. [ECC83S integrated source, tone-extrema and headroom screen](docs/G1_ECC83S_LINE_STAGE_GAIN_AND_TONE_EXTREMA_SCREEN_REV0_1.md)
+
+68. [G5 heater budget by XLR output architecture](docs/G5_HEATER_SUPPLY_ANALYSIS.md)
