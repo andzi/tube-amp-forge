@@ -98,3 +98,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 71. [RCA ECC99 cathode-follower output-stage screen](docs/G4_RCA_ECC99_CATHODE_FOLLOWER_SCREEN_REV0_1.md)
 72. [ECC99 RCA output-stage calculation script](analysis/rca/ecc99_cathode_follower_screen.py)
+
+73. [RCA ECC99 parallel-section cathode-follower screen](docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md)
+74. [ECC99 parallel-section RCA calculation script](analysis/rca/ecc99_parallel_cathode_follower_screen.py)
