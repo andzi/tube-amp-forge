@@ -1,6 +1,6 @@
 # G2 MM Phono Stage — Preliminary Topology and Gain Analysis
 
-**Revision:** 0.7  
+**Revision:** 0.8  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:54+02:00 (initial Git commit)
@@ -110,7 +110,7 @@ These are analytical model points, not selected values. The third-party E88CC Ko
 - 2 × ECC83S heaters: 0.60 A at 6.3 V.
 - Stereo MM-stage heater load: **1.20 A at 6.3 V**, or **7.56 VA** nominal.
 
-The 80 V heater reference is a candidate. The calculated nominal heater-cathode differences are within the cited tube limits, but cold-start, warm-up, shutdown and single-fault conditions remain to be checked.
+The former 80 V heater-elevation candidate is invalid for the E88CC input triode: its nominal Vk−Vh would be −77.55 V, exceeding JJ's −60 V limit. Carry +40 V as the revised phono heater-elevation candidate, with the +80 V follower grid-bias reference kept electrically separate. The 40 V value is only a static candidate; cold-start, warm-up, shutdown, reference-loss and single-fault conditions remain to be checked.
 
 ## 6. RIAA network alternatives
 
@@ -124,7 +124,7 @@ The 80 V heater reference is a candidate. The calculated nominal heater-cathode 
 
 **Disadvantages**
 - Requires separate candidate 250 V and 180 V B+ domains.
-- Requires an 80 V heater/grid reference for the two phono tubes.
+- Requires a +40 V phono heater-elevation candidate and a separate +80 V DC grid-bias reference for the follower grids.
 - Input capacitance is still model-dependent; verify the complete input connector, socket and wiring capacitance.
 - Tube model and tube-to-tube variation remain unvalidated.
 
@@ -210,3 +210,10 @@ The earlier 49.9 pF Miller estimate used the third-party Koren model's Cgk=3.7 p
 The 99.9 pF estimate must not be described as the nominal manufacturer-data result. Neither estimate is a guaranteed maximum: the JJ datasheet values are typical without tolerances, and the third-party model capacitances are not validated. Actual tube, socket, relay, grid-stopper and layout capacitance must be budgeted and measured. The 100 pF preamplifier input-capacitance figure remains a proposal, not an approved PH-002 value.
 
 The detailed calculation and correction history are recorded in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.3 and `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` revision 0.2.
+
+
+## 13. E88CC heater-cathode polarity correction — 2026-11-30T21:10:00+02:00
+
+The earlier +80 V heater elevation was a rating violation for the E88CC input triode. JJ specifies a maximum cathode-negative-to-heater voltage of 60 V. With the candidate input cathode at 2.45 V and heater elevation at 80 V, Vk−Vh = −77.55 V, exceeding the limit by 17.55 V.
+
+The revised working candidate is +40 V phono heater elevation, separate from the +80 V DC grid references used by the E88CC and ECC83S followers. At nominal operating points the four phono triode sections have Vk−Vh of −37.55 V, +41.65 V, −38.95 V and +40.76 V. A center-referenced 6.3 V RMS heater winding adds approximately ±4.45 V peak to each heater leg; the resulting static peak magnitudes remain below the respective JJ limits. This is not startup/shutdown or single-fault validation. See `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.4 for the calculation and remaining checks.
