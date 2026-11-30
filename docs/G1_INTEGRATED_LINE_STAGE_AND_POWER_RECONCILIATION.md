@@ -1,8 +1,8 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 1.2  
-**Date:** 2026-11-30T18:25:52+02:00 (revision 1.2)  
-**Status:** Historical analytical reconciliation; ECC83S line-stage gain results superseded by D-023; current load correction recorded in Section 10  
+**Revision:** 1.3  
+**Date:** 2026-11-30T18:32:09+02:00 (revision 1.3)  
+**Status:** Current D-026 candidate and load schedule in Section 11; earlier D-023 line-stage circuit remains rejected  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
 
