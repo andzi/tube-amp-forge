@@ -151,3 +151,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 107. [G2 Blencowe empirical MM tube-noise screen](docs/G2_MM_BLENCOWE_NOISE_SCREEN_REV0_1.md)
 108. [Reproducible Blencowe MM tube-noise calculation](analysis/phono/mm_blencowe_noise_screen.py)
+
+109. [G2 MM integrated partial noise budget](docs/G2_MM_INTEGRATED_PARTIAL_NOISE_BUDGET_REV0_1.md)
+110. [Reproducible MM integrated partial noise budget calculation](analysis/phono/mm_integrated_partial_noise_budget.py)
