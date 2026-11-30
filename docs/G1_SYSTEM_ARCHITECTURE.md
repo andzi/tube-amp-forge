@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.23  
-**Date:** 2026-11-30T18:08:55+02:00 (revision 0.23)  
+**Revision:** 0.24  
+**Date:** 2026-11-30T18:08:55+02:00 (revision 0.24)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -224,7 +224,7 @@ For AC heater windings, transformer VA must use the winding RMS voltage/current 
 
 The two 6E5 heaters, audio-tube heaters, rectifier heater, B+ current, relay/control loads and Bluetooth loads must all be included. Reserve margin must be justified from actual transformer data and thermal conditions rather than an arbitrary percentage.
 
-The earlier 120–160 mA base-current and 39.1/42.3 VA heater figures belong to a superseded candidate complement and must not be used for the current architecture. The current D-022/D-025 candidate reconciliation gives approximately **201.97–221.47 mA stereo B+ current** across the provisional 250 V, 180 V and 270 V-centre-tap domains, and **36.54 VA** nominal audio/indicator heater load. Adding a separate rectifier heater gives nominal totals of **42.84 VA** for the EZ81 winding option or **46.04 VA** for the GZ34S winding option. These are screening sums only: no transformer VA, secondary RMS current, rectifier/filter compatibility, startup margin or thermal rating is established. The optional 0D3/VR150 branch is not included in this current baseline.
+The earlier 120–160 mA base-current and 39.1/42.3 VA heater figures belong to a superseded candidate complement and must not be used for the current architecture. The last integrated candidate sum of 201.97–221.47 mA B+ and 36.54 VA heaters includes the D-023-rejected ECC83S line-stage allocation (5.676 mA stereo and 3.78 VA). Removing only that obsolete allocation gives a **known-load screening subtotal of 196.29–215.79 mA B+ across the provisional rails and 32.76 VA audio/indicator heaters**, both **excluding the replacement line/tone stage**. The replacement stage's current and heater demand are unknown and must be added when its topology is selected. Adding only the separate rectifier heater to the known heater subtotal gives 39.06 VA (EZ81 option) or 42.26 VA (GZ34S option), still excluding the replacement line/tone stage. These are load sums, not transformer ratings; no secondary RMS current, rectifier/filter compatibility, startup margin or thermal rating is established. The optional 0D3/VR150 branch is not included.
 
 ### 5.3 Preliminary recommendation
 
@@ -295,7 +295,7 @@ Verification sequence:
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.23.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.24.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
@@ -370,13 +370,15 @@ The following candidate dispositions supersede earlier architecture descriptions
 - **RCA output:** dedicated ECC99 output stage, one tube per channel with both triode sections paralleled through individual 22 Ω cathode ballast resistors, common 2.8 kΩ cathode return and 220 µF output coupling. D-025 is an engineering-selected candidate; model mismatch, thermal, DC-fault and hardware verification remain open.
 - **XLR output:** active tube-only ECC88 differential pair and two tube cathode-follower output legs per channel. This is the leading candidate over LL1970 transformer coupling because the LL1970 low-frequency saturation data have unresolved manufacturer discrepancy and do not yet demonstrate the required response/THD. D-022's conservative impedance target is ≤60 Ω per leg and ≤120 Ω differential. The active stage's preliminary open-loop gain is high; a full differential feedback network must close the gain near unity and meet output impedance/stability requirements. This feedback network has not yet been designed or simulated.
 - **Line/tone gain recovery:** D-023 rejects the current unbypassed ECC83S gain-stage/follower circuit as the final candidate. A replacement tube-only circuit is required. The exact passive tone network values and its loaded transfer function are still open.
-- **B+ envelope:** the current preferred output-stage candidates raise the preliminary stereo B+ current envelope to approximately 201.97–221.47 mA. GZ34S is the leading rectifier candidate; EZ81 examples do not support this envelope with margin. No rectifier operating point, transformer, first capacitor or PSU architecture is selected.
-- **Heaters:** updated audio/indicator heater load is 36.54 VA; with the separate rectifier winding the nominal total is 42.84 VA (EZ81) or 46.04 VA (GZ34S).
+- **B+ envelope:** the last 201.97–221.47 mA screening sum includes 5.676 mA from the D-023-rejected ECC83S line stage. The known-load subtotal after removing that obsolete allocation is **196.29–215.79 mA**, excluding the replacement line/tone stage and all margin. No rectifier, transformer, first capacitor or PSU architecture is selected.
+- **Heaters:** the last 36.54 VA audio/indicator sum includes 3.78 VA for the rejected line-stage tube allocation. The known heater subtotal excluding that allocation is **32.76 VA**; adding the separate rectifier heater gives 39.06 VA (EZ81) or 42.26 VA (GZ34S), before adding the replacement line/tone stage's unknown heater load.
 
 These remain engineering-selected candidates, not approved schematics. No complete LTspice simulation, physical measurement or qualified safety review is claimed. G1 remains OPEN.
 
 
 ## 14. Current G1 reconciliation and supersession control — 2026-11-30T18:08:55+02:00
+
+**Revision 0.24 correction:** the previous 201.97–221.47 mA / 36.54 VA candidate totals included the D-023-rejected line-stage allocation. The current known-load subtotal is 196.29–215.79 mA and 32.76 VA, excluding the replacement line/tone stage. Its actual loads remain unknown.
 
 This section is the current cross-document disposition after D-022 through D-025. It takes precedence over earlier candidate descriptions and numerical summaries in this document and in linked working notes where they conflict.
 
@@ -388,8 +390,8 @@ This section is the current cross-document disposition after D-022 through D-025
 | XLR output | Active tube-only ECC88 differential voltage stage with two tube cathode-follower output legs per channel; LL1970 remains a comparison/fallback, not the current lead candidate. | D-022 engineering-selected candidate; differential feedback network, loop gain, balance, CMRR, THD, noise and stability are not designed/simulated. |
 | Output impedance | Carry ≤60 Ω per driven leg and ≤120 Ω differential as conservative XLR development targets; preserve PERF-007 unchanged pending controlled measurement-definition closure. | D-022; target only, not verified performance. |
 | Connector gain | No current numerical connector gain is established. The previous +9.36 dB RCA / +9.98 dB XLR values depend on the D-023-rejected line-stage circuit and prior XLR gain assumptions. | Recalculation blocked by the replacement line-stage and active XLR feedback gains; do not use old figures as current-system predictions. |
-| B+ load | Approximately 201.97–221.47 mA stereo screening current across candidate domains. | Latest integrated reconciliation; no tolerance, ageing, startup or load margin; not a rectifier or transformer rating. |
-| Heater load | 36.54 VA nominal audio/indicator load; plus separate rectifier heater gives 42.84 VA (EZ81 option) or 46.04 VA (GZ34S option). | Nominal datasheet-current sum only; no winding regulation, RMS waveform, temperature or design margin. |
+| B+ load | 196.29–215.79 mA known-load subtotal across provisional domains, excluding the replacement line/tone stage. | Derived by removing the rejected ECC83S line stage's 5.676 mA from the prior 201.97–221.47 mA sum; no tolerance, ageing, startup or load margin. |
+| Heater load | 32.76 VA known audio/indicator subtotal excluding the rejected line-stage allocation; add the replacement stage later. | Derived by removing 3.78 VA from the prior 36.54 VA sum; rectifier heater adds 6.30 VA (EZ81) or 9.50 VA (GZ34S), before replacement-stage heaters. |
 
 ### G1 scope boundary
 
@@ -400,7 +402,7 @@ G1 shall close the coherent functional architecture, interface schedule, evidenc
 1. Replace the stale line-stage gain block with a tube-only candidate that has a defined feedback boundary and can be evaluated against the approved THD/headroom requirements; retain the rejected ECC83S circuit only as a reference.
 2. Recalculate connector gain and source-by-source level/headroom using the replacement line block, current D-025 RCA candidate and D-022 active XLR candidate, explicitly including the XLR differential feedback gain.
 3. Reconcile source/load interface assumptions and state which are test conditions versus normal operating envelopes.
-4. Keep power reporting separated by provisional rail domain; defer transformer VA and rectifier/filter sizing to G5, but carry the current 201.97–221.47 mA and 36.54 VA screening envelopes with their exclusions.
+4. Keep power reporting separated by provisional rail domain; the known-load subtotal is 196.29–215.79 mA B+ and 32.76 VA heaters, excluding the replacement line/tone stage. Add its actual operating-point and heater loads after selection; defer transformer VA and rectifier/filter sizing to G5.
 5. Update the project status and G1 exit-evidence checklist only after the revised calculations and artifacts have been checked.
 
 No new topology is approved by this reconciliation. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed.
