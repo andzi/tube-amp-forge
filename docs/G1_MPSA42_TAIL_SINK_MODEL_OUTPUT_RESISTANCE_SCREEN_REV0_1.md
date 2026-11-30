@@ -114,7 +114,7 @@ The corresponding first-order CMRR screen is approximately 67.7 dB. This simplif
 
 | Screen | Model-based estimate | Disposition |
 |---|---:|---|
-| 51.3 kΩ minimum first-order tail-impedance screen | 135.2 kΩ at low frequency; about 122.0 kΩ at 20 kHz in the simple capacitance screen | Passes this one unvalidated model case only |
+| 50.0 kΩ minimum first-order tail-impedance screen | 135.2 kΩ at low frequency; about 122.0 kΩ at 20 kHz in the simple capacitance screen | Passes this one unvalidated model case only |
 | 0.5 MΩ investigation target | Not reached | Fails this model case |
 | Complete XLR CMRR | Not calculated | Open |
 | Guaranteed MPSA42 output resistance | Not specified by datasheet | Not established |
