@@ -168,3 +168,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 117. [Reproducible MM stage resistor thermal-noise calculation](analysis/phono/mm_stage_resistor_noise.py)
 
 118. [G2 PHONO noise compatibility screen against PERF-006](docs/G2_PHONO_NOISE_VS_PERF006_SCREEN_REV0_1.md)
+
+119. [G2 MM follower grid-reference resistor noise follow-on](docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md)
+120. [Reproducible MM follower grid-reference resistor noise calculation](analysis/phono/mm_grid_reference_noise.py)
