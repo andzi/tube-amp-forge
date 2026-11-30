@@ -1,8 +1,8 @@
 # Project Status
 
-**Last updated:** 2026-11-30T21:08:18+02:00
-**Overall phase:** System architecture (G1)  
-**Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
+**Last updated:** 2026-11-30T21:09:00+02:00
+**Overall phase:** PHONO engineering (G2; G1 PASSED)  
+**Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
 
 ## Completed in repository baseline
@@ -682,3 +682,19 @@ The package preserves D-022/D-025/D-026 as engineering-selected working candidat
 - [ ] User review and explicit G1 architecture approval remain outstanding.
 
 This is document/equation cross-checking only. No integrated simulation, physical measurement, transformer sizing, qualified safety/EMC assessment or gate approval was performed.
+
+
+## G2 LL1941 loaded MC SUT screen — 2026-11-30T21:09:00+02:00
+
+- [x] Inspected the G2 MM/MC analyses, RIAA synthesis, MM operating-point candidate, LTspice-compatible netlist, requirements and decision register after G1 approval (D-027).
+- [x] Independently reconstructed the buffered N1 network as a complex AC nodal model using the integrated candidate values and load. Reproduced −20.1518 dB absolute transfer at 1 kHz and 0.03718 dB maximum normalized error over 10 Hz–50 kHz. This is analytical cross-checking, not SPICE or measurement.
+- [x] Created `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_1.md` and `analysis/phono/ll1941_loaded_screen.py`, including LL1941 primary/secondary winding DCR, reflected cartridge loading, loaded gain, reference phono/system levels and a limited thermal-noise screen.
+- [x] Corrected the prior ideal-ratio SUT gain estimates using LL1941 DCR. With 47 kΩ secondary load, the first-order effective cartridge loads are 186.0 Ω at 1:16 and 46.5 Ω at 1:32. The 1:16 case satisfies both cited cartridge loading recommendations; 1:32 is not suitable for the Denon DL-103's ≥100 Ω recommendation.
+- [x] Identified zero nominal margin in the MM input capacitance estimate: 50 pF fixed netlist capacitance plus approximately 49.9 pF modelled Miller capacitance totals approximately 99.9 pF, before unmodelled parasitics and tolerance.
+- [ ] Complete MM input-capacitance allocation and validate the E88CC model over the operating/signal trajectory.
+- [ ] Complete nonlinear overload/headroom analysis through all MM/MC stages, especially the 1:32 Quintet Red case.
+- [ ] Complete input-referred tube-noise and hum analysis; current SUT noise figures exclude the active phono stage and RIAA weighting.
+- [ ] Obtain/confirm LL1941 loaded frequency-response/equivalent-circuit parameters; the catalogue response is specified for a 10 Ω source and open-circuit secondary, not this loaded cartridge application.
+- [ ] Complete active tube MC versus SUT noise/headroom comparison and PHONO supply ripple/coupling analysis.
+
+No LTspice/SPICE simulation, physical transformer measurement, hardware noise measurement, qualified safety review or G2 gate approval occurred. Existing circuit values and topologies remain engineering proposals.
