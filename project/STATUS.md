@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:25:00+02:00
+**Last updated:** 2026-11-30T23:35:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -996,3 +996,17 @@ This is a model-based compatibility screen, not a measured S/N result. The A-wei
 - [ ] Add omitted reference/grid-stopper/capacitor/supply/heater/line-stage sources and validate with representative tube measurements.
 
 No approved requirements baseline or D-017 decision was changed. No numeric PHONO S/N limit is assigned by this engineering disposition. G2 remains OPEN; no SPICE simulation, physical measurement or gate closure is claimed.
+
+## G2 MM follower grid-reference resistor noise — 2026-11-30T23:35:00+02:00
+
+- [x] Added Q2 E88CC and Q4 ECC83S 1 MΩ grid-reference resistor Johnson noise, with JJ typical grid-capacitance first-order loading.
+- [x] Calculated 48.6725 µV RMS (Q2) and 17.3061 µV RMS (Q4) output-referred, RSS 51.6576 µV RMS over 200 Hz–20 kHz.
+- [x] Revised MM partial included-source RSS to 125.9532–127.7121 µV RMS for 150–300 pF total cartridge capacitance.
+- [x] Revised LL1941 SUT-fed partial included-source RSS to 133.1926 µV (DL-103 1:16), 110.1270 µV (Quintet Red 1:16) and 126.1286 µV (Quintet Red 1:32).
+- [x] Revised shorted-input A-weighted partial subtotal to 85.0320 µV RMS over 200 Hz–20 kHz.
+- [x] Added analysis/phono/mm_grid_reference_noise.py and included it in the MM and SUT integrated calculation scripts.
+- [ ] Model the real +80 V reference source noise/output impedance, channel-to-channel coupling, decoupling, startup and single-fault behavior.
+- [ ] Add remaining grid-stopper, capacitor, B+ ripple, heater and physical coupling terms; extend below 200 Hz with defensible tube-noise evidence.
+- [ ] Run updated scripts from a clean checkout and compare with independent calculations.
+
+The VREF source itself was treated as ideal and noiseless only to isolate resistor noise; this is not an acceptable final supply assumption. No SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
