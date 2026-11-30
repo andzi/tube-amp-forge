@@ -109,7 +109,6 @@ def riaa_zin(freq=1000.0):
 
 def riaa_transfer(freq=1000.0):
     s = 1j * 2.0 * pi * freq
-    w = 2.0 * pi * freq
     zc1 = 1.0 / (s * 293e-9)
     zc2 = 1.0 / (s * 100e-9)
     z_branch = parallel(806.0, zc2) + zc1
@@ -173,7 +172,7 @@ def main():
           f"Vgk={q_if['vgk']:.2f} V, Vpk={q_if['vpk']:.2f} V, gm={q_if['gm']*1e3:.3f} mA/V, "
           f"Rout~{q_if['rout']:.1f} Ohm, Pd={q_if['pd']:.3f} W, Rk power={q_if['rk_power']:.3f} W")
     print(f"  RIAA input impedance at 1 kHz: {abs(zin_riaa):.1f} Ohm; follower gain {db(av_if):.3f} dB")
-    print(f"RIAA network absolute transfer at 1 kHz: {db(h_riaa):.3f} dB")
+    print(f"RIAA loaded-node-to-grid transfer at 1 kHz: {db(h_riaa):.3f} dB")
     print(f"ECC83S post-RIAA gain stage: gain={db(av_gain):.3f} dB, Ia={q_gain['i']*1e3:.3f} mA, "
           f"Va={q_gain['vp']:.2f} V, Vk={q_gain['vk']:.2f} V, Vpk={q_gain['vpk']:.2f} V, "
           f"Pd={q_gain['pd']:.3f} W")
