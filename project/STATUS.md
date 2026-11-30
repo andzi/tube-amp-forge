@@ -1083,3 +1083,15 @@ The previous partial noise calculations remain useful for understanding the form
 ## G2 final-follower tube-family comparison — 2026-11-30T23:59:30+02:00
 
 At the exploratory required point (Vpk=163 V, Vgk=−7 V), the curated Koren models predict ECC83S effectively cut off, E88CC only 0.055 mA / 0.105 mS, and ECC99 2.374 mA / 2.720 mS per section. This supports investigating ECC99 rather than retaining ECC83S or substituting E88CC at the same bias. It does not validate ECC99 at this point; manufacturer-curve extraction remains the next evidence gate.
+
+
+## G2 ECC99 datasheet curve-validation preparation — 2026-11-30T23:59:45+02:00
+
+- [x] Opened the official JJ ECC99 datasheet and inspected its transfer/plate-characteristic graph.
+- [x] Prepared a project-specific digitization and Koren-validation protocol for Vpk=150–200 V and Vgk=−6 to −14 V.
+- [x] Added a fitting utility requiring calibrated point uncertainty, both plate/transfer curve families, and disjoint training/validation curve IDs.
+- [x] Added docs/G2_ECC99_CURVE_DIGITIZATION_AND_KOREN_VALIDATION_PROTOCOL_REV0_1.md and analysis/phono/fit_ecc99_koren_from_digitized_curves.py.
+- [ ] Retrieve and preserve the original official PDF in the calculation runtime, record its SHA-256, extract the graph at native resolution, and digitize the curves.
+- [ ] Fit and independently validate the ECC99 Koren model at the candidate operating region.
+
+The official PDF was visually inspected via web rendering, but raw PDF acquisition into the calculation runtime failed because the host could not be resolved. No coordinates were digitized and no model fit was run.
