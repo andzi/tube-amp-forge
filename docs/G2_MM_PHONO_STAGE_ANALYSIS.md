@@ -1,6 +1,6 @@
 # G2 MM Phono Stage — Preliminary Topology and Gain Analysis
 
-**Revision:** 0.5  
+**Revision:** 0.6  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:54+02:00 (initial Git commit)
@@ -70,7 +70,7 @@ The preliminary operating-point calculation in `docs/G2_MM_STAGE_OPERATING_POINT
 | Buffered N1 passive RIAA network | −20.15 dB |
 | ECC83S post-RIAA common-cathode stage | +36.54 dB |
 | ECC83S final cathode follower into 100 kΩ | −0.24 dB |
-| **Net MM phono gain** | **+41.35 dB** |
+| **Net MM phono gain** | **+41.34 dB** |
 
 At 5.5 mV RMS this predicts approximately 0.642 V RMS at the phono output, 1.89 V RMS at the RCA connector and 2.03 V RMS differential at the XLR connector using the current line/output-stage gain candidates. This is a small-signal gain budget, not an overload or THD result.
 
@@ -97,7 +97,7 @@ This uses one E88CC and one ECC83S per channel. The E88CC input stage is preferr
 ### Candidate operating points
 
 The preliminary Koren-model operating-point set is documented in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md`:
-- E88CC input stage: 250 V B+, 100 kΩ plate resistor, 1.5 kΩ unbypassed cathode resistor; approximately 1.65 mA, 25.6 dB gain and 50 pF Miller capacitance.
+- E88CC input stage: 250 V B+, 100 kΩ plate resistor, 1.5 kΩ unbypassed cathode resistor; approximately 1.63 mA, 25.6 dB gain and 50 pF Miller capacitance.
 - E88CC RIAA driver: 180 V plate rail, 80 V grid reference, 6.8 kΩ cathode resistor; approximately 12.0 mA and 90 Ω small-signal output resistance.
 - ECC83S post-RIAA gain: 250 V B+, 180 kΩ plate resistor, 1.5 kΩ cathode resistor with 470 µF bypass; approximately 36.5 dB gain.
 - ECC83S final follower: 250 V plate, 80 V grid reference, 40.2 kΩ cathode resistor; approximately 2.0 mA and 500 Ω output resistance into 100 kΩ.
@@ -196,3 +196,8 @@ The separate analytical RIAA-network calculations are documented in `docs/G2_MM_
 - IEC 60098:2020 record/reproduction characteristic background: https://standards.iteh.ai/catalog/standards/clc/a07ea2e9-9f5d-4943-86c6-99764f103a6f/en-iec-60098-2020
 
 **Evidence classification:** Tube and cartridge values are sourced manufacturer data. Gain and heater figures are analytical calculations. Topology and tube choices are proposals. No simulation or measurement is claimed.
+
+
+## 8. Koren common-cathode operating-point correction — 2026-11-30T09:46:00+02:00
+
+The common-cathode calculation helper was corrected to pass plate-to-cathode voltage into the Koren equation. The MM input and post-RIAA gain operating points are updated in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.2. The overall 1 kHz gain changes from +41.35 dB to +41.34 dB; the topology/gain-allocation conclusion is unchanged. These remain analytical model estimates, not measured tube results.
