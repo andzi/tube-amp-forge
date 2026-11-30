@@ -1,7 +1,7 @@
 # G1 Remaining-Work Engineering Review
 
-**Revision:** 0.4  
-**Recorded:** 2026-11-30T18:41:45+02:00 (revision 0.4; Europe/Vilnius)  
+**Revision:** 0.5  
+**Recorded:** 2026-11-30T18:48:27+02:00 (revision 0.5; Europe/Vilnius)  
 **Status:** Historical analytical review with current D-022/D-025/D-026 supersession addendum; proposals and unresolved items only  
 **Gate:** G1 system architecture — OPEN  
 **Authority:** `docs/FINAL_REQUIREMENTS.md` revision 0.4 and approved decisions D-017 through D-021  
