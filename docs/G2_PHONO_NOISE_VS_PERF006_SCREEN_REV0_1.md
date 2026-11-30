@@ -2,14 +2,14 @@
 
 **Revision:** 0.1  
 **Recorded:** 2026-11-30T23:14:54+02:00 (Europe/Vilnius)  
-**Status:** Conditional requirement compatibility screen; decision required  
+**Status:** Scope interpretation resolved by approved D-017; PHONO-specific noise limits remain TBD  
 **Gate:** G2 PHONO / system performance — OPEN
 
 ## 1. Objective
 
-Determine whether the current MM phono-stage candidate's calculated noise, with its input connector shorted, is compatible with the user-approved PERF-006 system S/N target if that target is intended to apply to the PHONO input.
+Determine the relationship between the MM phono candidate noise estimate and PERF-006, while respecting the approved scope in D-017.
 
-PERF-006 is ≥95 dB A-weighted, referred to 2 V RMS output, inputs shorted and volume maximum. The requirements baseline does not yet state whether this measurement applies to every input path or only to line-level inputs.
+D-017 in project/DECISIONS.md explicitly adopts the supplied line-preamplifier target specification and states that its targets do not automatically redefine MM/MC phono-stage performance requirements. Therefore PERF-006 (≥95 dB A-weighted, referred to 2 V RMS output, inputs shorted and volume maximum) applies to the line preamplifier, not automatically to the PHONO MM/MC stages. The 22 Hz–22 kHz A-weighted S/N bandwidth is also recorded in D-017.
 
 ## 2. Method and assumptions
 
@@ -26,7 +26,7 @@ All resistor noise uses 293.15 K. The tube-noise model uses the Blencowe empiric
 
 A-weighting is applied using the IEC/ANSI standard A-weighting transfer function. The integration band is 200 Hz–20 kHz to avoid extrapolating the Blencowe empirical model below its stated test band. This is not a complete 20 Hz–20 kHz result.
 
-The following +10 dB line gain is a provisional gain-budget assumption, not an approved final value. Line-stage noise is omitted.
+The following +10 dB line gain is a provisional gain-budget assumption, not an approved final value. Line-stage noise is omitted. This comparison is retained only as a sensitivity illustration; it is not a PERF-006 compliance test because D-017 scopes PERF-006 to the line preamplifier.
 
 ## 3. Calculated A-weighted phono output noise
 
@@ -54,26 +54,26 @@ V_{n,max}=\frac{2.00}{10^{95/20}}
 =35.57\ \mu\mathrm{V RMS}
 \]
 
-If PERF-006 applies to the phono input, the calculated phono-stage contribution alone corresponds to approximately 78.94 dB S/N at 2 V system output, about 16.06 dB below the target. This excludes line-stage noise and other omitted sources, so it is not a worst-case total.
+Under the provisional +10 dB line-gain assumption, the phono-stage contribution alone would correspond to approximately 78.94 dB S/N at 2 V system output. This is a sensitivity illustration only. It must not be reported as a PERF-006 failure or compliance result because the approved D-017 scope excludes automatic application of line-stage targets to PHONO.
 
 ## 4. Interpretation
 
 This is a material conditional incompatibility:
 
-- **If PERF-006 applies to a shorted PHONO input**, the current candidate is not close to the 95 dB target under the present average-triode noise model and +10 dB line-gain assumption. The design would require a substantial noise reduction or a separately approved PHONO noise criterion.
-- **If PERF-006 is intended for line-level inputs only**, this result does not establish a PERF-006 failure. A separate PHONO input-referred noise/SNR requirement and measurement method would still be needed.
+- **D-017 controls:** PERF-006 is a line-preamplifier target and does not automatically apply to the PHONO MM/MC stages. The 78.94 dB illustration is not a PERF-006 failure.
+- A separate MM and MC noise specification is still needed. It should define source impedance/cartridge model, reference input signal or input-referred noise, weighting, integration bandwidth, gain/volume state, and whether cartridge winding noise is included.
 - The result is a model-based screening estimate, not a JJ-specific prediction or physical measurement. The Koren E88CC mismatch and historical population nature of the Blencowe constants materially limit confidence.
 - The 200 Hz lower limit is not suitable for a final performance claim if the required audio bandwidth is 20 Hz–20 kHz. A valid final measurement band and weighting must be specified.
 
 Do not silently relax PERF-006, change the tube type, alter the gain distribution or add a bypass capacitor to Q1. Any such design change needs its own gain, distortion, overload, stability, RIAA and operating-point analysis.
 
-## 5. Required clarification
+## 5. Engineering disposition
 
-The one unresolved requirement interpretation that materially changes the design is:
+**Scope decision:** retain D-017 as written. PERF-006 is the line-preamplifier S/N requirement; do not extend it to MM/MC or create a new exception to it.
 
-**Does PERF-006's ≥95 dB A-weighted S/N requirement apply to the PHONO MM/MC inputs with those inputs shorted, or is it a line-input/system noise target with a separate PHONO noise specification?**
+**PHONO work required:** define separate MM and MC noise requirements and test methods. Prefer both input-referred equivalent noise and cartridge-referenced S/N at a declared reference level. State source resistance and cartridge sensitivity explicitly; separate intrinsic stage noise from cartridge thermal noise. Use the approved 22 Hz–22 kHz A-weighted bandwidth unless a technically justified PHONO-specific bandwidth is explicitly established.
 
-This must be resolved before G2 can claim noise compliance or select the phono architecture.
+No numerical PHONO limit is assigned by this report. The present partial 200 Hz–20 kHz calculation is not sufficient to set one.
 
 ## 6. Limitations and remaining work
 
@@ -82,7 +82,7 @@ This must be resolved before G2 can claim noise compliance or select the phono a
 - Include B+ ripple, rectifier charging-current coupling, heater hum, grounding and physical pickup.
 - Include downstream line-stage noise and the actual final line gain.
 - Obtain representative JJ tube-noise measurements or frequency-resolved noise evidence.
-- Extend the analysis to the approved 20 Hz–20 kHz or other specified measurement bandwidth.
+- Extend the analysis to the D-017 22 Hz–22 kHz A-weighted bandwidth; the current Blencowe empirical model's stated lower test limit is 200 Hz, so a defensible 22–200 Hz tube-noise model or measurement is required.
 - Repeat the calculation with a clean-checkout execution of the committed scripts and independent verification of the full A-weighting integration.
 
 No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
