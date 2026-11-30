@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.25  
-**Date:** 2026-11-30T18:11:39+02:00 (revision 0.25)  
+**Revision:** 0.26  
+**Date:** 2026-11-30T18:13:20+02:00 (revision 0.26)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -57,8 +57,8 @@ BLUETOOTH RECEIVER ─> ANALOG LINE OUTPUT ────┘
                                    ┌────────────────────┴───────────────────┐
                                    │                                        │
                                    v                                        v
-                         RCA TUBE OUTPUT STAGE                    XLR TRUE-BALANCED
-                         (single-ended)                           TUBE / TRANSFORMER
+                         RCA ECC99 PARALLEL-SECTION STAGE           ACTIVE ECC88 DIFFERENTIAL XLR
+                         (single-ended tube)                       (two driven tube legs)
                                    │                                        │
                                    └────────────────────┬───────────────────┘
                                                         │
@@ -101,7 +101,7 @@ This revised ordering is still a proposal. It adds a tube volume buffer to termi
 | Tone interface | Passive bass/treble network; physical DIRECT bypass | Requirement approved; insertion loss and control range to be calculated at G3. |
 | RCA output | Stereo unbalanced; PERF-007 ≤150 Ω from 20 Hz–20 kHz | Approved target. 10 kΩ is a specified performance-test load; minimum real-world operating load still needs explicit interface definition. |
 | XLR output | Stereo true-balanced; pins 2–3 differential; ≥5 V RMS max target at 1 kHz/10 kΩ/≤0.1% THD | Approved function and test definition. Per-leg voltage, phase symmetry, common mode, CMRR and output impedances require G4 definition. |
-| Line-to-output-stage input | Line-stage cathode follower drives selected RCA or XLR tube output stage | Proposed 1 MΩ nominal, ≥100 kΩ minimum; 50 kΩ is a conservative stress load. For XLR, define differential and common-mode input impedance separately. G4 proposal only; not approved. |
+| Line-to-output-stage input | Replacement tube-only line/tone recovery stage drives the selected D-025 RCA or D-022 XLR stage | Candidate 1 MΩ nominal / ≥100 kΩ minimum remains an interface proposal only; 50 kΩ is a historical stress case. Confirm actual input impedance and capacitance in G4. |
 | Power-amplifier load | Tube or solid-state power amplifiers | Functional intent approved; no universal input impedance/capacitance/cable envelope supplied. Design and verify at 10 kΩ test load plus separately justified representative loads. |
 | 6E5 indicators | One per channel; signal level indication | Feature approved. Signal reference, calibration, ballistics, detector loading and supply remain G3. |
 
@@ -134,7 +134,7 @@ At the approved gain limits:
 - 6 dB: Av = 1.995 (approximately 2.00).
 - 12 dB: Av = 3.981 (approximately 3.98).
 
-Illustrative output levels at maximum volume, using the current connector-gain candidates and tone-flat/direct reference conditions:
+Historical output-level arithmetic for the rejected ECC83S line-stage candidate only (D-023); these values are not current-system predictions:
 
 | LINE input | RCA output (+9.36 dB) | XLR output (+9.98 dB) |
 |---:|---:|---:|
@@ -161,11 +161,13 @@ Representative line-source levels, MM/MC cartridge outputs, amplifier sensitivit
 
 ### 4.5 Recommendation
 
-Carry approximately **+9.4 dB RCA / +10.0 dB XLR connector gain as the leading analytical candidate**, not as an approved selection. It produces approximately 1.47 V RMS RCA / 1.58 V RMS XLR from a 0.50 V RMS source and 5.88 V RMS RCA / 6.32 V RMS XLR from a 2.00 V RMS source, with tone flat and maximum volume, using the current line-stage and output-stage candidates. This is a more balanced starting point than 6 dB (which yields only 3.99 V from a 2 V source) or 12 dB (which yields 7.96 V and may create unnecessary output level with common digital sources). The 10 dB candidate has about 2.0 dB ideal voltage margin above the 5 V output target from a 2 V source; that margin must be reassessed after output loading, tolerances, mode-specific gain correction and tube headroom are included.
+**Engineering recommendation (proposal): target 10.0 dB connector-to-connector line gain** in both RCA and XLR modes, subject to final loaded analysis and output-stage gain matching. This is within the approved 6–12 dB range and provides useful margin in the representative higher-level LINE-source cases without choosing the maximum permitted gain.
 
-A 0.50 V source with 10 dB gain produces only about 1.58 V RMS. This may not reach rated output into an amplifier requiring 2.5 V sensitivity; a 12 dB option produces about 1.99 V RMS but still does not cover every such case. Therefore the final gain choice must be checked against the selected source and amplifier compatibility envelope. The volume control must safely accommodate higher-level sources and prevent unintended overdrive in normal use.
+The required gain to produce 5.00 V RMS from 2.00 V RMS is 7.96 dB; from 2.10 V RMS it is 7.54 dB. A 10.0 dB net gain gives 6.32 V RMS from 2.00 V RMS and 6.64 V RMS from 2.10 V RMS, corresponding to 2.04 dB and 2.46 dB above 5.00 V. It gives 1.58 V RMS from a 0.50 V source; even 12 dB gives only 1.99 V, so the 0.50 V case will not drive every high-sensitivity power amplifier to rated output. That is a compatibility/use-range limitation, not a change to PERF-005.
 
-Power-amplifier sensitivity affects the system's preferred operating range and volume-control usage, but does not change the preamplifier's standalone PERF-005 output requirement. Use the cited 0.25–2.5 V sensitivity examples as a comparison set, not as a claim that all amplifiers lie within that range. The current tone insertion loss and volume-control law have preliminary values, but connector gain must be finalized only after integrated loading, tube variation and output-stage simulation are complete.
+**Conditional active-gain allocation:** if the 50 kΩ T-pad retains 6.02 dB maximum-setting loss, the tone network has 6.00 dB flat loss (or DIRECT inserts an exactly matched reference pad), and D-025 RCA output transfer is −0.60 dB, then the line/tone recovery block must provide approximately **+22.62 dB** to obtain +10.00 dB net RCA gain. If the D-022 XLR closed-loop output transfer is 0.00 dB, it must provide approximately **+22.02 dB** for XLR. These are gain-allocation calculations from provisional losses, not a predicted or measured circuit result. The tone-network flat loss, DIRECT matching and XLR closed-loop gain are not yet established; recalculate with the actual circuits.
+
+The 10 dB recommendation is an engineering target for the next design iteration, not approval of a circuit or a change to PERF-011. The replacement line stage must preserve adequate internal headroom for maximum source level and tone boost, and the RCA/XLR output stages must independently meet their connector-level distortion and output requirements.
 
 ## 5. Preliminary power-domain architecture
 
@@ -295,7 +297,7 @@ Verification sequence:
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.25.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.26.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
