@@ -52,6 +52,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 42. [LL1970 loaded-output and flux calculations](docs/G1_LL1970_LOADED_OUTPUT_AND_FLUX_CALCULATIONS_REV0_1.md)
 43. [Active ECC88 differential model and headroom screen](docs/G1_ACTIVE_ECC88_DIFFERENTIAL_MODEL_AND_HEADROOM_SCREEN_REV0_1.md)
 44. [Active ECC88 differential proposed operating point](docs/G1_ACTIVE_ECC88_DIFFERENTIAL_PROPOSED_OPERATING_POINT_REV0_1.md)
+45. [ECC88 differential tail-source requirements](docs/G1_ECC88_DIFFERENTIAL_TAIL_SOURCE_REQUIREMENTS_REV0_1.md)
 
 ## Repository principles
 
