@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.34  
-**Date:** 2026-11-30T20:48:00+02:00 (revision 0.34)  
+**Revision:** 0.35  
+**Date:** 2026-11-30T21:05:00+02:00 (revision 0.35)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -176,8 +176,8 @@ The 10 dB recommendation is an engineering target for the next design iteration,
 | Domain | Loads / functions | Preliminary treatment |
 |---|---|---|
 | Mains primary | Inlet, switch, fuse, transformer primary, protective-earth bond | Physically segregated; protection and single-fault design under G6 with qualified review. |
-| Isolated B+ secondary and rectifier | Tube rectifier and reservoir/filter network | Tube rectifier is mandatory. Calculate from actual tube-stage current and rectifier datasheet; do not select transformer voltage or reservoir capacitance yet. |
-| PHONO B+ branch | E88CC MM input gain/RIAA follower and ECC83S post-RIAA gain/output follower; MC SUT or active front end | Dedicated filtered branch required. The 250 V / 180 V split remains a candidate allocation, not an approved rail schedule; compare shared rectifier plus filtering against a separate supply at G2/G5. |
+| Dedicated preamplifier B+ supply | Independent preamplifier transformer/rectifier supply; not shared with a power amplifier | User-directed separate supply architecture. Exact transformer/secondary/rectifier/filter remains G5; no ratings selected. |
+| PHONO B+ branch | E88CC MM input gain/RIAA follower and ECC83S post-RIAA gain/output follower; MC SUT or active front end | Separate filtered branch required by PH-005. Whether it uses the preamp's common tube rectifier with dedicated filtering or its own rectifier/transformer remains a G2/G5 comparison; the overall preamp supply itself is separate from any power-amplifier supply. |
 | LINE / output B+ branches | D-026 ECC83S global-feedback line stage and D-025 ECC99 RCA stage on provisional 250 V; D-022 active ECC88 differential XLR stage on provisional 180 V | Separate filtering/decoupling from phono. D-026 is a candidate, not a frozen circuit; D-022/D-025 output circuits and all rail voltages remain provisional. |
 | Heater supply | All audio tubes, rectifier heater, two 6E5 indicators | AC/DC, winding arrangement, current, reference/elevation and heater-to-cathode limits remain open. Budget every heater from exact datasheets after tube candidates are shortlisted. |
 | Low-voltage control | Relay coils, remote receiver, logic, mute/fault detection | Separate regulated/filtered domain; avoid sharing noisy return paths with phono. Voltage and current depend on chosen relays/control hardware. |
@@ -250,7 +250,7 @@ This is a partitioning recommendation only. It does not imply a separate transfo
 | Output mode | Parallel-fed stages; relay-select before output stages | Prefer relay selection before the two dedicated output stages, subject to mute sequencing and loading analysis. |
 | RCA | Dedicated single-ended tube buffer; shared-stage derivation | Dedicated stage is the preferred starting point under OUT-004/D-003; complete the mandated G4 comparison before selecting. |
 | XLR | Dedicated differential tube stage; single-ended tube voltage stage plus active tube phase splitter; transformer-balanced | Compare all three at G4. Must meet true-balanced definition and differential 5 V RMS requirement. |
-| B+ distribution | One rectifier with multiple filtered branches; separate PHONO rectifier/supply | Start with one tube rectifier and carefully isolated/filtered branches; evaluate separate PHONO supply based on ripple/coupling and transformer loading. |
+| B+ distribution | Dedicated preamplifier supply; within it, shared tube rectifier with separate filtered branches or dedicated PHONO rectifier/transformer | Preamplifier PSU is separate from the power amplifier. PHONO has its own filtered branch; rectifier/transformer partition within the preamp remains a G2/G5 comparison. |
 | Heaters | AC; DC; hybrid by stage | No selection. Compare hum, heater-to-cathode limits, heat, complexity and transformer burden using actual tube candidates. |
 
 ## 7. Safety, reliability and EMC constraints carried into architecture
@@ -423,3 +423,10 @@ No new topology or requirement is approved by this reconciliation. G1 remains OP
 ## 15. G1 gate-scope consistency correction — 2026-11-30T20:48:00+02:00
 
 The earlier Section 14 immediate continuation list mixed G1 architecture evidence with detailed G3/G4/G5/G6/G7/G8 implementation and verification tasks. This revision aligns the continuation sequence with the explicit G1 scope boundary in Section 14 and the staged gate table in `docs/ARCHITECTURE_AND_WORKFLOW.md`. Detailed subsystem work remains mandatory at its assigned later gate; it is not deleted or waived. The G1 remaining-work review revision 0.8 carries the corresponding blocker/dependency reclassification. No requirement, topology, or approval status is changed.
+
+
+## 16. Dedicated preamplifier PSU clarification and G1 package link — 2026-11-30T21:05:00+02:00
+
+The user's instruction that the supply architecture is **separate** is carried as a dedicated preamplifier power supply, not shared with a power amplifier. This does not by itself specify whether the PHONO branch has a separate rectifier or transformer. PH-005 requires a separate filtered PHONO branch; the shared-preamp-rectifier versus dedicated-PHONO-rectifier/transformer implementation remains a G2/G5 comparison. This distinction resolves the ambiguity in earlier wording without selecting transformer, secondary, rectifier or filter ratings.
+
+The consolidated G1 review artifact is `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1. It consolidates the signal architecture, interfaces, conditional gain allocation, rail-separated candidate power loads, alternatives, risks and explicit G1 approval scope. It is a proposal and does not close G1.
