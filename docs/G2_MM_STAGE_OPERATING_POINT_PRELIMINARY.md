@@ -1,6 +1,6 @@
 # G2 MM Phono — Preliminary Input, RIAA and Output Stage Operating Point
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G2 phono  
 **Date:** 2026-11-30T00:09:13+02:00 (initial Git commit)
@@ -19,7 +19,7 @@ Relevant requirements: PH-001 (RIAA), PH-002 (MM loading), PH-005 (filtered phon
 - Required phono gain for 2.00 V system output: approximately 41.2 dB at 1 kHz.
 - Buffered N1 passive RIAA network: R1 10.2 kΩ, R2 806 Ω, C1 293 nF, C2 100 nF, 22 µF input coupling, 2.2 µF output coupling.
 - The RIAA network is driven by an E88CC cathode follower with approximately 90 Ω source impedance and loaded by the post-RIAA ECC83S grid. The linear network model uses 170 pF for that grid input, representing a first-order Miller/interelectrode capacitance estimate.
-- Heater reference of 80 V and the stated B+ rails are proposals; heater-cathode transients and single-fault conditions remain open.
+- The 80 V follower grid-bias reference is a proposal and is separate from the heater elevation. A 40 V phono heater-elevation candidate is carried after the 80 V heater-elevation proposal was found to exceed the E88CC input triode's negative heater-cathode limit. Startup/shutdown and single-fault checks remain open.
 
 ## 3. Why the first-stage tube changes from ECC83S to E88CC
 
@@ -159,7 +159,7 @@ The 470 µF bypass capacitor gives a calculated stage gain variation of less tha
 | Output resistance estimate | 500 Ω |
 | Gain into 100 kΩ | −0.236 dB |
 
-The 80 V heater reference gives nominal heater-cathode differences of approximately +77.5 V for the E88CC input triode, −1.65 V for its follower, +79 V for the ECC83S gain triode and −0.76 V for its follower. These are within the cited nominal tube limits, but startup/shutdown and single-fault conditions remain mandatory.
+The former 80 V heater-elevation proposal is invalid: for the E88CC input triode, Vk=2.45 V and Vh=80 V give Vk−Vh=−77.55 V, exceeding JJ's −60 V limit by 17.55 V. The 80 V follower grid references are not heater references and remain separate. Carry +40 V as the revised phono heater-elevation candidate. At the nominal Q-points, Vk−Vh is −37.55 V (E88CC input), +41.65 V (E88CC follower), −38.95 V (ECC83S gain), and +40.76 V (ECC83S final follower). With a center-referenced 6.3 V RMS heater winding, each leg has approximately 4.45 V peak about the reference; the worst corresponding magnitudes are approximately 42.0 V, 46.1 V, 43.4 V and 45.2 V. These static estimates are within the cited limits, but startup/shutdown, loss of reference, heater faults and single-fault conditions remain mandatory.
 
 ## 7. Integrated 1 kHz gain budget
 
@@ -197,8 +197,8 @@ The 180 V follower rail and 250 V gain rails are distinct candidate domains. The
 
 ## 9. Safety and verification
 
-- The candidate includes 250 V and 180 V DC rails and an 80 V elevated heater/grid reference. These are hazardous voltage domains.
-- Check heater-cathode limits at cold start, warm-up, shutdown, open heater, loss of B+ and loss of the 80 V reference.
+- The candidate includes 250 V and 180 V DC rails, a proposed +40 V phono heater elevation, and separate +80 V follower grid-bias references. The heater supply and bias source are not modelled in the current netlist.
+- Check heater-cathode limits at cold start, warm-up, shutdown, open heater, loss of B+, loss of the +40 V heater reference and loss of the separate +80 V grid-bias reference.
 - Check E88CC follower plate dissipation at high mains, tube spread and no-load conditions.
 - Confirm the 470 µF cathode bypass capacitor's leakage, ripple current and failure behavior.
 - Keep the MM input and E88CC input grid wiring away from rectifier charging loops, mains transformer flux, relays and Bluetooth RF.
@@ -235,3 +235,18 @@ The 49.9 pF Miller estimate in Sections 3 and 6 uses the third-party Koren model
 With the netlist's 50 pF fixed input shunt allowance, the corresponding total estimates are approximately 81.2 pF and 99.9 pF. The 99.9 pF value is not a manufacturer-typical nominal result; it is the estimate using the unvalidated third-party model capacitances. The datasheet values are typical, not guaranteed maximums, and the Koren model values are not validated. Actual tube/socket/relay/layout capacitance and tube spread remain to be established and measured. Do not claim a 100 pF maximum is met from either estimate alone.
 
 This corrects the interpretation of the earlier 49.9 pF estimate without changing the proposed circuit or approving PH-002's capacitance value.
+
+
+## 12. E88CC heater-cathode polarity correction — 2026-11-30T21:10:00+02:00
+
+The earlier +80 V heater-elevation candidate was incorrectly assessed as compliant. JJ's official E88CC datasheet states (U_{+k/f-}=120\ V) and (U_{-k/f+}=60\ V): cathode positive relative to heater is limited to 120 V, while cathode negative relative to heater is limited to 60 V.
+
+At the input-triode Q-point, Vk≈2.45 V. With heater elevation +80 V:
+[
+V_{k-h}=2.45-80=-77.55\ V
+]
+This exceeds the −60 V limit by 17.55 V. The previous statement that all nominal H-K values were within limits is withdrawn.
+
+Carry +40 V as a revised phono heater-elevation candidate, independent of the +80 V DC grid reference used by the E88CC and ECC83S followers. At nominal Q-points, Vk−Vh is −37.55 V (E88CC input), +41.65 V (E88CC follower), −38.95 V (ECC83S post-RIAA gain), and +40.76 V (ECC83S final follower). With a center-referenced 6.3 V RMS winding, approximately ±4.45 V peak heater waveform about the reference gives worst absolute differences of 42.0 V, 46.1 V, 43.4 V and 45.2 V respectively. The E88CC input remains within its 60 V negative limit with approximately 18.0 V static-waveform margin.
+
+This is a nominal static candidate screen only. It does not establish startup, shutdown, reference-loss, heater-open/short, insulation, creepage, or single-fault safety. Heater topology and elevation remain unapproved. The LTspice-compatible netlist omits the heater supply; its 80 V VREF is a grid-bias reference, not a heater reference.
