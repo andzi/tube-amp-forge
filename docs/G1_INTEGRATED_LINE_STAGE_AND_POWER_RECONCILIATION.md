@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 1.1  
-**Date:** 2026-11-30T18:11:39+02:00 (revision 1.1)  
+**Revision:** 1.2  
+**Date:** 2026-11-30T18:25:52+02:00 (revision 1.2)  
 **Status:** Historical analytical reconciliation; ECC83S line-stage gain results superseded by D-023; current load correction recorded in Section 10  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
@@ -330,3 +330,24 @@ The previous 36.54 VA heater sum includes 3.78 VA for the rejected ECC83S line-s
 Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-022 (active ECC88 differential XLR stage). The detailed output stages remain unverified. The replacement line-stage candidate is unresolved. The 250 V / 180 V rail assignments are provisional domain assumptions, not approved rail specifications.
 
 **Disposition:** This note is a historical reconciliation plus a corrected known-load subtotal. Its earlier line-stage gain and headroom conclusions are superseded. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing, qualified safety review or gate approval is claimed.
+
+
+## 11. D-026 line-stage candidate and updated G1 load budget — 2026-11-30T18:25:52+02:00
+
+Section 10 records the corrected known-load subtotal before a replacement line stage was selected. D-026 now carries a two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower inside global negative feedback. The supporting report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_1.md`; the calculation script is `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`.
+
+The D-026 line-stage candidate adds **7.114 mA stereo** on the provisional 250 V domain and **7.56 VA** heater load. Its modelled 1 kHz active gain is +22.644 dB into 100 kΩ. The conditional +10.024 dB connector-gain allocation is based on the provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss, D-025 RCA transfer of −0.60 dB, and a D-022 XLR closed-loop transfer target of −0.60 dB. The tone-network loss and XLR feedback target remain unverified.
+
+Updated conditional system load schedule including D-026:
+
+| Candidate rail | Current | Nominal DC power |
+|---|---:|---:|
+| 250 V | 96.590–96.690 mA | 24.148–24.173 W |
+| 180 V | 106.814–126.214 mA | 19.227–22.719 W |
+| **Total** | **203.404–222.904 mA** | **43.374–46.891 W** |
+
+The 250 V total includes MM input gain 3.294 mA, MM post-RIAA stage 5.422 mA, D-025 RCA stage 71.38 mA, 6E5 planning load 9.38–9.48 mA, and D-026 line-stage gain/follower 7.114 mA. The 180 V total includes MM RIAA followers 24.014 mA, volume buffers 16–24 mA, and D-022 active ECC88 XLR stage 66.8–78.2 mA. Cross-check: 96.590 + 106.814 = 203.404 mA; 96.690 + 126.214 = 222.904 mA. Power is summed rail by rail; the mixed-rail current is not multiplied by a single voltage.
+
+The updated audio/indicator heater load is **40.32 VA**: eight E88CC, six ECC83S (two MM post-RIAA plus four line-stage tubes), two ECC99 and two 6E5. Adding a separate rectifier heater gives **46.62 VA** for the EZ81 winding option or **49.82 VA** for the GZ34S winding option. These are nominal current × voltage sums only. No transformer VA, secondary RMS current, rectifier/filter waveform, startup margin, mains tolerance, tube variation, PSU loss or thermal allowance is established.
+
+The D-026 circuit remains a quasi-static model candidate. It has not been run in LTspice/SPICE, checked for feedback stability, validated against JJ curves throughout the trajectory, measured or safety-reviewed. G1/G3 remain open.
