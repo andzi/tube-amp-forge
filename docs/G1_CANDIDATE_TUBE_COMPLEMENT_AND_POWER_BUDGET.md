@@ -188,3 +188,12 @@ The D-026 line-stage B+ load is 7.114 mA stereo on the provisional 250 V domain 
 This supersedes the earlier 16-tube / 36.54 VA complement and 201.97–221.47 mA current envelope. It remains a conditional candidate budget, not a transformer rating. No winding RMS current, rectifier waveform, startup, mains tolerance, tube variation, PSU losses, thermal margin or safety review is included.
 
 D-026 is engineering-selected under delegated authority for further analysis, not a frozen or user-approved circuit. G1 remains OPEN.
+
+
+## G2 PHONO final-follower candidate tube-complement update — 2026-11-30T23:59:55+02:00
+
+The exploratory G2 redesign adds one JJ ECC99 per channel for the phono final cathode follower, with both triode sections paralleled. This is additional to the two ECC99 tubes already allocated to the RCA output stage. The candidate system tube complement therefore increases from two to four ECC99 tubes, adding 10.08 VA of nominal 6.3 V heater load for the stereo PHONO pair.
+
+The phono stage's nominal B+ load becomes 14.1592 mA at 250 V and 24.0137 mA at 180 V (38.1729 mA mixed-rail total), subject to the exploratory ECC99 Q-point. See docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md.
+
+This is a candidate complement update only. The ECC99 Q-point is not validated against manufacturer curves; no tube count, operating point, heater winding or B+ architecture is approved by this note. G2/G5 remain open.
