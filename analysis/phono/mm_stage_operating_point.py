@@ -117,9 +117,11 @@ def riaa_transfer(freq=1000.0):
     z_output = 1.0 / (s * 2.2e-6)
     z_load = z_output + z_grid
     z_parallel = parallel(z_branch, z_load)
-    z_source = parallel(90.0, 1.0 / (s * 10e-12))
+    # The preceding follower_gain() already includes loading by riaa_zin().
+    # Therefore this transfer starts at the actual loaded RIAA input node;
+    # do not insert the follower's ~90 ohm output resistance a second time.
     z_input_cap = 1.0 / (s * 22e-6)
-    v_node = z_parallel / (z_source + z_input_cap + 10.2e3 + z_parallel)
+    v_node = z_parallel / (z_input_cap + 10.2e3 + z_parallel)
     return v_node * z_grid / (z_output + z_grid)
 
 
