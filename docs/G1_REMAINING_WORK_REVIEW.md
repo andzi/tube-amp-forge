@@ -209,18 +209,36 @@ The XLR driver needs a full per-triode DC solution; the active differential alte
 - Review single faults: open/short bleeders, failed rectifier, open/short filter capacitor, failed heater reference, heater-to-cathode fault, transformer insulation failure, coupling-capacitor short, feedback component open/short and mute relay failure.
 - No safety review or energized hardware work has been performed.
 
-## 9. Open decisions and G1 exit blockers
+## 9. G1 exit evidence versus downstream engineering
 
-1. Approve or revise the proposed XLR output-impedance definition.
-2. Select a leading XLR topology only after the active/LL1970 circuits have comparable operating-point and response/headroom evidence.
-3. Finalize exact tone-network component values and complete loaded AC/headroom model.
-4. Define rail-generation topology and calculate transformer/rectifier/filter performance with exact datasheet conditions.
-5. Approve heater-domain partition and AC/DC treatment after H-K/noise calculations.
-6. Complete per-triode operating-point/dissipation and heater-cathode checks for every selected candidate.
-7. Define amplifier input/cable capacitance and minimum normal operating load; 10 kΩ remains the approved performance test load, not automatically a minimum operating load.
-8. Submit all material architecture recommendations for explicit user approval.
+The controlling gate definition in `docs/ARCHITECTURE_AND_WORKFLOW.md` is: **system block diagram, source/load interfaces, and gain/power budget, with approved decisions**. The current G1 architecture document's Section 14 scope boundary further states that detailed G2–G6 subsystem design is not a G1 exit condition. Accordingly, the earlier list of eight items is reclassified below; it must not be used to hold G1 open for work assigned to later gates.
 
-G1 remains OPEN. This note does not close G1 or authorize construction.
+### 9.1 G1 exit evidence still required
+
+1. **Coherent functional architecture:** reconcile all confirmed inputs, relay source selection, volume, passive tone/DIRECT function, channel indicators, output selection, RCA/XLR outputs, mute/protection interfaces and power domains in one consistent block diagram.
+2. **Interface schedule:** state signal reference levels, source impedances/levels used for design cases, line-input impedance, output voltage definitions, approved 10 kΩ performance-test load, provisional amplifier/cable cases, and every unresolved operating-load assumption. Distinguish acceptance-test loads from normal-use limits.
+3. **Evidence-based gain budget:** use D-026/D-025/D-022 only as conditional working candidates; calculate the path by source and mode, show volume/tone assumptions, and do not claim a fixed connector gain while the exact tone and XLR feedback transfers remain unresolved. Keep all superseded D-023-dependent figures excluded.
+4. **Domain-level power budget:** reconcile candidate DC current and power separately for each provisional rail and nominal heater VA by function. Explicitly exclude transformer VA, rectifier compliance and winding ratings until G5.
+5. **Architecture decision package:** present the candidate block choices, alternatives, trade-offs, evidence and residual risks for explicit user review. Engineering delegation permits development recommendations; it does not itself pass a gate.
+6. **Cross-document consistency:** reconcile the architecture, source/gain note, integrated power reconciliation, requirements matrix, decision register and status. Mark every later-gate dependency with its owner gate and do not present it as a G1 blocker.
+
+### 9.2 Reclassified downstream work — not G1 exit blockers
+
+| Work item formerly listed as a G1 blocker | Responsible stage | Required later evidence |
+|---|---|---|
+| Exact passive tone-network R/C/potentiometer synthesis, loaded response, boost/cut, DIRECT matching and tone-extrema headroom | G3 | Exact two-port transfer and loading calculations; tolerance/channel tracking; simulation and prototype verification |
+| Detailed active ECC88 versus LL1970 XLR implementation, output-impedance convention, feedback, CMRR, balance, THD and cable-load stability | G4 | Comparable complete circuits, operating points, loop/stability and load analyses, then explicit design review |
+| Exact rail-generation topology, transformer, rectifier, reservoir/filter, winding RMS current and startup | G5 | Datasheet-condition calculations for loaded/unloaded/high-low mains and rectifier peak-current/PIV/inrush limits |
+| Heater-domain partition, AC/DC choice, winding regulation/thermal behavior and full H-K transient/fault checks | G5, with G6 safety review | Per-tube H-K envelope, heater waveform/reference and fault analysis; transformer winding/insulation review |
+| Full per-triode operating-point, dissipation and heater-cathode verification for each subsystem | Owning subsystem gate (G2/G3/G4/G5) | Complete circuit operating points, ratings/tolerances and startup/fault checks |
+| Qualified safety/EMC assessment and applicable jurisdiction | G6 | Applicable standards and construction-specific qualified review |
+| Full integrated LTspice model, model validation, tolerance corners and reproducible verification package | G7/G8, supported by G2–G6 designs | Complete schematic/netlist/model provenance, simulator version, logs, raw data, plots and review |
+
+The 10 kΩ load remains an approved performance-test condition; it is not automatically a minimum normal operating load. The representative amplifier input/cable envelope must be completed for G4 output design. G1 must carry this dependency explicitly rather than invent a minimum-load requirement.
+
+### 9.3 G1 disposition
+
+G1 is **OPEN** until Sections 9.1.1–9.1.6 have evidence in the controlled documents and the user explicitly approves the architecture gate. This reclassification does not relax any approved performance requirement, approve a circuit, or authorize construction.
 
 ## 10. Verification and source register
 
@@ -248,4 +266,4 @@ This review's Sections 2–7 are a 01:17 snapshot and contain earlier candidate 
 - **Output architecture:** D-025 parallel-section ECC99 is the RCA working candidate. D-022 active ECC88 differential output is the XLR working candidate; LL1970 is a fallback comparison, not the current lead candidate. Detailed circuits and feedback remain G4 work.
 - **Power:** including D-026, conditional B+ current is 203.404–222.904 mA across 250 V / 180 V domains, with nominal tube-load DC power 43.374–46.891 W. Audio/indicator heater load is 40.32 VA; separate rectifier-heater alternatives give 46.62 VA (EZ81) or 49.82 VA (GZ34S). These are load sums, not transformer ratings.
 
-**Current next work:** run the full two-channel LTspice D-026 circuit with the 22 pF compensation and exact tube models/parasitics; synthesize the exact passive tone/DIRECT network using the updated D-026 input-admittance envelope; calculate complete source-to-output gain/headroom and output-stage interaction; verify tube-model trajectories and tolerance; then continue the remaining G1 interface/power evidence. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed by this addendum.
+**Current next work:** finish the G1-only evidence package in Section 9.1: reconcile the block diagram and interface schedule; rebuild the conditional source-to-output gain budget without relying on unverified tone/XLR transfers; reconcile rail-separated B+ and heater loads; and prepare the architecture alternatives/decision package for explicit user review. Exact tone synthesis is G3, detailed XLR output design is G4, transformer/heater design is G5, qualified safety review is G6, and integrated simulation/verification is G7/G8. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed by this addendum.
