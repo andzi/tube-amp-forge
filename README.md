@@ -185,3 +185,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 127. [Reproducible ECC99 Koren curve fitting utility](analysis/phono/fit_ecc99_koren_from_digitized_curves.py)
 
 128. [G2 ECC99 PHONO follower B+ and heater impact](docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md)
+
+129. [G2 ECC99 phono follower bias sweep](docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md)
