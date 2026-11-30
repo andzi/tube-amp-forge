@@ -6,7 +6,7 @@
 **Status:** Engineering-selected candidate under delegated authority; analytical screening only; not a frozen or approved circuit  
 **Gate:** G1 OPEN  
 **Requirements:** SYS-002, PERF-001…PERF-007, PERF-011, OUT-006, OUT-007, SIM-001  
-**Decision:** Proposed D-026  
+**Decision:** D-026  
 **Calculation script:** `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`  
 **Tube model:** `simulation/models/JJ_Triodes_Koren.lib`, JJ-ECC83S subcircuit  
 **Model provenance:** Third-party Koren library; see `simulation/models/README.md`. Not supplied or endorsed by JJ Electronic.
