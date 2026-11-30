@@ -855,3 +855,15 @@ This is not a complete MM noise or S/N result: tube noise, RIAA resistor noise, 
 - [ ] Integrate the complete output-noise spectrum and compare against an approved PHONO S/N test condition.
 
 This is still not a complete MM noise or S/N result. Tube noise, other resistor noise, supply hum/ripple, line-stage noise and physical pickup remain omitted. No noise target is approved; G2 remains open.
+
+## G2 MM triode-noise evidence review — 2026-11-30T22:47:53+02:00
+
+- [x] Reviewed JJ E88CC datasheet noise specifications and established that the listed 300 Ω equivalent noise resistance and 4.6 dB noise figure are specified at 45 MHz and 200 MHz in a minimum-noise cascode condition; they are not audio-band specifications for this phono stage.
+- [x] Reviewed published audio-band measurements for JJ E88CC and ECC83S. The reported 30 Hz–8 kHz input-referred noise includes white, 1/f and other inherent device noise, but test currents and conditions do not match all four candidate triode operating points; the E88CC sample set also excluded five high-noise sections.
+- [x] Reviewed the AES paper abstract reporting flicker-dominated audio-band noise in most tested triodes and an operating-current dependence.
+- [x] Recorded applicability limits and the evidence required before assigning a quantitative tube-noise spectrum in `docs/G2_MM_TUBE_NOISE_EVIDENCE_SCREEN_REV0_1.md`.
+- [ ] Obtain and review the full AES paper and its equations/data.
+- [ ] Calculate a separate white-noise baseline from actual candidate gm values; do not treat it as complete audio-band tube noise.
+- [ ] Establish frequency-resolved tube-noise evidence at or near the candidate operating points before combining with passive resistor noise.
+
+The RF JJ noise figures are not used in the audio-band calculation. No complete tube-noise spectrum, MM S/N result, SPICE noise simulation or physical measurement is claimed. G2 remains open.
