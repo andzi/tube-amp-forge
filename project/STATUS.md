@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:59:55+02:00
+**Last updated:** 2026-11-30T23:59:58+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1112,3 +1112,17 @@ These are conditional DC/heater planning sums only. No transformer, rectifier, w
 - [x] Updated docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md to record two additional ECC99 tubes for the exploratory PHONO final-follower candidate, in addition to the two ECC99 RCA output tubes.
 - [x] Reconciled the candidate total to four ECC99 envelopes and added 10.08 VA stereo heater load for the PHONO pair.
 - [ ] Revisit the tube complement after manufacturer-curve validation and full noise/overload design; this remains a proposal, not an approved architecture.
+
+
+## G2 ECC99 phono follower bias-sweep and power correction — 2026-11-30T23:59:58+02:00
+
+- [x] Compared −7.0, −7.5 and −8.0 V Vgk targets at the 4.6006 V RMS Q4 drive case.
+- [x] Carried −7.5 V as the provisional target: 1.25124 mA per section, 34.954 kΩ common cathode resistor, 303 Ω output resistance, 0.04424% modelled H2–H10 THD and 0.994 V negative-grid margin.
+- [x] Updated the exploratory calculation script to the −7.5 V point.
+- [x] Revised PHONO current to 9.66683 mA at 250 V and 24.01368 mA at 180 V; PHONO DC power 6.73917 W.
+- [x] Revised system B+ envelope to 204.391–223.891 mA DC; 250 V rail 97.577–97.677 mA; 180 V rail 106.814–126.214 mA.
+- [x] Kept heater load unchanged: 17.64 VA PHONO, 50.40 VA system audio/indicator.
+- [x] Added docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md and docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_2.md; updated G5 planning records.
+- [ ] Validate the ECC99 model against JJ curves before using any candidate current, resistor, output impedance or THD value.
+
+The −7.0 V power report is superseded by rev0.2. The −7.5 V point remains exploratory; no hardware design or G5 gate closure is claimed.
