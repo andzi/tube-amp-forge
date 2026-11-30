@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:08:00+02:00
+**Last updated:** 2026-11-30T10:06:43+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -443,7 +443,7 @@ Deterministic sensitivity screen only; the KG1 perturbations are not tube matchi
 Analytical one-point normalization only. The original and normalized parameter sets remain sensitivity cases; neither is selected as the design model. G1 remains OPEN.
 
 
-## G1 ECC88 curve-digitization and Koren-validation preparation — 2026-11-30T10:08:00+02:00
+## G1 ECC88 curve-digitization and Koren-validation preparation — 2026-11-30T10:06:43+02:00
 
 - [x] Opened the official JJ Electronic E88CC datasheet and confirmed its published typical point and the presence of plate-characteristic curves (grid bias −1 V through −6 V) and transfer curves at 60 V, 90 V and 120 V.
 - [x] Created and linked `docs/G1_E88CC_CURVE_DIGITIZATION_AND_KOREN_VALIDATION_PROTOCOL_REV0_1.md`, defining source preservation, axis calibration, point uncertainty, curve-wise validation split and model acceptance review.
