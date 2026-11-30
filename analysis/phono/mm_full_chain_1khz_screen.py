@@ -242,14 +242,14 @@ def evaluate(input_rms_v, phase_count):
     return {
         "input_mV_RMS": input_rms_v * 1e3,
         "first_stage_output_V_RMS": fundamental_rms(h1),
-        "first_stage_THd_percent": thd_percent(h1),
+        "first_stage_THD_percent": thd_percent(h1),
         "riaa_driver_output_V_RMS": fundamental_rms(h2),
-        "riaa_driver_THd_percent": thd_percent(h2),
+        "riaa_driver_THD_percent": thd_percent(h2),
         "post_RIAA_grid_V_RMS": fundamental_rms(fourier(riaa_grid)),
         "post_gain_output_V_RMS": fundamental_rms(h3),
-        "post_gain_THd_percent": thd_percent(h3),
+        "post_gain_THD_percent": thd_percent(h3),
         "phono_output_V_RMS": fundamental_rms(h4),
-        "phono_output_THd_percent": thd_percent(h4),
+        "phono_output_THD_percent": thd_percent(h4),
         "post_gain_plate_min_V": min(x[1] for x in states3),
         "post_gain_plate_max_V": max(x[1] for x in states3),
         "post_gain_Vgk_min_V": min(x[3] for x in states3),
@@ -279,8 +279,8 @@ def main():
         print(name)
         print(high)
         print("4096/8192 phono THD (%):",
-              low["phono_output_THd_percent"],
-              high["phono_output_THd_percent"])
+              low["phono_output_THD_percent"],
+              high["phono_output_THD_percent"])
 
 
 if __name__ == "__main__":
