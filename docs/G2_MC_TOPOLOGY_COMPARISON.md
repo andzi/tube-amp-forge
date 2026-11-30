@@ -1,6 +1,6 @@
 # G2 MC Input — SUT versus Active Tube Gain
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Engineering comparison; proposal only  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:21+02:00 (initial Git commit)
@@ -188,3 +188,17 @@ No SPICE simulation, physical measurement or safety review has been performed fo
 - John Broskie, “Phono Preamps at Last” (split passive-RIAA insertion-loss discussion): https://www.tubecad.com/2007/09/blog0118.htm
 
 **Evidence classification:** Manufacturer specifications and transformer data are source-based. Reflected-load and gain figures are analytical calculations. Architecture recommendation is engineering judgment. No simulation or measurement is claimed.
+
+
+## 11. Loaded LL1941 DCR follow-on — 2026-11-30
+
+The ideal turns-ratio output estimates in Sections 3 and 8 are superseded for the LL1941 candidate by `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_1.md` revision 0.1. That follow-on includes the published primary and secondary winding DCR and the provisional 47 kΩ secondary load.
+
+Key corrected results:
+- LL1941 effective cartridge load: approximately 186.0 Ω at 1:16 and 46.5 Ω at 1:32.
+- DL-103 at 1:16: 3.899 mV loaded secondary signal, approximately 0.455 V phono output and 1.439 V system output under the provisional gain assumptions.
+- Quintet Red at 1:32: 13.726 mV loaded secondary signal, approximately 1.602 V phono output and 5.064 V system output under the same assumptions.
+- The 1:32 DL-103 configuration remains unsuitable because 46.5 Ω is below its manufacturer's ≥100 Ω recommendation.
+- The follow-on also includes a source-plus-transformer DCR/load thermal-noise screen. It is not a full phono S/N prediction.
+
+The LL1941 loaded calculations remain first-order resistive estimates: no magnetizing/leakage inductance, winding capacitance, core nonlinearity, frequency-dependent cartridge impedance, tube noise, SPICE simulation or physical measurement is included. No transformer, load or MC topology is approved.
