@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:12:43+02:00
+**Last updated:** 2026-11-30T09:13:20+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -270,3 +270,14 @@ This is manufacturer-source review and analytical quasi-static sensitivity work 
 - [ ] Transformer magnetizing/leakage inductance and winding capacitances remain unavailable in the controlled source set; do not claim full frequency response or THD from the idealized transformer model.
 
 Manufacturer-datasheet arithmetic only. No SPICE simulation, transformer characterization, physical measurement, safety review, topology approval or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 active ECC88 differential model and headroom screen — 2026-11-30T09:13:20+02:00
+
+- [x] Created and linked `docs/G1_ACTIVE_ECC88_DIFFERENTIAL_MODEL_AND_HEADROOM_SCREEN_REV0_1.md`.
+- [x] Compared the third-party JJ-E88CC Koren model with the JJ datasheet typical point: current −11.83%, gm −8.46%, rp +17.97%, μ +6.36%.
+- [x] Reconciled the 5 V RMS differential / 10 kΩ test condition to ±2.50 V RMS and ±3.536 V peak per leg, 0.500 mA RMS and 0.707 mA peak per leg in the ideal half-circuit.
+- [x] Screened small-signal differential output resistance at approximately 160 Ω using datasheet-typical gm and 174.8 Ω using the unvalidated model's local gm; neither is a compliance result.
+- [ ] Define a complete active differential circuit and calculate both triodes' DC operating points, dissipation, common-mode, swing, CMRR, heater-cathode stress and feedback stability.
+
+Datasheet/model arithmetic only. No SPICE simulation, physical measurement, safety review, topology approval or G1 closure is claimed. G1 remains OPEN.
