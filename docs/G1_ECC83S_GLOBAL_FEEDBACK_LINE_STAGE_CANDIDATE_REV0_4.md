@@ -83,7 +83,7 @@ At 1 kHz, finite-difference evaluation around the Q point with the 30.0 kΩ feed
 
 For comparison, the same first-stage Q point without the global feedback action has a static plate gain of approximately −18.34 V/V and a first-order Miller estimate of approximately 34.48 pF. The feedback therefore materially reduces the first-stage Miller estimate in this idealized static calculation.
 
-This 4.61 pF value is the intrinsic first-order Miller estimate only. The subsequent MNA screen, including the 22 pF stage-2 compensation and explicit stray/source/load cases, gives effective input capacitances of 8.162 pF nominal and 18.018 pF stress at 1 kHz. See Section 10 and `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md`. The tone network must use the frequency-dependent input admittance from the integrated AC model, not the 4.61 pF estimate alone.
+This 4.61 pF value is the intrinsic first-order Miller estimate only. The subsequent MNA screen, including the 22 pF stage-2 compensation and explicit stray/source/load cases, gives effective input capacitances of 8.162 pF nominal and 18.018 pF stress at 1 kHz. See Section 10 and `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`. The tone network must use the frequency-dependent input admittance from the integrated AC model, not the 4.61 pF estimate alone.
 
 ## 5. 1 kHz quasi-static nonlinear calculation
 
@@ -175,7 +175,7 @@ The nonlinear THD result is a quasi-static Koren-model calculation. The separate
 
 ## 10. Small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
 
-The companion MNA analysis is recorded in `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md`, with reproducible code in `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. It includes the three linearized ECC83 triodes, inter-electrode capacitances, 0.47 µF coupling capacitors, 220 µF output capacitor, 30 kΩ / 22 µF global feedback, 100 kΩ output-stage input, grid stoppers, source resistance, node-stray capacitances and a **22 pF capacitor across the second-stage grid and plate**.
+The companion MNA analysis is recorded in `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`, with reproducible code in `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. It includes the three linearized ECC83 triodes, inter-electrode capacitances, 0.47 µF coupling capacitors, 220 µF output capacitor, 30 kΩ / 22 µF global feedback, 100 kΩ output-stage input, grid stoppers, source resistance, node-stray capacitances and a **22 pF capacitor across the second-stage grid and plate**.
 
 For the stated nominal/stress cases, the MNA gives:
 - Phase margin: **85.80° nominal / 72.29° stress**.
