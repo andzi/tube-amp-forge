@@ -105,11 +105,11 @@ The same nodal model can be inverted to find the symmetric mismatch limit that j
 
 | Pair CMRR screen | Each triode gm deviation | Each triode rp deviation | Each plate-load deviation |
 |---:|---:|---:|---:|
-| 60 dB | ±1.665% | ±1.687% | ±50% (screen not restrictive in this range) |
+| 60 dB | ±1.665% | ±1.687% | Greater than ±50% (not reached) |
 | 70 dB | ±0.527% | ±0.534% | ±38.94% |
 | 80 dB | ±0.167% | ±0.169% | ±12.32% |
 
-These are model-derived mathematical limits for this simplified pair, not recommended production tolerances. The plate-load limit at 60 dB reaches the upper bound of the numerical search and is not a practical resistor-selection recommendation. Multiple simultaneous mismatches combine and may either reinforce or partially cancel; no cancellation credit should be taken without a full corner analysis.
+These are model-derived mathematical limits for this simplified pair, not recommended production tolerances. The plate-load mismatch limit at 60 dB was not reached within the ±50% numerical search bound and is not a practical resistor-selection recommendation. Multiple simultaneous mismatches combine and may either reinforce or partially cancel; no cancellation credit should be taken without a full corner analysis.
 
 The results emphasize that a 60 dB pair-level target would require approximately ±1.7% section gm/rp matching under this model, while an 80 dB target would require approximately ±0.17%. A real procurement criterion must be tied to measured operating current, plate voltage, warm-up, temperature and tube ageing. These figures do not define an approved XLR CMRR requirement.
 
