@@ -1,7 +1,7 @@
 # G1 Remaining-Work Engineering Review
 
-**Revision:** 0.8  
-**Recorded:** 2026-11-30T20:48:00+02:00 (revision 0.8; Europe/Vilnius)  
+**Revision:** 0.9  
+**Recorded:** 2026-11-30T21:05:00+02:00 (revision 0.9; Europe/Vilnius)  
 **Status:** Historical analytical review with current D-022/D-025/D-026 supersession addendum; proposals and unresolved items only  
 **Gate:** G1 system architecture — OPEN  
 **Authority:** `docs/FINAL_REQUIREMENTS.md` revision 0.4 and approved decisions D-017 through D-021  
@@ -267,3 +267,21 @@ This review's Sections 2–7 are a 01:17 snapshot and contain earlier candidate 
 - **Power:** including D-026, conditional B+ current is 203.404–222.904 mA across 250 V / 180 V domains, with nominal tube-load DC power 43.374–46.891 W. Audio/indicator heater load is 40.32 VA; separate rectifier-heater alternatives give 46.62 VA (EZ81) or 49.82 VA (GZ34S). These are load sums, not transformer ratings.
 
 **Current next work:** finish the G1-only evidence package in Section 9.1: reconcile the block diagram and interface schedule; rebuild the conditional source-to-output gain budget without relying on unverified tone/XLR transfers; reconcile rail-separated B+ and heater loads; and prepare the architecture alternatives/decision package for explicit user review. Exact tone synthesis is G3, detailed XLR output design is G4, transformer/heater design is G5, qualified safety review is G6, and integrated simulation/verification is G7/G8. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed by this addendum.
+
+
+## 11. G1 architecture package evidence map — 2026-11-30T21:05:00+02:00
+
+The consolidated review artifact `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1 has been created and indexed in README. Its coverage against Section 9.1 exit evidence is:
+
+| G1 exit evidence | Package location | Current disposition |
+|---|---|---|
+| 9.1.1 Functional architecture | Sections 2 and 2.2 | Draft functional signal/control architecture present; candidate implementation details remain proposals |
+| 9.1.2 Source/load interface schedule | Section 3 | Approved test conditions separated from normal operating-load/cable definitions; G4 owns remaining load envelope |
+| 9.1.3 Evidence-based gain budget | Section 4 | Conditional RCA source cases and phono references included; XLR gain and exact tone transfer explicitly unresolved |
+| 9.1.4 Domain-level power budget | Section 5 | Candidate rail-separated B+ and heater load sums included; transformer/rectifier/winding ratings excluded |
+| 9.1.5 Architecture decision package | Sections 6–8 | Alternatives, recommendations, risks and explicit G1 review scope included; user approval pending |
+| 9.1.6 Cross-document consistency | Sections 9–11 and linked artifacts | Major controlled references reconciled; remaining interface/decision review and user approval still required |
+
+The user's instruction for a **separate supply architecture** is interpreted at G1 as a dedicated preamplifier PSU, not shared with a power amplifier. The PHONO-specific requirement remains a separate filtered branch; whether that branch receives a dedicated rectifier/transformer is an internal G2/G5 comparison and has not been decided by this clarification.
+
+**Current disposition:** G1 review evidence is assembled, but G1 remains OPEN. This report does not constitute user approval or gate closure. No simulation, measurement, transformer sizing or qualified safety review is claimed.
