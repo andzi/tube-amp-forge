@@ -1,6 +1,7 @@
 # G2 — Direct Active MC Input Noise and Gain Budget
 
 **Revision:** 0.2  
+**Updated:** 2026-11-30T22:29:22+02:00 (Europe/Vilnius)  
 **Status:** Analytical feasibility budget; no active tube topology selected  
 **Gate:** G2 PHONO MM/MC  
 **Recorded:** 2026-11-30T21:09:00+02:00 (Europe/Vilnius)  
