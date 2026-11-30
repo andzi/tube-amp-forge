@@ -9,7 +9,7 @@ of the calculated complex input impedance at 1 kHz.
 No grid-current, tube capacitance, frequency-domain dynamics, noise, supply
 impedance, or validated tube-variation model is included. This is not SPICE.
 """
-from math import cos, exp, log1p, pi, sin, sqrt
+from math import cos, exp, log1p, log10, pi, sin, sqrt
 
 
 MODEL = {"mu": 35.56, "ex": 1.134, "kg1": 196.7, "kp": 278.19,
@@ -158,7 +158,7 @@ def evaluate(input_rms_v, phase_count):
         "first_stage_output_V_RMS": h1[0] / sqrt(2.0),
         "first_stage_THd_percent": thd1 * 100.0,
         "follower_output_V_RMS": h2[0] / sqrt(2.0),
-        "combined_gain_dB": 20.0 * __import__("math").log10(h2[0] / input_peak),
+        "combined_gain_dB": 20.0 * log10(h2[0] / input_peak),
         "follower_output_THd_percent": thd2 * 100.0,
         "first_plate_min_V": min(x[1] for x in first_states),
         "first_plate_max_V": max(x[1] for x in first_states),
