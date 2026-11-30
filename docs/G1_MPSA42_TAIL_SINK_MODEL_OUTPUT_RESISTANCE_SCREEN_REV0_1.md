@@ -81,14 +81,14 @@ This model-based estimate is above the 50.0 kΩ first-order 60 dB CMRR sizing th
 
 \[
 CMRR_{1st}\approx20\log_{10}(2g_mR_{tail})
-\approx68.5\;dB
+\approx68.6\;dB
 \]
 
 This is not a predicted or simulated complete-stage CMRR. It excludes ECC88 and resistor mismatch, base-reference impedance/noise, transistor spread, thermal gradients, wiring, layout and other frequency-dependent effects.
 
 ## 5. First-order capacitance screen at 20 kHz
 
-The model gives (C_{JC}=9.8356\;pF), (V_{JC}=0.35\;V), and (M_{JC}=0.28065). With a nominal collector-base reverse bias of approximately 1.328 V:
+The model gives (C_{JC}=9.8356\;pF), (V_{JC}=0.35\;V), and (M_{JC}=0.28065). With a nominal collector-base reverse bias of approximately 1.271 V:
 
 \[
 C_{JC,eff}\approx\frac{C_{JC}}{(1+V_R/V_{JC})^{M_{JC}}}
@@ -104,8 +104,8 @@ At 20 kHz:
 Treating this capacitance as a simple shunt to an AC-grounded base gives:
 
 \[
-R_{tail,20k}\approx135.2\;k\Omega\parallel1.256\;M\Omega
-\approx122.1\;k\Omega
+R_{tail,20k}\approx135.2\;k\Omega\parallel1.244\;M\Omega
+\approx122.0\;k\Omega
 \]
 
 The corresponding first-order CMRR screen is approximately 67.7 dB. This simplified calculation does not include the full transistor hybrid-π network, base-reference impedance, emitter-node coupling, board parasitics or the full differential-pair AC circuit. It is not a substitute for AC simulation with a validated model.
