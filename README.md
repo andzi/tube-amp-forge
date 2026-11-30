@@ -60,6 +60,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 50. [Tail-sink reference noise, temperature tracking and regulated alternatives](docs/G1_TAIL_SINK_REFERENCE_NOISE_TEMPERATURE_AND_REGULATED_OPTIONS_REV0_1.md)
 51. [ECC88 differential-pair CMRR and mismatch screen](docs/G1_ECC88_DIFFERENTIAL_PAIR_CMrr_MISMATCH_SCREEN_REV0_1.md)
 52. [Reproducible ECC88 differential-pair mismatch calculation](analysis/xlr/ecc88_diff_pair_cmrr_mismatch.py)
+53. [Koren common-cathode voltage-reference correction](docs/G1_KOREN_COMMON_CATHODE_VOLTAGE_REFERENCE_CORRECTION_REV0_1.md)
 
 ## Repository principles
 
