@@ -1,0 +1,98 @@
+# G1 ECC83S model curve and signal-level sweep — revision 0.1
+
+**Created:** 2026-11-30T09:11:42+02:00  
+**Status:** Analytical model-validation and sensitivity note; proposal only; no topology or component values approved  
+**Related:** `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md`, `analysis/line_stage/ecc83_line_stage_quasistatic.py`, `simulation/models/JJ_Triodes_Koren.lib`
+
+## 1. Objective
+
+Extend the earlier two-point quasi-static line-stage screen by:
+1. identifying the actual manufacturer evidence available for the JJ ECC83S model;
+2. mapping the first triode's operating trajectory into the manufacturer's published curve domain;
+3. sweeping input amplitude and follower load to determine whether the prior THD warning is a single-point artefact or a broader model trend.
+
+This is not a SPICE transient, an independent tube characterization, or a THD acceptance test.
+
+## 2. Manufacturer source and model provenance
+
+Primary source: JJ Electronic, **ECC83S / 12AX7 / 7025 datasheet**, manufacturer PDF:
+https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+
+The datasheet provides:
+- typical point: Ua = 250 V, Ug = −2 V, Ia = 1.2 mA, gm = 1.6 mA/V, Ri = 62.5 kΩ, μ = 100;
+- transfer curves Ia=f(Ug) for Ua = 100, 150, 200 and 250 V;
+- plate curves Ia=f(Ua) for Ug = −0.1, −0.5, −1, −1.5, −2, −2.5, −3, −3.5 and −4 V;
+- plotted graph domain approximately 0–350 V and 0–6 mA.
+
+The project's JJ-ECC83S model is a third-party Koren-equation fit, not a JJ-supplied or JJ-endorsed model. At the single datasheet typical point, its analytical prediction is approximately:
+- Ia = 1.261 mA versus 1.2 mA (+5.1%);
+- gm and rp are recorded in the existing model-validation script and should be treated as typical-point checks, not a full curve validation.
+
+The typical-point match does not establish accuracy of curvature, derivatives, capacitances, noise or distortion over a large signal trajectory. The datasheet curves are graphical; this revision does not claim that a numerical curve digitization or a point-by-point curve-fit residual analysis has been completed.
+
+## 3. First-triode signal trajectory
+
+Using the existing 250 V / 47 kΩ / 2.26 kΩ candidate and the same quasi-static Koren equation:
+
+| Grid input | Plate-to-cathode range | Grid-to-cathode range | Anode-current range |
+|---:|---:|---:|---:|
+| 0.080 V RMS | 207.85–211.06 V | −1.900 to −1.820 V | 0.791–0.856 mA |
+| 1.050 V RMS | 187.99–229.70 V | −2.416 to −1.360 V | 0.412–1.259 mA |
+
+The trajectory lies within the approximate voltage/current axes of the published JJ plate curves. This confirms that the relevant operating region is at least represented graphically in the datasheet; it does **not** validate the model's predicted curve shape or its local higher derivatives in that region.
+
+## 4. Quasi-static level and load sweep
+
+Method:
+- 1 kHz sinusoidal phase sweep, 512 equally spaced phases per cycle for this sensitivity run;
+- same JJ-ECC83S Koren DC equation and grid-current diode approximation as the existing analysis script;
+- same 250 V gain-stage supply, 47 kΩ plate resistor, 2.26 kΩ cathode resistor, 40.2 kΩ follower cathode resistor and 1 MΩ follower grid return referenced to 80 V;
+- 50 kΩ, 100 kΩ and 1 MΩ resistive AC follower loads;
+- harmonics 2–10 by Fourier projection;
+- 22 µF coupling capacitors treated as ideal shorts at 1 kHz; tone network and volume control omitted.
+
+| Gain-stage grid input | Follower load | Output fundamental RMS | Model H2–H10 THD | Minimum follower Vgk | Maximum follower Vgk |
+|---:|---:|---:|---:|---:|---:|
+| 0.080 V | 50 kΩ | 1.006 V | 0.0967% | −0.811 V | −0.719 V |
+| 0.080 V | 100 kΩ | 1.011 V | 0.0989% | −0.804 V | −0.725 V |
+| 0.080 V | 1 MΩ | 1.016 V | 0.1004% | −0.798 V | −0.732 V |
+| 0.400 V | 50 kΩ | 5.027 V | 0.4908% | −1.004 V | −0.539 V |
+| 0.400 V | 100 kΩ | 5.052 V | 0.5017% | −0.967 V | −0.572 V |
+| 0.400 V | 1 MΩ | 5.074 V | 0.5093% | −0.934 V | −0.602 V |
+| 0.800 V | 50 kΩ | 10.026 V | 1.0294% | −1.257 V | −0.325 V |
+| 0.800 V | 100 kΩ | 10.076 V | 1.0520% | −1.179 V | −0.388 V |
+| 0.800 V | 1 MΩ | 10.120 V | 1.0674% | −1.109 V | −0.446 V |
+| 1.050 V | 50 kΩ | 13.121 V | 1.4175% | −1.425 V | −0.199 V |
+| 1.050 V | 100 kΩ | 13.187 V | 1.4481% | −1.316 V | −0.279 V |
+| 1.050 V | 1 MΩ | 13.246 V | 1.4686% | −1.222 V | −0.353 V |
+
+All voltages in the table are RMS except Vgk extrema, which are instantaneous. The model predicts zero positive grid current in all listed cases.
+
+## 5. Interpretation
+
+1. The calculated H2–H10 distortion rises monotonically with signal amplitude in this model. At the 0.080 V RMS grid-input case, the predicted 0.0967–0.1004% is already nearly an order of magnitude above the system 0.01% 1 kHz THD limit. This is a serious model warning, **not** a valid circuit THD result.
+2. Changing the follower load from 50 kΩ to 1 MΩ changes the predicted THD only modestly in this model. The principal nonlinearity appears to be generated by the gain stage and is passed to the follower; a downstream local follower feedback loop would not remove distortion generated upstream unless the loop encloses that stage.
+3. At 1.050 V RMS input, the follower's least-negative instantaneous Vgk is −0.199 V at 50 kΩ, −0.279 V at 100 kΩ and −0.353 V at 1 MΩ. The 50 kΩ stress case therefore remains the tightest grid-bias-margin case in this model.
+4. The predicted output levels are internal line-stage values. They are not connector-level output capability, and they do not include the actual tone network, volume control, output stage, output-mode switching, or system feedback.
+5. The 512-phase sweep is a numerical refinement/sensitivity calculation, not independent validation. It uses the same Koren current law and grid-current approximation as the original script; it does not establish model accuracy.
+
+## 6. Required model validation before design selection
+
+- Digitize the JJ datasheet transfer and plate curves with a documented calibration, record sampled points and compare the Koren model at the same Ua/Ug coordinates. Report absolute and percentage residuals over the candidate operating region, not only the 250 V / −2 V typical point.
+- Compare model-predicted local gm and rp with manufacturer typical values and curve slopes around the actual quiescent point.
+- Independently reproduce the complete stage in LTspice with the exact model library, simulator version, netlist, operating-point log, transient waveform, FFT settings and raw data. Preserve these artifacts.
+- Cross-check harmonic results with a second numerical method and adequate time-step/settling settings.
+- Repeat with component tolerances and tube parameter spread. Existing passive Monte Carlo does not represent tube-to-tube spread, ageing, microphonics or tube noise.
+- Only after these checks should the topology be changed or judged against PERF-THD requirements.
+
+## 7. Engineering disposition
+
+**No design change is approved.** The current ECC83S line-stage candidate remains a proposal and G1 remains OPEN. The quasi-static distortion values must not be reported as predicted product performance or as a failed THD acceptance test.
+
+The next rational design study is a comparative, gain-normalized analysis of (a) retaining the ECC83S stage with substantially reduced per-stage swing, (b) redistributing voltage gain across more linear stages, and (c) a tube feedback arrangement that encloses the gain stage generating the distortion. Each alternative must preserve the approved tube-only audio output-stage constraint and be checked for noise, stability, headroom, loading and safety.
+
+## 8. Safety and evidence
+
+This is a hazardous high-voltage design. No live probing or construction is implied. Any energized testing requires a competent person, appropriately rated equipment, safe discharge procedure and voltage verification; bleeder resistors alone do not prove capacitors are discharged.
+
+**Evidence classification:** analytical Koren-equation calculation and datasheet-source review. No numerical datasheet-curve digitization, LTspice/SPICE transient, physical measurement, safety review, topology approval or gate closure is claimed.
