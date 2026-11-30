@@ -180,3 +180,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 124. [G2 exploratory ECC99 parallel phono final-follower screen](docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md)
 125. [Reproducible exploratory ECC99 phono follower calculation](analysis/phono/ecc99_parallel_phono_follower_screen.py)
+
+126. [G2 ECC99 curve digitization and Koren validation protocol](docs/G2_ECC99_CURVE_DIGITIZATION_AND_KOREN_VALIDATION_PROTOCOL_REV0_1.md)
+127. [Reproducible ECC99 Koren curve fitting utility](analysis/phono/fit_ecc99_koren_from_digitized_curves.py)
