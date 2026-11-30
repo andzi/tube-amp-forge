@@ -2,6 +2,7 @@
 
 **Revision:** 0.1  
 **Status:** Analytical small-signal model; proposal only  
+**Recorded:** 2026-11-30T22:35:59+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Gate:** G2 PHONO MM/MC
 
 ## 1. Objective
@@ -42,7 +43,7 @@ The corrected small-signal gain from the E88CC input grid to the phono output is
 
 The calculated normalized response error against the ideal 3180/318/75 µs RIAA playback characteristic from 10 Hz to 50 kHz is:
 
-<badge color="success">Nominal model result</badge> **0.000 to +0.032 dB**
+**Nominal model result:** 0.000 to +0.032 dB
 
 Selected points:
 
