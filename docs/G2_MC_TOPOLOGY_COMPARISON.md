@@ -215,3 +215,10 @@ The integrated shared MM/RIAA gain is corrected from approximately 41.35 dB to 4
 The first-order overload screen in docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md uses the loaded LL1941 secondary signals and the existing Q1/Q2 operating points. At a 5× cartridge-output stress case, the Quintet Red at 1:32 is estimated to drive the Q2 E88CC follower grid to +0.207 V peak relative to its cathode, beyond the approximate Vgk=0 positive-grid boundary. The same cartridge at 1:16 remains at approximately −0.619 V peak, and the DL-103 at 1:16 remains at approximately −1.120 V.
 
 Carry 1:16 as the default LL1941 ratio for both reference cartridges. Do not carry 1:32 as the default for the present shared MM front-end; retain it only as a conditional future option after complete overload analysis or a changed front-end. This is a first-order small-signal boundary screen, not a grid-current model or transient simulation. The 5× stress multiplier is an engineering assumption, not an approved groove-velocity requirement.
+
+
+## Shared MM/RIAA final-follower overload correction — 2026-11-30T23:58:00+02:00
+
+The existing ECC83S final follower is overloaded even at the 2M Red MM reference level and Quintet Red LL1941 1:16 reference level. The detailed 1 kHz boundary calculation is in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. Its approximate Q4 grid limit is 0.541 V RMS, corresponding to 0.526 V RMS phono output. The present MM and MC reference levels exceed this boundary, so the shared MM/RIAA chain cannot be carried forward with the existing Q4 operating point.
+
+The previous 1:16 SUT ratio recommendation remains only a loading/first-follower screen; it does not establish full-chain overload capability. Redesign the final follower first, then repeat the ratio and full-chain overload comparison. No replacement tube or operating point is approved.
