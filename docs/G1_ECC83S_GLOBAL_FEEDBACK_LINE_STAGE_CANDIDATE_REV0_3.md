@@ -83,7 +83,7 @@ At 1 kHz, finite-difference evaluation around the Q point with the 30.0 kΩ feed
 
 For comparison, the same first-stage Q point without the global feedback action has a static plate gain of approximately −18.34 V/V and a first-order Miller estimate of approximately 34.48 pF. The feedback therefore materially reduces the first-stage Miller estimate in this idealized static calculation.
 
-This 4.61 pF value is the intrinsic first-order Miller estimate only. The subsequent MNA screen, including the 22 pF stage-2 compensation and explicit stray/source/load cases, gives effective input capacitances of 8.146 pF nominal and 17.840 pF stress at 1 kHz. See Section 10 and `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`. The tone network must use the frequency-dependent input admittance from the integrated AC model, not the 4.61 pF estimate alone.
+This 4.61 pF value is the intrinsic first-order Miller estimate only. The subsequent MNA screen, including the 22 pF stage-2 compensation and explicit stray/source/load cases, gives effective input capacitances of 8.162 pF nominal and 18.018 pF stress at 1 kHz. See Section 10 and `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`. The tone network must use the frequency-dependent input admittance from the integrated AC model, not the 4.61 pF estimate alone.
 
 ## 5. 1 kHz quasi-static nonlinear calculation
 
