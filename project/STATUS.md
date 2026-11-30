@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:40:17+02:00
+**Last updated:** 2026-11-30T09:41:32+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -374,10 +374,11 @@ Analytical comparison only. All bias topologies and auxiliary rails remain propo
 
 ## G1 ECC88 differential-pair CMRR and mismatch screen — 2026-11-30T09:40:17+02:00
 
-- [x] Created `docs/G1_ECC88_DIFFERENTIAL_PAIR_CMrr_MISMATCH_SCREEN_REV0_1.md` and reproducible standard-library calculation `analysis/xlr/ecc88_diff_pair_cmrr_mismatch.py`.
+- [x] Created `docs/G1_ECC88_DIFFERENTIAL_PAIR_CMrr_MISMATCH_SCREEN_REV0_1.md` revision 0.2 and reproducible standard-library calculation `analysis/xlr/ecc88_diff_pair_cmrr_mismatch.py`; added inverse matching-limit calculations.
 - [x] Solved the three-node small-signal differential-pair equations with finite tail impedance using the proposed Koren local gm = 9.745 mS and rp = 3.497 kΩ, 10 kΩ plate loads and the prior model-derived tail-impedance estimates.
 - [x] At 122.6 kΩ tail impedance, calculated approximately 101.81 dB for ±1% plate-load mismatch, 64.43 dB for ±1% gm mismatch, 50.43 dB for ±5% gm mismatch, and 50.55 dB for ±5% rp mismatch.
 - [x] Found that increasing tail impedance from 51.3 kΩ to 500 kΩ improves the ±1% gm-mismatch result by less than 1 dB in this linearized model; tube-section mismatch, not tail impedance, becomes dominant.
+- [x] Inverted the model for one-variable matching limits: approximately ±1.665% gm and ±1.687% rp per triode for a 60 dB pair-level screen; approximately ±0.167% and ±0.169%, respectively, for 80 dB. These are illustrative model limits, not procurement specs.
 - [ ] Obtain curve-validated ECC88 models or measured tube-pair data; the current Koren model has a material JJ typical-point mismatch and the mismatch cases are illustrative.
 - [ ] Extend the calculation through the cathode followers, output coupling networks and any feedback, and define an XLR CMRR test method/acceptance limit.
 - [ ] Replace the resistive tail model with an exact selected CCS/reference network and run reproducible LTspice AC/transient studies after the circuit/model are frozen.
