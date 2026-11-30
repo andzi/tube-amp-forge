@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T18:52:25+02:00
+**Last updated:** 2026-11-30T18:53:47+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -629,6 +629,7 @@ No G1 gate closure, complete circuit, SPICE simulation, physical measurement, tr
 - [x] Created D-026, the line-stage candidate report and calculation script; added report/script links to README. Updated architecture to revision 0.33, integrated reconciliation to revision 1.6, source/gain note to revision 0.17, tube complement/power budget to revision 1.3, G5 rectifier comparison to revision 0.9, G5 heater analysis to revision 0.4, G3 tone-load analysis to revision 0.12, and G1 remaining-work review to revision 0.7. Candidate report: `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md`; MNA report: `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`.
 - [ ] Execute the committed calculation script from a repository checkout and independently review its output; current analytical calculations were performed interactively in Python, and the script was fetched for content inspection but not executed from checkout.
 - [x] Updated the G3 tone-network load screening: the MNA effective input capacitance is 8.162 pF nominal / 18.018 pF stress at 1 kHz, and 8.323 pF / 18.661 pF at 50 kHz. Use 1 MΩ || 8.16 pF nominal and 1 MΩ || 18.02 pF stress; retain 35.9 pF as a historical stress case for the rejected D-023 circuit. This remains a lumped MNA estimate, not the full layout-dependent input admittance.
+- [x] Amended D-026 decision record with the corrected input-admittance reference plane and current G3/G1 report links.
 - [x] Created `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md` and `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. The model includes triode capacitances, coupling networks, source/grid stoppers, lumped stray/output capacitance and 22 pF stage-2 compensation. Return-ratio determinant identity residual is below 2e−10 at checked frequencies. No LTspice/SPICE run is claimed.
 - [ ] Run actual LTspice analysis including parasitics, full feedback-loop stability, exact passive tone/DIRECT network, D-025 RCA or D-022 XLR output stage, load/cable envelope and power-supply impedance.
 - [ ] Validate the ECC83S Koren model against JJ manufacturer curves across the actual operating trajectories; perform tolerance/tube-spread analysis and physical measurements later.
