@@ -109,3 +109,16 @@ Carry this parallel ECC99 follower as the leading **exploratory** Q4 redesign ca
 - Existing model provenance/typical-point comparison: docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md and analysis/models/validate_jj_koren_models.py.
 
 No SPICE simulation, physical measurement, curve digitization, safety review or G2 gate closure is claimed.
+
+
+## Same-point tube-family model comparison — 2026-11-30T23:59:30+02:00
+
+At the same exploratory (V_{pk}=163) V, (V_{gk}=-7) V point, the three currently curated project Koren models predict:
+
+| Model | Ia per section | gm | rp | Interpretation |
+|---|---:|---:|---:|---|
+| JJ ECC83S | effectively cut off | effectively zero | extremely high | Not a viable follower at this required negative grid bias |
+| JJ E88CC | 0.0552 mA | 0.105 mS | 206 kΩ | Far too little transconductance for a useful low-impedance follower |
+| JJ ECC99 | 2.3743 mA | 2.720 mS | 7.295 kΩ | Only one of these three models that gives a plausible follower operating point |
+
+This comparison explains why ECC99 is the leading tube-family candidate for further investigation. It does **not** validate the ECC99 low-current point; the official JJ plate/transfer curves must be digitized and compared before using the point or model for final design.
