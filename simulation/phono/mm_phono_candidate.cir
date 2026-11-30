@@ -5,6 +5,7 @@
 .include "../models/JJ_Triodes_Koren.lib"
 *
 * Idealized supplies; ripple, source impedance, heater circuits and startup omitted.
+* VREF=80 V is a follower grid-bias reference only; it is NOT the heater elevation.
 VBPH BPH 0 250
 VBPF BPF 0 180
 VREF VREF 0 80
