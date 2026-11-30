@@ -310,3 +310,17 @@ This is a Koren-model analytical proposal only. The 180 V rail, topology and all
 - [ ] Re-solve the complete differential circuit with the selected candidate source and tube/resistor tolerances.
 
 Analytical sizing only. No physical tail circuit, SPICE simulation, curve digitization, physical measurement, safety review, component selection, architecture approval or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 MPSA92 PNP tail-source candidate screen — 2026-11-30
+
+- [x] Created `docs/G1_MPSA92_PNP_TAIL_SOURCE_CANDIDATE_SCREEN_REV0_1.md` revision 0.1.
+- [x] Screened a PNP high-side current-setting arrangement using an MPSA92, assumed +12 V auxiliary rail, ideal 4.30 V reference, 412 Ω emitter resistor and 1.50 kΩ reference-feed resistor.
+- [x] Calculated approximately 16.34–16.58 mA collector current over an assumed β = 25–40 bracket; the datasheet does not guarantee hFE at exactly 16.2 mA.
+- [x] Calculated approximately 48.5 mW nominal transistor dissipation, 119 mW emitter-resistor dissipation, and 44.2 mA / 0.531 W stereo +12 V auxiliary-rail demand.
+- [x] Screened illustrative rail/reference/VBE sensitivity; current regulation is not yet sufficiently controlled for selection.
+- [ ] Obtain a defensible output-resistance estimate; the datasheet does not specify Early voltage or minimum output resistance at this operating point.
+- [ ] Compare PNP Wilson/cascode alternatives, compliance, startup and single-fault behavior.
+- [ ] Re-solve the ECC88 pair with a realizable high-output-impedance tail source.
+
+Analytical candidate screen only. The +12 V rail, reference, transistor topology and all component values remain unapproved. No SPICE simulation, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure is claimed. G1 remains OPEN.
