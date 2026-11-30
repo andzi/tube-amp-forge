@@ -1,6 +1,7 @@
 # G2 MM Phono — Interstage Buffer and RIAA Drive Comparison
 
 **Revision:** 0.5  
+**Updated:** 2026-11-30T22:29:22+02:00 (Europe/Vilnius)  
 **Status:** Engineering proposal; no topology or operating point approved  
 **Gate:** G2 phono  
 **Date:** 2026-11-29T23:49:24+02:00 (initial Git commit)
