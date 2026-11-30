@@ -10,7 +10,7 @@ K_B = 1.380649e-23
 TEMPERATURE_K = 293.15
 SYSTEM_REFERENCE_V = 2.0
 LINE_GAIN_DB = 10.0
-MM_PHONO_GAIN_DB = 41.34
+MM_PHONO_GAIN_DB = 41.412147480234786
 
 CARTRIDGES = {
     "Denon DL-103": {"source_ohm": 40.0, "output_v": 0.3e-3},
@@ -46,7 +46,7 @@ def main():
     dl = calculate(40.0, 0.3e-3)
     ort = calculate(7.0, 0.5e-3)
     assert abs(dl["max_active_stage_noise_for_1dB_penalty_nV_sqrt_Hz"] - 0.4094812) < 1e-6
-    assert abs(ort["additional_gain_before_MM_chain_dB"] - 20.7012) < 1e-3
+    assert abs(ort["additional_gain_before_MM_chain_dB"] - 20.6291) < 1e-3
 
 
 if __name__ == "__main__":
