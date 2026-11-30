@@ -118,8 +118,8 @@ The required net phono gains are:
 - Quintet Red, 0.5 mV: 62.04 dB.
 
 Relative to the existing 41.412 dB MM/RIAA candidate, a direct active MC pre-gain block placed ahead of the MM/RIAA chain would need approximately:
-- 25.14 dB additional gain for the DL-103 reference.
-- 20.70 dB additional gain for the Quintet Red reference.
+- 25.07 dB additional gain for the DL-103 reference.
+- 20.63 dB additional gain for the Quintet Red reference.
 
 This is gain arithmetic only. It does not demonstrate that a tube-only MC input can achieve sufficiently low input-referred noise, adequate overload margin, stable operation or acceptable hum. No validated tube-noise model or measured input-noise data are available in the current evidence package. A direct active tube MC topology therefore remains an open comparison, not rejected.
 
