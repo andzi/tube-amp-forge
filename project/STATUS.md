@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:26:14+02:00
+**Last updated:** 2026-11-30T22:29:22+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -785,3 +785,16 @@ This is a quasi-static third-party-model screen of the first triode only. Grid c
 - [ ] Validate the E88CC model across JJ curves and include rail/component/tube variation before using THD or dissipation as design predictions.
 
 This remains a two-triode quasi-static third-party-model screen. It is not a full phono overload analysis, SPICE simulation, measurement, or safety assessment.
+
+
+## G2 integrated MM gain reference-plane correction — 2026-11-30T22:29:22+02:00
+
+- [x] Audited the integrated gain multiplication in `analysis/phono/mm_stage_operating_point.py` and found the E88CC follower output impedance was counted twice: once in the follower gain calculated into the RIAA input impedance and again in the RIAA transfer's 90 Ω Thevenin source.
+- [x] Corrected the gain calculation to use the loaded follower output node as the RIAA transfer reference plane. The standalone N1 network result of −20.152 dB with a 90 Ω Thevenin source remains valid; the loaded-node-to-ECC83S-grid transfer for the integrated gain is −20.080 dB.
+- [x] Recalculated the stage gains: +25.618 dB input triode, −0.425 dB loaded follower, −20.080 dB RIAA node-to-grid, +36.536 dB ECC83S gain, −0.237 dB final follower. Correct net MM gain: +41.412 dB.
+- [x] Corrected the 2M Red reference outputs to approximately 0.6471 V RMS phono and 2.046 V RMS after the provisional +10 dB line gain.
+- [x] Propagated the correction through the LL1941 loaded SUT script/report, ideal-ratio MC comparison, and direct-active-MC gain budget. Updated SUT outputs: DL-103 1:16 0.459/1.451 V; DL-103 1:32 0.599/1.895 V; Quintet Red 1:16 0.895/2.831 V; Quintet Red 1:32 1.615/5.107 V (phono/system).
+- [x] Recalculated active MC gain recovery: 25.066 dB for DL-103 and 20.629 dB for Quintet Red. Cartridge thermal-noise limits and required total phono gain are unchanged.
+- [ ] Execute the exact updated calculation scripts from a clean repository checkout; DNS previously blocked a clean clone. Independently calculated the transfer reference-plane correction and stage derivatives in Python; no LTspice run or physical measurement was performed.
+
+This correction supersedes the earlier integrated +41.34/+41.35 dB gain and dependent output levels. No requirement, topology, or circuit value is approved by this correction.
