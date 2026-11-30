@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:56:32+02:00
+**Last updated:** 2026-11-30T10:00:29+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -415,3 +415,15 @@ The previous affected analytical operating-point and mismatch values are superse
 - [ ] No LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, topology approval, PSU architecture selection or G1 closure has occurred.
 
 Analytical model screen only. The 180 V candidate rail, tube complement, tail current source, component values and active XLR architecture remain unapproved. G1 remains OPEN.
+
+
+## G1 active ECC88 XLR nonlinear mismatch sensitivity — 2026-11-30T10:00:29+02:00
+
+- [x] Created `docs/G1_ACTIVE_ECC88_XLR_NONLINEAR_MISMATCH_SCREEN_REV0_1.md` revision 0.1 and `analysis/xlr/active_ecc88_nonlinear_mismatch_screen.py`.
+- [x] Executed five deterministic quasi-static cases at 5.000 V RMS differential output: matched baseline; differential-pair KG1 ±5%; follower KG1 ±5%; plate resistors ±1%; follower cathode resistors ±1%.
+- [x] The largest change in this limited set was the opposite ±1% plate-load case: differential THD 0.008146%, differential H2 0.2295 mV RMS and fundamental leg-amplitude imbalance 0.17336 dB.
+- [x] Confirmed that the matched ideal model's approximately 0.511 mV RMS per-leg second harmonic cancels in the differential output, while mismatch cases produce non-zero differential H2.
+- [ ] Replace arbitrary KG1 perturbations with justified manufacturer data or measured tube-pair distributions; add reactive imbalance, a physical tail circuit and complete output network.
+- [ ] No Monte Carlo, SPICE/LTspice, physical measurement, safety review, component selection, topology approval, PSU architecture selection or G1 closure has occurred.
+
+Deterministic sensitivity screen only; the KG1 perturbations are not tube matching specifications. G1 remains OPEN.
