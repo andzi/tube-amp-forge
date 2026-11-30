@@ -172,3 +172,8 @@ No SPICE simulation, physical noise measurement, tube characterization, qualifie
 ## Stage-resistor thermal-noise correction — 2026-11-30T23:14:54+02:00
 
 The original 108.50–110.54 µV RMS subtotal above omitted Q1/Q2/Q3/Q4 plate/cathode resistor noise and the 100 kΩ output-load resistor. The follow-on calculation in docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md adds these terms, with 37.7237 µV RMS RSS. The revised included-source subtotal is 114.8725–116.7984 µV RMS over the same 200 Hz–20 kHz band. The original subtotal is superseded; the revised value remains partial and excludes bias-reference, grid-stopper, capacitor, supply, heater and physical pickup noise.
+
+
+## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
+
+The previous corrected subtotal still omitted Q2 and Q4 1 MΩ grid-return resistor thermal noise to the proposed +80 V reference. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 48.6725 µV (Q2) and 17.3061 µV (Q4), RSS 51.6576 µV RMS. The current included-source MM subtotal is therefore 125.9532–127.7121 µV RMS for 150–300 pF total cartridge capacitance, 200 Hz–20 kHz unweighted. The prior 114.8725–116.7984 µV values are superseded. The reference supply's own noise and output impedance remain excluded.
