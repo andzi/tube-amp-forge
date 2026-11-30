@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T21:05:00+02:00
+**Last updated:** 2026-11-30T21:08:18+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.35; consolidated G1 approval package is `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1; G1 remaining-work review is revision 0.9; source/gain budget is revision 0.18. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. The consolidated package now contains the block diagram/control states, interface schedule, conditional source-to-output gain budget, rail-separated B+/heater envelope, alternatives, risks and gate ownership. The cross-document audit and evidence mapping are recorded; G1 remains open pending explicit user approval. D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
+- [x] G1: system block diagram, source/load interfaces, gain/power budget and approved system-architecture decisions. **PASSED 2026-11-30 by explicit user approval of `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1; recorded as D-027.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.35; consolidated G1 approval package is `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1; G1 remaining-work review is revision 0.9; source/gain budget is revision 0.18. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. The consolidated package now contains the block diagram/control states, interface schedule, conditional source-to-output gain budget, rail-separated B+/heater envelope, alternatives, risks and gate ownership. The cross-document audit and evidence mapping are recorded; the user explicitly approved the package on 2026-11-30 (D-027). D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -42,12 +42,15 @@
 
 ## G1 architecture work log
 
+**Gate result:** G1 PASSED at 2026-11-30T21:08:18+02:00 by explicit user approval of `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1. See D-027. Downstream implementation and verification gates remain open.
+
+
 - [x] Maintained the system signal-routing architecture, interface schedule, sourced source/amplifier scenarios, conditional gain arithmetic and power-domain partitioning in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.35; consolidated the G1 review in `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1.
 - [x] Calculated the known dual-6E5 heater load (3.78 VA nominal) and typical indicator B+ load from RCA data; this is only a partial power budget.
 - [x] Research representative source and power-amplifier interface envelopes; keep assumptions separate from requirements. Preliminary cases and gain calculations are in `docs/G1_SOURCE_AND_GAIN_BUDGET.md`.
 - [x] Complete conditional source-to-output gain allocation for LINE and representative MM/MC reference cases in `docs/G1_SOURCE_AND_GAIN_BUDGET.md` revision 0.18 and `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1. RCA allocation is +9.954 dB nominal / +9.885 dB stress; XLR remains a target only. Full tone-extrema and output-stage headroom are correctly assigned to G3/G4.
 - [x] Shortlist candidate tube functions and produce a preliminary heater/B+ load envelope; MM phono operating points are analytically estimated. Tube types and operating points remain proposals, not approved selections.
-- [x] Assemble architecture alternatives, trade-offs, risks and explicit G1 decision requests in `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1. [ ] User approval of the architecture gate remains pending.
+- [x] Assemble architecture alternatives, trade-offs, risks and explicit G1 decision requests in `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1. [x] User explicitly approved the architecture gate on 2026-11-30; D-027 records scope and exclusions.
 
 ## Preliminary cross-gate engineering notes (not gate approvals)
 
@@ -76,7 +79,7 @@
 - [x] G5 heater AC/DC and reference analysis revision 0.2 created and verified; winding partition and heater elevations remain open.
 - [x] G6 preliminary safety architecture and hazard register revision 0.1 created and verified; standards/jurisdiction, schematic-level single-fault analysis and qualified review remain open.
 
-These are preliminary analytical documents only. No subsystem gate is passed, no material architecture decision is approved, and no circuit simulation or physical measurement has been performed.
+These are preliminary analytical documents only. G1 system architecture is user-approved (D-027); no subsystem gate G2–G8 is passed, no detailed circuit implementation is approved, and no circuit simulation or physical measurement has been performed.
 
 ## Output-stage engineering queue
 
