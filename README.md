@@ -93,3 +93,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 68. [G5 heater budget by XLR output architecture](docs/G5_HEATER_SUPPLY_ANALYSIS.md)
 
 69. [ECC83S source/tone-extrema calculation script](analysis/line_stage/ecc83_source_tone_extrema_screen.py)
+
+70. [XLR conservative output-impedance design target screen](docs/G1_XLR_OUTPUT_IMPEDANCE_CONSERVATIVE_TARGET_SCREEN_REV0_1.md)
