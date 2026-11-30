@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T08:42:20+02:00  
+**Last updated:** 2026-11-30T08:57:00+02:00  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -96,6 +96,21 @@ These are preliminary analytical documents only. No subsystem gate is passed, no
 - [ ] Complete both output-stage schematics, operating points, full loop models, frequency response, THD, CMRR, noise, cable/load stability and single-fault protection.
 
 This update is analytical documentation only. No SPICE simulation, physical measurement, transformer characterization, qualified safety review or architecture approval is claimed. G1 remains OPEN.
+
+## G1 differential-output and power follow-on calculations — 2026-11-30T08:57:00+02:00
+
+- [x] Created and linked `docs/G1_DIFFERENTIAL_OUTPUT_AND_POWER_FOLLOWON_CALCULATIONS_REV0_1.md`.
+- [x] Rechecked active ECC88 XLR candidate loading at the approved 5 V RMS differential / 10 kΩ test condition: 2.5 V RMS per leg, 0.500 mA RMS per leg, 0.707 mA peak, and 2.50 mW total differential load power.
+- [x] Corrected an arithmetic error in the earlier XLR note: 5 V RMS across 10 kΩ is 2.50 mW, not 0.625 mW. The leg voltage/current results were unaffected.
+- [x] Applied the existing 80 Ω-per-leg first-order output-resistance estimate: 160 Ω differential, approximately −0.138 dB loading into 10 kΩ, and approximately 5.080 V RMS unloaded differential source voltage to obtain 5.000 V RMS at the connector under the simplified resistive model.
+- [x] Reconciled the three candidate B+ domains by summing rail powers individually: 28.99–37.65 W tube-load DC power before PSU losses. No transformer VA or secondary RMS current was inferred.
+- [x] Reconciled nominal heater sums: 39.06 VA with the EZ81 candidate or 42.26 VA with the GZ34S candidate, including the two 6E5 indicators. These are not transformer winding ratings.
+- [ ] Tone-network transfer remains open pending exact project-owned R/C/potentiometer circuit values and loaded two-port calculation.
+- [ ] Active/transformer XLR topology, feedback, CMRR, THD, noise, operating points and output-impedance convention remain open.
+- [ ] B+ transformer sizing remains intentionally blocked because PSU topology and winding partition are unknown; no topology was approved.
+- [ ] Heater regulation, heater-to-cathode transient/fault checks and complete per-triode operating-point closure remain open.
+
+Analytical arithmetic/documentation only. No SPICE simulation, physical measurement, transformer selection, qualified safety review, or G1 approval is claimed. G1 remains OPEN.
 
 ## Evidence policy
 
