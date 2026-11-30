@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.27  
-**Date:** 2026-11-30T18:25:52+02:00 (revision 0.27)  
+**Revision:** 0.28  
+**Date:** 2026-11-30T18:27:22+02:00 (revision 0.28)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -287,17 +287,17 @@ Verification sequence:
 - Cartridge output, source impedance and cartridge capacitance envelopes are not specified; MM capacitance and MC load are not approved.
 - The MM phono gain/operating-point candidate is documented; its noise, input capacitance, overload/headroom and RIAA response still require simulation/measurement. MC SUT versus active topology remains a G2 proposal.
 - The tone network has a provisional 6 dB flat insertion loss and the 50 kΩ T-pad has a provisional 6.02 dB maximum-setting loss; final topology, loading and switching verification remain G3 work.
-- D-023 rejects the present unbypassed ECC83S gain-stage/follower circuit as the final line-stage candidate. Its 35.9 pF Miller-load calculation and associated tone-network loading results remain useful only as a historical/reference stress case; they are not the current replacement-stage input model. A replacement tube-only line/tone recovery topology and its input admittance must be selected before the loaded tone-network transfer can be closed.
-- Exact connector-to-connector line gain remains within the approved 6–12 dB range, but no current numerical gain result is established after D-023 rejected the ECC83S candidate. The earlier +9.36 dB RCA / +9.98 dB XLR arithmetic is superseded as a current-system estimate. Recalculate it after the replacement line-stage topology and active XLR feedback gain are defined.
+- D-023 rejects the former unbypassed ECC83S one-gain-stage/follower circuit. D-026 now carries a different two-gain-stage ECC83S global-feedback amplifier plus ECC83S cathode follower. Its first-order feedback-closed Miller input-capacitance estimate is 4.61 pF, not 35.9 pF; the latter remains a historical stress case for the rejected circuit. The 4.61 pF estimate is static-model-derived and must be replaced by the full frequency-dependent input admittance from AC simulation before the tone network is closed.
+- D-026 calculates +22.644 dB active gain into 100 kΩ. With provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss and D-025 RCA transfer of −0.60 dB, the conditional RCA connector gain is +10.024 dB. Carry −0.60 dB as the D-022 XLR closed-loop transfer target for mode matching. Tone loss, DIRECT matching and XLR feedback remain unverified; the earlier +9.36/+9.98 dB values are superseded.
 - 10 kΩ is the approved performance test load; the minimum operating load and cable capacitance envelope remain to be explicitly defined.
 - G1 architecture candidates are now D-025's parallel-section ECC99 RCA follower and D-022's active ECC88 differential XLR stage. Detailed output-stage circuit closure, impedance, CMRR, balance, load stability and fault analysis remain G4 work; D-022's ≤60 Ω per-leg / ≤120 Ω differential figures are design targets, not verified performance.
-- Candidate tube functions and operating points exist for the MM phono, RCA and XLR stages, but the replacement line/tone recovery stage is unresolved. The current B+ and heater totals are preliminary screening envelopes only. G1 needs a reconciled domain-level load budget; transformer ratings, rectifier/filter design, reservoir capacitor, heater method, winding RMS currents and thermal margins are G5 work.
+- Candidate tube functions and operating points now include D-026 line recovery, D-025 RCA and D-022 active XLR. The conditional system screening budget is 203.404–222.904 mA across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters. Transformer ratings, rectifier/filter design, reservoir capacitor, heater method, winding RMS currents and thermal margins remain G5 work.
 - Applicable product safety jurisdiction and qualified review route remain open.
 - No LTspice simulation, physical measurement, safety review or hardware work has been performed for this document.
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.27.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.28.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
@@ -379,6 +379,8 @@ These remain engineering-selected candidates, not approved schematics. No comple
 
 
 ## 14. Current G1 reconciliation and supersession control — 2026-11-30T18:08:55+02:00
+
+**Revision 0.27 D-026 update:** the preferred line-stage working candidate now adds 7.114 mA stereo B+ current on the provisional 250 V domain and 7.56 VA heaters. Updated conditional system totals including D-026 are 203.404–222.904 mA, 43.374–46.891 W B+ DC power, and 40.32 VA audio/indicator heaters. The active gain is +22.644 dB; connector gain is conditionally +10.024 dB RCA with a −0.60 dB XLR closed-loop matching target. Full AC/stability and tone-network verification remain open.
 
 **Revision 0.24 correction:** the previous 201.97–221.47 mA / 36.54 VA candidate totals included the D-023-rejected line-stage allocation. The current known-load subtotal is 196.29–215.79 mA and 32.76 VA, excluding the replacement line/tone stage. Its actual loads remain unknown.
 
