@@ -113,7 +113,7 @@ The effective input capacitance is obtained from the complex input admittance of
 
 The earlier 4.61 pF value is the intrinsic first-order Miller estimate from the static feedback-closed plate gain; it excludes the additional node stray capacitances and full network interactions. For G3 screening, use approximately **1 MΩ || 8.16 pF nominal** and **1 MΩ || 18.02 pF stress**, retaining 35.9 pF as a historical stress/reference case for the rejected D-023 circuit until the full AC input admittance is available.
 
-Unloaded internal line-stage output impedance (feedback closed, output coupling included, external 100 kΩ load removed for the test):
+Internal line-stage output impedance (feedback closed, output coupling included, 100 kΩ resistive load removed; the scenario's output-stage input-capacitance allowance is retained):
 
 | Frequency | Nominal case | Stress case |
 |---:|---:|---:|
