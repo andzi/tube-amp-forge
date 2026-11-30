@@ -1,7 +1,7 @@
 # G1 ECC88 Differential Pair — Small-Signal CMRR and Mismatch Screen
 
-**Created:** 2026-11-30T09:39:19+02:00  
-**Revision:** 0.1  
+**Created:** 2026-11-30T09:40:50+02:00  
+**Revision:** 0.2  
 **Status:** Preliminary analytical small-signal calculation; no circuit or CMRR target approved  
 **Gate:** G1 OPEN  
 **Requirements:** SYS-002, OUT-002, OUT-006, OUT-007, OUT-009, PERF-007, PSU-001/002, SAFE-001–004  
@@ -97,6 +97,21 @@ At the same mismatch assumptions, the calculated CMRR versus tail impedance is:
 3. The ±1% plate-load mismatch case is much less limiting with the high-impedance tail because common-mode signal produces little branch-current change.
 4. The 125 Ω resistor tail performs poorly for all mismatch cases.
 5. The numerical results are sensitive to the assumed local gm/rp, the precise definition of mismatch, source impedances and tail impedance. They are not production guarantees.
+
+
+### Illustrative one-variable matching limits
+
+The same nodal model can be inverted to find the symmetric mismatch limit that just meets a chosen CMRR value. At 122.6 kΩ tail impedance, with only one parameter mismatched at a time:
+
+| Pair CMRR screen | Each triode gm deviation | Each triode rp deviation | Each plate-load deviation |
+|---:|---:|---:|---:|
+| 60 dB | ±1.665% | ±1.687% | ±50% (screen not restrictive in this range) |
+| 70 dB | ±0.527% | ±0.534% | ±38.94% |
+| 80 dB | ±0.167% | ±0.169% | ±12.32% |
+
+These are model-derived mathematical limits for this simplified pair, not recommended production tolerances. The plate-load limit at 60 dB reaches the upper bound of the numerical search and is not a practical resistor-selection recommendation. Multiple simultaneous mismatches combine and may either reinforce or partially cancel; no cancellation credit should be taken without a full corner analysis.
+
+The results emphasize that a 60 dB pair-level target would require approximately ±1.7% section gm/rp matching under this model, while an 80 dB target would require approximately ±0.17%. A real procurement criterion must be tied to measured operating current, plate voltage, warm-up, temperature and tube ageing. These figures do not define an approved XLR CMRR requirement.
 
 ## 5. Design implications
 
