@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:52:03+02:00
+**Last updated:** 2026-11-30T10:56:22+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -552,3 +552,18 @@ The target is an engineering design basis under delegated authority, not a verif
 - [ ] No requirements changed; no SPICE simulation, physical measurement, safety review or G1 closure occurred.
 
 The existing ECC83S circuit remains a useful analytical reference, but is no longer the preferred final line-stage candidate. G1 remains OPEN.
+
+
+## RCA ECC99 output-stage analytical screen — 2026-11-30T10:56:22+02:00
+
+- [x] Executed an 8192-phase quasi-static JJ ECC99 Koren calculation at 1 kHz with 10 kΩ output load.
+- [x] Selected a working RCA output candidate: one ECC99 triode per channel, B+=250 V, Rk=5.6 kΩ, grid reference +96 V, nominal current 17.85 mA, 220 µF output coupling.
+- [x] Calculated H2–H10 THD: 0.00858% at 1 V RMS and 0.04315% at 5 V RMS. The 1 V result is below the 0.01% target but has narrow margin; it is not system-level compliance.
+- [x] Calculated first-order output impedance ≈103.9 Ω magnitude at 20 Hz including the 220 µF coupling capacitor; estimated coupling-only loss ≈0.00022 dB at 10 Hz.
+- [x] Recorded D-024 and added the calculation report/script.
+- [ ] Define unused triode termination, grid stopper/return, heater reference, output DC monitor and fail-safe mute in the complete schematic.
+- [ ] Validate the ECC99 model over the signal trajectory; run LTspice AC/transient/FFT/noise and tolerance analysis; then verify by hardware measurement.
+- [ ] Complete thermal, stored-energy, heater-cathode and single-fault safety review.
+- [ ] No simulation, physical measurement, safety review or G4/G1 closure occurred.
+
+The candidate is promising, but its narrow modelled 1 V THD margin makes upstream distortion allocation and model validation essential. G1/G4 remain OPEN.
