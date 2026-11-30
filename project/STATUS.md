@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T21:09:00+02:00
+**Last updated:** 2026-11-30T21:10:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -698,3 +698,16 @@ This is document/equation cross-checking only. No integrated simulation, physica
 - [ ] Complete active tube MC versus SUT noise/headroom comparison and PHONO supply ripple/coupling analysis.
 
 No LTspice/SPICE simulation, physical transformer measurement, hardware noise measurement, qualified safety review or G2 gate approval occurred. Existing circuit values and topologies remain engineering proposals.
+
+
+## G2 direct active MC noise budget — 2026-11-30T21:10:00+02:00
+
+- [x] Created `docs/G2_ACTIVE_MC_NOISE_BUDGET_SCREEN_REV0_1.md` and `analysis/phono/active_mc_noise_budget.py` to quantify cartridge source thermal noise, the active-stage input-noise ceiling for 1 dB / 3 dB added-noise penalties, and required additional MC gain ahead of the existing MM/RIAA chain.
+- [x] Calculated the additional active gain needed for the 2 V system reference: 25.14 dB for the 0.3 mV DL-103 and 20.70 dB for the 0.5 mV Quintet Red, using the provisional +10 dB line gain and existing +41.34 dB MM/RIAA candidate.
+- [x] Derived 1 dB added-noise screens of 0.4095 nV/√Hz (DL-103) and 0.1713 nV/√Hz (Quintet Red). No tube-noise prediction is claimed; direct active MC remains open pending validated noise evidence.
+- [x] Updated `docs/G2_MC_TOPOLOGY_COMPARISON.md` to revision 0.5 so its earlier ideal-ratio LL1941 output figures are explicitly superseded by the loaded DCR screen.
+- [ ] Execute both committed calculation scripts from a clean checkout and independently inspect their output.
+- [ ] Develop a justified E88CC/ECC88 noise model or obtain physical input-noise measurements; compare complete RIAA-weighted active and SUT noise.
+- [ ] Complete phono overload, RIAA tolerance, supply-ripple and loading analysis.
+
+No LTspice/SPICE simulation, physical noise measurement, qualified safety review or G2 gate approval occurred.
