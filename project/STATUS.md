@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T18:41:45+02:00
+**Last updated:** 2026-11-30T18:48:27+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.30. D-022/D-025 carry the active ECC88 XLR and parallel-section ECC99 RCA candidates; D-026 carries the two-stage ECC83S global-feedback line-stage candidate. The earlier +9.36/+9.98 dB figures are superseded. D-026 gives +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA RCA connector-gain allocations; XLR mode matching requires a −0.612 dB D-022 closed-loop target. The preferred candidate includes 22 pF local compensation across the second-stage grid and plate; MNA phase/gain margins are 85.80°/29.24 dB nominal and 72.29°/22.26 dB stress. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters. Full LTspice, tone-network, interface, tolerance, source/headroom and output-stage verification remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.31. D-022/D-025 carry the active ECC88 XLR and parallel-section ECC99 RCA candidates; D-026 carries the two-stage ECC83S global-feedback line-stage candidate. The earlier +9.36/+9.98 dB figures are superseded. D-026 gives +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA RCA connector-gain allocations; XLR mode matching requires a −0.612 dB D-022 closed-loop target. The preferred candidate includes 22 pF local compensation across the second-stage grid and plate; MNA phase/gain margins are 85.80°/29.24 dB nominal and 72.29°/22.26 dB stress. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters. Full LTspice, tone-network, interface, tolerance, source/headroom and output-stage verification remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
