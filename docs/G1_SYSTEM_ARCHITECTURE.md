@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
 **Revision:** 0.26  
-**Date:** 2026-11-30T18:13:20+02:00 (revision 0.26)  
+**Date:** 2026-11-30T18:12:35+02:00 (revision 0.26)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
