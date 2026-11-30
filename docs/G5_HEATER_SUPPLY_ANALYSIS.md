@@ -1,9 +1,9 @@
 # G5 Heater Supply and Reference — Preliminary Architecture
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Preliminary engineering proposal; no heater topology approved  
 **Gate:** G5 power supply  
-**Date:** 2026-11-29T22:51:21+02:00 (initial Git commit)
+**Date:** 2026-11-30T18:27:22+02:00 (revision 0.4)
 
 ## 1. Objective and affected requirements
 
@@ -177,3 +177,24 @@ For planning only, retaining the existing functional partition:
 This table identifies load groups; it does not prescribe that every group must have a separate transformer winding. Winding sharing is permitted only after heater-reference common-mode voltage, isolation, hum coupling, return currents and applicable insulation requirements are evaluated. The EZ81/GZ34S heater remains a separate isolated winding because its cathode is at B+ potential.
 
 **Engineering disposition:** the transformer-balanced and active XLR options have different heater VA and winding-current consequences. The G1/G4 output-stage comparison must carry the correct alternative into G5 power calculations. No XLR topology, rectifier, winding partition or transformer is selected. No transformer VA rating, winding regulation, heater ripple or thermal result is established by this arithmetic.
+
+
+## 12. Heater-load update after D-026 — 2026-11-30T18:27:22+02:00
+
+D-026 uses four ECC83S tubes stereo in the line stage: one dual-triode per channel for the two gain stages, and one dual-triode per channel for the cathode follower (one unused triode section per follower tube requires defined termination). Together with the two ECC83S MM post-RIAA tubes, the current ECC83S quantity is six.
+
+The current audio/indicator heater complement is:
+
+| Tube family / function | Quantity | Heater current per tube | Total current | Nominal VA |
+|---|---:|---:|---:|---:|
+| ECC83S: MM post-RIAA + D-026 line stage | 6 | 0.30 A at 6.3 V | 1.80 A | 11.34 VA |
+| E88CC: MM, volume and active XLR | 8 | 0.30 A at 6.3 V | 2.40 A | 15.12 VA |
+| ECC99: RCA output | 2 | 0.80 A at 6.3 V | 1.60 A | 10.08 VA |
+| 6E5 indicators | 2 | 0.30 A at 6.3 V | 0.60 A | 3.78 VA |
+| **Audio + indicator total** | **18** | — | **6.40 A at 6.3 V** | **40.32 VA** |
+
+Rectifier alternatives remain separate:
+- EZ81: 6.3 V / 1.0 A = 6.30 VA; combined nominal heater sum **46.62 VA**.
+- GZ34S: 5.0 V / 1.9 A = 9.50 VA; combined nominal heater sum **49.82 VA**.
+
+These are datasheet-current × nominal-voltage sums only. The 5 V GZ34S winding must remain separate from 6.3 V audio heaters. No winding partition, heater-reference voltage, AC/DC choice, transformer regulation, RMS waveform, startup behavior, thermal margin or insulation design is established. The D-026 ECC83S follower heater-to-cathode stress and unused-triode termination must be checked in the complete schematic. G5 remains OPEN.
