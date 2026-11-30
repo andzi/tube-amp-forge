@@ -71,6 +71,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 61. [ECC88 Koren curve-fit validation utility](analysis/xlr/fit_e88cc_koren_from_digitized_curves.py)
 62. [JJ Electronic E88CC / 6922 datasheet Markdown transcription](docs/datasheets/JJ_E88CC_6922_DATASHEET_TRANSCRIPTION.md)
 63. [Active ECC88 XLR heater reference and startup H-K screen](docs/G1_ACTIVE_ECC88_XLR_HEATER_REFERENCE_STARTUP_SCREEN_REV0_1.md)
+64. [Active ECC88 XLR heater-reference single-fault envelope](docs/G1_ACTIVE_ECC88_XLR_HEATER_REFERENCE_FAULT_ENVELOPE_REV0_1.md)
+65. [ECC88 heater-reference fault-envelope calculation](analysis/xlr/ecc88_heater_reference_fault_envelope.py)
 
 ## Repository principles
 
