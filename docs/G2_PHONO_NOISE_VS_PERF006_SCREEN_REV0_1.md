@@ -91,3 +91,8 @@ No SPICE simulation, physical noise measurement, tube characterization, qualifie
 ## A-weighting reference — 2026-11-30
 
 The frequency-weighting curve used is the standard A-weighting transfer associated with IEC 61672-1:2013. The IEC standard specifies frequency-weighted sound-level meter response; the present calculation applies the A-weighting transfer to electrical noise PSD as an audio measurement weighting. It does not claim that the complete analyzer/measurement chain conforms to IEC 61672-1.
+
+
+## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
+
+The earlier 71.4235 µV RMS A-weighted shorted-input subtotal omitted Q2 and Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 46.1424 µV RMS A-weighted RSS, giving a revised included-source subtotal of 85.0320 µV RMS A-weighted over 200 Hz–20 kHz. This remains a partial model result, not a PERF-006 failure or compliance result; D-017 continues to scope PERF-006 to the line preamplifier.
