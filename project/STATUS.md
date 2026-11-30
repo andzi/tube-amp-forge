@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T18:32:09+02:00
+**Last updated:** 2026-11-30T18:41:45+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.28. D-022/D-025 carry the active ECC88 XLR and parallel-section ECC99 RCA candidates; D-026 carries the two-stage ECC83S global-feedback line-stage candidate. The earlier +9.36/+9.98 dB figures are superseded. D-026 gives a conditional +10.012 dB RCA connector-gain allocation; XLR mode matching requires a −0.612 dB D-022 closed-loop target. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters. Full AC/stability, tone-network, interface, tolerance, source/headroom and output-stage verification remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.28. D-022/D-025 carry the active ECC88 XLR and parallel-section ECC99 RCA candidates; D-026 carries the two-stage ECC83S global-feedback line-stage candidate. The earlier +9.36/+9.98 dB figures are superseded. D-026 gives +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA RCA connector-gain allocations; XLR mode matching requires a −0.612 dB D-022 closed-loop target. The preferred candidate includes 22 pF local compensation across the second-stage grid and plate; MNA phase/gain margins are 85.80°/29.24 dB nominal and 72.29°/22.26 dB stress. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters. Full LTspice, tone-network, interface, tolerance, source/headroom and output-stage verification remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -623,12 +623,13 @@ No G1 gate closure, complete circuit, SPICE simulation, physical measurement, tr
 ## G1 D-026 line-stage candidate and updated power reconciliation — 2026-11-30T18:27:22+02:00
 
 - [x] Calculated and recorded D-026: two ECC83S common-cathode gain stages plus ECC83S cathode follower inside global negative feedback. Provisional values: 250 V, 68 kΩ / 2.26 kΩ gain stages, 40.2 kΩ follower cathode resistor at +80 V grid reference, 30.0 kΩ / 22 µF feedback.
-- [x] Calculated active gain +22.644 dB into 100 kΩ; H2–H10 quasi-static model THD 0.002390% at 1.073 V RMS and 0.012093% at 5.365 V RMS. 512- and 1024-phase results agree to shown precision. This is not SPICE or physical validation.
+- [x] Calculated active gain +22.644 dB into 100 kΩ; H2–H10 quasi-static model THD 0.002390% at 1.073 V RMS and 0.012093% at 5.365 V RMS. 512- and 1024-phase results agree to shown precision. Small-signal MNA predicts 10 Hz–50 kHz response of 0 to −0.368 dB nominal / 0 to −0.155 dB stress; phase margin 85.80° / 72.29° and gain margin 29.24 / 22.26 dB. This is not SPICE or physical validation.
 - [x] Reconciled gain: conditional +10.012 dB RCA connector gain using the provisional T-pad, tone-flat and D-025 transfer of −0.612 dB. Carry −0.612 dB as the D-022 XLR closed-loop transfer target for mode matching; XLR feedback remains undesigned.
 - [x] Updated candidate load budget: 250 V 96.590–96.690 mA / 24.148–24.173 W; 180 V 106.814–126.214 mA / 19.227–22.719 W; total 203.404–222.904 mA / 43.374–46.891 W. Audio/indicator heater load 40.32 VA; rectifier heater totals remain separate.
 - [x] Created D-026, the line-stage candidate report and calculation script; added report/script links to README. Updated architecture to revision 0.28, integrated reconciliation to revision 1.2, source/gain note to revision 0.15, tube complement/power budget to revision 1.2, G5 rectifier comparison to revision 0.9, G5 heater analysis to revision 0.4, G3 tone-load analysis to revision 0.7, and G1 remaining-work review to revision 0.2.
 - [ ] Execute the committed calculation script from a repository checkout and independently review its output; current analytical calculations were performed interactively in Python, and the script was fetched for content inspection but not executed from checkout.
 - [x] Updated the G3 tone-network load screening: the D-026 quasi-static feedback-closed Miller estimate is 4.61 pF with 1 MΩ return (versus 35.9 pF for the rejected D-023 circuit). Calculated first-order 1 MΩ || 4.61 pF magnitudes of 0.9996 MΩ at 1 kHz, 0.9605 MΩ at 10 kHz, 0.8653 MΩ at 20 kHz and 0.5682 MΩ at 50 kHz. This is not a full AC input-admittance result; retain 35.9 pF as a stress case pending simulation.
+- [x] Created the D-026 small-signal MNA report and script. The model includes triode capacitances, coupling networks, source/grid stoppers, lumped stray/output capacitance and the 22 pF stage-2 compensation. Return-ratio determinant identity residual is below 2e−10 at checked frequencies. No LTspice/SPICE run is claimed.
 - [ ] Run actual LTspice analysis including parasitics, full feedback-loop stability, exact passive tone/DIRECT network, D-025 RCA or D-022 XLR output stage, load/cable envelope and power-supply impedance.
 - [ ] Validate the ECC83S Koren model against JJ manufacturer curves across the actual operating trajectories; perform tolerance/tube-spread analysis and physical measurements later.
 
