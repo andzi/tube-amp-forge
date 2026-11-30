@@ -1,7 +1,7 @@
 # G1 Remaining-Work Engineering Review
 
-**Revision:** 0.6  
-**Recorded:** 2026-11-30T18:48:27+02:00 (revision 0.6; Europe/Vilnius)  
+**Revision:** 0.7  
+**Recorded:** 2026-11-30T18:51:24+02:00 (revision 0.7; Europe/Vilnius)  
 **Status:** Historical analytical review with current D-022/D-025/D-026 supersession addendum; proposals and unresolved items only  
 **Gate:** G1 system architecture — OPEN  
 **Authority:** `docs/FINAL_REQUIREMENTS.md` revision 0.4 and approved decisions D-017 through D-021  
@@ -240,7 +240,7 @@ G1 remains OPEN. This note does not close G1 or authorize construction.
 
 ## 11. Current architecture supersession after D-022 through D-026 — 2026-11-30T18:27:22+02:00
 
-This review's Sections 2–7 are a 01:17 snapshot and contain earlier candidate descriptions. The current controlled architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.32. Apply the following supersession when using this review:
+This review's Sections 2–7 are a 01:17 snapshot and contain earlier candidate descriptions. The current controlled architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.33. Apply the following supersession when using this review:
 
 - **Line stage:** D-023 rejects the former one-gain-stage ECC83S/follower circuit. D-026 now carries two ECC83S common-cathode gain stages plus ECC83S cathode follower inside global negative feedback, with 22 pF local compensation across the second-stage grid and plate. Candidate values are in `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md`; the small-signal MNA screen is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`.
 - **Line-stage gain:** D-026 ideal-source quasi-static active gain is +22.644 dB into 100 kΩ; MNA with explicit source/grid-stopper cases gives +22.586 dB nominal and +22.517 dB stress. With provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss and D-025 RCA transfer of −0.612 dB, conditional RCA connector gain is +10.012 dB ideal-source, +9.954 dB nominal MNA and +9.885 dB stress MNA. Carry −0.612 dB as the D-022 XLR closed-loop transfer target for gain matching. Tone loss, DIRECT matching and XLR feedback remain unverified. The earlier +9.36/+9.98 dB figures in this review are superseded.
