@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:59:52+02:00
+**Last updated:** 2026-11-30T11:01:20+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -593,3 +593,15 @@ The parallel candidate improves calculated THD and impedance margin but increase
 - [x] Deferred the optional 0D3/VR150 branch: the estimated total would be 208.78–251.36 mA, with no adequate rectifier margin.
 - [ ] Recalculate actual rail-by-rail current and DC power from complete schematics; determine B+ secondary voltage, transformer RMS current/VA, rectifier peak currents, first capacitor and effective series resistance.
 - [ ] No rectifier, PSU topology, transformer, reservoir capacitor or hardware safety design is selected. G1/G5 remain OPEN.
+
+
+## G1 system architecture reconciliation — 2026-11-30T11:01:20+02:00
+
+- [x] Updated the G1 architecture diagram and routing recommendations to reflect D-022 active ECC88 XLR and D-025 parallel ECC99 RCA candidates.
+- [x] Marked the former ECC83S line-stage circuit as rejected under D-023; replacement line-stage circuit remains open.
+- [x] Updated system-level current/heater summaries to the revised 201.97–221.47 mA B+ and 36.54 VA audio/indicator heater envelope.
+- [x] Fetched the revised G1 architecture and README index after the repository writes.
+- [ ] Design the actual active XLR differential feedback network and prove gain, output impedance and stability.
+- [ ] Synthesize the exact passive tone network and calculate its loaded response with the replacement line-stage input.
+- [ ] Complete replacement line-stage design and integrated source/gain/THD/noise/headroom budget.
+- [ ] No complete schematic, SPICE simulation, physical measurement, safety review or G1 closure occurred.
