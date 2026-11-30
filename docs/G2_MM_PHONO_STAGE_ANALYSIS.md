@@ -1,6 +1,6 @@
 # G2 MM Phono Stage — Preliminary Topology and Gain Analysis
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Status:** Engineering proposal; no circuit values or tube types approved  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:54+02:00 (initial Git commit)
@@ -67,12 +67,12 @@ The preliminary operating-point calculation in `docs/G2_MM_STAGE_OPERATING_POINT
 |---|---:|
 | E88CC input common-cathode stage | +25.62 dB |
 | E88CC interstage cathode follower into N1 network | −0.42 dB |
-| Buffered N1 passive RIAA network | −20.15 dB |
+| Buffered N1 RIAA network, loaded-node-to-grid | −20.080 dB |
 | ECC83S post-RIAA common-cathode stage | +36.54 dB |
 | ECC83S final cathode follower into 100 kΩ | −0.24 dB |
-| **Net MM phono gain** | **+41.34 dB** |
+| **Net MM phono gain** | **+41.41 dB** |
 
-At 5.5 mV RMS this predicts approximately 0.642 V RMS at the phono output, 1.89 V RMS at the RCA connector and 2.03 V RMS differential at the XLR connector using the current line/output-stage gain candidates. This is a small-signal gain budget, not an overload or THD result.
+At 5.5 mV RMS this predicts approximately 0.647 V RMS at the phono output, 1.91 V RMS at the RCA connector and 2.05 V RMS differential at the XLR connector using the current line/output-stage gain candidates. This is a small-signal gain budget, not an overload or THD result.
 
 ### Input-capacitance constraint
 
@@ -217,3 +217,10 @@ The detailed calculation and correction history are recorded in `docs/G2_MM_STAG
 The earlier +80 V heater elevation was a rating violation for the E88CC input triode. JJ specifies a maximum cathode-negative-to-heater voltage of 60 V. With the candidate input cathode at 2.45 V and heater elevation at 80 V, Vk−Vh = −77.55 V, exceeding the limit by 17.55 V.
 
 The revised working candidate is +40 V phono heater elevation, separate from the +80 V DC grid references used by the E88CC and ECC83S followers. At nominal operating points the four phono triode sections have Vk−Vh of −37.55 V, +41.65 V, −38.95 V and +40.76 V. A center-referenced 6.3 V RMS heater winding adds approximately ±4.45 V peak to each heater leg; the resulting static peak magnitudes remain below the respective JJ limits. This is not startup/shutdown or single-fault validation. See `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.4 for the calculation and remaining checks.
+
+
+## 14. Integrated gain correction — E88CC follower source impedance double-count
+
+The earlier +41.34 dB integrated gain multiplied the E88CC follower's gain into the RIAA network load by a RIAA transfer that also included a 90 Ω source resistance. This double-counted the follower output resistance. The corrected transfer from the already-loaded follower output node to the ECC83S grid is −20.080 dB; the standalone network report's −20.152 dB remains valid for a 90 Ω Thevenin source reference, but must not be used after the loaded follower gain.
+
+The corrected integrated gain is +41.412 dB (reported as +41.41 dB). At 5.5 mV RMS the analytical phono output is approximately 0.647 V RMS; with the provisional +10 dB line gain this is approximately 2.05 V RMS system output. This correction supersedes the earlier integrated gain and output figures; it does not change any approved requirement or approve a circuit.
