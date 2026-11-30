@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:59:45+02:00
+**Last updated:** 2026-11-30T23:59:50+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1095,3 +1095,14 @@ At the exploratory required point (Vpk=163 V, Vgk=−7 V), the curated Koren mod
 - [ ] Fit and independently validate the ECC99 Koren model at the candidate operating region.
 
 The official PDF was visually inspected via web rendering, but raw PDF acquisition into the calculation runtime failed because the host could not be resolved. No coordinates were digitized and no model fit was run.
+
+## G2/G5 ECC99 PHONO follower power impact — 2026-11-30T23:59:50+02:00
+
+- [x] Reconciled the exploratory ECC99 Q4 pair load: 9.4973 mA stereo at 250 V, replacing the former 4.0181 mA ECC83S Q4 load.
+- [x] Revised PHONO rails: 14.1592 mA at 250 V and 24.0137 mA at 180 V; nominal PHONO DC power 7.8623 W.
+- [x] Revised system B+ candidate to 208.883–228.383 mA DC; 250 V rail 102.069–102.169 mA; 180 V rail 106.814–126.214 mA.
+- [x] Revised PHONO heater load to 17.64 VA and system audio/indicator heater load to 50.40 VA; rectifier-inclusive nominal heater sum 56.70 VA (EZ81) or 59.90 VA (GZ34S).
+- [x] Added docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md and updated the G5 B+ and heater planning records.
+- [ ] Recalculate after ECC99 manufacturer-curve validation and final operating-point selection; include transformer winding RMS current, rectifier charging pulses, heater regulation, startup and thermal margins.
+
+These are conditional DC/heater planning sums only. No transformer, rectifier, winding, filter or heater topology is selected; G5 remains OPEN.
