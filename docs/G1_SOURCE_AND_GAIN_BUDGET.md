@@ -1,9 +1,9 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.17  
-**Status:** Historical source/gain scenarios; current conditional D-026 gain allocation is recorded in Section 9; earlier connector-gain figures are superseded  
+**Revision:** 0.18  
+**Status:** Historical source/gain scenarios with current D-026 conditional source-to-output calculations; no connector gain verified  
 **Gate:** G1 system architecture (OPEN)  
-**Date:** 2026-11-30T18:41:45+02:00 (revision 0.17)
+**Date:** 2026-11-30T20:48:00+02:00 (revision 0.18)
 
 ## 1. Objective and affected requirements
 
@@ -264,3 +264,56 @@ The gain needed to obtain 5.00 V RMS from 2.00 V RMS is 7.96 dB; from 2.10 V RMS
 D-026 gives +22.644 dB active gain in the ideal-source quasi-static calculation into 100 kΩ. The MNA model with explicit source/grid-stopper cases gives +22.586 dB nominal and +22.517 dB stress. With the provisional 50 kΩ T-pad loss of 6.02 dB, tone-flat / matched DIRECT loss of 6.00 dB and D-025 RCA transfer of −0.612 dB, the conditional net RCA connector gain is **+10.012 dB ideal-source**, **+9.954 dB nominal MNA**, or **+9.885 dB stress MNA**. For XLR mode matching, carry **−0.612 dB** as the D-022 closed-loop differential-stage transfer target. The 6 dB tone loss and DIRECT reference matching are not synthesized or verified; the XLR feedback network is not designed. These are gain-allocation calculations, not a loaded-system performance result. The D-026 22 pF stage-2 grid-to-plate compensation and MNA results are documented in `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`.
 
 The replacement line stage must demonstrate adequate headroom at the highest source level and maximum tone boost, while the output stages must independently satisfy their connector-level THD, output voltage and load requirements. No circuit is approved by this recommendation.
+
+
+## 15. D-026 source-to-output scenario update — 2026-11-30T20:48:00+02:00
+
+This section supersedes earlier +9.36 dB RCA / +9.98 dB XLR source-output arithmetic for current candidate planning; the historical record is retained.
+
+### 15.1 Calculation boundary
+
+D-026 active line-stage gain is +22.586 dB nominal MNA and +22.517 dB stress MNA. Subtract the candidate maximum-volume 50 kΩ T-pad loss (6.02 dB), candidate tone-flat or matched DIRECT reference-pad loss (6.00 dB), and D-025 parallel ECC99 RCA transfer (0.612 dB):
+
+\[
+G_{RCA,nom}=22.586-6.02-6.00-0.612=+9.954\,dB
+\]
+\[
+G_{RCA,stress}=22.517-6.02-6.00-0.612=+9.885\,dB
+\]
+
+Voltage factors are 3.1456 nominal and 3.1207 stress. This remains conditional on unity transfer through the selector and volume buffer and the stated provisional losses. The MNA uses 1 kΩ source/1 kΩ grid stopper/5 pF node stray/10 pF output capacitance nominally and 5 kΩ/4.7 kΩ/15 pF/50 pF in the stress case. It is custom small-signal analytical MNA, not LTspice/SPICE. See `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md` and `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`.
+
+### 15.2 LINE source cases, maximum volume, tone flat
+
+| LINE input | RCA output, nominal | RCA output, stress |
+|---:|---:|---:|
+| 0.50 V RMS | 1.573 V RMS | 1.560 V RMS |
+| 2.00 V RMS | 6.291 V RMS | 6.241 V RMS |
+| 2.10 V RMS | 6.606 V RMS | 6.553 V RMS |
+
+These are arithmetic connector-level estimates, not measured output or THD compliance. The 2.0–2.1 V RMS inputs are representative cases, not a guaranteed maximum input specification. At nominal gain, 5.00 V RMS requires approximately 1.5895 V RMS input. PERF-005 still requires the integrated output stage to deliver at least 5 V RMS at 1 kHz into 10 kΩ with THD ≤0.1%; the current integrated candidate has not demonstrated this.
+
+### 15.3 Phono reference cases propagated through nominal RCA gain
+
+| Cartridge / topology case | Phono-stage output | Conditional RCA connector level |
+|---|---:|---:|
+| Ortofon 2M Red, MM candidate | 0.642 V RMS | 2.019 V RMS |
+| Denon DL-103, 1:16 SUT candidate | 0.561 V RMS | 1.765 V RMS |
+| Ortofon MC Quintet Red, 1:16 SUT candidate | 0.935 V RMS | 2.941 V RMS |
+| Ortofon MC Quintet Red, 1:32 SUT candidate | 1.869 V RMS | 5.879 V RMS |
+
+These are reference-signal gain calculations, not phono overload/noise results. In the 1:32 case, 1.869 V RMS already exists at the phono output before the common volume control; upstream stages must tolerate record-velocity peaks. SUT cases remain conditional on transformer ratio, loading and bandwidth.
+
+### 15.4 XLR and tone-extrema qualifications
+
+The D-022 closed-loop differential-stage transfer of −0.612 dB remains a mode-matching **target**. If achieved under the same load and frequency conditions, XLR would nominally match the +9.954 dB RCA allocation; this is not an XLR gain prediction because the feedback circuit, stability, loaded response and differential behavior are not designed or simulated. Do not copy the RCA results into XLR acceptance evidence.
+
+The restricted-range tone candidate is described as providing just under +6 dB maximum boost, but the network is not synthesized. +6 dB is a voltage factor of 1.995; applied arithmetically to the 2.10 V source case, the connector demand could approach 13.18 V RMS before volume attenuation. This is an upper-bound illustration, not a network prediction or required output. G3 must calculate actual tone extrema; G4 must establish output-stage swing/headroom and THD.
+
+### 15.5 Disposition
+
+- RCA gain values are conditional calculations, not verified connector gains.
+- XLR −0.612 dB remains a target only.
+- These scenarios do not establish PERF-002 harmonic-THD or PERF-005 maximum-output compliance.
+- The approved harmonic-THD method remains 10 Hz–200 kHz, harmonics 2–10 where within bandwidth; no analyzer model or physical THD measurement is claimed.
+- Exact tone synthesis, XLR feedback, full output-stage loading, tube spread, tolerance and integrated simulation remain mandatory downstream work at G3/G4/G7/G8.
