@@ -111,7 +111,7 @@ The follower is within the stated JJ nominal plate-voltage, cathode-current and 
 At the differential-pair operating point:
 
 \[
-R_{a,eff}=10\,k\Omega\parallel3.497\,k\Omega=2.596\,k\Omega
+R_{a,eff}=10\,k\Omega\parallel3.497\,k\Omega=2.591\,k\Omega
 \]
 
 For an ideal high-impedance tail current source, differential input to either one plate has approximate gain:
