@@ -56,11 +56,9 @@ def cmrr_db(gm1, rp1, ra1, gm2, rp2, ra2, ztail):
     return 20.0 * log10(abs(vd_to_diff / vcm_to_diff)), vcm_to_diff, vd_to_diff
 
 
-def mismatch_limit(target_db, parameter, ztail=122_600.0):
+def mismatch_limit(target_db, parameter, gm, rp, ra, ztail=122_600.0):
     """Return symmetric +/- mismatch around nominal giving target CMRR."""
-    low, high = 0.0, 0.5
-    for _ in range(80):
-        delta = (low + high) / 2.0
+    def evaluate(delta):
         if parameter == "gm":
             values = (gm * (1 + delta), rp, ra, gm * (1 - delta), rp, ra)
         elif parameter == "rp":
@@ -69,13 +67,17 @@ def mismatch_limit(target_db, parameter, ztail=122_600.0):
             values = (gm, rp, ra * (1 + delta), gm, rp, ra * (1 - delta))
         else:
             raise ValueError("parameter must be gm, rp or ra")
-        db, _, _ = cmrr_db(*values, ztail)
-        if db >= target_db:
+        return cmrr_db(*values, ztail)[0]
+    low, high = 0.0, 0.5
+    if evaluate(high) >= target_db:
+        return None
+    for _ in range(80):
+        delta = (low + high) / 2.0
+        if evaluate(delta) >= target_db:
             low = delta
         else:
             high = delta
     return (low + high) / 2.0
-
 
 def main():
     gm = 9.745e-3       # S, JJ E88CC Koren local value at candidate point
@@ -99,10 +101,11 @@ def main():
             print(f"{label:27s} {result:>16s}  Vcm->Vdiff={vcm:+.6g} V")
     print("\\nSymmetric +/- single-parameter mismatch limits at 122.6 kΩ:")
     for target in (60.0, 70.0, 80.0):
-        gm_limit = 100.0 * mismatch_limit(target, "gm")
-        rp_limit = 100.0 * mismatch_limit(target, "rp")
-        ra_limit = 100.0 * mismatch_limit(target, "ra")
-        print(f"{target:.0f} dB: gm +/-{gm_limit:.4f}%, rp +/-{rp_limit:.4f}%, Ra +/-{ra_limit:.4f}%")
+        limits = {}
+        for name in ("gm", "rp", "ra"):
+            value = mismatch_limit(target, name, gm, rp, ra)
+            limits[name] = ">50%" if value is None else "+/-{:.4f}%".format(100.0 * value)
+        print("{} dB: gm {}, rp {}, Ra {}".format(target, limits["gm"], limits["rp"], limits["ra"]))
 
 
 if __name__ == "__main__":
