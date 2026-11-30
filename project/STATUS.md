@@ -1071,3 +1071,11 @@ This is a first-order Vgk=0 boundary screen, not a grid-current/transient model.
 - [ ] Recalculate exact operating point, nonlinear distortion, tube noise, heater/B+ and single-fault behavior from validated data.
 
 The ECC99 point and THD are exploratory Koren-model calculations only. No manufacturer-curve digitization, SPICE simulation, physical measurement or safety review has been performed. G2 remains OPEN.
+
+## G2 noise-budget applicability correction — 2026-11-30T23:59:00+02:00
+
+- [x] Marked the former MM, LL1941 SUT-fed MC and shorted-input A-weighted partial noise totals as historical for the rejected ECC83S Q4 / 1 MΩ grid-return candidate.
+- [ ] Recalculate MM and SUT-fed MC noise after the final-follower redesign is validated, including the candidate 200 kΩ grid return and ECC99 tube noise.
+- [ ] Recalculate the shorted-input A-weighted noise on the final follower architecture; do not carry the former 85.032 µV figure forward as the current design estimate.
+
+The previous partial noise calculations remain useful for understanding the former candidate but are not the current redesign noise budget.
