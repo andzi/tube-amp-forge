@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.13  
+**Revision:** 0.14  
 **Status:** Historical analytical working note; previous connector-gain results superseded by D-023  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29T22:43:35+02:00 (initial Git commit)
@@ -245,3 +245,22 @@ The representative source and amplifier data in this note remain useful as compa
 Recalculate the complete source-by-source gain and headroom budget after those two blocks have candidate schematics and operating points. Include the 50 kΩ T-pad's proposed 6.02 dB maximum-setting loss, the actual loaded tone/DIRECT transfer, the D-025 RCA stage gain, D-022 XLR differential feedback gain, and source/output impedances. Keep the 0.5 V and 2.0–2.1 V LINE cases as illustrative scenarios, not guaranteed source limits. The phono gain figures remain G2 candidate calculations and must retain their cartridge, overload and noise qualifications.
 
 No approved requirement or decision is changed by this correction. G1 remains OPEN. No integrated simulation, physical measurement or performance verification is claimed.
+
+
+## 9. G1 architecture gain target after D-023 — 2026-11-30T18:12:35+02:00
+
+**Engineering recommendation (proposal):** carry **+10.0 dB connector-to-connector gain** as the target for both RCA and XLR modes, within the approved PERF-011 range of +6 to +12 dB. This target is not a calculated performance result for the present circuit, because the replacement line/tone recovery stage and D-022 XLR feedback network do not yet exist as complete circuits.
+
+The conditional source arithmetic is:
+
+| LINE source | Output at +10.0 dB net gain |
+|---:|---:|
+| 0.50 V RMS | 1.58 V RMS |
+| 2.00 V RMS | 6.32 V RMS |
+| 2.10 V RMS | 6.64 V RMS |
+
+The gain needed to obtain 5.00 V RMS from 2.00 V RMS is 7.96 dB; from 2.10 V RMS it is 7.54 dB. Thus +10 dB provides 2.04 dB and 2.46 dB of ideal voltage margin respectively. A 0.50 V source reaches only 1.58 V; even +12 dB gives 1.99 V, so this source case cannot cover every amplifier sensitivity example. The 5 V RMS PERF-005 requirement remains a preamplifier output capability test, not a promise that every source/amplifier combination reaches rated amplifier power.
+
+If the provisional 50 kΩ T-pad loss is 6.02 dB, the passive tone network's flat loss is 6.00 dB, the D-025 RCA stage transfer is −0.60 dB, and the D-022 XLR closed-loop transfer is 0.00 dB, the required active line/tone recovery gains are conditionally +22.62 dB for RCA and +22.02 dB for XLR. The 6 dB tone loss and DIRECT reference matching are not synthesized or verified; the XLR closed-loop gain is not designed. These are allocation equations only and must be recalculated from actual loaded circuits.
+
+The replacement line stage must demonstrate adequate headroom at the highest source level and maximum tone boost, while the output stages must independently satisfy their connector-level THD, output voltage and load requirements. No circuit is approved by this recommendation.
