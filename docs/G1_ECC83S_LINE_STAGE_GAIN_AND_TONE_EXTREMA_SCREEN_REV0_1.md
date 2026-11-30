@@ -5,6 +5,7 @@
 **Status:** Preliminary analytical Koren-model calculation; candidate only  
 **Gate:** G1 OPEN  
 **Requirements:** PERF-001 through PERF-005, PERF-011, IN-007, OUT-002, OUT-007  
+**Calculation script:** `analysis/line_stage/ecc83_source_tone_extrema_screen.py`  
 **Authority:** `docs/FINAL_REQUIREMENTS.md` revision 0.5; D-021 records approval of revision 0.4 and revision 0.5 states that it changes governance metadata only.
 
 ## 1. Objective
