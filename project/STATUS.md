@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:58:39+02:00
+**Last updated:** 2026-11-30T10:59:52+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -581,3 +581,15 @@ The candidate is promising, but its narrow modelled 1 V THD margin makes upstrea
 - [ ] No simulation, physical measurement, safety review, or G1/G4 closure occurred.
 
 The parallel candidate improves calculated THD and impedance margin but increases the RCA stage B+ allocation by approximately35.7mA stereo versus D-024. Reconcile this in the complete rectifier/transformer budget; PSU architecture remains unselected.
+
+
+## Updated tube complement and B+ envelope — 2026-11-30T10:59:52+02:00
+
+- [x] Reconciled the current preferred RCA D-025 and active XLR D-022 candidates into the tube-complement and G5 power estimates.
+- [x] Updated the tube complement to four ECC83S, eight E88CC, two ECC99 and two 6E5 plus one rectifier (17 total glass devices).
+- [x] Updated audio/indicator heater load to 36.54 VA; total nominal heater load is 42.84 VA with a separate EZ81 winding or 46.04 VA with a separate GZ34S winding.
+- [x] Recalculated the preferred architecture's preliminary B+ DC current envelope to 201.97–221.47 mA, using the active XLR stage's modelled 66.8–78.2 mA range and the parallel ECC99 RCA stage's 71.38 mA.
+- [x] Identified that EZ81 examples no longer support the current load envelope; GZ34S remains the leading candidate but has only 28.53 mA nominal margin to its cited 250 mA examples at 2×300/400 V conditions.
+- [x] Deferred the optional 0D3/VR150 branch: the estimated total would be 208.78–251.36 mA, with no adequate rectifier margin.
+- [ ] Recalculate actual rail-by-rail current and DC power from complete schematics; determine B+ secondary voltage, transformer RMS current/VA, rectifier peak currents, first capacitor and effective series resistance.
+- [ ] No rectifier, PSU topology, transformer, reservoir capacitor or hardware safety design is selected. G1/G5 remain OPEN.
