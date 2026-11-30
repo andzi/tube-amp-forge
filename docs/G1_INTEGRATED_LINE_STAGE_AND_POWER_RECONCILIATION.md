@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 1.5  
-**Date:** 2026-11-30T18:41:45+02:00 (revision 1.5)  
+**Revision:** 1.6  
+**Date:** 2026-11-30T18:48:27+02:00 (revision 1.6)  
 **Status:** Current D-026 candidate and load schedule in Section 11; earlier D-023 line-stage circuit remains rejected  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
@@ -240,12 +240,12 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 
 ## 11. Open decisions and limitations
 
-- Exact net line gain within the approved 6–12 dB range remains open. The former +9.36 dB RCA / +9.98 dB XLR figures are superseded because they rely on the D-023-rejected ECC83S circuit and earlier XLR gain assumptions; do not use them as current-system estimates.
+- D-026 conditional RCA connector gain is +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA. These are within the approved 6–12 dB range, but complete-system gain remains open pending exact tone/DIRECT losses, source levels and output-stage interaction. The former +9.36 dB RCA / +9.98 dB XLR figures are superseded.
 - The 50 kΩ T-pad maximum-setting insertion loss and DIRECT reference-pad matching must be verified with actual impedances and component tolerances.
 - Passive tone network values, loading, control range and upper-band response remain proposals.
 - LINE/Bluetooth maximum source levels and the normal operating load/cable envelope remain incomplete.
 - RCA buffer and volume-buffer operating points and rail voltages are not yet established.
-- Active differential XLR versus LL1970 transformer XLR remains open; feedback and pad values are not validated.
+- D-022 active ECC88 differential XLR is the current working candidate; LL1970 is the fallback comparison. The complete differential circuit, feedback network, per-leg output impedance and pad values remain unverified.
 - XLR output impedance interpretation remains open.
 - Heater AC/DC topology, winding partition, heater references and transformer rating remain open.
 - B+ rail schedule, transformer, rectifier, filter and optional 0D3 branch remain open.
