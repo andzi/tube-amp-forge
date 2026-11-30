@@ -478,3 +478,19 @@ This is a manufacturer-data transcription only. It does not approve any E88CC op
 - [ ] Before any socket wiring or PCB footprint is released, verify the manufacturer's base diagram, pin numbering/view orientation and the actual tube/socket documentation as part of the design review.
 
 This correction supersedes the pin-9 heater assignment in the initial transcription. No circuit wiring or heater design has been approved or changed. G1 remains OPEN.
+
+
+## Active ECC88 XLR heater-reference startup/H-K calculation — 2026-11-30T10:12:04+02:00
+
+- [x] Revisited the candidate differential-pair and follower cathode voltages against the JJ E88CC asymmetric H-K limits.
+- [x] Included the peak excursion of a balanced 6.3 V RMS AC heater waveform about its midpoint: ±4.455 V.
+- [x] Included a conservative startup boundary with heater energized and cathode at 0 V.
+- [x] Derived a provisional common DC heater-reference interval of −11.85 V to +55.55 V for the stated candidate cathode range and startup boundary.
+- [x] Calculated the maximin midpoint reference of approximately +21.85 V, giving approximately 33.70 V nominal margin to each H-K polarity limit under the stated assumptions.
+- [x] Recorded the calculation in `docs/G1_ACTIVE_ECC88_XLR_HEATER_REFERENCE_STARTUP_SCREEN_REV0_1.md`, indexed it in README and cross-linked the active ECC88 operating-point note.
+- [ ] Confirm JJ's interpretation of H-K limits under AC conditions; the two-page datasheet does not state whether the limits are DC, RMS AC or peak AC.
+- [ ] Model heater-reference ripple/ramp, B+ startup and cathode trajectories, winding imbalance, tolerances and single faults.
+- [ ] Calculate actual transformer winding RMS current/regulation/thermal behavior and insulation requirements after the heater partition is defined.
+- [ ] No heater winding, reference circuit, transformer, topology or PSU architecture is selected or approved; no SPICE simulation, physical measurement or qualified safety review has occurred.
+
+This is an analytical constraint calculation only. The previous static +21.07 V optimum is superseded by the AC/startup-inclusive +21.85 V candidate. G1 remains OPEN.
