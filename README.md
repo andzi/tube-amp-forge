@@ -189,3 +189,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 129. [G2 ECC99 phono follower bias sweep](docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md)
 
 130. [G2 ECC99 PHONO follower B+ and heater impact, rev 0.2](docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_2.md)
+
+131. [G2 1 kHz full-chain headroom with ECC99 Q4](docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md)
