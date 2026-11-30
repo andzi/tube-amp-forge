@@ -99,7 +99,7 @@ The 220 µF output capacitor normally blocks the +100 V cathode DC but is not su
 6. Measure 1 kHz THD at 1 V and 5 V, and 20 Hz / 20 kHz THD with the approved 10 Hz–200 kHz harmonic-integration bandwidth.
 7. Perform qualified DC-fault, stored-energy, heater-cathode, thermal and single-fault reviews before hardware release.
 
-No LTspice/SPICE run, physical measurement, safety review or hardware work is claimed.
+The equations were evaluated with Python/NumPy/SciPy; the committed script is a reproduction artifact and has not been separately executed from a clean checkout. No LTspice/SPICE run, physical measurement, safety review or hardware work is claimed.
 
 ## 9. Decision and status
 
