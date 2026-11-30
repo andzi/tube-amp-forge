@@ -138,3 +138,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 98. [G2 integrated MM phono full-chain AC response screen](docs/G2_MM_FULL_CHAIN_AC_RESPONSE_REV0_1.md)
 99. [Reproducible integrated MM AC response calculation](analysis/phono/mm_full_chain_ac_response.py)
+
+100. [G2 RIAA-weighted MM input passive-network noise screen](docs/G2_MM_INPUT_RIAA_WEIGHTED_NOISE_REV0_1.md)
+101. [Reproducible RIAA-weighted MM input noise calculation](analysis/phono/mm_input_riaa_weighted_noise.py)
