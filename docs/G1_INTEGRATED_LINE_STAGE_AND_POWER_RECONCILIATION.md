@@ -1,8 +1,8 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 0.9  
-**Date:** 2026-11-30T01:02:23+02:00 (initial Git commit; converted from GitHub UTC timestamp)  
-**Status:** Preliminary analytical reconciliation; proposals only  
+**Revision:** 1.0  
+**Date:** 2026-11-30T18:08:55+02:00 (revision 1.0)  
+**Status:** Historical analytical reconciliation; ECC83S line-stage gain results superseded by D-023; current load correction recorded in Section 10  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
 
@@ -240,7 +240,7 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 
 ## 11. Open decisions and limitations
 
-- Exact net line gain within the approved 6–12 dB range remains open; +9.36 dB RCA / +9.98 dB XLR are current analytical proposals.
+- Exact net line gain within the approved 6–12 dB range remains open. The former +9.36 dB RCA / +9.98 dB XLR figures are superseded because they rely on the D-023-rejected ECC83S circuit and earlier XLR gain assumptions; do not use them as current-system estimates.
 - The 50 kΩ T-pad maximum-setting insertion loss and DIRECT reference-pad matching must be verified with actual impedances and component tolerances.
 - Passive tone network values, loading, control range and upper-band response remain proposals.
 - LINE/Bluetooth maximum source levels and the normal operating load/cable envelope remain incomplete.
@@ -298,14 +298,25 @@ This section supersedes the earlier candidate output-stage current rows in Secti
 | MM input gain + RIAA follower | 2 E88CC, prior operating-point estimate | 27.31 mA |
 | MM post-RIAA gain + buffer | 2 ECC83S, prior operating-point estimate | 5.42 mA |
 | Volume buffers | 2 E88CC, exploratory 8–12 mA/tube | 16–24 mA |
-| LINE/tone gain/recovery | 2 ECC83S complement retained provisionally; present circuit topology rejected by D-023 | 5.68 mA provisional only |
+| LINE/tone gain/recovery | Former ECC83S circuit rejected by D-023; replacement tube-only stage not selected | Excluded from current subtotal; replacement load TBD |
 | RCA output | 2 ECC99, both sections paralleled per channel, D-025 | 71.38 mA |
 | XLR output | 4 E88CC, active differential pair plus two cathode followers per channel | 66.8–78.2 mA over the modelled 5 V swing; 72.52 mA nominal |
 | 6E5 indicators | 2 tubes, existing planning estimate | 9.38–9.48 mA |
-| **Updated screening total** | No load margin included | **201.97–221.47 mA** |
+| **Known-load subtotal excluding replacement line stage** | No load margin included | **196.29–215.79 mA** |
 
 The range uses the low/high XLR current over its modelled output swing, the 16–24 mA volume-buffer envelope, and the 9.38–9.48 mA 6E5 planning range. It is not a guaranteed maximum or transformer/rectifier rating. It excludes tolerance, tube spread, ageing, mains variation, startup and all unmodelled loads.
 
-The heater allocation becomes eight E88CC, four ECC83S, two ECC99 and two 6E5: 36.54 VA audio/indicator heater load. Add a separate 6.3 V / 1 A EZ81 winding (6.3 VA) or 5 V / 1.9 A GZ34S winding (9.5 VA), giving 42.84 VA or 46.04 VA nominal total respectively.
+The prior heater allocation of eight E88CC, four ECC83S, two ECC99 and two 6E5 totals 36.54 VA, but includes two ECC83S line-stage heaters (3.78 VA) belonging to the D-023-rejected circuit. The known audio/indicator heater subtotal excluding those two line-stage heaters is **32.76 VA**. Adding a separate 6.3 V / 1 A EZ81 winding (6.30 VA) or 5 V / 1.9 A GZ34S winding (9.50 VA) gives **39.06 VA** or **42.26 VA** respectively, before adding the replacement line-stage heater load.
 
 The optional 0D3 regulator branch is not carried in the current baseline candidate: its previously estimated replacement load would raise the B+ envelope to 208.78–251.36 mA, brushing/exceeding the GZ34S 250 mA examples with no margin. GZ34S remains the leading rectifier candidate; no transformer voltage, reservoir capacitor, filter topology or PSU architecture is selected.
+
+
+## 10. Current architecture supersession and corrected known-load subtotal — 2026-11-30T18:08:55+02:00
+
+D-023 rejects the unbypassed ECC83S gain-stage/cathode-follower circuit used in Sections 3–5 for the previous connector-gain arithmetic. Therefore the +9.36 dB RCA and +9.98 dB XLR values in the historical calculations are not current architecture predictions. They are retained as a record of the rejected candidate only. A replacement tube-only line/tone recovery stage and the D-022 active ECC88 XLR differential feedback gain must be defined before connector gain, source levels and integrated headroom can be recalculated.
+
+The 201.97–221.47 mA B+ total in the prior Section 9 update includes 5.676 mA from the rejected ECC83S line-stage candidate. Removing that allocation gives a **196.29–215.79 mA known-load subtotal across provisional rails**, excluding the replacement line/tone stage. The previous 36.54 VA heater sum includes 3.78 VA for the same rejected line-stage tube allocation; the corrected known audio/indicator heater subtotal is **32.76 VA**, excluding the replacement stage. Neither subtotal is a transformer rating or complete power budget. No replacement-stage current/heater demand, winding RMS current, rectifier/filter waveform, startup margin or thermal allowance is included.
+
+Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-022 (active ECC88 differential XLR stage). The detailed output stages remain unverified. The current line-stage candidate is unresolved. The 250 V / 180 V / 270 V-centre-tap rail labels remain provisional domain assumptions, not approved rail specifications.
+
+**Disposition:** This note is a historical reconciliation plus a corrected known-load subtotal. Its earlier line-stage gain and headroom conclusions are superseded. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing, qualified safety review or gate approval is claimed.
