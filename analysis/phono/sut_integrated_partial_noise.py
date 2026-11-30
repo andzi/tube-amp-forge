@@ -13,6 +13,7 @@ from math import log10, sqrt
 from mm_full_chain_ac_response import stage_transfer
 from mm_blencowe_noise_screen import calculate as calculate_tube_noise
 from mm_riaa_network_noise import resistor_noise_output_psd, equilibrium_crosscheck
+from mm_stage_resistor_noise import calculate as calculate_stage_resistor_noise
 
 K_B = 1.380649e-23
 TEMPERATURE_K = 293.15
@@ -137,12 +138,16 @@ def main():
         for i in range(POINTS)
     ]
     tube_stage_uV, tube_total_uV = calculate_tube_noise()
+    stage_resistor_uV, stage_resistor_total_uV = calculate_stage_resistor_noise()
     riaa_noise, riaa_error = calculate_riaa_noise(frequencies)
     riaa_total_uV = sqrt(sum(x*x for x in riaa_noise)) * 1e6
 
     print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
     print(f"Temperature: {TEMPERATURE_K:.2f} K")
     print(f"Blencowe tube-noise RSS: {tube_total_uV:.6f} uV RMS")
+    print("Stage plate/cathode/output-load resistor terms (uV RMS): " +
+          " / ".join(f"{x:.6f}" for x in stage_resistor_uV))
+    print(f"Stage resistor/output-load RSS: {stage_resistor_total_uV:.6f} uV RMS")
     print(f"N1 RIAA resistor RSS: {riaa_total_uV:.6f} uV RMS")
     print(f"N1 equilibrium cross-check max relative error: {riaa_error:.3e}")
 
@@ -152,7 +157,8 @@ def main():
         input_uV = [x * 1e6 for x in input_parts]
         input_total_uV = sqrt(sum(x*x for x in input_parts)) * 1e6
         total_uV = sqrt(
-            tube_total_uV**2 + riaa_total_uV**2 + input_total_uV**2
+            tube_total_uV**2 + stage_resistor_total_uV**2
+            + riaa_total_uV**2 + input_total_uV**2
         )
         hgrid = signal_transfer_to_grid(1000.0, rth)
         output_signal = abs(voc * hgrid * stage_transfer(1000.0))
