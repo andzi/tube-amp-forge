@@ -132,3 +132,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 94. [G2 E88CC MM input and RIAA-driver headroom screen](docs/G2_E88CC_MM_TWO_STAGE_HEADROOM_REV0_1.md)
 95. [Reproducible E88CC two-stage headroom calculation](analysis/phono/e88cc_mm_two_stage_headroom.py)
+
+96. [G2 integrated MM phono four-triode 1 kHz screen](docs/G2_MM_FULL_CHAIN_1KHZ_SCREEN_REV0_1.md)
+97. [Reproducible integrated MM phono chain calculation](analysis/phono/mm_full_chain_1khz_screen.py)
