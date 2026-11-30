@@ -104,3 +104,10 @@ The 1 MΩ Q2/Q4 grid-reference resistors are material noise contributors. Their 
 - analysis/phono/sut_integrated_partial_noise.py — updated LL1941 SUT-fed subtotal.
 
 No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
+
+
+## Calculation-script unit correction — 2026-11-30T23:40:00+02:00
+
+A source inspection found that the new grid-reference module returns volts RMS, while the existing integrated MM/SUT scripts store their other noise groups in microvolts RMS. The first integration edit added these unlike units directly in the RSS expression. This was an implementation error in the integrated scripts, not in the independently evaluated transfer calculation or the tabulated results above. Both integrated scripts were corrected to convert the grid-reference result from volts to microvolts before RSS combination. The exact corrected source was read back from GitHub.
+
+A clean-checkout execution remains blocked because this environment could not resolve github.com during clone. The table values above were independently recalculated in Python from the stated complex transfer equations; the committed integrated scripts have not yet been executed as a checkout. Do not treat script-execution verification as complete.
