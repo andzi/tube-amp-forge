@@ -57,10 +57,10 @@ def solve_cc(vb, ra, rk, model):
     def residual(i):
         vp = vb - i * ra
         vk = i * rk
-        return current(vp, -vk, model) - i
+        return current(vp - vk, -vk, model) - i
     i = bisect(residual, 1e-8, 0.01)
     vp, vk = vb - i * ra, i * rk
-    ip, gm, rp, mu = small_signal(vp, -vk, model)
+    ip, gm, rp, mu = small_signal(vp - vk, -vk, model)
     return dict(i=i, vp=vp, vk=vk, vpk=vp-vk, gm=gm, rp=rp, mu=mu,
                 pd=(vp-vk)*i)
 
