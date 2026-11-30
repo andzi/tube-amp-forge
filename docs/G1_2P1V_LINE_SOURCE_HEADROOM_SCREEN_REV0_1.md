@@ -21,17 +21,13 @@ This is a deterministic high-level source scenario, not a guaranteed maximum sou
 - D-025 RCA output transfer: −0.612 dB.
 - Conditional net RCA gain: (22.644-6.02-6.00-0.612=+10.012) dB.
 
-The corresponding connector output is:
+The corresponding connector output is 6.65 V RMS, approximately 2.48 dB above the 5.00 V minimum-output requirement:
 
-[
-V_{out}=2.10\times10^{10.012/20}=6.64996\;\mathrm{V_{RMS}}
-]
+`Vout = 2.10 × 10^(10.012/20) = 6.64996 V RMS`
 
 The required D-026 output-stage drive is:
 
-[
-V_{D026}=6.64996/10^{-0.612/20}=7.13542\;\mathrm{V_{RMS}}
-]
+`VD026 = 6.64996 / 10^(-0.612/20) = 7.13542 V RMS`
 
 The D-026 MNA with explicit source/grid-stopper cases gives slightly lower connector gain: +9.954 dB nominal and +9.885 dB stress. The ideal-source +10.012 dB case is therefore the higher-output screening case.
 
@@ -84,9 +80,7 @@ No positive grid-to-cathode excursion occurs in the model. The maximum plate dis
 
 The two separate model results are combined by arithmetic magnitude addition, without credit for harmonic phase cancellation:
 
-[
-THD_{sum}=0.016238\%+0.041585\%=\mathbf{0.057823\%}
-]
+`THDsum = 0.016238% + 0.041585% = 0.057823%`
 
 This is below the approved 0.1% maximum-output THD limit by 0.042177 percentage points. At the specified 5.00 V RMS connector test level, the previously calculated conservative sum is 0.043253%.
 
