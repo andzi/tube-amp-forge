@@ -1,6 +1,6 @@
 # G1 XLR Output-Stage Quantitative Comparison — Preliminary
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Recorded:** 2026-11-30T08:42:20+02:00 (Europe/Vilnius)  
 **Status:** Analytical comparison; both architectures remain proposals  
 **Gate:** G1 OPEN  
@@ -256,3 +256,71 @@ B+ and mains remain potentially lethal. This note is not construction or live-pr
 - Lundahl Transformers, line-output transformer application information: https://www.lundahltransformers.com/line-output/
 
 **Verification status:** Analytical arithmetic checked. No SPICE simulation, physical measurement, transformer characterization, qualified safety review or gate approval is claimed.
+
+
+## 9. LL1970 low-frequency core-voltage and complete winding-DCR refinement — 2026-11-30T10:43:04+02:00
+
+This section refines the earlier first-order screens using the current Lundahl LL1970 datasheet, revision R240315 PL. The datasheet states 90 V RMS maximum input with the primary windings in series at 50 Hz, corresponding to 16 V RMS output. It specifies 660 Ω per primary winding and 18 Ω per secondary winding.
+
+### 9.1 Constant-V/f screening
+
+For the 5.5:1 differential turns ratio:
+
+\[
+V_{P}=5.5V_{OUT,diff}
+\]
+
+Using the 90 V RMS / 50 Hz rating as a first-order constant-flux reference:
+
+\[
+V_{P,max}(f)\approx90\frac{f}{50}
+\]
+
+| Frequency | Extrapolated primary limit | Equivalent differential output |
+|---:|---:|---:|
+| 10 Hz | 18 V RMS | 3.27 V RMS |
+| 20 Hz | 36 V RMS | 6.55 V RMS |
+
+At the PERF-001 1 V RMS output test level, primary voltage is 5.5 V RMS. The arithmetic voltage margins are 10.3 dB at 10 Hz and 16.3 dB at 20 Hz. At 5 V RMS differential output, primary voltage is 27.5 V RMS: below the 20 Hz extrapolation by 2.34 dB, but above the 10 Hz extrapolation. PERF-005 specifies 5 V RMS at 1 kHz, not at 10 Hz; no 5 V / 10 Hz requirement is inferred.
+
+This is only a constant-V/f core-flux screen. It does not predict THD, magnetizing inductance, phase response, saturation knee, core-loss heating or production variation. The manufacturer's rating and its test conditions govern; the linear frequency extrapolation is an engineering approximation.
+
+### 9.2 Complete winding copper resistance referred to the output
+
+With both primary halves and both secondary windings in series:
+
+\[
+R_{P,total}=2(660)=1320\;\Omega
+\]
+
+Referred to the differential secondary using the 5.5:1 turns ratio:
+
+\[
+R_{P,sec}=\frac{1320}{5.5^2}=43.64\;\Omega
+\]
+
+The two secondary windings contribute:
+
+\[
+R_{S,total}=2(18)=36\;\Omega
+\]
+
+Therefore the idealized total winding copper resistance referred to the differential output is:
+
+\[
+R_{Cu,diff}=43.64+36=79.64\;\Omega
+\]
+
+Into 10 kΩ, considering winding resistance alone:
+
+\[
+20\log_{10}\left(\frac{10000}{10000+79.64}\right)=-0.0688\;\mathrm{dB}
+\]
+
+This is more complete than the earlier secondary-only estimate of −0.0312 dB. It still excludes the tube's anode resistance, leakage inductance, magnetizing inductance, interwinding capacitance, feedback winding loading and frequency-dependent losses. The earlier 251.6 Ω differential open-loop estimate already included the tube's typical 2.6 kΩ anode resistance and should not be confused with the 79.64 Ω winding-only result.
+
+### 9.3 Engineering disposition
+
+The LL1970 candidate has comfortable first-order core-voltage margin at the 1 V RMS low-frequency response test level, but the extrapolation does not prove PERF-001. Full low-frequency response and THD still require a transformer model with traceable parameters or physical characterization. The winding-only copper loss is modest into 10 kΩ; it does not resolve the output-impedance requirement or feedback design.
+
+**Verification:** arithmetic independently checked. No transformer simulation, impedance measurement, frequency-response measurement, THD measurement, hardware work or topology approval was performed. G1 remains OPEN.
