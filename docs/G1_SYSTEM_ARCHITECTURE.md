@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.22  
-**Date:** 2026-11-29T22:35:57+02:00 (initial Git commit)  
+**Revision:** 0.23  
+**Date:** 2026-11-30T18:08:55+02:00 (revision 0.23)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -175,8 +175,8 @@ Power-amplifier sensitivity affects the system's preferred operating range and v
 |---|---|---|
 | Mains primary | Inlet, switch, fuse, transformer primary, protective-earth bond | Physically segregated; protection and single-fault design under G6 with qualified review. |
 | Isolated B+ secondary and rectifier | Tube rectifier and reservoir/filter network | Tube rectifier is mandatory. Calculate from actual tube-stage current and rectifier datasheet; do not select transformer voltage or reservoir capacitance yet. |
-| PHONO B+ branch | E88CC MM input gain/RIAA follower and ECC83S post-RIAA gain/output follower; MC SUT or active front end | Dedicated filtered branch required. Candidate rails are 250 V and 180 V; compare shared rectifier plus filtering against separate rectifier/transformer at G2/G5. |
-| LINE / output B+ branches | ECC83S line gain/follower, ECC99 RCA stage, E88CC XLR stage | Separate filtering/decoupling from phono. Candidate line rail is 250 V; output-stage rails remain topology-dependent. |
+| PHONO B+ branch | E88CC MM input gain/RIAA follower and ECC83S post-RIAA gain/output follower; MC SUT or active front end | Dedicated filtered branch required. The 250 V / 180 V split remains a candidate allocation, not an approved rail schedule; compare shared rectifier plus filtering against a separate supply at G2/G5. |
+| LINE / output B+ branches | Replacement tube-only line/tone recovery stage (not yet selected); ECC99 parallel-section RCA stage; active ECC88 differential XLR stage | Separate filtering/decoupling from phono. The previous ECC83S gain/follower candidate is rejected by D-023; current output-stage candidates are D-022/D-025. Rail voltages remain provisional. |
 | Heater supply | All audio tubes, rectifier heater, two 6E5 indicators | AC/DC, winding arrangement, current, reference/elevation and heater-to-cathode limits remain open. Budget every heater from exact datasheets after tube candidates are shortlisted. |
 | Low-voltage control | Relay coils, remote receiver, logic, mute/fault detection | Separate regulated/filtered domain; avoid sharing noisy return paths with phono. Voltage and current depend on chosen relays/control hardware. |
 | Bluetooth/digital | RF receiver, codec and digital circuitry | Separate filtered supply and physical/RF segregation from phono and high-impedance analog nodes. |
@@ -224,7 +224,7 @@ For AC heater windings, transformer VA must use the winding RMS voltage/current 
 
 The two 6E5 heaters, audio-tube heaters, rectifier heater, B+ current, relay/control loads and Bluetooth loads must all be included. Reserve margin must be justified from actual transformer data and thermal conditions rather than an arbitrary percentage.
 
-Using the current candidate tube complement and the preliminary MM/line operating points, the base audio/indicator B+ load is approximately **120–160 mA**. The optional 0D3/VR150 target-regulator branch raises the screening range to approximately **127–190 mA**. The preliminary heater winding burden is approximately **39.1 VA with an EZ81** or **42.3 VA with a GZ34S**, including the two 6E5 heaters and candidate audio tubes. These are load-envelope estimates, not transformer ratings or proof that either rectifier/filter combination is acceptable. The exact rail-by-rail load, rectifier RMS current, startup and thermal design remain to be calculated.
+The earlier 120–160 mA base-current and 39.1/42.3 VA heater figures belong to a superseded candidate complement and must not be used for the current architecture. The current D-022/D-025 candidate reconciliation gives approximately **201.97–221.47 mA stereo B+ current** across the provisional 250 V, 180 V and 270 V-centre-tap domains, and **36.54 VA** nominal audio/indicator heater load. Adding a separate rectifier heater gives nominal totals of **42.84 VA** for the EZ81 winding option or **46.04 VA** for the GZ34S winding option. These are screening sums only: no transformer VA, secondary RMS current, rectifier/filter compatibility, startup margin or thermal rating is established. The optional 0D3/VR150 branch is not included in this current baseline.
 
 ### 5.3 Preliminary recommendation
 
@@ -285,17 +285,17 @@ Verification sequence:
 - Cartridge output, source impedance and cartridge capacitance envelopes are not specified; MM capacitance and MC load are not approved.
 - The MM phono gain/operating-point candidate is documented; its noise, input capacitance, overload/headroom and RIAA response still require simulation/measurement. MC SUT versus active topology remains a G2 proposal.
 - The tone network has a provisional 6 dB flat insertion loss and the 50 kΩ T-pad has a provisional 6.02 dB maximum-setting loss; final topology, loading and switching verification remain G3 work.
-- The ECC83S line-stage gain input is estimated at 35.9 pF Miller capacitance in parallel with 1 MΩ, so the passive tone network's effective load falls to about 81 kΩ at 50 kHz. This may consume a significant part of PERF-001's 0.5 dB allowance; the integrated network must be re-simulated with the actual tube input model.
-- Exact line gain remains within 6–12 dB and must be justified against real source and amplifier sensitivity cases.
+- D-023 rejects the present unbypassed ECC83S gain-stage/follower circuit as the final line-stage candidate. Its 35.9 pF Miller-load calculation and associated tone-network loading results remain useful only as a historical/reference stress case; they are not the current replacement-stage input model. A replacement tube-only line/tone recovery topology and its input admittance must be selected before the loaded tone-network transfer can be closed.
+- Exact connector-to-connector line gain remains within the approved 6–12 dB range, but no current numerical gain result is established after D-023 rejected the ECC83S candidate. The earlier +9.36 dB RCA / +9.98 dB XLR arithmetic is superseded as a current-system estimate. Recalculate it after the replacement line-stage topology and active XLR feedback gain are defined.
 - 10 kΩ is the approved performance test load; the minimum operating load and cable capacitance envelope remain to be explicitly defined.
-- Output stage topologies, XLR per-leg/differential output impedance, CMRR and load stability belong to G4.
-- Candidate tube types and operating points now exist for MM phono and line stages, with a provisional tube complement and B+/heater envelope. None are approved or frozen. Transformer ratings, rectifier/filter design, reservoir capacitor, heater method and final per-rail power budget remain open.
+- G1 architecture candidates are now D-025's parallel-section ECC99 RCA follower and D-022's active ECC88 differential XLR stage. Detailed output-stage circuit closure, impedance, CMRR, balance, load stability and fault analysis remain G4 work; D-022's ≤60 Ω per-leg / ≤120 Ω differential figures are design targets, not verified performance.
+- Candidate tube functions and operating points exist for the MM phono, RCA and XLR stages, but the replacement line/tone recovery stage is unresolved. The current B+ and heater totals are preliminary screening envelopes only. G1 needs a reconciled domain-level load budget; transformer ratings, rectifier/filter design, reservoir capacitor, heater method, winding RMS currents and thermal margins are G5 work.
 - Applicable product safety jurisdiction and qualified review route remain open.
 - No LTspice simulation, physical measurement, safety review or hardware work has been performed for this document.
 
 ## 10. Files and evidence
 
-**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.21.
+**Created and revised:** `docs/G1_SYSTEM_ARCHITECTURE.md`, revision 0.23.
 
 **Repository inputs inspected:** `README.md`, `docs/MASTER_PROMPT.md`, `docs/REQUIREMENTS.md`, `docs/ENGINEERING_RULES.md`, `docs/FINAL_REQUIREMENTS.md`, `docs/ARCHITECTURE_AND_WORKFLOW.md`, `docs/RESEARCH_NOTES.md`, `project/DECISIONS.md`, `project/STATUS.md`, and `CHATGPT_PROJECT_INSTRUCTIONS.md`.
 
@@ -330,9 +330,7 @@ The current candidate architecture includes a tube buffer after the volume ladde
 
 ## 13. Integrated line-stage and power reconciliation
 
-Revision 0.8 of `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` reconciles the ECC83S line-stage candidate, maximum-volume T-pad loss, passive tone/DIRECT reference-pad loss, output-stage gain corrections, candidate tube allocation, nominal heater loads and partial B+ branch powers. It clarifies that the +22 dB ECC83S active block can coexist with the +6 to +12 dB connector-to-connector requirement because the candidate passive/attenuator losses reduce net gain to approximately +10 dB before output-stage correction.
-
-The same note identifies the unresolved rail-by-rail B+ budget, heater winding ratings/margins, volume/RCA operating points, output-stage alternatives and integrated 50 kHz loading analysis. All values remain preliminary analytical estimates; G1 remains OPEN.
+The integrated reconciliation note is retained as historical engineering work, but its line-gain result is superseded for current-system budgeting because D-023 rejects its ECC83S gain/follower circuit. Its latest appended D-022/D-025 power reconciliation remains the current preliminary output-stage load basis; the candidate B+ current is approximately 201.97–221.47 mA and the audio/indicator heater load is 36.54 VA. Neither figure is a transformer rating. Recalculate connector gain only after the replacement line/tone recovery topology and active XLR feedback gain are defined. G1 remains OPEN.
 
 
 **Revision 0.12:** Updated the integrated reconciliation link to revision 0.2, which corrects the MM phono per-rail power split.
@@ -376,3 +374,33 @@ The following candidate dispositions supersede earlier architecture descriptions
 - **Heaters:** updated audio/indicator heater load is 36.54 VA; with the separate rectifier winding the nominal total is 42.84 VA (EZ81) or 46.04 VA (GZ34S).
 
 These remain engineering-selected candidates, not approved schematics. No complete LTspice simulation, physical measurement or qualified safety review is claimed. G1 remains OPEN.
+
+
+## 14. Current G1 reconciliation and supersession control — 2026-11-30T18:08:55+02:00
+
+This section is the current cross-document disposition after D-022 through D-025. It takes precedence over earlier candidate descriptions and numerical summaries in this document and in linked working notes where they conflict.
+
+| Area | Current G1 disposition | Evidence / status |
+|---|---|---|
+| Functional routing | Source-specific MM/MC front ends feed the manual line-level relay selector; Bluetooth is separately selectable; common stereo volume, tube buffer, passive tone/DIRECT, line/tone recovery, output-mode selection and output mute/fault control remain the proposed system flow. | Functional architecture proposal; no complete schematic. |
+| Line/tone recovery | The former unbypassed ECC83S common-cathode stage plus cathode follower is rejected as the final candidate by D-023. A replacement tube-only topology is required. | D-023; replacement topology and its gain, input admittance, headroom and distortion are open. |
+| RCA output | Dedicated ECC99 per channel with both triode sections paralleled through individual 22 Ω cathode ballast resistors, common 2.8 kΩ cathode return and 220 µF output coupling. | D-025 engineering-selected candidate; mismatch, thermal, fault and complete-circuit verification open. D-025 supersedes D-024. |
+| XLR output | Active tube-only ECC88 differential voltage stage with two tube cathode-follower output legs per channel; LL1970 remains a comparison/fallback, not the current lead candidate. | D-022 engineering-selected candidate; differential feedback network, loop gain, balance, CMRR, THD, noise and stability are not designed/simulated. |
+| Output impedance | Carry ≤60 Ω per driven leg and ≤120 Ω differential as conservative XLR development targets; preserve PERF-007 unchanged pending controlled measurement-definition closure. | D-022; target only, not verified performance. |
+| Connector gain | No current numerical connector gain is established. The previous +9.36 dB RCA / +9.98 dB XLR values depend on the D-023-rejected line-stage circuit and prior XLR gain assumptions. | Recalculation blocked by the replacement line-stage and active XLR feedback gains; do not use old figures as current-system predictions. |
+| B+ load | Approximately 201.97–221.47 mA stereo screening current across candidate domains. | Latest integrated reconciliation; no tolerance, ageing, startup or load margin; not a rectifier or transformer rating. |
+| Heater load | 36.54 VA nominal audio/indicator load; plus separate rectifier heater gives 42.84 VA (EZ81 option) or 46.04 VA (GZ34S option). | Nominal datasheet-current sum only; no winding regulation, RMS waveform, temperature or design margin. |
+
+### G1 scope boundary
+
+G1 shall close the coherent functional architecture, interface schedule, evidence-based source/gain budget to the extent permitted by selected architecture, and domain-level B+/heater load envelope, with explicit unresolved dependencies. It does **not** require completing the G2 phono circuit, G3 tone/volume implementation, G4 output feedback/CMRR/load-stability design, G5 transformer/rectifier/filter/winding design, or G6 qualified safety assessment. Those detailed designs remain later-gate work. However, G1 must not claim a numerical gain budget that relies on a rejected circuit, or present mixed-rail current as a single-rail power rating.
+
+### Immediate continuation order
+
+1. Replace the stale line-stage gain block with a tube-only candidate that has a defined feedback boundary and can be evaluated against the approved THD/headroom requirements; retain the rejected ECC83S circuit only as a reference.
+2. Recalculate connector gain and source-by-source level/headroom using the replacement line block, current D-025 RCA candidate and D-022 active XLR candidate, explicitly including the XLR differential feedback gain.
+3. Reconcile source/load interface assumptions and state which are test conditions versus normal operating envelopes.
+4. Keep power reporting separated by provisional rail domain; defer transformer VA and rectifier/filter sizing to G5, but carry the current 201.97–221.47 mA and 36.54 VA screening envelopes with their exclusions.
+5. Update the project status and G1 exit-evidence checklist only after the revised calculations and artifacts have been checked.
+
+No new topology is approved by this reconciliation. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed.
