@@ -310,3 +310,26 @@
 **Affected files:** `docs/G4_OUTPUT_STAGE_COMPARISON.md`, `docs/G4_RCA_ECC99_CATHODE_FOLLOWER_SCREEN_REV0_1.md`, `analysis/rca/ecc99_cathode_follower_screen.py`, `README.md`, `project/STATUS.md`.
 
 **Verification performed:** The analytical equations were evaluated with Python/NumPy/SciPy; the committed reproduction script, report and repository records were fetched again and content-checked. The committed script itself has not been separately executed from a checkout. No SPICE simulation, physical measurement or safety review occurred.
+
+
+## D-025 — Prefer a parallel-section ECC99 RCA cathode follower
+
+**Recorded:** 2026-11-30T10:58:39+02:00 (Europe/Vilnius)  
+**Status:** Engineering-selected candidate under delegated authority; verification open  
+**Supersedes:** D-024 as the preferred RCA working candidate; D-024 remains historical
+
+**Decision statement:** Carry one JJ ECC99 per channel with both triode sections paralleled for the dedicated RCA cathode-follower output stage. Each section uses a 22 Ω cathode ballast resistor into the common output node; the node returns through 2.8 kΩ. Working point: B+=250 V, grid reference≈+96.41 V, approximately17.85 mA per triode, common output node≈99.94 V, and 220 µF output coupling.
+
+**Context and affected requirements:** OUT-001, OUT-003, OUT-004, OUT-006, OUT-007, OUT-008, PERF-001…005, PERF-007 and PERF-011.
+
+**Options considered:** Single ECC99 triode per channel (D-024); parallel both sections without ballast; parallel both sections with 22 Ω individual cathode ballast. The ballasted parallel candidate is preferred for further development because the analytical model predicts improved THD margin and lower output impedance without adding a tube or heater load. Ballast adequacy and section mismatch still require validation.
+
+**Technical rationale and evidence:** Quasi-static Koren calculation at 1 kHz, 10 kΩ load, 8192 phases predicts 0.00621% H2–H10 THD at 1 V RMS and 0.03116% at 5 V RMS. Small-signal estimate including 220 µF coupling is approximately69.43 Ω at20 Hz. Per-triode plate dissipation is approximately2.671 W at Q and peaks at2.775 W in the modelled 5 V case. Stereo B+ current is approximately71.38 mA; heater demand remains1.60 A /10.08 VA. These are analytical estimates, not simulation, measurement or connector-level system compliance.
+
+**Assumptions and limitations:** Identical ECC99 sections, ideal coupling capacitor at1kHz, 10kΩ load, third-party Koren model, no section mismatch/aging/noise/parasitics in the nonlinear result. The output cap must be rated for the worst-case B+ single-fault envelope. Heater reference, output DC fault protection, mute, thermal derating and single-fault analysis remain open.
+
+**Approval / delegation evidence:** User instructed on2026-11-30: “Make decisions yourself to reach the final requirements.” This is a working engineering selection, not approval of a complete schematic, safety review or phase gate.
+
+**Affected files:** `docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md`, `analysis/rca/ecc99_parallel_cathode_follower_screen.py`, `docs/G4_OUTPUT_STAGE_COMPARISON.md`, `README.md`, `project/STATUS.md`.
+
+**Verification performed:** Analytical equations were evaluated with Python/NumPy/SciPy; the committed reproduction script and repository records are to be fetched and content-checked. No SPICE simulation, physical measurement or safety review occurred.
