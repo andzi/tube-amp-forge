@@ -668,3 +668,14 @@ These are conditional gain-allocation calculations, not integrated circuit simul
 - [ ] Complete cross-document final audit and submit G1 for explicit user approval.
 
 The package preserves D-022/D-025/D-026 as engineering-selected working candidates, not frozen circuits. The +9.954 dB nominal / +9.885 dB stress RCA allocations remain conditional; XLR transfer remains a target only. The 203.404–222.904 mA B+ and 40.32 VA audio/indicator heater figures remain candidate load sums, not transformer ratings. No LTspice/SPICE simulation, physical measurement, transformer sizing, qualified safety/EMC assessment or gate approval was performed.
+
+
+## G1 exit-evidence mapping — 2026-11-30T21:05:00+02:00
+
+- [x] Updated `docs/G1_REMAINING_WORK_REVIEW.md` to revision 0.9 with an evidence map for all six G1 exit criteria against the consolidated architecture package.
+- [x] Cross-checked the package against the approved requirements matrix, architecture/workflow gate definition, decision register through D-026, conditional source/gain note, integrated rail/power reconciliation and candidate tube/heater schedule.
+- [x] Independently re-evaluated gain conversion/source propagation, rail current/power arithmetic and heater VA sums: +9.954 dB nominal / +9.885 dB stress RCA allocation; 203.404–222.904 mA and 43.374–46.891 W across the provisional 250 V/180 V domains; 40.32 VA audio/indicator heaters.
+- [x] Confirmed the dedicated preamplifier PSU interpretation and retained the internal PHONO rectifier/transformer split as unresolved G2/G5 work.
+- [ ] User review and explicit G1 architecture approval remain outstanding.
+
+This is document/equation cross-checking only. No integrated simulation, physical measurement, transformer sizing, qualified safety/EMC assessment or gate approval was performed.
