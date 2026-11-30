@@ -333,3 +333,35 @@
 **Affected files:** `docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md`, `analysis/rca/ecc99_parallel_cathode_follower_screen.py`, `docs/G4_OUTPUT_STAGE_COMPARISON.md`, `README.md`, `project/STATUS.md`.
 
 **Verification performed:** Analytical equations were evaluated with Python/NumPy/SciPy; the committed reproduction script and repository records are to be fetched and content-checked. No SPICE simulation, physical measurement or safety review occurred.
+
+
+## D-026 — Select a two-stage ECC83S global-feedback line-stage candidate for further development
+
+**Recorded:** 2026-11-30T18:24:18+02:00 (Europe/Vilnius)  
+**Status:** Engineering-selected candidate under user's delegated authority; circuit verification and G1/G3 closure open
+
+**Decision statement:** Carry a tube-only line/tone recovery candidate comprising two cascaded ECC83S common-cathode gain stages followed by an ECC83S cathode follower, with global negative feedback from the AC-coupled output to the first gain-stage cathode. The two gain stages and follower are enclosed by the feedback loop. This replaces the D-023-rejected one-gain-stage/follower candidate as the preferred line-stage working architecture; D-023 remains historically correct for the rejected circuit.
+
+**Provisional values:** Both gain triodes use 250 V B+, 68 kΩ plate resistors and 2.26 kΩ unbypassed cathode resistors. The follower uses 250 V B+, +80 V grid DC reference and 40.2 kΩ cathode resistor. The global feedback path uses 30.0 kΩ and a provisional 22 µF series coupling capacitor; interstage coupling is provisionally 0.47 µF, and output coupling provisionally 220 µF. The calculation load at the output-stage input is 100 kΩ. These are candidate values, not a released schematic or component approval.
+
+**Context and affected requirements:** SYS-002, PERF-001 through PERF-007, PERF-011, OUT-006, OUT-007 and SIM-001. The approved 6–12 dB gain range and all numeric performance requirements remain unchanged.
+
+**Options considered:** Retain the D-023-rejected single ECC83S gain stage plus follower; use two ECC83S gain stages with an ECC88 follower; or use two ECC83S gain stages and an ECC83S follower inside global feedback. The latter is selected for further work because its modelled 1 kHz distortion is lower than the earlier unfeedbacked candidate, it meets the provisional gain allocation, and its B+ current is approximately 20 mA stereo lower than the ECC88-follower alternative while retaining the same nominal 7.56 VA line-stage heater load.
+
+**Technical rationale and analytical evidence:** The third-party JJ-ECC83S Koren model was solved quasi-statically. Each gain triode is estimated at 0.77408 mA, 1.749 V cathode, 197.36 V plate and 0.151 W plate dissipation. Each follower is estimated at 2.00907 mA, 80.765 V cathode and 0.340 W plate dissipation. At 1 kHz with 30.0 kΩ feedback and 100 kΩ output-stage input load, the calculated active gain is 13.558 V/V (+22.644 dB). The first-stage plate gain with feedback is −0.771 V/V, giving a first-order Miller input-capacitance estimate of approximately 4.61 pF using Cgk=1.6 pF and Cga=1.7 pF.
+
+A 512-phase quasi-static calculation gives line-stage H2–H10 THD of 0.002383% at 1.07 V RMS line-stage output and 0.012081% at 5.36 V RMS. A 1024-phase repeat gives 0.002383337% and 0.012081466%, confirming phase-sampling convergence to the displayed precision. Combining these separate line-stage results with D-025's separate ECC99-stage model results by conservative THD-magnitude addition gives 0.008593% at 1 V RMS connector output and 0.043241% at 5 V RMS connector output. This is a separate-model bound, not a cascaded system simulation or compliance result.
+
+**Gain and power implications:** With the provisional 6.02 dB T-pad loss, 6.00 dB passive-tone flat loss / matched DIRECT reference pad and D-025 RCA transfer of −0.60 dB, the calculated net gain allocation is +10.024 dB. For mode matching, carry −0.60 dB as the D-022 XLR closed-loop output-transfer target; its feedback network is not yet designed. The line-stage stereo B+ current is approximately 7.114 mA at the provisional 250 V domain, with 7.56 VA heater load. Conditional system totals including this candidate are 203.404–222.904 mA across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load, and 40.32 VA audio/indicator heater load. These exclude PSU losses, winding RMS-current waveform, startup, tolerance, tube variation and thermal margins; the rectifier and transformer remain G5 work.
+
+**Assumptions and limitations:** The model is third-party Koren data and has not been validated against JJ curves throughout the actual operating trajectories. The quasi-static calculation treats coupling and feedback capacitors as AC shorts at 1 kHz and omits tube capacitances in the waveform solution, noise, grid current, tube spread, ageing, mismatch, heater effects and parasitics. It does not establish 20 Hz / 20 kHz THD, 10 Hz–50 kHz response, feedback stability, noise, crosstalk, channel balance, overload recovery or system-level compliance.
+
+**Safety and reliability:** The candidate retains hazardous 250 V B+. Heater-to-cathode stress, startup/shutdown, unused-triode termination, feedback-capacitor open/short behavior, coupling-capacitor faults, mute behavior, thermal derating and single-fault response remain open. No safety review or construction authorization is implied.
+
+**Approval / delegation evidence:** User's instruction in this project conversation: “Make decisions yourself to reach the final requirements.” This is an engineering-selected working candidate under delegated authority, not user approval of a complete circuit, safety review or G1/G3 gate closure.
+
+**Affected files:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_1.md`, `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`, `docs/G1_SYSTEM_ARCHITECTURE.md`, `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, `project/STATUS.md`, `README.md`.
+
+**Verification performed:** The analytical model was evaluated in Python/NumPy/SciPy at 512 and 1024 phase samples. The report and script were created and fetched from the repository for content inspection. The committed script was not separately executed from a checkout in this runtime. No LTspice/SPICE simulation, physical measurement or qualified safety review occurred.
+
+**Supersedes:** D-023 remains in force for the rejected original single-gain-stage/follower circuit. D-026 selects a different candidate; it does not alter the requirements baseline or close G1/G3.
