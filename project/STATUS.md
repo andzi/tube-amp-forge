@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:35:59+02:00
+**Last updated:** 2026-11-30T22:38:27+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -829,3 +829,16 @@ This is a 1 kHz quasi-static model screen only. The E88CC Koren model has materi
 - [ ] Validate the Koren models against multiple JJ curves before relying on predicted performance.
 
 No SPICE simulation or physical measurement was performed. The result is a nominal linear analytical screen; tube capacitance tolerances, interelectrode capacitances in all stages, layout parasitics, tube spread, temperature, noise and nonlinear overload are not validated. G2 remains open.
+
+
+## G2 RIAA-weighted MM input passive-network noise — 2026-11-30T22:38:27+02:00
+
+- [x] Created `docs/G2_MM_INPUT_RIAA_WEIGHTED_NOISE_REV0_1.md` and reproducible `analysis/phono/mm_input_riaa_weighted_noise.py`.
+- [x] Solved the cartridge connector and E88CC grid as a two-node admittance network, including cartridge winding R/L, 49.3 kΩ load, 50 pF fixed connector capacitance, cable capacitance, 2.2 µF coupling, 1 MΩ grid resistor and first-order Miller capacitance.
+- [x] Propagated the uncorrelated cartridge, 49.3 kΩ and 1 MΩ resistor noise spectra through the full corrected phono-chain AC transfer and integrated 20 Hz–20 kHz at 293.15 K.
+- [x] Calculated total output noise of 84.20–86.81 µV RMS (150–300 pF total cartridge load), equivalent to 0.716–0.738 µV RMS referred to the E88CC grid using the 1 kHz gain reference. The 49.3 kΩ load resistor is the largest of the included noise sources.
+- [x] Cross-checked the 2-node superposition noise against the independent passive-network equilibrium relation (S_v=4kT\Re\{Z_{th}\}); pointwise results agree to numerical precision.
+- [ ] Add noise from N1 RIAA resistors and all tube stages.
+- [ ] Establish a defensible tube-noise model and integrate the complete output-noise spectrum before making S/N claims.
+
+This is not a complete MM noise or S/N result: tube noise, RIAA resistor noise, supply hum/ripple, line-stage noise and physical pickup are omitted. No noise target is approved; G2 remains open.
