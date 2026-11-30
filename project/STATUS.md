@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:45:00+02:00
+**Last updated:** 2026-11-30T23:55:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1032,3 +1032,16 @@ The numerical table remains based on independent Python evaluation of the transf
 - [ ] Keep the +80 V grid reference distinct from the +40 V heater elevation.
 
 Provisional supply-design targets are ±0.5 V DC regulation and ≤10 nV/√Hz equivalent 200 Hz–20 kHz noise; these are engineering proposals, not approved PHONO requirements. No regulator was simulated or measured, no safety review occurred, and G2/G5 remain OPEN.
+
+## G2 LL1941 MC input overload screen — 2026-11-30T23:55:00+02:00
+
+- [x] Used loaded LL1941 secondary levels: 3.899 mV (DL-103 1:16), 7.610 mV (Quintet Red 1:16), 13.726 mV (Quintet Red 1:32).
+- [x] Reused Q1 loaded gain 19.0947 V/V and Q2 nominal Vgk −1.6465 V to calculate the approximate Q2 positive-grid boundary at 60.97 mV RMS Q1 input.
+- [x] At the assumed 5× cartridge-output stress level, estimated Q2 peak Vgk: −1.120 V (DL-103 1:16), −0.619 V (Quintet Red 1:16), +0.207 V (Quintet Red 1:32).
+- [x] Recommended LL1941 1:16 as the default ratio for both cited reference cartridges; 1:32 is not the default for the present shared MM front-end.
+- [x] Added docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md and updated docs/G2_MC_TOPOLOGY_COMPARISON.md.
+- [ ] Replace the assumed 5× stress case with an approved cartridge/groove-velocity envelope.
+- [ ] Perform validated nonlinear transient analysis with grid-current modeling and transformer frequency/core limits.
+- [ ] Check RIAA low-frequency boost, warp/subsonic overload, high-frequency groove velocity and downstream stage headroom.
+
+The Vgk=0 boundary is a first-order warning only; the Koren model used here does not model grid current. No SPICE simulation, physical measurement or gate closure is claimed.
