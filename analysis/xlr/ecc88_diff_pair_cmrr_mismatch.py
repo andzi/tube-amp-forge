@@ -56,7 +56,7 @@ def cmrr_db(gm1, rp1, ra1, gm2, rp2, ra2, ztail):
     return 20.0 * log10(abs(vd_to_diff / vcm_to_diff)), vcm_to_diff, vd_to_diff
 
 
-def mismatch_limit(target_db, parameter, gm, rp, ra, ztail=122_600.0):
+def mismatch_limit(target_db, parameter, gm, rp, ra, ztail=121_955.0):
     """Return symmetric +/- mismatch around nominal giving target CMRR."""
     def evaluate(delta):
         if parameter == "gm":
@@ -93,13 +93,13 @@ def main():
             gm * 1.01, rp, 10_100.0, gm * 0.99, rp, 9_900.0
         ),
     }
-    for ztail in (125.0, 51_300.0, 122_600.0, 135_900.0, 500_000.0):
+    for ztail in (125.0, 50_000.0, 121_955.0, 135_210.0, 500_000.0):
         print(f"\nTail impedance = {ztail:,.0f} ohm")
         for label, values in cases.items():
             db, vcm, vd = cmrr_db(*values, ztail)
             result = "ideal (matched)" if db == float("inf") else f"{db:8.2f} dB"
             print(f"{label:27s} {result:>16s}  Vcm->Vdiff={vcm:+.6g} V")
-    print("\nSymmetric +/- single-parameter mismatch limits at 122.6 kΩ:")
+    print("\nSymmetric +/- single-parameter mismatch limits at 122.0 kΩ:")
     for target in (60.0, 70.0, 80.0):
         limits = {}
         for name in ("gm", "rp", "ra"):
