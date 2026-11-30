@@ -144,3 +144,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 102. [G2 passive N1 RIAA network resistor-noise screen](docs/G2_MM_RIAA_NETWORK_NOISE_REV0_1.md)
 103. [Reproducible N1 RIAA resistor-noise calculation](analysis/phono/mm_riaa_network_noise.py)
+
+104. [G2 MM triode noise evidence and model limits](docs/G2_MM_TUBE_NOISE_EVIDENCE_SCREEN_REV0_1.md)
