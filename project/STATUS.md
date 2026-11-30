@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T18:29:34+02:00
+**Last updated:** 2026-11-30T18:32:09+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -624,7 +624,7 @@ No G1 gate closure, complete circuit, SPICE simulation, physical measurement, tr
 
 - [x] Calculated and recorded D-026: two ECC83S common-cathode gain stages plus ECC83S cathode follower inside global negative feedback. Provisional values: 250 V, 68 kΩ / 2.26 kΩ gain stages, 40.2 kΩ follower cathode resistor at +80 V grid reference, 30.0 kΩ / 22 µF feedback.
 - [x] Calculated active gain +22.644 dB into 100 kΩ; H2–H10 quasi-static model THD 0.002390% at 1.073 V RMS and 0.012093% at 5.365 V RMS. 512- and 1024-phase results agree to shown precision. This is not SPICE or physical validation.
-- [x] Reconciled gain: conditional +10.012 dB RCA connector gain using the provisional T-pad, tone-flat and D-025 output losses. Carry −0.612 dB as the D-022 XLR closed-loop transfer target for mode matching; XLR feedback remains undesigned.
+- [x] Reconciled gain: conditional +10.012 dB RCA connector gain using the provisional T-pad, tone-flat and D-025 transfer of −0.612 dB. Carry −0.612 dB as the D-022 XLR closed-loop transfer target for mode matching; XLR feedback remains undesigned.
 - [x] Updated candidate load budget: 250 V 96.590–96.690 mA / 24.148–24.173 W; 180 V 106.814–126.214 mA / 19.227–22.719 W; total 203.404–222.904 mA / 43.374–46.891 W. Audio/indicator heater load 40.32 VA; rectifier heater totals remain separate.
 - [x] Created D-026, the line-stage candidate report and calculation script; added report/script links to README. Updated architecture to revision 0.28, integrated reconciliation to revision 1.2, source/gain note to revision 0.15, tube complement/power budget to revision 1.2, G5 rectifier comparison to revision 0.9, G5 heater analysis to revision 0.4, G3 tone-load analysis to revision 0.7, and G1 remaining-work review to revision 0.2.
 - [ ] Execute the committed calculation script from a repository checkout and independently review its output; current analytical calculations were performed interactively in Python, and the script was fetched for content inspection but not executed from checkout.
