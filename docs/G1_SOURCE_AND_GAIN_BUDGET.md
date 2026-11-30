@@ -1,6 +1,6 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.14  
+**Revision:** 0.15  
 **Status:** Historical analytical working note; previous connector-gain results superseded by D-023  
 **Gate:** G1 system architecture (OPEN)  
 **Date:** 2026-11-29T22:43:35+02:00 (initial Git commit)
@@ -261,6 +261,6 @@ The conditional source arithmetic is:
 
 The gain needed to obtain 5.00 V RMS from 2.00 V RMS is 7.96 dB; from 2.10 V RMS it is 7.54 dB. Thus +10 dB provides 2.04 dB and 2.46 dB of ideal voltage margin respectively. A 0.50 V source reaches only 1.58 V; even +12 dB gives 1.99 V, so this source case cannot cover every amplifier sensitivity example. The 5 V RMS PERF-005 requirement remains a preamplifier output capability test, not a promise that every source/amplifier combination reaches rated amplifier power.
 
-If the provisional 50 kΩ T-pad loss is 6.02 dB, the passive tone network's flat loss is 6.00 dB, the D-025 RCA stage transfer is −0.60 dB, and the D-022 XLR closed-loop transfer is 0.00 dB, the required active line/tone recovery gains are conditionally +22.62 dB for RCA and +22.02 dB for XLR. The 6 dB tone loss and DIRECT reference matching are not synthesized or verified; the XLR closed-loop gain is not designed. These are allocation equations only and must be recalculated from actual loaded circuits.
+D-026 now provides a modelled +22.644 dB active line-stage gain into 100 kΩ. If the provisional 50 kΩ T-pad loss is 6.02 dB, the passive tone network's flat loss is 6.00 dB, and the D-025 RCA stage transfer is −0.60 dB, the conditional net RCA connector gain is **+10.024 dB**. For XLR mode matching, carry **−0.60 dB** as the D-022 closed-loop differential-stage transfer target. The 6 dB tone loss and DIRECT reference matching are not synthesized or verified; the XLR feedback network is not designed. This is a gain-allocation calculation, not a loaded-system performance result.
 
 The replacement line stage must demonstrate adequate headroom at the highest source level and maximum tone boost, while the output stages must independently satisfy their connector-level THD, output voltage and load requirements. No circuit is approved by this recommendation.
