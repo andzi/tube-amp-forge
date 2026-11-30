@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:45:52+02:00
+**Last updated:** 2026-11-30T10:46:32+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -525,3 +525,5 @@ The 0.4880% result is an internal-node, 50 kΩ-load quasi-static model result, n
 - [ ] Exact passive tone-network synthesis, ECC83S manufacturer-curve validation and connector-level integrated THD remain open. No SPICE simulation or physical measurement is claimed.
 
 - [x] Corrected the G5 heater budget to distinguish two E88CC tubes for the LL1970 option from four E88CC tubes for the active differential XLR option: total nominal heater load is 39.06/42.84 VA with EZ81, or 42.26/46.04 VA with GZ34S, respectively. See docs/G5_HEATER_SUPPLY_ANALYSIS.md revision 0.3. These are nominal loads, not transformer ratings.
+
+- [x] Added the reproducibility script analysis/line_stage/ecc83_source_tone_extrema_screen.py for the integrated source/tone-extrema Koren calculation; report links the script. The calculation remains analytical and model-limited, not SPICE or connector-level verification.
