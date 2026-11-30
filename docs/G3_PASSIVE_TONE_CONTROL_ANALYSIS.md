@@ -320,6 +320,6 @@ For G3 tone-network synthesis, use **1 MΩ || 8.15 pF nominal** and **1 MΩ || 1
 
 The same MNA with 22 pF stage-2 compensation predicts line-stage-only response of 0 to −0.368 dB nominal and 0 to −0.155 dB stress from 10 Hz to 50 kHz, with phase margin 85.80° / 72.29° and gain margin 29.24 / 22.26 dB. These are linearized model estimates, not SPICE or physical results. Full two-channel LTspice with exact layout parasitics, tone network, output-stage input admittance and tube/component corners remains required.
 
-Supporting files: `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md`, `analysis/line_stage/ecc83_global_feedback_ac_mna.py`, and `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`.
+Supporting files: `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`, `analysis/line_stage/ecc83_global_feedback_ac_mna.py`, and `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md`.
 
 D-026 remains an engineering-selected candidate; G3 remains OPEN.
