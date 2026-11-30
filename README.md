@@ -148,3 +148,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 104. [G2 MM triode noise evidence and model limits](docs/G2_MM_TUBE_NOISE_EVIDENCE_SCREEN_REV0_1.md)
 105. [G2 MM triode white-noise baseline](docs/G2_MM_TRIODE_WHITE_NOISE_BASELINE_REV0_1.md)
 106. [Reproducible MM triode white-noise baseline calculation](analysis/phono/mm_triode_white_noise_baseline.py)
+
+107. [G2 Blencowe empirical MM tube-noise screen](docs/G2_MM_BLENCOWE_NOISE_SCREEN_REV0_1.md)
+108. [Reproducible Blencowe MM tube-noise calculation](analysis/phono/mm_blencowe_noise_screen.py)
