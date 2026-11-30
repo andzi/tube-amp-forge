@@ -1,6 +1,6 @@
 # G2 — LL1941 Loaded MC SUT Gain, Loading and Noise Screen
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Analytical engineering screen; proposal only, no transformer or MC load approved  
 **Gate:** G2 PHONO MM/MC  
 **Recorded:** 2026-11-30T21:09:00+02:00 (Europe/Vilnius)  
@@ -8,7 +8,7 @@
 
 ## 1. Objective and affected requirements
 
-Refine the existing ideal-ratio LL1941 MC step-up transformer (SUT) comparison by including the published primary and secondary winding DC resistances, the provisional 47 kΩ secondary load, representative cartridge source resistances, and the existing 41.34 dB MM/RIAA gain candidate.
+Refine the existing ideal-ratio LL1941 MC step-up transformer (SUT) comparison by including the published primary and secondary winding DC resistances, the provisional 47 kΩ secondary load, representative cartridge source resistances, and the existing 41.412 dB MM/RIAA gain candidate.
 
 Affected requirements: PH-001 through PH-005, IN-003, SYS-002, PERF-006, PERF-011/012 and DATA-001.
 
@@ -39,7 +39,7 @@ The cartridge impedances are treated as purely resistive at 1 kHz for this scree
 
 - Secondary load: 47.0 kΩ, provisional.
 - Temperature: 293.15 K.
-- MM/RIAA gain after the SUT: 41.34 dB at 1 kHz, from the existing analytical MM candidate.
+- MM/RIAA gain after the SUT: 41.412 dB at 1 kHz, from the existing analytical MM candidate.
 - Following line gain: +10.0 dB, provisional G1 gain-budget case only.
 - Transformer ideal turns ratio plus published winding DCR; no leakage inductance, magnetizing inductance, interwinding capacitance, core loss, frequency-dependent winding loss or magnetic pickup.
 - Noise comparison uses a flat 20 kHz rectangular bandwidth and all resistances at the same temperature. It excludes tube noise, hum, RIAA weighting and cartridge impedance variation with frequency.
@@ -75,7 +75,7 @@ e_n=sqrt{4kTR_{noise}}, qquad
 V_{n,20k}=e_nsqrt{20,000}
 ]
 
-The phono and system outputs are then calculated from the loaded secondary voltage using the stated 41.34 dB and +10.0 dB gains.
+The phono and system outputs are then calculated from the loaded secondary voltage using the stated 41.412 dB and +10.0 dB gains.
 
 ## 4. Loaded results
 
@@ -83,10 +83,10 @@ The series-connected secondary resistance is 210 Ω in both configurations. Prim
 
 | Cartridge / ratio | Cartridge load | Loaded voltage gain | Secondary signal | Phono output | System output |
 |---|---:|---:|---:|---:|---:|
-| DL-103, 1:16 | 186.0 Ω | 13.00 V/V (22.28 dB) | 3.899 mV | 0.455 V RMS | 1.439 V RMS |
-| DL-103, 1:32 | 46.5 Ω | 16.98 V/V (24.60 dB) | 5.094 mV | 0.594 V RMS | 1.879 V RMS |
-| Quintet Red, 1:16 | 186.0 Ω | 15.22 V/V (23.65 dB) | 7.610 mV | 0.888 V RMS | 2.808 V RMS |
-| Quintet Red, 1:32 | 46.5 Ω | 27.45 V/V (28.77 dB) | 13.726 mV | 1.602 V RMS | 5.064 V RMS |
+| DL-103, 1:16 | 186.0 Ω | 13.00 V/V (22.28 dB) | 3.899 mV | 0.459 V RMS | 1.451 V RMS |
+| DL-103, 1:32 | 46.5 Ω | 16.98 V/V (24.60 dB) | 5.094 mV | 0.599 V RMS | 1.895 V RMS |
+| Quintet Red, 1:16 | 186.0 Ω | 15.22 V/V (23.65 dB) | 7.610 mV | 0.895 V RMS | 2.831 V RMS |
+| Quintet Red, 1:32 | 46.5 Ω | 27.45 V/V (28.77 dB) | 13.726 mV | 1.615 V RMS | 5.107 V RMS |
 
 The 1:32 DL-103 case fails its stated minimum 100 Ω loading recommendation and is not an acceptable setting for that reference cartridge. The 1:16 setting meets both cited cartridge loading recommendations.
 
@@ -117,7 +117,7 @@ The required net phono gains are:
 - DL-103, 0.3 mV: 66.48 dB.
 - Quintet Red, 0.5 mV: 62.04 dB.
 
-Relative to the existing 41.34 dB MM/RIAA candidate, a direct active MC pre-gain block placed ahead of the MM/RIAA chain would need approximately:
+Relative to the existing 41.412 dB MM/RIAA candidate, a direct active MC pre-gain block placed ahead of the MM/RIAA chain would need approximately:
 - 25.14 dB additional gain for the DL-103 reference.
 - 20.70 dB additional gain for the Quintet Red reference.
 
@@ -165,3 +165,16 @@ No LTspice/SPICE simulation, physical transformer measurement, hardware noise me
 5. JJ E88CC manufacturer typical capacitances: `docs/datasheets/JJ_E88CC_6922_DATASHEET_TRANSCRIPTION.md`.
 
 **Evidence classification:** LL1941 and cartridge data are manufacturer specifications. Loaded gain, reflected loading and thermal-noise values are first-order analytical calculations. Cartridge source-resistance simplification and flat bandwidth are assumptions. Topology recommendation is engineering judgment. No simulation or measurement is claimed.
+
+
+## 11. MM/RIAA gain reference-plane correction — 2026-11-30
+
+The shared MM/RIAA gain used in this loaded SUT calculation is corrected from 41.34 dB to 41.412 dB. The prior integrated calculation counted the E88CC follower's approximately 90 Ω output resistance both in its gain into the RIAA load and again in the RIAA transfer. The corrected gain uses the loaded follower transfer followed by the RIAA network's loaded-node-to-grid transfer (−20.080 dB).
+
+Updated SUT-fed levels:
+- DL-103 1:16: 0.459 V RMS phono, 1.451 V RMS system.
+- DL-103 1:32: 0.599 V RMS phono, 1.895 V RMS system.
+- Quintet Red 1:16: 0.895 V RMS phono, 2.831 V RMS system.
+- Quintet Red 1:32: 1.615 V RMS phono, 5.107 V RMS system.
+
+The loaded secondary voltages and cartridge reflected loads are unchanged. This corrects gain propagation only; transformer selection, loading, topology and overload margins remain unapproved.
