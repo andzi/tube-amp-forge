@@ -959,3 +959,17 @@ This is a Blencowe average-valve estimate applied to an uncertain Koren-derived 
 - [ ] Compare shared filtered phono branches against a dedicated phono transformer/rectifier with identical acceptance conditions.
 
 The resistor-dropper is a conditional screen only and is not recommended as a final regulated 180 V rail by itself. No supply architecture, transformer, rectifier, resistor, capacitor or B+ value is approved. No SPICE simulation, physical measurement, safety review or G2/G5 gate closure is claimed.
+
+## G2 MM stage resistor thermal-noise follow-on — 2026-11-30T23:14:54+02:00
+
+- [x] Added Q1/Q2/Q3/Q4 plate/cathode resistor noise and the 100 kΩ output-load noise using small-signal Norton sources propagated through the complex chain.
+- [x] Calculated individual output contributions: Q1 plate 5.2427 µV, Q1 unbypassed cathode 37.3069 µV, Q2 cathode 0.0532 µV, Q3 plate 1.9452 µV, Q3 bypassed cathode 0.0052 µV, Q4 cathode 0.0435 µV and output load 0.0276 µV RMS.
+- [x] Calculated stage-resistor/output-load RSS 37.7237 µV RMS.
+- [x] Revised MM partial included-source RSS to 114.8725–116.7984 µV RMS for 150–300 pF total cartridge capacitance.
+- [x] Revised LL1941 SUT-fed partial included-source RSS to 122.7671 µV (DL-103 1:16), 97.2597 µV (Quintet Red 1:16) and 115.0648 µV (Quintet Red 1:32).
+- [x] Added analysis/phono/mm_stage_resistor_noise.py and updated both integrated MM and SUT scripts to include the new source group.
+- [x] Added docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md and marked the earlier partial totals as superseded.
+- [ ] Add follower grid-bias reference/divider noise, grid-stopper noise, capacitor ESR/leakage and other remaining passive sources.
+- [ ] Run the exact updated scripts from a clean checkout and compare their output with the independently evaluated calculations.
+
+The largest newly included term is the Q1 1.5 kΩ unbypassed cathode resistor at 37.3069 µV RMS output-referred. The new totals remain partial and model-dependent; no S/N compliance, SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
