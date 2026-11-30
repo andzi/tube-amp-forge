@@ -338,6 +338,7 @@
 ## D-026 — Select a two-stage ECC83S global-feedback line-stage candidate for further development
 
 **Recorded:** 2026-11-30T18:24:18+02:00 (Europe/Vilnius)  
+**Amended:** 2026-11-30T18:53:47+02:00 (MNA input-admittance reference-plane correction and current artifact links)  
 **Status:** Engineering-selected candidate under user's delegated authority; circuit verification and G1/G3 closure open
 
 **Decision statement:** Carry a tube-only line/tone recovery candidate comprising two cascaded ECC83S common-cathode gain stages followed by an ECC83S cathode follower, with global negative feedback from the AC-coupled output to the first gain-stage cathode. The two gain stages and follower are enclosed by the feedback loop. This replaces the D-023-rejected one-gain-stage/follower candidate as the preferred line-stage working architecture; D-023 remains historically correct for the rejected circuit.
@@ -360,7 +361,7 @@ A 512-phase quasi-static calculation gives line-stage H2–H10 THD of 0.002390% 
 
 **Approval / delegation evidence:** User's instruction in this project conversation: “Make decisions yourself to reach the final requirements.” This is an engineering-selected working candidate under delegated authority, not user approval of a complete circuit, safety review or G1/G3 gate closure.
 
-**Affected files:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md`, `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`, `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`, `analysis/line_stage/ecc83_global_feedback_ac_mna.py`, `docs/G1_SYSTEM_ARCHITECTURE.md`, `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, `project/STATUS.md`, `README.md`.
+**Affected files:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md`, `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`, `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`, `analysis/line_stage/ecc83_global_feedback_ac_mna.py`, `docs/G1_SYSTEM_ARCHITECTURE.md`, `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md`, `docs/G1_SOURCE_AND_GAIN_BUDGET.md`, `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md`, `docs/G1_REMAINING_WORK_REVIEW.md`, `project/STATUS.md`, `README.md`.
 
 **Verification performed:** The nonlinear analytical model was evaluated in Python/NumPy/SciPy at 512 and 1024 phase samples. The small-signal MNA was evaluated interactively in Python/NumPy/SciPy; its return-ratio determinant identity was cross-checked to below 2e−10 residual. The reports and scripts were created and fetched from the repository for content inspection; the committed scripts were not separately executed from a checkout in this runtime. No LTspice/SPICE simulation, physical measurement or qualified safety review occurred.
 
