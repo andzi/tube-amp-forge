@@ -50,6 +50,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 40. [ECC83S line-stage quasi-static nonlinear analysis](analysis/line_stage/ecc83_line_stage_quasistatic.py)
 41. [ECC83S model curve and signal-level/load sweep](docs/G1_ECC83S_MODEL_CURVE_AND_LEVEL_SWEEP_REV0_1.md)
 42. [LL1970 loaded-output and flux calculations](docs/G1_LL1970_LOADED_OUTPUT_AND_FLUX_CALCULATIONS_REV0_1.md)
+43. [Active ECC88 differential model and headroom screen](docs/G1_ACTIVE_ECC88_DIFFERENTIAL_MODEL_AND_HEADROOM_SCREEN_REV0_1.md)
 
 ## Repository principles
 
