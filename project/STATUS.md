@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:33:00+02:00
+**Last updated:** 2026-11-30T22:35:59+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -814,3 +814,18 @@ This correction supersedes the earlier integrated +41.34/+41.35 dB gain and depe
 - [ ] Validate the Koren models against multiple JJ curves before relying on predicted THD or dissipation.
 
 This is a 1 kHz quasi-static model screen only. The E88CC Koren model has material typical-point mismatch; the model omits grid current, tube variation, noise, supply dynamics and physical parasitics. No SPICE simulation, nonlinear transient simulation, physical measurement or qualified safety review was performed. No PHONO THD/overload limit or circuit value is approved.
+
+
+## G2 integrated MM small-signal AC response — 2026-11-30T22:35:59+02:00
+
+- [x] Created `docs/G2_MM_FULL_CHAIN_AC_RESPONSE_REV0_1.md` and reproducible `analysis/phono/mm_full_chain_ac_response.py`.
+- [x] Calculated the full linear chain from E88CC input grid through the loaded E88CC follower, N1 network, ECC83S post-gain stage and final follower, including the final 22 µF / 100 kΩ output coupling.
+- [x] Corrected reference planes: follower gain is calculated into the complex N1 input impedance; RIAA transfer starts at the loaded follower-output node and does not add a second 90 Ω source.
+- [x] Nominal stage response error relative to ideal 3180/318/75 µs RIAA is +0.000 to +0.032 dB from 10 Hz to 50 kHz in the linear model. Corrected 1 kHz gain is +41.412 dB.
+- [x] Included the 2M Red 1.3 kΩ / 700 mH source model, 49.3 kΩ load, 50 pF fixed connector capacitance, 2.2 µF input coupling, 1 MΩ grid return and JJ-typical/Koren Miller-capacitance estimates. External cable capacitance required for 150–300 pF total load is calculated.
+- [x] At 20 kHz, the normalized cartridge source-to-grid response is −5.776, −6.787, −8.027 and −9.303 dB for 150, 200, 250 and 300 pF total load respectively. The RIAA stage error is separate from this cartridge-loading response.
+- [ ] Replace the constant Miller approximation with explicit interelectrode capacitances and frequency-dependent stage loading.
+- [ ] Run integrated tolerance and tube gm/rp variation analysis; the current result is nominal only.
+- [ ] Validate the Koren models against multiple JJ curves before relying on predicted performance.
+
+No SPICE simulation or physical measurement was performed. The result is a nominal linear analytical screen; tube capacitance tolerances, interelectrode capacitances in all stages, layout parasitics, tube spread, temperature, noise and nonlinear overload are not validated. G2 remains open.
