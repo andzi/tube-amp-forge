@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.34; G1 remaining-work review is revision 0.8. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. G1 still requires a consistent block diagram/interface schedule, conditional source-to-output gain budget, rail-separated power envelope, cross-document consistency and explicit user approval of the architecture package. D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.34; G1 remaining-work review is revision 0.8; source/gain budget is revision 0.18. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. G1 still requires a consistent block diagram/interface schedule, conditional source-to-output gain budget, rail-separated power envelope, cross-document consistency and explicit user approval of the architecture package. D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -646,3 +646,14 @@ D-026 is an engineering-selected working candidate under delegated authority, no
 - [ ] Complete the actual G1 evidence package: coherent functional diagram, source/load interface schedule, conditional source/gain budget, rail-separated B+/heater budget, cross-document consistency and explicit user gate approval.
 
 This is a workflow/document-control correction only. No technical requirement, circuit topology, component value or approval status was changed. No simulation, measurement, transformer sizing or safety review was performed.
+
+
+## G1 conditional source-to-output budget update — 2026-11-30T20:48:00+02:00
+
+- [x] Recalculated the conditional RCA connector gain from D-026 nominal/stress MNA gains, the provisional 6.02 dB maximum-volume T-pad loss, 6.00 dB tone-flat/DIRECT reference loss and D-025 −0.612 dB transfer: +9.954 dB nominal and +9.885 dB stress.
+- [x] Propagated the gain through the 0.50 V, 2.00 V and 2.10 V LINE scenarios and the existing MM/MC reference phono output cases.
+- [x] Kept the D-022 XLR −0.612 dB closed-loop transfer as a target only; no XLR connector gain is claimed.
+- [x] Recorded equations, assumptions, source cases and limitations in `docs/G1_SOURCE_AND_GAIN_BUDGET.md` revision 0.18.
+- [ ] Continue G1 interface schedule and rail-separated power reconciliation; assemble the architecture approval package.
+
+These are conditional gain-allocation calculations, not integrated circuit simulation, connector measurement, or PERF-002/PERF-005 compliance evidence. No requirement or topology approval changed.
