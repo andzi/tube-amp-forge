@@ -1,7 +1,7 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 1.0  
-**Status:** Candidate architecture for analysis only; no tube type or operating point approved  
+**Revision:** 1.1  
+**Status:** Updated candidate complement reflecting D-022/D-025; several operating points and PSU choices remain provisional  
 **Gate:** G1 system architecture / G5 power sizing dependency  
 **Date:** 2026-11-29T22:50:36+02:00 (initial Git commit)
 
@@ -17,7 +17,7 @@ This candidate combines the current preliminary recommendations:
 - MC phono: one dual-ratio 1:16 / 1:32 SUT per channel feeding the MM/RIAA stage (G2 proposal).
 - LINE/tone: common volume control, passive tone network, tube gain-recovery stage; DIRECT mode switches to the lower tube gain condition so output level remains matched.
 - RCA: dedicated single-ended tube output buffer.
-- XLR: push-pull tube driver plus balanced output transformer (Lundahl LL1970 is a candidate).
+- XLR: active ECC88 differential pair plus two tube cathode-follower output legs per channel; LL1970 remains a fallback comparison, not the leading architecture.
 - Two 6E5 indicators, one per channel.
 - One tube rectifier for B+, with separate filtered phono, line/output and indicator branches as the starting PSU architecture.
 
@@ -32,7 +32,7 @@ All of the above are proposals from preliminary engineering notes, not approved 
 | Volume-control output buffer | JJ E88CC | 2 | One tube per channel; 50 kΩ attenuator termination and low-impedance drive to passive tone network |
 | Line/tone gain recovery | JJ ECC83S | 2 | One dual-triode per channel; common-cathode gain stage plus cathode follower, with a matched 6 dB reference pad in DIRECT |
 | RCA output buffer | JJ ECC99 | 2 | One tube per channel; single-ended tube buffer |
-| XLR output driver | JJ E88CC | 2 | One dual-triode per channel in push-pull transformer drive; LL1970 candidate |
+| XLR active differential driver | JJ E88CC | 4 | Two tubes per channel: differential pair plus two cathode-follower output legs; active tube-only balanced output candidate |
 | Level indicators | RCA 6E5 | 2 | One per channel |
 | B+ rectifier | JJ EZ81 or GZ34S | 1 | EZ81 lower-current candidate; GZ34S higher-current alternative |
 | Optional 6E5 target regulator | 0D3 / VR150 | 1 | Cold-cathode 150 V regulator; no heater; optional depending on main B+ range |
@@ -56,9 +56,9 @@ Manufacturer datasheet heater ratings used:
 | E88CC | 6 | 0.30 A | 1.80 A | 11.34 VA |
 | ECC99 | 2 | 0.80 A | 1.60 A | 10.08 VA |
 | 6E5 | 2 | 0.30 A | 0.60 A | 3.78 VA |
-| **Audio + indicators subtotal** | **14** | — | **5.20 A** | **32.76 VA** |
+| **Audio + indicators subtotal** | **16** | — | **5.80 A** | **36.54 VA** |
 | EZ81 rectifier | 1 | 1.00 A | 1.00 A | 6.30 VA |
-| **Total across isolated heater winding(s)** | **15** | — | **6.20 A** | **39.06 VA** |
+| **Total across isolated heater winding(s)** | **17** | — | **6.80 A** | **42.84 VA** |
 
 This is a nominal heater load sum only. It is not a transformer rating. Winding partition and heater reference are not selected:
 - EZ81 requires a separate heater winding because its cathode is at B+ potential; do not casually share its heater with low-voltage audio heaters.
@@ -76,10 +76,10 @@ The following currents are explicit design assumptions for load-envelope screeni
 | ECC83S MM + line stages | MM: 2 tubes × (0.702 + 2.009) mA; line: 2 tubes × (0.829 + 2.009) mA | 11.10 mA |
 | E88CC MM input/RIAA stages | 2 tubes × (1.65 mA input triode + 12.01 mA follower) | 27.31 mA |
 | E88CC volume buffers | 2 tubes × 1 active section × 8–12 mA | 16–24 mA |
-| ECC99 RCA buffers | 2 tubes × 1 active section × 18 mA | 36 mA |
-| E88CC XLR push-pull drivers | 2 tubes × 2 sections × 5–13 mA/section | 20–52 mA |
+| ECC99 RCA output stage | 2 tubes × 2 parallel sections × 17.85 mA/section | 71.38 mA |
+| Active E88CC XLR differential + followers | 4 tubes; model nominal 72.52 mA stereo, 66.8–78.2 mA over the modelled 5 V signal swing | 66.8–78.2 mA |
 | 6E5 target + triode plates | 2 tubes, conservative published typical planning case | 9.38–9.48 mA |
-| **Preliminary total** | — | **119.8–159.9 mA** |
+| **Updated preliminary total** | — | **201.97–221.47 mA** |
 
 A simple single-rail equivalent at 245 V is 29.4–39.2 W DC, but this is **not the actual total DC power**: the MM E88CC input-gain triodes use a 250 V candidate rail while their RIAA cathode followers use a separate 180 V rail; the XLR transformer driver uses a 270 V center-tap rail; and the volume/RCA rails are not yet fixed. The actual DC power must be calculated as the sum of each rail voltage × its load current, plus dropping-resistor and regulator losses. The current sum remains useful only as an early rectifier/rail-current screen when the branch topology is known. This is a calculated DC load estimate only; it is not transformer VA, rectifier input power or a complete PSU rating.
 
@@ -149,3 +149,28 @@ A preliminary MM phono LTspice-compatible netlist exists, but no LTspice/SPICE s
 
 
 **Revision 1.0 clarification (2026-11-30T01:04:07+02:00; Git commit timestamp):** Clarified that the MM E88CC input-gain triodes and RIAA cathode followers use separate candidate rails (250 V and 180 V respectively). The 27.31 mA stereo E88CC MM current must be split by function for rail-by-rail DC power calculations.
+
+
+## 9. Updated current envelope after D-022 and D-025 — 2026-11-30T10:59:52+02:00
+
+The previous 119.8–159.9 mA envelope is superseded for the current preferred architecture because it assumed a 36 mA stereo single-section ECC99 RCA buffer and a 20–52 mA transformer-driven E88CC XLR stage.
+
+The current working output architecture is:
+- RCA: D-025 parallel-section ECC99 follower, 71.38 mA stereo nominal.
+- XLR: active ECC88 differential pair plus two output followers per channel, 72.52 mA nominal stereo; the existing nonlinear screen gives 66.8–78.2 mA across the modelled 5 V output swing.
+
+Using the remaining previously budgeted branches (ECC83S MM+line 11.10 mA; E88CC MM 27.31 mA; E88CC volume buffers 16–24 mA; 6E5 loads 9.38–9.48 mA), the revised screening total is:
+
+\[
+I_{B+,total}=201.97\text{ to }221.47\,mA
+\]
+
+At nominal XLR current 72.52 mA, the range is approximately 207.69–215.79 mA, depending on the volume-buffer and 6E5 assumptions. These are DC branch-current sums, not rectifier RMS current or transformer VA.
+
+The heater budget is now 16 audio/indicator tubes plus one rectifier (17 glass devices total): 36.54 VA for audio/indicators, 42.84 VA total with EZ81, or 46.04 VA total with GZ34S. The rectifier heater winding remains separate.
+
+**Rectifier consequence:** EZ81 capacitor-input examples at 150–160 mA are insufficient for this preferred architecture. GZ34S is the only current leading candidate, with 250 mA datasheet examples under specific 2×300/400 V AC, 60 µF and effective-series-resistance conditions. The 221.47 mA upper screening current is below 250 mA but leaves only 28.53 mA (11.4%) before considering tolerance, mains, ageing, startup, transformer regulation and rectifier peak-current constraints. The 2×500 V / 200 mA example would not support the upper current. Therefore no rectifier operating point or transformer is approved/selected yet.
+
+**Optional 0D3/VR150:** Do not carry this regulator as part of the baseline candidate at this stage. Replacing the 9.38–9.48 mA unregulated 6E5 load with the previously screened 16.19–39.37 mA regulator branch would raise the total envelope to approximately 208.78–251.36 mA. The upper estimate exceeds the 250 mA GZ34S examples and has no design margin. Reconsider only after the actual indicator load and B+ branch are finalized.
+
+The current line-stage tube count remains provisional: D-023 rejected the present ECC83S circuit topology, not the ECC83S tube type. The replacement line-stage circuit must be recalculated before the tube complement or total current is frozen.
