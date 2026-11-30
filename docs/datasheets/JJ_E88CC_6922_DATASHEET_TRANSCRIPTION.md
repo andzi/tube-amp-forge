@@ -7,6 +7,7 @@
 **Source length:** 2 pages  
 **Source revision/date:** Not stated on the PDF  
 **Transcribed:** 2026-11-30T10:09:46+02:00  
+**Pinout correction:** 2026-11-30T10:11:18+02:00  
 **Status:** Text and diagram information transcribed; characteristic plots described, not numerically digitized
 
 > This Markdown file is a structured transcription of the manufacturer PDF, not a replacement for the original controlled source. For exact pin geometry, graph interpretation, ordering information and any ambiguity, consult the linked PDF. Decimal commas in the original have been rendered as decimal points.
@@ -26,17 +27,17 @@ The manufacturer's base diagram identifies the following connections. Pin number
 
 | Pin | Connection |
 |---:|---|
-| 1 | Anode / plate, system I |
-| 2 | Grid, system I |
-| 3 | Cathode, system I |
-| 4 | Heater |
-| 5 | Heater |
-| 6 | Anode / plate, system II |
-| 7 | Grid, system II |
-| 8 | Cathode, system II |
-| 9 | Heater |
+| 1 | Anode / plate, primed triode section (a′) |
+| 2 | Grid, primed triode section (g′) |
+| 3 | Cathode, primed triode section (k′) |
+| 4 | Heater (f) |
+| 5 | Heater (f) |
+| 6 | Anode / plate, unprimed triode section (a) |
+| 7 | Grid, unprimed triode section (g) |
+| 8 | Cathode, unprimed triode section (k) |
+| 9 | Internal electrostatic screen between triode sections (s) |
 
-The PDF drawing marks pins 4, 5 and 9 as heater connections and the two triode systems as separate anode, grid and cathode electrodes. It does not show an internally connected cathode or heater centre tap.
+The manufacturer drawing marks pins 4 and 5 as heater connections (f), and pin 9 with the printed designation f_c. The functional pin assignment for the E88CC/6922 is pins 4 and 5 = heater and pin 9 = internal electrostatic screen between the triode sections; pin 9 is **not** a heater connection or heater centre tap. The two triode sections have separate anode, grid and cathode connections: pins 1–3 are the primed section (a′, g′, k′), and pins 6–8 are the unprimed section (a, g, k).
 
 ## 3. Heater data
 
