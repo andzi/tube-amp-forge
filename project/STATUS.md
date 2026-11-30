@@ -344,3 +344,12 @@ Analytical candidate screen only. The +12 V rail, reference, transistor topology
 - [ ] Obtain an official or otherwise validated model for the exact MPSA42 device/ordering code; compare model gain/voltage behavior with datasheet curves and validate output resistance around 16.2 mA and 2.0 V VCE.
 - [ ] Run reproducible LTspice DC/AC analysis only after topology and model provenance are established; preserve netlist, exact model, simulator version, directives, logs and raw data.
 - [ ] Complete tail-node compliance, startup, temperature, reference-noise and single-fault analysis. G1 remains OPEN.
+
+
+## G1 MPSA42 tail-sink bias tolerance and temperature screen — 2026-11-30
+
+- [x] Created `docs/G1_MPSA42_TAIL_SINK_BIAS_TOLERANCE_AND_TEMPERATURE_SCREEN_REV0_1.md`: calculated beta sensitivity (16.227 mA at assumed beta 25; 16.464 mA at beta 40; 16.602 mA at third-party model BF parameter 60.596), independent rail/reference/VBE/resistor sensitivities, and an explicitly assumed −2.0 mV/°C VBE temperature-coefficient screen.
+- [x] Corrected the arithmetic sum in the documented illustrative worst-direction sensitivity envelope to 6.66%; this is not a guaranteed tolerance or statistical result.
+- [ ] Replace illustrative assumptions with guaranteed component limits, actual supply/reference design, thermal conditions and sourced temperature curves.
+- [ ] Evaluate temperature-tracking or regulated-current bias alternatives, base-reference noise/impedance, startup sequencing and single faults.
+- [ ] Complete explicit Wilson/cascode compliance calculations and full ECC88 mismatch/CMRR analysis. G1 remains OPEN.
