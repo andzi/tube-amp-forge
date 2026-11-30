@@ -1,7 +1,7 @@
 # D-026 ECC83S Global-Feedback Line Stage — Small-Signal MNA AC Screen
 
 **Created:** 2026-11-30T18:41:45+02:00
-**Updated:** 2026-11-30T18:41:45+02:00  
+**Updated:** 2026-11-30T18:48:27+02:00  
 **Revision:** 0.3  
 **Status:** Analytical small-signal MNA screen; candidate compensation selected for further verification; not SPICE or hardware validation  
 **Decision context:** D-026  
@@ -106,12 +106,12 @@ The effective input capacitance is obtained from the complex input admittance of
 
 | Result | Nominal case | Stress case |
 |---|---:|---:|
-| Equivalent input capacitance at 1 kHz | 8.146 pF | 17.840 pF |
-| Equivalent input capacitance at 50 kHz | 8.309 pF | 18.529 pF |
-| Input impedance magnitude at 50 kHz | 365.5 kΩ | 170.2 kΩ |
-| Input impedance phase at 50 kHz | −72.57° | −82.26° |
+| Equivalent input capacitance at 1 kHz | 8.162 pF | 18.018 pF |
+| Equivalent input capacitance at 50 kHz | 8.323 pF | 18.661 pF |
+| Input impedance magnitude at 50 kHz | 365.2 kΩ | 169.6 kΩ |
+| Input impedance phase at 50 kHz | −72.72° | −83.93° |
 
-The earlier 4.61 pF value is the intrinsic first-order Miller estimate from the static feedback-closed plate gain; it excludes the additional node stray capacitances and full network interactions. For G3 screening, use approximately **1 MΩ || 8.15 pF nominal** and **1 MΩ || 17.84 pF stress**, retaining 35.9 pF as a historical stress/reference case for the rejected D-023 circuit until the full AC input admittance is available.
+The earlier 4.61 pF value is the intrinsic first-order Miller estimate from the static feedback-closed plate gain; it excludes the additional node stray capacitances and full network interactions. For G3 screening, use approximately **1 MΩ || 8.16 pF nominal** and **1 MΩ || 18.02 pF stress**, retaining 35.9 pF as a historical stress/reference case for the rejected D-023 circuit until the full AC input admittance is available.
 
 Unloaded internal line-stage output impedance (feedback closed, output coupling included, external 100 kΩ load removed for the test):
 
@@ -141,3 +141,8 @@ The higher 50 kHz internal output impedance causes only a small divider loss int
 - B+ remains hazardous. No live-probing, construction or service authorization is implied. Qualified safety review remains mandatory.
 
 **Disposition:** Carry 22 pF across the second-stage grid-to-plate as the preferred compensation candidate for the next schematic iteration. The MNA screen supports the D-026 architecture under the stated assumptions; it does not close G1/G3, establish compliance, or replace SPICE and physical verification.
+
+
+## 10. Erratum — input impedance reference plane
+
+**Recorded:** 2026-11-30T18:48:27+02:00. The input-impedance calculation is referenced to the preamplifier input connector and therefore excludes the external source resistance while retaining the internal grid stopper and input coupling capacitor. The corrected values in Section 7 are 8.162 / 18.018 pF equivalent input capacitance at 1 kHz, 8.323 / 18.661 pF at 50 kHz, and 365.2 / 169.6 kΩ input impedance magnitude at 50 kHz for nominal / stress cases. Earlier intermediate values included the external source resistance and are superseded. The MNA return-ratio and frequency-response results are unchanged.
