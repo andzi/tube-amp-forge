@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:22:04+02:00
+**Last updated:** 2026-11-30T22:24:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -758,3 +758,17 @@ The loading calculation is an analytical lumped R-L-C screen only. It does not c
 - [ ] Complete cartridge-envelope overload/headroom calculations.
 
 The result is a passive input-network noise calculation only, not a tube-noise prediction, RIAA-weighted noise result, S/N prediction, SPICE simulation or measurement. G2 remains open.
+
+
+## G2 E88CC MM input-triode quasi-static headroom screen — 2026-11-30T22:24:00+02:00
+
+- [x] Created `docs/G2_E88CC_MM_INPUT_QUASISTATIC_SCREEN_REV0_1.md` and reproducible `analysis/phono/e88cc_mm_input_quasistatic.py`.
+- [x] Solved the 250 V / 100 kΩ / 1.5 kΩ E88CC input-stage Q-point with the project's third-party Koren model: 1.6313 mA, 86.872 V plate, 2.447 V cathode.
+- [x] Solved the nonlinear quasi-static plate load line including the AC-coupled 1 MΩ next-stage grid load; calculated H2–H10 THD at the representative 1 kHz MM and loaded SUT signal levels.
+- [x] At 5.5 mV RMS (2M Red reference), calculated 0.1050 V RMS plate fundamental and 0.007449% H2–H10 THD. At 55 mV RMS (10× velocity), calculated 1.0502 V RMS and 0.074494% THD; maximum Vgk remains −2.394 V and plate swing is 85.385–88.355 V.
+- [x] Screened LL1941 loaded outputs: DL-103 1:16 0.005281%; Quintet Red 1:16 0.010307%; Quintet Red 1:32 0.018590% modelled H2–H10 THD.
+- [x] Cross-checked the Fourier calculation at 4,096 and 8,192 phase points; the reported THD values agree to the displayed precision.
+- [ ] Couple the first-stage result to the E88CC follower and complete passive RIAA network; check downstream overload at the full groove-velocity/frequency envelope.
+- [ ] Validate the E88CC Koren model against multiple JJ curves before relying on predicted distortion.
+
+This is a quasi-static third-party-model screen of the first triode only. Grid current, frequency-dependent capacitance, RIAA/following stages, supply dynamics and physical behavior are omitted. No SPICE simulation or measurement was performed; no phono THD target or circuit value is approved.
