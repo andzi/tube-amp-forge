@@ -47,6 +47,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 37. [JJ Koren model analytical validation script](analysis/models/validate_jj_koren_models.py)
 38. [G1 line-stage operating-point candidate](docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md)
 39. [ECC83S line-stage LTspice-compatible netlist](simulation/line_stage/ecc83_line_stage_candidate.cir)
+40. [ECC83S line-stage quasi-static nonlinear analysis](analysis/line_stage/ecc83_line_stage_quasistatic.py)
 
 ## Repository principles
 
