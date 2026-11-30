@@ -163,7 +163,7 @@ def main():
         input_total_uV = sqrt(sum(x*x for x in input_parts)) * 1e6
         total_uV = sqrt(
             tube_total_uV**2 + stage_resistor_total_uV**2
-            + grid_reference_total_uV**2
+            + (grid_reference_total_uV * 1e6)**2
             + riaa_total_uV**2 + input_total_uV**2
         )
         hgrid = signal_transfer_to_grid(1000.0, rth)
