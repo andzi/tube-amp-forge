@@ -1,6 +1,7 @@
 # G2 — LL1941 Loaded MC SUT Gain, Loading and Noise Screen
 
 **Revision:** 0.3  
+**Updated:** 2026-11-30T22:29:22+02:00 (Europe/Vilnius)  
 **Status:** Analytical engineering screen; proposal only, no transformer or MC load approved  
 **Gate:** G2 PHONO MM/MC  
 **Recorded:** 2026-11-30T21:09:00+02:00 (Europe/Vilnius)  
