@@ -146,3 +146,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 103. [Reproducible N1 RIAA resistor-noise calculation](analysis/phono/mm_riaa_network_noise.py)
 
 104. [G2 MM triode noise evidence and model limits](docs/G2_MM_TUBE_NOISE_EVIDENCE_SCREEN_REV0_1.md)
+105. [G2 MM triode white-noise baseline](docs/G2_MM_TRIODE_WHITE_NOISE_BASELINE_REV0_1.md)
+106. [Reproducible MM triode white-noise baseline calculation](analysis/phono/mm_triode_white_noise_baseline.py)
