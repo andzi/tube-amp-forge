@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:00:29+02:00
+**Last updated:** 2026-11-30T10:02:00+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -427,3 +427,17 @@ Analytical model screen only. The 180 V candidate rail, tube complement, tail cu
 - [ ] No Monte Carlo, SPICE/LTspice, physical measurement, safety review, component selection, topology approval, PSU architecture selection or G1 closure has occurred.
 
 Deterministic sensitivity screen only; the KG1 perturbations are not tube matching specifications. G1 remains OPEN.
+
+
+## G1 ECC88 Koren one-point normalization sensitivity — 2026-11-30T10:02:00+02:00
+
+- [x] Created and linked `docs/G1_E88CC_KOREN_ONE_POINT_NORMALIZATION_SENSITIVITY_REV0_1.md` and `analysis/xlr/e88cc_koren_one_point_normalization.py`.
+- [x] Compared the third-party JJ-E88CC Koren model with JJ's official published typical point (90 V, −1.3 V, 15 mA, 12.5 mA/V, 2.6 kΩ, μ=33).
+- [x] Calculated the one-point KG1 normalization: 196.7 → 173.4386 to force 15.000 mA at that single point.
+- [x] Re-solved the candidate 180 V / 10 kΩ / ideal 16.2272 mA-tail differential pair and 10 kΩ cathode-follower DC points using both original and normalized model parameters.
+- [x] Found the normalized model still predicts gm=12.978 mA/V (+3.82%), rp=2.704 kΩ (+4.02%) and μ=35.097 (+6.36%) at the JJ typical point. This is a one-point sensitivity result, not curve validation.
+- [ ] Digitize multiple JJ plate and transfer curves, quantify graph-reading uncertainty, fit only a subset and assess residuals on independent points.
+- [ ] Re-run nonlinear THD, mismatch, output-impedance and headroom calculations only after the tube model has defensible multi-point validation; replace the ideal tail source separately.
+- [ ] No script execution/read-back verification, LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure is claimed.
+
+Analytical one-point normalization only. The original and normalized parameter sets remain sensitivity cases; neither is selected as the design model. G1 remains OPEN.
