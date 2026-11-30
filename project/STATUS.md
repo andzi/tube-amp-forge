@@ -1137,3 +1137,14 @@ The −7.0 V power report is superseded by rev0.2. The −7.5 V point remains ex
 - [ ] Validate Q4 ECC99 model against JJ curves; validate Q2 E88CC model and actual tube margin; perform full-band nonlinear overload analysis with a justified cartridge/groove-velocity envelope.
 
 The 5× multiplier is an engineering assumption; no final overload requirement is assigned. No SPICE simulation, physical measurement or gate closure is claimed.
+
+## G2 E88CC Q2 RIAA-follower bias sensitivity — 2026-11-30T23:59:58+02:00
+
+- [x] Swept Q2 cathode resistor from 6.8 kΩ to 47 kΩ using the current Koren model.
+- [x] Calculated that 33–39 kΩ candidate values would improve the 5× Quintet Red / LL1941 1:16 positive-grid margin from 0.619 V to approximately 1.66–1.73 V.
+- [x] Calculated modelled Q2 tube-noise contribution decreasing from 3.851 µV to approximately 2.02 µV RMS, while output resistance rises from 86 Ω to 177–199 Ω.
+- [x] Added docs/G2_E88CC_Q2_FOLLOWER_BIAS_SENSITIVITY_REV0_1.md.
+- [ ] Validate the JJ E88CC model around the proposed low-current Q2 region before changing the 6.8 kΩ candidate.
+- [ ] Recalculate the loaded RIAA response, full noise budget, 180 V branch current and full-band overload after model validation.
+
+This is a Koren/Blencowe sensitivity result only. The E88CC model mismatch and incomplete manufacturer-curve digitization prevent selecting a new Q2 resistor.
