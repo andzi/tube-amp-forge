@@ -167,3 +167,8 @@ The result identifies three dominant modeled contributions: ECC83S post-RIAA int
 7. Compare shared filtered PHONO branch with dedicated rectifier/transformer using ripple and coupling calculations.
 
 No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
+
+
+## Stage-resistor thermal-noise correction — 2026-11-30T23:14:54+02:00
+
+The original 108.50–110.54 µV RMS subtotal above omitted Q1/Q2/Q3/Q4 plate/cathode resistor noise and the 100 kΩ output-load resistor. The follow-on calculation in docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md adds these terms, with 37.7237 µV RMS RSS. The revised included-source subtotal is 114.8725–116.7984 µV RMS over the same 200 Hz–20 kHz band. The original subtotal is superseded; the revised value remains partial and excludes bias-reference, grid-stopper, capacitor, supply, heater and physical pickup noise.
