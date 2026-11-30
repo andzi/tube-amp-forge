@@ -236,3 +236,11 @@ No rectifier operating point, transformer secondary, reservoir capacitor, filter
 See docs/G2_PHONO_BPLUS_BRANCH_RC_SCREEN_REV0_1.md for a conditional calculation using the current candidate stereo PHONO loads (24.014 mA on the 180 V follower domain and 8.676 mA on the 250 V gain domain). A nominal 250 V-to-180 V resistor dropper would require approximately 2.915 kΩ, dissipate 1.681 W and exhibit ±7 V / ±14 V rail shift for illustrative ±10% / ±20% current changes. Ideal two-section RC ripple attenuation was calculated for both domains, but actual source impedance, transformer regulation, stage supply sensitivity, capacitor parasitics and startup/fault behavior remain open.
 
 This does not select shared or dedicated rectification, a transformer, rectifier, B+ rail, resistor or capacitor. G5 remains OPEN.
+
+## G2 ECC99 PHONO follower load update — 2026-11-30T23:59:50+02:00
+
+The exploratory G2 redesign replaces the former ECC83S final phono follower with one ECC99 per channel, both triode sections paralleled. The conditional nominal Q4 current rises from 4.0181 mA stereo to 9.4973 mA stereo. The revised PHONO rail loads are 14.1592 mA at 250 V and 24.0137 mA at 180 V, for 7.8623 W nominal DC power.
+
+The system candidate therefore rises from 203.404–222.904 mA to **208.883–228.383 mA DC**, with a 250 V rail of 102.069–102.169 mA and 180 V rail of 106.814–126.214 mA. The upper current is 21.617 mA below the cited 250 mA GZ34S capacitor-input examples, but this is not a design margin. The optional 0D3/VR150 case would rise to approximately 258.27 mA and remains excluded.
+
+See docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md for the full conditional rail-by-rail calculation. The ECC99 Q-point is not yet validated against JJ curves; no rectifier or transformer selection follows from these DC sums.
