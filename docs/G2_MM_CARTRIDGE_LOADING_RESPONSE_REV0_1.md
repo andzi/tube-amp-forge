@@ -3,7 +3,7 @@
 **Revision:** 0.1  
 **Status:** Analytical source/load screen; proposal only  
 **Gate:** G2 PHONO MM/MC  
-**Recorded:** 2026-11-30T21:xx:xx+02:00 (Europe/Vilnius; exact commit time to be confirmed)  
+**Recorded:** 2026-11-30T22:20:33+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Calculation:** `analysis/phono/mm_cartridge_loading_response.py`
 
 ## 1. Objective and scope
