@@ -123,3 +123,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 88. [G2 Ortofon 2M Red MM cartridge loading response screen](docs/G2_MM_CARTRIDGE_LOADING_RESPONSE_REV0_1.md)
 89. [Reproducible MM cartridge R-L-C loading calculation](analysis/phono/mm_cartridge_loading_response.py)
+
+90. [G2 MM input passive-network thermal-noise screen](docs/G2_MM_INPUT_THERMAL_NOISE_REV0_1.md)
+91. [Reproducible MM input thermal-noise calculation](analysis/phono/mm_input_thermal_noise.py)
