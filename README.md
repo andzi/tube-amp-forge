@@ -101,3 +101,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 73. [RCA ECC99 parallel-section cathode-follower screen](docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md)
 74. [ECC99 parallel-section RCA calculation script](analysis/rca/ecc99_parallel_cathode_follower_screen.py)
+
+75. [Updated candidate tube complement and power envelope](docs/G1_CANDIDATE_TUBE_COMPLEMENT_AND_POWER_BUDGET.md)
+76. [Updated G1 integrated power reconciliation](docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md)
+77. [G5 rectifier current envelope update](docs/G5_B_PLUS_RECTIFIER_COMPARISON.md)
