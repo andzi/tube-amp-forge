@@ -1,6 +1,6 @@
 # G5 B+ Rectifier and Power-Domain Comparison
 
-**Revision:** 0.7  
+**Revision:** 0.8  
 **Status:** Preliminary component screening; no rectifier or PSU topology approved  
 **Gate:** G5 power supply (preliminary analysis)  
 **Date:** 2026-11-29T22:49:22+02:00 (initial Git commit)
@@ -203,3 +203,18 @@ Consequences:
 - An open/removed regulator can allow the 6E5 target rail to rise toward upstream B+; the interlock feature alone is not assumed to protect against every internal failure. A separately analyzed overvoltage clamp/disconnect or equivalent single-fault protection is required.
 
 This remains a conditional architecture proposal, not an approved regulator choice or completed PSU design.
+
+
+## 12. Rectifier-current screen update after D-022/D-025 — 2026-11-30T10:59:52+02:00
+
+The earlier 120–160 mA base-current estimate is superseded for the current preferred output architecture:
+- D-025 RCA parallel-section ECC99: 71.38 mA stereo nominal (replaces the former 36 mA allowance).
+- Active ECC88 XLR differential stage: 72.52 mA nominal stereo; 66.8–78.2 mA over the modelled 5 V output swing (replaces the former 20–52 mA transformer-driver allowance).
+
+Keeping the other prior branch estimates (ECC83S MM+line 11.10 mA, E88CC MM 27.31 mA, E88CC volume buffers 16–24 mA, 6E5 9.38–9.48 mA) gives a revised screening total of **201.97–221.47 mA DC**. At nominal XLR current the range is 207.69–215.79 mA. These are summed DC loads only, not rectifier RMS current, peak current or transformer VA.
+
+**Disposition:** EZ81 is no longer a viable leading candidate for this current preferred architecture: its cited capacitor-input examples are 150–160 mA. Carry GZ34S as the leading rectifier candidate, but do not select it or size a transformer until the actual secondary voltage, reservoir capacitor, effective series resistance, filter topology, ripple, no-load/high-mains voltage and transformer regulation are calculated. The 221.47 mA upper DC estimate is below the GZ34S 250 mA examples at specific 2×300/400 V AC conditions but leaves only 28.53 mA nominal current margin before tolerance and peak-current constraints; the 2×500 V / 200 mA example is insufficient.
+
+The optional 0D3/VR150 branch is not included in the baseline candidate. Substituting its prior 16.19–39.37 mA branch envelope for the 9.38–9.48 mA indicator load produces a screening total of **208.78–251.36 mA**. That reaches/exceeds the 250 mA GZ34S examples and has no acceptable margin; do not adopt the regulator without redesigning and revalidating the supply.
+
+No PSU architecture, rectifier operating point, transformer secondary, reservoir capacitor or transformer VA is selected by this arithmetic update.
