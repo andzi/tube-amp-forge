@@ -187,3 +187,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 128. [G2 ECC99 PHONO follower B+ and heater impact](docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md)
 
 129. [G2 ECC99 phono follower bias sweep](docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md)
+
+130. [G2 ECC99 PHONO follower B+ and heater impact, rev 0.2](docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_2.md)
