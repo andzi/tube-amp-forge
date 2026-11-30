@@ -1,6 +1,6 @@
 # G2 MM Phono — Preliminary Input, RIAA and Output Stage Operating Point
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G2 phono  
 **Date:** 2026-11-30T00:09:13+02:00 (initial Git commit)
@@ -169,18 +169,18 @@ The first-order loaded gains are:
 |---|---:|
 | E88CC input gain stage | +25.62 dB |
 | E88CC interstage follower into RIAA input | −0.42 dB |
-| Buffered N1 RIAA network (absolute 1 kHz transfer) | −20.15 dB |
+| Buffered N1 RIAA network, loaded-node-to-grid transfer | −20.080 dB |
 | ECC83S post-RIAA gain stage | +36.54 dB |
 | ECC83S final follower into 100 kΩ | −0.24 dB |
-| **Net MM phono gain** | **+41.34 dB** |
+| **Net MM phono gain** | **+41.41 dB** |
 
 At 5.5 mV RMS cartridge output:
-- Calculated phono output: approximately 0.642 V RMS.
-- With the provisional +10 dB line-stage gain: approximately **2.03 V RMS** at the system output.
+- Calculated phono output: approximately 0.647 V RMS.
+- With the provisional +10 dB line-stage gain: approximately **2.05 V RMS** at the system output.
 
 This is close to the 2.00 V RMS S/N reference and demonstrates a coherent gain allocation. It is not a clipping/headroom result.
 
-The RIAA network linear calculation uses the estimated 170 pF ECC83S grid capacitance. With that load, its 1 kHz absolute transfer is −20.152 dB and the maximum normalized RIAA error is approximately 0.0372 dB from 10 Hz–50 kHz. The updated 5,000-trial tolerance study is in `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`.
+The standalone RIAA-network study reports −20.152 dB at 1 kHz from a 90 Ω Thevenin source. In the integrated gain budget, the E88CC follower gain already includes loading by the RIAA input impedance; therefore the transfer from the actual loaded follower-output node to the ECC83S grid is −20.080 dB. Using −20.152 dB after the already-loaded follower gain counted the approximately 90 Ω source impedance twice. The standalone 5,000-trial network study remains a valid source-referenced analysis; see `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`.
 
 ## 8. Preliminary phono B+ and heater load
 
@@ -248,3 +248,16 @@ This exceeds the −60 V limit by 17.55 V. The previous statement that all nomin
 Carry +40 V as a revised phono heater-elevation candidate, independent of the +80 V DC grid reference used by the E88CC and ECC83S followers. At nominal Q-points, Vk−Vh is −37.55 V (E88CC input), +41.65 V (E88CC follower), −38.95 V (ECC83S post-RIAA gain), and +40.76 V (ECC83S final follower). With a center-referenced 6.3 V RMS winding, approximately ±4.45 V peak heater waveform about the reference gives worst absolute differences of 42.0 V, 46.1 V, 43.4 V and 45.2 V respectively. The E88CC input remains within its 60 V negative limit with approximately 18.0 V static-waveform margin.
 
 This is a nominal static candidate screen only. It does not establish startup, shutdown, reference-loss, heater-open/short, insulation, creepage, or single-fault safety. Heater topology and elevation remain unapproved. The LTspice-compatible netlist omits the heater supply; its 80 V VREF is a grid-bias reference, not a heater reference.
+
+
+## 13. Integrated follower/RIAA source-impedance double-count correction — 2026-11-30
+
+The original integrated gain calculation multiplied the E88CC follower gain **into** the RIAA input impedance by a RIAA transfer that also included a 90 Ω Thevenin source resistance. This counted the follower's output resistance twice.
+
+The corrected reference planes are:
+- E88CC follower gain: grid input to the **loaded cathode node**, including the RIAA network input impedance (approximately 10.876 kΩ magnitude at 1 kHz).
+- RIAA network transfer: loaded cathode node to ECC83S grid, excluding a second 90 Ω source impedance.
+
+The corrected 1 kHz node-to-grid transfer is 0.099081 (−20.080 dB), versus 0.098270 (−20.152 dB) for the standalone 90 Ω Thevenin-source transfer. The corrected stage gains are +25.618 dB, −0.425 dB, −20.080 dB, +36.536 dB and −0.237 dB, giving **+41.412 dB** net.
+
+At 5.5 mV RMS this gives approximately 0.6471 V RMS at the phono output and 2.046 V RMS after the provisional +10 dB line gain. The earlier +41.34 dB / 0.642 V / 2.03 V integrated values are superseded. No topology, requirement, or circuit value is approved by this correction; no SPICE simulation or physical measurement is implied.
