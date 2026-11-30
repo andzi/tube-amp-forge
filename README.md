@@ -129,3 +129,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 92. [G2 E88CC MM input-triode quasi-static headroom screen](docs/G2_E88CC_MM_INPUT_QUASISTATIC_SCREEN_REV0_1.md)
 93. [Reproducible E88CC MM input headroom calculation](analysis/phono/e88cc_mm_input_quasistatic.py)
+
+94. [G2 E88CC MM input and RIAA-driver headroom screen](docs/G2_E88CC_MM_TWO_STAGE_HEADROOM_REV0_1.md)
+95. [Reproducible E88CC two-stage headroom calculation](analysis/phono/e88cc_mm_two_stage_headroom.py)
