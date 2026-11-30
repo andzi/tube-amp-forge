@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:29:22+02:00
+**Last updated:** 2026-11-30T22:33:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -798,3 +798,19 @@ This remains a two-triode quasi-static third-party-model screen. It is not a ful
 - [ ] Execute the exact updated calculation scripts from a clean repository checkout; DNS previously blocked a clean clone. Independently calculated the transfer reference-plane correction and stage derivatives in Python; no LTspice run or physical measurement was performed.
 
 This correction supersedes the earlier integrated +41.34/+41.35 dB gain and dependent output levels. No requirement, topology, or circuit value is approved by this correction.
+
+
+## G2 integrated MM phono chain 1 kHz screen — 2026-11-30T22:33:00+02:00
+
+- [x] Created `docs/G2_MM_FULL_CHAIN_1KHZ_SCREEN_REV0_1.md` and reproducible `analysis/phono/mm_full_chain_1khz_screen.py`.
+- [x] Extended the quasi-static Koren calculation through the E88CC input triode, E88CC RIAA follower, complex linear N1 transfer (H1–H10), ECC83S post-RIAA gain triode and ECC83S final follower.
+- [x] Used the corrected loaded-node RIAA transfer (−20.080 dB at 1 kHz), avoiding the previously identified double-count of the follower's 90 Ω output impedance.
+- [x] Calculated 2M Red reference phono output 0.6471 V RMS and H2–H10 THD 0.02801%; at 10× 1 kHz input velocity, 6.4683 V RMS and 0.28099% modelled THD.
+- [x] Screened LL1941-fed MC cases: DL-103 1:16 0.4587 V RMS / 0.01986%; Quintet Red 1:16 0.8953 V RMS / 0.03876%; Quintet Red 1:32 1.6149 V RMS / 0.06992%.
+- [x] Calculated the 2M Red 50 cm/s final follower envelope: 1.688–2.326 mA, 0.301–0.373 W plate dissipation, Vgk −1.024 to −0.517 V; no positive-grid operation or plate clipping in this modelled 1 kHz case.
+- [x] Independently repeated the harmonic calculation at 4,096 and 8,192 phase points; phono-output THD agrees to the displayed precision.
+- [ ] Replace the fixed-magnitude RIAA input-load approximation with a coupled complex-network model across frequency.
+- [ ] Sweep the complete chain for low-frequency RIAA boost/warp and high-frequency groove velocity.
+- [ ] Validate the Koren models against multiple JJ curves before relying on predicted THD or dissipation.
+
+This is a 1 kHz quasi-static model screen only. The E88CC Koren model has material typical-point mismatch; the model omits grid current, tube variation, noise, supply dynamics and physical parasitics. No SPICE simulation, nonlinear transient simulation, physical measurement or qualified safety review was performed. No PHONO THD/overload limit or circuit value is approved.
