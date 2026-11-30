@@ -1,9 +1,9 @@
 # G1 Candidate Tube Complement and Preliminary Power Envelope
 
-**Revision:** 1.2  
+**Revision:** 1.3  
 **Status:** Updated candidate complement reflecting D-022/D-025/D-026; operating points, rail assumptions and PSU choices remain provisional  
 **Gate:** G1 system architecture / G5 power sizing dependency  
-**Date:** 2026-11-30T18:27:22+02:00 (revision 1.2)
+**Date:** 2026-11-30T18:32:09+02:00 (revision 1.3)
 
 ## 1. Objective
 
