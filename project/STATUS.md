@@ -298,3 +298,15 @@ Datasheet/model arithmetic only. No SPICE simulation, physical measurement, safe
 - [ ] Complete full nonlinear THD, CMRR, noise, frequency response, feedback stability, output protection and safety analysis.
 
 This is a Koren-model analytical proposal only. The 180 V rail, topology and all component values remain unapproved. No SPICE simulation, physical measurement, safety review or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 ECC88 differential tail-source requirement calculation — 2026-11-30T09:18:00+02:00
+
+- [x] Created `docs/G1_ECC88_DIFFERENTIAL_TAIL_SOURCE_REQUIREMENTS_REV0_1.md` revision 0.1.
+- [x] Calculated the nominal resistor equivalent for the ideal 16.227 mA tail current and 2.0284 V common-cathode node: 125.0 Ω and 32.9 mW.
+- [x] Screened first-order tail-impedance requirements using both JJ datasheet typical gm (12.5 mS) and the candidate Koren local gm (9.745 mS): approximately 40–51 kΩ for a 60 dB simplified CMRR screen and 0.4–0.51 MΩ for an 80 dB screen.
+- [x] Identified the key practical constraint: only approximately 2.03 V nominal compliance is available for a tail element returned to signal reference.
+- [ ] Compare real low-compliance CCS implementations and calculate bias, output resistance versus frequency, compliance, startup, dissipation and single-fault behavior.
+- [ ] Re-solve the complete differential circuit with the selected candidate source and tube/resistor tolerances.
+
+Analytical sizing only. No physical tail circuit, SPICE simulation, curve digitization, physical measurement, safety review, component selection, architecture approval or G1 closure is claimed. G1 remains OPEN.
