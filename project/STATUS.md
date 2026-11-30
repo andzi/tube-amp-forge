@@ -937,3 +937,13 @@ No transformer measurement, SPICE simulation, physical noise measurement, qualif
 - [ ] Digitize JJ E88CC plate and transfer curves with calibrated axes and point uncertainty; independently validate the model over the MM candidate operating region before relying on its THD/headroom/dissipation predictions.
 
 This is a one-point analytical model check only. No curve digitization, fitting, SPICE simulation, physical measurement or G2 gate closure is claimed.
+
+## G2 direct-active MC E88CC noise feasibility — 2026-11-30T23:10:12+02:00
+
+- [x] Applied the Blencowe empirical average-triode model to the existing E88CC MM input candidate (Ia=1.6313 mA, gm=4.3784 mS).
+- [x] Calculated 4.683 nV/√Hz at 1 kHz and 0.55084 µV RMS input-referred noise over 200 Hz–20 kHz.
+- [x] Compared against cartridge source-noise densities: 0.8047 nV/√Hz (DL-103, 40 Ω proxy) and 0.3366 nV/√Hz (Quintet Red, 7 Ω proxy). At the same operating point, the E88CC estimate exceeds the existing 1 dB active-stage ceilings by 11.44× and 27.34× respectively.
+- [x] Added `docs/G2_ACTIVE_MC_E88CC_INPUT_NOISE_FEASIBILITY_REV0_1.md` and linked it from the active-MC budget and README.
+- [ ] Evaluate dedicated high-gm tube types or parallel-section active MC topologies with validated models and measured noise evidence; do not assume the MM E88CC stage can be reused as a low-noise MC input.
+
+This is a Blencowe average-valve estimate applied to an uncertain Koren-derived Q-point, not a JJ-specific prediction or a rejection of all active tube MC designs. No SPICE simulation, physical noise measurement, tube characterization, safety review or G2 gate closure is claimed.
