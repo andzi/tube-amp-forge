@@ -68,8 +68,8 @@ Combining the 59.539 µV RMS white-noise-only tube estimate by RSS with the prev
 | Total MM cartridge capacitance | Known passive noise | White-tube baseline | Combined screening total |
 |---:|---:|---:|---:|
 | 150 pF | 85.403 µV | 59.539 µV | 104.109 µV RMS |
-| 200 pF | 86.733 µV | 59.539 µV | 105.204 µV RMS |
-| 250 pF | 87.531 µV | 59.539 µV | 105.865 µV RMS |
+| 200 pF | 86.733 µV | 59.539 µV | 105.202 µV RMS |
+| 250 pF | 87.531 µV | 59.539 µV | 105.861 µV RMS |
 | 300 pF | 87.977 µV | 59.539 µV | 106.230 µV RMS |
 
 The combined figures are **not** a complete tube-noise floor or S/N result. They combine a theoretical white-only tube approximation with passive resistor thermal noise and still omit flicker, gas/grid-current noise, tube spread, microphonics, heater hum, B+ ripple, pickup/layout coupling and downstream line-stage noise.
