@@ -91,3 +91,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 67. [ECC83S integrated source, tone-extrema and headroom screen](docs/G1_ECC83S_LINE_STAGE_GAIN_AND_TONE_EXTREMA_SCREEN_REV0_1.md)
 
 68. [G5 heater budget by XLR output architecture](docs/G5_HEATER_SUPPLY_ANALYSIS.md)
+
+69. [ECC83S source/tone-extrema calculation script](analysis/line_stage/ecc83_source_tone_extrema_screen.py)
