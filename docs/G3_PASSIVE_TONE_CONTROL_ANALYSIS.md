@@ -1,9 +1,9 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.9  
+**Revision:** 0.10  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
-**Date:** 2026-11-30T18:41:45+02:00 (revision 0.9)
+**Date:** 2026-11-30T18:41:45+02:00 (revision 0.10)
 
 ## 1. Objective and affected requirements
 
@@ -310,9 +310,9 @@ The D-026 static first-order Miller estimate is 4.61 pF intrinsic input capacita
 | Result | Nominal case | Stress case |
 |---|---:|---:|
 | Effective input capacitance at 1 kHz | 8.146 pF | 17.840 pF |
-| Effective input capacitance at 50 kHz | 8.309 pF | 18.529 pF |
-| Input impedance magnitude at 50 kHz | 365.5 kΩ | 170.2 kΩ |
-| Input impedance phase at 50 kHz | −72.57° | −82.26° |
+| Effective input capacitance at 50 kHz | 8.323 pF | 18.661 pF |
+| Input impedance magnitude at 50 kHz | 365.2 kΩ | 169.6 kΩ |
+| Input impedance phase at 50 kHz | −72.72° | −83.93° |
 
 The nominal case assumes 1 kΩ source resistance, 1 kΩ grid stoppers, 5 pF lumped stray capacitance at each internal node and 10 pF output-stage input capacitance. The stress case assumes 5 kΩ source resistance, 4.7 kΩ grid stoppers, 15 pF lumped stray capacitance and 50 pF output-stage input capacitance. Both use a 1 MΩ grid return and 100 kΩ output-stage input resistance.
 
