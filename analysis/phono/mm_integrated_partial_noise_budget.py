@@ -110,7 +110,7 @@ def main():
             subtotal = sqrt(
                 tube_total_uV**2
                 + stage_resistor_total_uV**2
-                + grid_reference_total_uV**2
+                + (grid_reference_total_uV * 1e6)**2
                 + input_total**2 * 1e12
                 + sum(x*x for x in riaa_rms) * 1e12
             )
