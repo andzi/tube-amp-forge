@@ -1,8 +1,8 @@
 # G1 ECC83S Two-Stage Global-Feedback Line-Stage Candidate
 
 **Created:** 2026-11-30T18:24:18+02:00
-**Updated:** 2026-11-30T18:32:09+02:00  
-**Revision:** 0.2  
+**Updated:** 2026-11-30T18:41:45+02:00  
+**Revision:** 0.3  
 **Status:** Engineering-selected candidate under delegated authority; analytical screening only; not a frozen or approved circuit  
 **Gate:** G1 OPEN  
 **Requirements:** SYS-002, PERF-001…PERF-007, PERF-011, OUT-006, OUT-007, SIM-001  
@@ -29,7 +29,7 @@ Per channel:
 | Gain stage 2 | ECC83S, same nominal operating point and values as stage 1 |
 | Output follower | ECC83S cathode follower, 250 V plate, +80 V grid DC reference, 40.2 kΩ cathode resistor |
 | Global feedback | 30.0 kΩ from the AC-coupled output node to stage-1 cathode; 2.26 kΩ cathode return |
-| Feedback coupling | 22 µF series capacitor, DC-isolating the output from the first cathode |
+| Feedback coupling | 22 µF series capacitor, DC-isolating the output from the first cathode |\n| Stage-2 compensation | 22 pF candidate capacitor across stage-2 grid and plate (local Miller compensation; sees approximately 197 V DC) |
 | Interstage coupling | 0.47 µF nominal candidate at each interstage; 1 MΩ grid-return assumption |
 | Output coupling | 220 µF nominal candidate |
 | Output-stage input | 100 kΩ resistive calculation load; 1 MΩ nominal / ≥100 kΩ minimum remains an interface proposal, not an approved requirement |
@@ -83,7 +83,7 @@ At 1 kHz, finite-difference evaluation around the Q point with the 30.0 kΩ feed
 
 For comparison, the same first-stage Q point without the global feedback action has a static plate gain of approximately −18.34 V/V and a first-order Miller estimate of approximately 34.48 pF. The feedback therefore materially reduces the first-stage Miller estimate in this idealized static calculation.
 
-This is not a full AC input-admittance result. Tube capacitances, wiring, socket, grid stopper, interstage coupling, output-node loading and loop phase must be included in LTspice. The tone network must be recalculated with the actual complex input impedance.
+This 4.61 pF value is the intrinsic first-order Miller estimate only. The subsequent MNA screen, including the 22 pF stage-2 compensation and explicit stray/source/load cases, gives effective input capacitances of 8.146 pF nominal and 17.840 pF stress at 1 kHz. See Section 10 and `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`. The tone network must use the frequency-dependent input admittance from the integrated AC model, not the 4.61 pF estimate alone.
 
 ## 5. 1 kHz quasi-static nonlinear calculation
 
@@ -114,7 +114,7 @@ Using provisional losses:
 
 Conditional net RCA gain:
 [
-22.644 - 6.02 - 6.00 - 0.612 = +10.012 dB.
+22.644 − 6.02 − 6.00 − 0.612 = +10.012 dB.
 ]
 
 For matched XLR gain, carry a D-022 closed-loop differential-stage target of approximately −0.612 dB, so the common line-stage gain allocation can remain the same. The D-022 feedback network is not yet designed; this is a target, not a result.
@@ -159,8 +159,8 @@ These are conditional sums across provisional 250 V and 180 V domains, not trans
 - B+ domains are hazardous. No live probing or unqualified servicing is implied.
 - Check ECC83 heater-to-cathode stress for all gain and follower sections, including startup, shutdown, heater-reference loss and single faults.
 - Define unused triode termination, grid returns, grid stoppers, coupling-capacitor discharge paths, feedback-capacitor failure behavior and fail-safe output mute.
-- The global loop includes two voltage-gain stages and a cathode follower. Its phase margin, gain margin, HF behavior and stability under 10 kΩ connector load, actual output-stage input impedance, cable capacitance, tube spread and component tolerances are not known.
-- The feedback loop must be simulated with actual tube capacitances and parasitics. Do not infer stability from the 1 kHz quasi-static result.
+- The global loop includes two voltage-gain stages and a cathode follower. A 22 pF stage-2 grid-to-plate compensation candidate gives small-signal MNA estimates of 85.80° / 72.29° phase margin and 29.24 / 22.26 dB gain margin in the stated nominal/stress cases. This is not SPICE or physical stability verification; exact tube capacitances, layout parasitics, output-stage input admittance, cable/load envelope, tube spread and component tolerances must still be simulated.
+- The 22 pF capacitor sees approximately 197 V DC and needs a suitably rated high-voltage C0G/NP0 part; check open/short failure behavior. No part is selected.
 - Verify 10 Hz–50 kHz response, THD at 20 Hz / 1 kHz / 20 kHz using the approved analyzer method, maximum output, noise, crosstalk, channel balance and overload recovery.
 - Validate the ECC83S model against JJ manufacturer curves over both gain-stage and follower trajectories before relying on its THD prediction.
 - Run a complete two-channel LTspice model including volume buffer, exact passive tone/DIRECT network, this line stage, D-025 RCA stage or D-022 XLR stage, output load and power-supply impedance.
@@ -168,6 +168,20 @@ These are conditional sums across provisional 250 V and 180 V domains, not trans
 
 ## 9. Limitations and engineering disposition
 
-The result is a quasi-static Koren-model calculation. It is not LTspice/SPICE, a transient simulation with parasitics, Monte Carlo, measured performance, tube-production guarantee, stability proof or safety assessment. The Koren model is a third-party fit and has not been validated against JJ curves throughout the operating trajectory. The calculation omits noise, hum, microphonics, heater effects, tube spread, ageing, section mismatch, grid current and all capacitor parasitics.
+The nonlinear THD result is a quasi-static Koren-model calculation. The separate frequency-domain result is a custom small-signal MNA calculation. Neither is LTspice/SPICE, a nonlinear transient simulation, Monte Carlo, measured performance, tube-production guarantee, physical stability proof or safety assessment. The Koren model is a third-party fit and has not been validated against JJ curves throughout the operating trajectory. The calculation omits noise, hum, microphonics, heater effects, tube spread, ageing, section mismatch, grid current and all capacitor parasitics.
 
 **Disposition:** Carry this two-stage ECC83S global-feedback topology as the preferred replacement line-stage candidate for the next design iteration. Keep the 68 kΩ / 2.26 kΩ gain-stage values, 40.2 kΩ follower cathode resistor, +80 V follower grid reference and 30.0 kΩ / 22 µF feedback path as provisional values. Do not freeze the schematic or close G1/G3 until the full AC/stability, tone-network loading, tolerance and system-level verification work is completed.
+
+
+## 10. Small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
+
+The companion MNA analysis is recorded in `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`, with reproducible code in `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. It includes the three linearized ECC83 triodes, inter-electrode capacitances, 0.47 µF coupling capacitors, 220 µF output capacitor, 30 kΩ / 22 µF global feedback, 100 kΩ output-stage input, grid stoppers, source resistance, node-stray capacitances and a **22 pF capacitor across the second-stage grid and plate**.
+
+For the stated nominal/stress cases, the MNA gives:
+- Phase margin: **85.80° nominal / 72.29° stress**.
+- Gain margin: **29.24 dB nominal / 22.26 dB stress**.
+- 10 Hz–50 kHz response relative to 1 kHz: **0 to −0.368 dB nominal / 0 to −0.155 dB stress**.
+- Effective input capacitance at 1 kHz: **8.146 pF nominal / 17.840 pF stress**.
+- Active gain at 1 kHz: **+22.586 dB nominal / +22.517 dB stress**, versus +22.644 dB in the ideal-source quasi-static calculation.
+
+The 22 pF local Miller-compensation capacitor is now the preferred compensation candidate for the next schematic iteration. It is not a released component choice. The full two-channel LTspice model, exact layout parasitics, output-stage dynamic input impedance, tube/component corners, physical measurement and qualified safety review remain mandatory. G1/G3 remain OPEN.
