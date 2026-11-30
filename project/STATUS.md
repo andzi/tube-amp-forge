@@ -867,3 +867,14 @@ This is still not a complete MM noise or S/N result. Tube noise, other resistor 
 - [ ] Establish frequency-resolved tube-noise evidence at or near the candidate operating points before combining with passive resistor noise.
 
 The RF JJ noise figures are not used in the audio-band calculation. No complete tube-noise spectrum, MM S/N result, SPICE noise simulation or physical measurement is claimed. G2 remains open.
+
+## G2 MM triode white-noise baseline — 2026-11-30T22:47:53+02:00
+
+- [x] Calculated candidate-section gm by numerical differentiation of the existing Koren models at the four stated quiescent points: E88CC input 4.378 mS; E88CC follower 11.143 mS; ECC83S post-RIAA gain 1.417 mS; ECC83S final follower 1.999 mS.
+- [x] Applied the approximate triode equivalent input-noise resistance (R_{eq}=2.5/g_m) at 293.15 K and propagated each independent white-noise source through its own grid-to-output transfer over 20 Hz–20 kHz.
+- [x] Calculated section contributions 33.304, 1.093, 49.338 and 0.619 µV RMS; RSS white-noise-only total 59.539 µV RMS at the phono output.
+- [x] Performed a model-form sensitivity using (3/g_m), giving 65.222 µV RMS. This is a coefficient sensitivity, not a confidence interval.
+- [x] Combined the theoretical white-only tube baseline with the known passive input/N1 resistor contributions, yielding 104.109–106.230 µV RMS over 150–300 pF total cartridge loading. These totals remain incomplete and are not an S/N result.
+- [x] Added `analysis/phono/mm_triode_white_noise_baseline.py` and `docs/G2_MM_TRIODE_WHITE_NOISE_BASELINE_REV0_1.md`.
+
+The calculation omits flicker noise, gas/grid-current noise, microphonics, heater hum, B+ ripple, tube spread and layout pickup. The equivalent-resistance approximation is not a validated audio-band spectrum. The repository script was not executed in a clean checkout and no SPICE noise simulation or physical measurement was performed. G2 remains open.
