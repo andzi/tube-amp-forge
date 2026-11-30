@@ -61,6 +61,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 51. [ECC88 differential-pair CMRR and mismatch screen](docs/G1_ECC88_DIFFERENTIAL_PAIR_CMrr_MISMATCH_SCREEN_REV0_1.md)
 52. [Reproducible ECC88 differential-pair mismatch calculation](analysis/xlr/ecc88_diff_pair_cmrr_mismatch.py)
 53. [Koren common-cathode voltage-reference correction](docs/G1_KOREN_COMMON_CATHODE_VOLTAGE_REFERENCE_CORRECTION_REV0_1.md)
+54. [Active ECC88 XLR nonlinear headroom and THD screen](docs/G1_ACTIVE_ECC88_XLR_NONLINEAR_HEADROOM_SCREEN_REV0_1.md)
+55. [Active ECC88 XLR nonlinear headroom calculation script](analysis/xlr/active_ecc88_nonlinear_headroom_screen.py)
 
 ## Repository principles
 
