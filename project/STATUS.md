@@ -927,3 +927,13 @@ The partial RSS excludes other stage-resistor noise, supply ripple/hum, heater c
 - [ ] Compare shared filtered PHONO branch with dedicated rectifier/transformer.
 
 No transformer measurement, SPICE simulation, physical noise measurement, qualified safety review or G2 gate closure is claimed.
+
+## G2 E88CC Koren typical-point mismatch quantified — 2026-11-30T23:10:12+02:00
+
+- [x] Re-evaluated the exact curated JJ-E88CC Koren equation at the JJ datasheet typical point (Vpk=90 V, Vgk=−1.3 V).
+- [x] Calculated model predictions Ia=13.226 mA, gm=11.443 mS, rp=3.067 kΩ and μ=35.097 against JJ typical 15 mA, 12.5 mS, 2.6 kΩ and μ=33.
+- [x] Quantified errors: Ia −11.83%, gm −8.46%, rp +17.97%, μ +6.36%. Compared ECC83S at its own datasheet typical point; its one-point errors are smaller but do not validate its curves.
+- [x] Added `docs/G2_E88CC_KOREN_TYPICAL_POINT_MISMATCH_REV0_1.md`; updated `simulation/models/README.md` and linked the report from README.
+- [ ] Digitize JJ E88CC plate and transfer curves with calibrated axes and point uncertainty; independently validate the model over the MM candidate operating region before relying on its THD/headroom/dissipation predictions.
+
+This is a one-point analytical model check only. No curve digitization, fitting, SPICE simulation, physical measurement or G2 gate closure is claimed.
