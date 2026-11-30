@@ -35,7 +35,7 @@ For a resistor from the common cathode node to signal reference:
 \[
 R_{tail,DC}=\frac{V_k}{I_{tail}}
 =\frac{1.9708}{0.016227}
-=125.0\;\Omega
+=121.5\;\Omega
 \]
 
 Its nominal dissipation is:
@@ -60,7 +60,7 @@ Using the JJ typical-point gm of 12.5 mS:
 
 | Tail impedance | Approximate CMRR ratio | Approximate CMRR |
 |---:|---:|---:|
-| 121.5 Ω | 3.125 | 9.9 dB |
+| 121.5 Ω | 3.04 | 9.65 dB |
 | 4.00 kΩ | 100 | 40 dB |
 | 40.0 kΩ | 1,000 | 60 dB |
 | 400 kΩ | 10,000 | 80 dB |
@@ -82,11 +82,11 @@ A realizable source should meet the following preliminary design envelope before
 | Parameter | Preliminary requirement / result |
 |---|---:|
 | Nominal sink current | 16.227 mA per channel |
-| Nominal common-cathode voltage | 2.028 V |
-| Nominal DC dissipation at tail element | 32.9 mW |
-| Minimum small-signal output resistance for 60 dB first-order screen | 51.3 kΩ using candidate local gm |
+| Nominal common-cathode voltage | 1.971 V |
+| Nominal DC dissipation at tail element | 31.96 mW |
+| Minimum small-signal output resistance for 60 dB first-order screen | 50.0 kΩ using candidate local gm |
 | More conservative design target for investigation | ≥0.5 MΩ over 20 Hz–20 kHz |
-| Available nominal voltage compliance to ground | Only about 2.03 V |
+| Available nominal voltage compliance to ground | Only about 1.97 V |
 | Candidate supply context | 180 V B+; actual PSU topology is unknown and separate |
 
 The ≥0.5 MΩ figure is an investigation target, not an approved requirement. It is approximately the 80 dB first-order impedance requirement using the candidate local gm. Actual CMRR must be calculated from the complete differential circuit and tube/resistor tolerances.
@@ -113,7 +113,7 @@ No option is selected by this comparison.
 
 ## 8. Calculation conclusion and next work
 
-The ideal 16.227 mA sink can be replaced at the DC arithmetic level by a 125.0 Ω resistor, but that resistor provides only about 9.9 dB first-order CMRR in the simplified estimate. A current source with at least approximately 51 kΩ small-signal output resistance is indicated for a 60 dB first-order screen using the candidate model gm; approximately 0.5 MΩ is a reasonable investigation target for an 80 dB screen.
+The ideal 16.227 mA sink can be replaced at the DC arithmetic level by a 121.5 Ω resistor, but that resistor provides only about 7.7 dB first-order CMRR using the candidate model gm (about 9.65 dB using JJ's 12.5 mS typical gm) in the simplified estimate. A current source with at least approximately 50 kΩ small-signal output resistance is indicated for a 60 dB first-order screen using the candidate model gm; approximately 0.5 MΩ is a reasonable investigation target for an 80 dB screen.
 
 The next calculation must compare actual low-compliance CCS implementations and calculate their bias network, output resistance versus frequency, compliance, dissipation, startup and single-fault behavior. It must then be inserted into the complete differential-pair circuit and the operating point re-solved across tube and resistor tolerances.
 
