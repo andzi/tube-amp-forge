@@ -2,6 +2,7 @@
 
 **Revision:** 0.1  
 **Status:** Preliminary quasi-static Koren-model calculation; proposal only  
+**Recorded:** 2026-11-30T22:33:00+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Gate:** G2 PHONO MM/MC
 
 ## 1. Objective
