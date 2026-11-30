@@ -407,3 +407,16 @@ For the dedicated RCA and XLR output-stage inputs, carry the following as prelim
 - Include grid-to-cathode/grid-to-plate capacitance, grid-return resistors, coupling capacitors, bias networks and wiring in the frequency-dependent input impedance.
 
 These are proposed engineering targets, not new approved requirements. The actual input impedance must be calculated from the selected output-stage topology and reported both differential and common-mode for XLR. The 500 Ω line-stage source can drive these loads in first-order terms, but stability, response, switching and fault behavior still require full analysis.
+
+
+## 18. ECC99 cathode-follower RCA output candidate — 2026-11-30T10:56:22+02:00
+
+The detailed analytical calculation is recorded in `docs/G4_RCA_ECC99_CATHODE_FOLLOWER_SCREEN_REV0_1.md` and reproduced by `analysis/rca/ecc99_cathode_follower_screen.py`.
+
+**Working candidate:** one JJ ECC99 triode per channel; B+=250 V; 5.6 kΩ cathode resistor; +96 V grid reference; nominal 17.85 mA; approximately 99.94 V cathode; 220 µF output coupling; 10 kΩ acceptance load. This is an engineering-selected candidate under delegated authority, not a frozen schematic.
+
+**Analytical results:** 0.00858% H2–H10 THD at 1 V RMS and 0.04315% at 5 V RMS, both at 1 kHz. The first-order output-impedance estimate including the coupling capacitor is approximately 103.9 Ω at 20 Hz. Q-point plate dissipation is approximately 2.678 W, with a modelled 5 V waveform peak of approximately 2.834 W. Stereo stage load is approximately 35.7 mA B+ and 10.08 VA heater.
+
+**Important limitation:** the 1 V modelled THD is only 0.00142 percentage points below PERF-002's 0.01% limit. This is not connector-level system compliance; upstream distortion, model error, tube spread and parasitics remain unaccounted. Do not treat this stage's standalone result as sufficient system THD margin.
+
+**Safety and open items:** heater elevation/reference, unused triode section disposition, output capacitor short fault, post-capacitor fail-safe mute/DC monitor, thermal derating and single-fault behavior remain open. No SPICE, measurement or safety review is claimed.
