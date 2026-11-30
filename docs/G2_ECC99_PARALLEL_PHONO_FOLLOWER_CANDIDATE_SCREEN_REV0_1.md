@@ -122,3 +122,10 @@ At the same exploratory (V_{pk}=163) V, (V_{gk}=-7) V point, the three currently
 | JJ ECC99 | 2.3743 mA | 2.720 mS | 7.295 kΩ | Only one of these three models that gives a plausible follower operating point |
 
 This comparison explains why ECC99 is the leading tube-family candidate for further investigation. It does **not** validate the ECC99 low-current point; the official JJ plate/transfer curves must be digitized and compared before using the point or model for final design.
+
+
+## Bias sweep follow-on — 2026-11-30T23:59:58+02:00
+
+The original −7.0 V case above is retained as the initial exploratory point. The subsequent bias sweep in docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md compares −7.0, −7.5 and −8.0 V. Carry **−7.5 V** as the provisional target for manufacturer-curve validation: modelled output resistance 303 Ω, H2–H10 THD 0.04424%, and approximately 0.994 V negative-grid margin at the 4.6006 V RMS Q4 drive case. The −7.5 V model point is Ia=1.2512 mA per section, Vpk=162.5 V, Rk=34.954 kΩ for the parallel pair.
+
+The calculation script analysis/phono/ecc99_parallel_phono_follower_screen.py has been updated to use the −7.5 V target and the exact 4.6006 V RMS stress input. These values remain exploratory Koren-model outputs and must be replaced/recalculated after JJ curve validation.
