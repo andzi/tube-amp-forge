@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:02:00+02:00
+**Last updated:** 2026-11-30T10:08:00+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -441,3 +441,16 @@ Deterministic sensitivity screen only; the KG1 perturbations are not tube matchi
 - [ ] No script execution/read-back verification, LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure is claimed.
 
 Analytical one-point normalization only. The original and normalized parameter sets remain sensitivity cases; neither is selected as the design model. G1 remains OPEN.
+
+
+## G1 ECC88 curve-digitization and Koren-validation preparation — 2026-11-30T10:08:00+02:00
+
+- [x] Opened the official JJ Electronic E88CC datasheet and confirmed its published typical point and the presence of plate-characteristic curves (grid bias −1 V through −6 V) and transfer curves at 60 V, 90 V and 120 V.
+- [x] Created and linked `docs/G1_E88CC_CURVE_DIGITIZATION_AND_KOREN_VALIDATION_PROTOCOL_REV0_1.md`, defining source preservation, axis calibration, point uncertainty, curve-wise validation split and model acceptance review.
+- [x] Created and linked `analysis/xlr/fit_e88cc_koren_from_digitized_curves.py`, a weighted SciPy Koren fitting and independent-validation utility.
+- [ ] Obtain the original JJ PDF bytes in the calculation runtime (the available browser rendering exposed a raster screenshot, but direct download failed due to runtime DNS resolution); preserve its SHA-256 and digitize actual curve coordinates.
+- [ ] Populate the digitized CSV with plate and transfer points and graph-reading uncertainties; reserve independent curves/regions for validation.
+- [ ] Execute the fit utility, review parameter identifiability and validation residuals, and compare local gm/rp with curve slopes in the proposed operating regions.
+- [ ] No curve coordinates were entered, no fit was run, no model was validated, and no LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure occurred.
+
+The model-validation work is at procedure/tooling stage only. The original and one-point-normalized Koren parameter sets remain unselected sensitivity cases; G1 remains OPEN.
