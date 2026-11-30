@@ -114,3 +114,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 82. [Reproducible D-026 ECC83S AC MNA calculation script](analysis/line_stage/ecc83_global_feedback_ac_mna.py)
 
 83. [G1 architecture decision package](docs/G1_ARCHITECTURE_DECISION_PACKAGE.md)
+
+84. [G2 LL1941 loaded MC SUT gain/loading/noise screen](docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_1.md)
+85. [Reproducible LL1941 loaded MC SUT calculation](analysis/phono/ll1941_loaded_screen.py)
