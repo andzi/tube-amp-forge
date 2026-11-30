@@ -335,3 +335,12 @@ Analytical candidate screen only. The +12 V rail, reference, transistor topology
 - [ ] Draw explicit Wilson/cascode candidates only after proving minimum compliance against the full tail-node range.
 - [ ] Re-solve the complete ECC88 differential stage and calculate CMRR with device/tube/resistor mismatch.
 - [ ] No SPICE simulation, curve digitization, physical measurement, safety review, component selection, PSU architecture selection, or topology approval has occurred. G1 remains OPEN.
+
+
+## G1 MPSA42 tail-sink model-based output-resistance screen — 2026-11-30
+
+- [x] Created `docs/G1_MPSA42_TAIL_SINK_MODEL_OUTPUT_RESISTANCE_SCREEN_REV0_1.md`: recorded the provenance and parameters of a Central Semiconductor MPSA42 SPICE model; calculated a first-order emitter-degenerated tail output resistance of approximately 135.9 kΩ at low frequency and approximately 122.6 kΩ at 20 kHz using a simplified junction-capacitance shunt.
+- [x] The model-based result exceeds the 51.3 kΩ first-order 60 dB sizing threshold in this one unvalidated model case, but does not reach the 0.5 MΩ investigation target. This is not a complete-stage CMRR prediction or simulation result.
+- [ ] Obtain an official or otherwise validated model for the exact MPSA42 device/ordering code; compare model gain/voltage behavior with datasheet curves and validate output resistance around 16.2 mA and 2.0 V VCE.
+- [ ] Run reproducible LTspice DC/AC analysis only after topology and model provenance are established; preserve netlist, exact model, simulator version, directives, logs and raw data.
+- [ ] Complete tail-node compliance, startup, temperature, reference-noise and single-fault analysis. G1 remains OPEN.
