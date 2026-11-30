@@ -26,8 +26,8 @@ Per channel, at the candidate operating point:
 | ECC88 local transconductance, each triode | 10.001 mS | Third-party JJ Koren model local value; not curve-validated |
 | ECC88 local plate resistance, each triode | 3.424 kΩ | Same model point; not guaranteed |
 | Plate load, nominal | 10.000 kΩ | Proposed value |
-| Tail impedance, low-frequency case | 135.9 kΩ | Prior unvalidated MPSA42 model-derived screen |
-| Tail impedance, 20 kHz case | 122.6 kΩ | Prior simplified CJC shunt estimate |
+| Tail impedance, low-frequency case | 135.2 kΩ | Prior unvalidated MPSA42 model-derived screen |
+| Tail impedance, 20 kHz case | 122.0 kΩ | Prior simplified CJC shunt estimate |
 | Tail current / operating point | 16.227 mA / 8.1136 mA per triode | Proposed ideal-tail operating point |
 | B+ | 180 V | Unapproved parent-candidate assumption |
 
@@ -86,9 +86,9 @@ At the same mismatch assumptions, the calculated CMRR versus tail impedance is:
 | Tail impedance | Plate loads ±1% | gm mismatch ±1% | gm mismatch ±5% |
 |---:|---:|---:|---:|
 | 125 Ω resistor | 50.23 dB | 34.38 dB | 20.39 dB |
-| 51.3 kΩ | 94.49 dB | 56.44 dB | 42.45 dB |
-| 122.6 kΩ | 102.03 dB | 60.25 dB | 46.25 dB |
-| 135.9 kΩ | 102.93 dB | 60.60 dB | 46.61 dB |
+| 50.0 kΩ | 94.26 dB | 56.31 dB | 42.31 dB |
+| 122.0 kΩ | 101.99 dB | 60.23 dB | 46.23 dB |
+| 135.2 kΩ | 102.88 dB | 60.59 dB | 46.59 dB |
 | 500 kΩ | 114.23 dB | 63.50 dB | 49.50 dB |
 
 ### Interpretation
@@ -102,13 +102,13 @@ At the same mismatch assumptions, the calculated CMRR versus tail impedance is:
 
 ### Illustrative one-variable matching limits
 
-The same nodal model can be inverted to find the symmetric mismatch limit that just meets a chosen CMRR value. At 122.6 kΩ tail impedance, with only one parameter mismatched at a time:
+The same nodal model can be inverted to find the symmetric mismatch limit that just meets a chosen CMRR value. At 122.0 kΩ tail impedance, with only one parameter mismatched at a time:
 
 | Pair CMRR screen | Each triode gm deviation | Each triode rp deviation | Each plate-load deviation |
 |---:|---:|---:|---:|
-| 60 dB | ±1.673% | ±1.695% | Greater than ±50% (not reached) |
-| 70 dB | ±0.529% | ±0.536% | ±39.96% |
-| 80 dB | ±0.167% | ±0.170% | ±12.64% |
+| 60 dB | ±1.672% | ±1.695% | Greater than ±50% (not reached) |
+| 70 dB | ±0.529% | ±0.536% | ±39.75% |
+| 80 dB | ±0.167% | ±0.170% | ±12.57% |
 
 These are model-derived mathematical limits for this simplified pair, not recommended production tolerances. The plate-load mismatch limit at 60 dB was not reached within the ±50% numerical search bound and is not a practical resistor-selection recommendation. Multiple simultaneous mismatches combine and may either reinforce or partially cancel; no cancellation credit should be taken without a full corner analysis.
 
@@ -129,7 +129,7 @@ The results emphasize that a 60 dB pair-level target would require approximately
 - No JJ curve digitization, tube pair measurement or production distribution data were used.
 - Mismatch values are illustrative, not statistically based or guaranteed.
 - Tail impedance is represented as a real resistor at each case; the real CCS is frequency-dependent and may couple reference noise.
-- The 122.6 kΩ at 20 kHz value comes from a simplified transistor junction-capacitance shunt approximation, not a complete hybrid-π or SPICE result.
+- The 122.0 kΩ at 20 kHz value comes from a simplified transistor junction-capacitance shunt approximation, not a complete hybrid-π or SPICE result.
 - No follower-stage imbalance, global feedback, output coupling capacitor mismatch, cable capacitance, layout or chassis/grounding effects are included.
 - No nonlinear THD, noise, transient, startup or fault simulation was performed.
 
@@ -149,3 +149,8 @@ The results emphasize that a 60 dB pair-level target would require approximately
 **Not performed:** SPICE simulation, Monte Carlo, JJ curve digitization, tube matching/measurement, physical CMRR measurement, full XLR-stage analysis, safety review, component selection, topology approval or G1 closure.
 
 G1 remains OPEN.
+
+
+### Tail-impedance input correction — 2026-11-30T09:46:00+02:00
+
+The operating-point correction also updates the illustrative MPSA42-derived tail-impedance screen: approximately 135.2 kΩ at low frequency and 122.0 kΩ at 20 kHz, using the same unvalidated third-party transistor model and simplified junction-capacitance shunt. The mismatch script now uses 122.0 kΩ as its 20 kHz nominal tail case. These values remain model-derived sensitivity inputs, not verified CCS impedance.
