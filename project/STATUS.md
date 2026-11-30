@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T01:20:16+02:00  
+**Last updated:** 2026-11-30T02:07:04+02:00  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -172,3 +172,18 @@ This update records analytical reconciliation and identifies remaining evidence 
 - [x] Kept historical timestamps distinct from the current status update time. Git commit timestamps are identified as such; they are not represented as the time of the user's approval.
 
 This was a metadata and traceability correction only. No engineering requirement, circuit proposal, decision status, gate status or technical result was changed.
+
+
+## G1 quantitative circuit calculation pass — 2026-11-30T02:07:04+02:00
+
+- [x] Created `docs/G1_CIRCUIT_CALCULATIONS_REV0_1.md` revision 0.1 with numerical loaded-stage/headroom, ECC83S follower grid-to-cathode, 50 kHz input-load, LL1970 V/f and output-impedance, ECC99 output follower, operating-point dissipation, B+ power and heater-load calculations.
+- [x] Calculated the 2.1 V RMS LINE / maximum-volume / maximum-tone-boost screening case: approximately 1.05 V RMS at the ECC83S gain grid and 13.64 V RMS at the gain-stage plate/follower grid before follower loading. The 50 kΩ follower stress case leaves an estimated 155 mV negative (V_{gk}) margin at the positive signal peak; this is a narrow headroom margin requiring nonlinear transient analysis, not a clipping/THD conclusion.
+- [x] Recalculated the ECC83S input load from 1 MΩ || 35.9 pF: 88.32 kΩ magnitude at 50 kHz and 22.16 kΩ at 200 kHz.
+- [x] Reconciled LL1970 open-loop estimate at approximately 126 Ω per leg / 252 Ω differential; simplified feedback reduction requires loop gain magnitude at least 0.677 to reach 150 Ω differential.
+- [x] Reconciled ECC99 candidate: 2.70 W plate dissipation, 1.814 W in the 5.6 kΩ cathode resistor, approximately 0.931 V/V loaded gain and approximately 126 Ω first-order 20 Hz output impedance including the 100 µF coupling capacitor.
+- [ ] Exact passive tone-network AC response remains blocked by missing project-owned R/C/potentiometer values and schematic. No component values were invented.
+- [ ] B+ transformer secondary/VA sizing remains blocked by undefined rail-generation topology and winding assignments; tube-load DC power is 28.99–37.65 W before PSU losses.
+- [ ] Heater H-K transient/fault checks and complete per-triode operating-point closure remain open.
+- [ ] Run and inspect LTspice nonlinear transient/AC analyses only after complete candidate circuits and model limitations are documented.
+
+This is an analytical calculation update only. No SPICE simulation, physical measurement, transformer selection, qualified safety review or gate closure is claimed. G1 remains OPEN.
