@@ -420,3 +420,14 @@ The detailed analytical calculation is recorded in `docs/G4_RCA_ECC99_CATHODE_FO
 **Important limitation:** the 1 V modelled THD is only 0.00142 percentage points below PERF-002's 0.01% limit. This is not connector-level system compliance; upstream distortion, model error, tube spread and parasitics remain unaccounted. Do not treat this stage's standalone result as sufficient system THD margin.
 
 **Safety and open items:** heater elevation/reference, unused triode section disposition, output capacitor short fault, post-capacitor fail-safe mute/DC monitor, thermal derating and single-fault behavior remain open. No SPICE, measurement or safety review is claimed.
+
+
+## 19. Parallel-section ECC99 RCA output candidate — 2026-11-30T10:58:39+02:00
+
+The preferred RCA working candidate is updated by D-025. One ECC99 per channel has both triode sections paralleled, each with a 22 Ω cathode ballast resistor feeding the common output node. The common node uses 2.8 kΩ to signal reference and 220 µF output coupling. B+=250 V; grid reference≈96.41 V; nominal current≈17.85 mA per triode.
+
+The analytical 1 kHz Koren screen predicts 0.00621% H2–H10 THD at 1 V RMS and 0.03116% at 5 V RMS into 10 kΩ. Estimated output impedance including the coupling capacitor is approximately69.43 Ω at20 Hz. Per-triode dissipation peaks at approximately2.775 W in the 5 V case. Stereo B+ current≈71.38 mA; heater load remains10.08 VA.
+
+The detailed report and script are `docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md` and `analysis/rca/ecc99_parallel_cathode_follower_screen.py`.
+
+This candidate supersedes the single-section D-024 candidate for further development, but section mismatch, ballast effectiveness, tube model accuracy, thermal behavior, B+ margin, output-capacitor fault rating and fail-safe muting remain open. No SPICE, measurement or safety review is claimed.
