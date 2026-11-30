@@ -175,3 +175,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 121. [G2 PHONO +80 V grid-reference supply sensitivity](docs/G2_PHONO_80V_GRID_REFERENCE_SUPPLY_SCREEN_REV0_1.md)
 
 122. [G2 LL1941 MC input overload screen](docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md)
+
+123. [G2 MM/MC final follower headroom failure screen](docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md)
