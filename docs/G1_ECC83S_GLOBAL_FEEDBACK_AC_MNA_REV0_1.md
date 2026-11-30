@@ -6,7 +6,7 @@
 **Decision context:** D-026  
 **Calculation script:** `analysis/line_stage/ecc83_global_feedback_ac_mna.py`  
 **Nonlinear Q-point / THD screen:** `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`  
-**Candidate circuit report:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_2.md`
+**Candidate circuit report:** `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`
 
 ## 1. Objective
 
