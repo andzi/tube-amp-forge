@@ -261,4 +261,4 @@
 
 **Affected files:** `docs/G1_XLR_OUTPUT_IMPEDANCE_CONSERVATIVE_TARGET_SCREEN_REV0_1.md`, `docs/G1_XLR_DIFFERENTIAL_DRIVER_CALCULATIONS_REV0_1.md`, `project/STATUS.md`, `README.md`.
 
-**Verification performed:** New calculation note created in the repository. Follow-up fetch verification is required. No simulation, measurement or safety review occurred.
+**Verification performed:** The new calculation note, decision entry, README index and STATUS entry were fetched again from the default branch and checked for the recorded content. No simulation, measurement or safety review occurred.
