@@ -947,3 +947,15 @@ This is a one-point analytical model check only. No curve digitization, fitting,
 - [ ] Evaluate dedicated high-gm tube types or parallel-section active MC topologies with validated models and measured noise evidence; do not assume the MM E88CC stage can be reused as a low-noise MC input.
 
 This is a Blencowe average-valve estimate applied to an uncertain Koren-derived Q-point, not a JJ-specific prediction or a rejection of all active tube MC designs. No SPICE simulation, physical noise measurement, tube characterization, safety review or G2 gate closure is claimed.
+
+## G2/G5 PHONO B+ branch RC isolation screen — 2026-11-30T23:10:12+02:00
+
+- [x] Used current candidate stereo loads: 24.014 mA on the 180 V follower domain and 8.676 mA on the 250 V gain domain.
+- [x] Calculated a conditional 250 V-to-180 V resistor dropper: 2.915 kΩ, 70 V nominal drop, 1.681 W dissipation; ±10% / ±20% current sensitivity corresponds to approximately ∓7 V / ∓14 V rail movement.
+- [x] Calculated illustrative two-section RC filters using 470 µF per section: 1.457 kΩ per section for the 180 V branch and 220 Ω per section for the 250 V gain branch, with ideal 50/100/120 Hz attenuation.
+- [x] Added `docs/G2_PHONO_BPLUS_BRANCH_RC_SCREEN_REV0_1.md` and cross-linked it from the G5 B+ comparison and README.
+- [ ] Obtain actual transformer secondary, regulation, winding resistance, rectifier topology, reservoir capacitance and source impedance.
+- [ ] Calculate B+ ripple, tube-stage supply-to-output coupling, channel interaction, startup and single-fault behavior.
+- [ ] Compare shared filtered phono branches against a dedicated phono transformer/rectifier with identical acceptance conditions.
+
+The resistor-dropper is a conditional screen only and is not recommended as a final regulated 180 V rail by itself. No supply architecture, transformer, rectifier, resistor, capacitor or B+ value is approved. No SPICE simulation, physical measurement, safety review or G2/G5 gate closure is claimed.
