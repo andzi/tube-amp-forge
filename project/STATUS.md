@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:17:48+02:00
+**Last updated:** 2026-11-30T09:39:19+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -353,3 +353,20 @@ Analytical candidate screen only. The +12 V rail, reference, transistor topology
 - [ ] Replace illustrative assumptions with guaranteed component limits, actual supply/reference design, thermal conditions and sourced temperature curves.
 - [ ] Evaluate temperature-tracking or regulated-current bias alternatives, base-reference noise/impedance, startup sequencing and single faults.
 - [ ] Complete explicit Wilson/cascode compliance calculations and full ECC88 mismatch/CMRR analysis. G1 remains OPEN.
+
+
+## G1 tail-sink reference noise, temperature and regulated alternatives — 2026-11-30T09:39:19+02:00
+
+- [x] Created and linked `docs/G1_TAIL_SINK_REFERENCE_NOISE_TEMPERATURE_AND_REGULATED_OPTIONS_REV0_1.md`.
+- [x] Calculated the fixed-reference candidate's base-current loading: approximately 0.649 mA; a 10 Ω source impedance produces about 6.49 mV uncorrected base drop (0.13% of the assumed 5 V emitter-resistor set voltage).
+- [x] Calculated low-frequency reference-noise conversion for the 296.3 Ω / assumed beta-25 bias: approximately 3.243 mA/V, or 3.24 nA RMS tail-current modulation per 1 µV RMS reference noise.
+- [x] Compared a conceptual thermally tracking junction reference; an explicitly hypothetical 0.2 mV/°C residual mismatch would imply about 0.20% current shift over 50 °C. This is a sensitivity target, not a measured or datasheet-supported result.
+- [x] Screened a conceptual op-amp/NPN regulated sink with 100 mV sense voltage: 6.162 Ω sense resistor, 1.62 mW nominal dissipation, approximately 6.93 V nominal NPN VCE under the illustrative −5 V rail assumption, and 0.1623 A/V reference-to-current sensitivity.
+- [x] Clarified that Wilson/cascode output-resistance and compliance claims remain deferred until an exact topology and all device operating points are drawn and solved.
+- [ ] Define a fully specified regulator/reference schematic and supply assumptions for comparison only; PSU architecture remains unknown and separate.
+- [ ] Source candidate op-amp/reference noise, offset, drift, common-mode range, output swing and stability data; calculate integrated 20 Hz–20 kHz current noise and fault behavior.
+- [ ] Validate thermal tracking with manufacturer curves or paired-device measurements.
+- [ ] Re-solve the complete ECC88 differential stage with the physical sink, tube/resistor mismatch, common-mode conversion and 20 Hz–20 kHz CMRR.
+- [ ] No SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure has occurred.
+
+Analytical comparison only. All bias topologies and auxiliary rails remain proposals; G1 remains OPEN.
