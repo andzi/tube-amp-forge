@@ -9,7 +9,7 @@ This is curve fitting to typical published curves, not production-spread modelli
 """
 import argparse
 import csv
-from math import exp, log1p, sqrt
+from math import exp, isfinite, log1p, sqrt
 from pathlib import Path
 
 import numpy as np
@@ -55,10 +55,30 @@ def load_points(path):
                 raise ValueError(f"line {n}: family must be plate or transfer")
             if row["split"] not in {"train", "validation"}:
                 raise ValueError(f"line {n}: split must be train or validation")
+            if not row["curve"]:
+                raise ValueError(f"line {n}: curve_id must not be empty")
+            if not all(isfinite(row[k]) for k in ("vpk", "vgk", "ia", "sigma")):
+                raise ValueError(f"line {n}: numeric fields must be finite")
             if row["vpk"] <= 0 or row["ia"] < 0 or row["sigma"] <= 0:
                 raise ValueError(f"line {n}: invalid voltage/current/uncertainty")
             rows.append(row)
     return rows
+
+
+def validate_splits(train, validation):
+    if len(train) < 12 or len(validation) < 4:
+        raise ValueError("Require >=12 training points and >=4 independent validation points.")
+    train_curves = {r["curve"] for r in train}
+    validation_curves = {r["curve"] for r in validation}
+    if len(train_curves) < 3:
+        raise ValueError("Training set must cover at least three distinct curve IDs.")
+    if train_curves & validation_curves:
+        overlap = ", ".join(sorted(train_curves & validation_curves))
+        raise ValueError(f"Validation curve IDs must be disjoint from training curve IDs; overlap: {overlap}")
+    for split_name, split_rows in (("training", train), ("validation", validation)):
+        families = {r["family"] for r in split_rows}
+        if families != {"plate", "transfer"}:
+            raise ValueError(f"{split_name} data must include both plate and transfer curves.")
 
 
 def metrics(rows, p, label):
@@ -86,14 +106,10 @@ def main():
     rows = load_points(args.csv)
     train = [r for r in rows if r["split"] == "train"]
     validation = [r for r in rows if r["split"] == "validation"]
-    if len(train) < 12 or len(validation) < 4:
-        raise SystemExit("Require >=12 training points and >=4 independent validation points.")
-    if len({r["curve"] for r in train}) < 3:
-        raise SystemExit("Training set must cover at least three distinct curve IDs.")
-    if not any(r["family"] == "plate" for r in train) or not any(
-        r["family"] == "transfer" for r in train
-    ):
-        raise SystemExit("Training data must include both plate and transfer curves.")
+    try:
+        validate_splits(train, validation)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
     def objective(p):
         return np.array([
