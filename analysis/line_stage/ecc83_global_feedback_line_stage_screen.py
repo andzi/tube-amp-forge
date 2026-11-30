@@ -33,7 +33,7 @@ C_INTERSTAGE = 0.47e-6
 C_OUTPUT = 220e-6
 R_OUTPUT_STAGE_INPUT = 100_000.0
 SAMPLES = 512
-TEST_OUTPUT_LEVELS = (1.07, 5.36)
+TEST_OUTPUT_LEVELS = (1.073, 5.365)
 
 # ECC83 inter-electrode capacitances used for the first-order Miller estimate.
 C_GK_PF = 1.6
@@ -293,8 +293,8 @@ def main():
               f"{result['follower_rk_power_range_W'][1]:.4f} W")
 
     # Conservative THD magnitude sums; harmonic phase cancellation is not credited.
-    worst_1v = 0.0023833368 + D025_THD_1V_PERCENT
-    worst_5v = 0.0120814656 + D025_THD_5V_PERCENT
+    worst_1v = 0.0023900253 + D025_THD_1V_PERCENT
+    worst_5v = 0.0120930019 + D025_THD_5V_PERCENT
     print("Conservative line-stage + D-025 RCA-stage THD magnitude sums:")
     print(f"  1 V RMS connector case: {worst_1v:.6f} % (limit 0.010000 %)")
     print(f"  5 V RMS connector case: {worst_5v:.6f} % (limit 0.100000 %)")
