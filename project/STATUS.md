@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:58:00+02:00
+**Last updated:** 2026-11-30T23:59:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1056,3 +1056,18 @@ The Vgk=0 boundary is a first-order warning only; the Koren model used here does
 - [ ] Re-run LL1941 ratio comparison after the shared MM/RIAA final follower is redesigned.
 
 This is a first-order Vgk=0 boundary screen, not a grid-current/transient model. No replacement circuit is approved; no SPICE simulation, physical measurement or safety review is claimed.
+
+## G2 exploratory ECC99 parallel phono final-follower candidate — 2026-11-30T23:59:00+02:00
+
+- [x] Screened one ECC99 per channel with both triode sections paralleled, 22 Ω individual cathode ballast and target Vgk=−7 V.
+- [x] Koren-model exploratory point: 2.3743 mA per section, Vpk=163 V, Pp=0.387 W per section, common Rk=18.310 kΩ, gm=2.7195 mS and rp=7.295 kΩ per section.
+- [x] Calculated approximately 184 Ω output resistance and 0.9407 V/V gain into 100 kΩ at 1 kHz.
+- [x] Quasi-static 8192-phase screen at 4.6 V RMS input: 4.327 V RMS output, H2–H10 THD 0.03741%, current 2.177–2.572 mA per section; no positive-grid excursion in the Koren model.
+- [x] Screened a 200 kΩ grid return with JJ typical capacitances: approximately 0.10 dB grid-RC loss at 20 kHz and 7.50 µV RMS resistor noise over 200 Hz–20 kHz.
+- [x] Calculated preliminary PHONO heater load increase to 17.64 VA stereo and B+ current to approximately 38.17 mA stereo.
+- [x] Added docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md and analysis/phono/ecc99_parallel_phono_follower_screen.py.
+- [ ] Digitize JJ ECC99 transfer/plate curves around Vpk=160–170 V and Vgk=−6 to −14 V, preserve original graph and calibration, quantify extraction uncertainty.
+- [ ] Validate/re-fit the Koren model across the candidate trajectory; do not rely on the current low-current point until validated.
+- [ ] Recalculate exact operating point, nonlinear distortion, tube noise, heater/B+ and single-fault behavior from validated data.
+
+The ECC99 point and THD are exploratory Koren-model calculations only. No manufacturer-curve digitization, SPICE simulation, physical measurement or safety review has been performed. G2 remains OPEN.
