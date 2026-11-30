@@ -247,7 +247,6 @@ Analytical RC screening only; no SPICE simulation, physical measurement, approva
 
 Numerical quasi-static model analysis only. No SPICE transient, physical measurement, topology approval, safety review or G1 closure is claimed. G1 remains OPEN.
 
-
 ## G1 ECC83S manufacturer-curve and nonlinear level/load review — 2026-11-30T09:11:42+02:00
 
 - [x] Retrieved the JJ Electronic ECC83S manufacturer datasheet and identified its typical operating point plus transfer and plate-curve ranges.
@@ -494,3 +493,16 @@ This correction supersedes the pin-9 heater assignment in the initial transcript
 - [ ] No heater winding, reference circuit, transformer, topology or PSU architecture is selected or approved; no SPICE simulation, physical measurement or qualified safety review has occurred.
 
 This is an analytical constraint calculation only. The previous static +21.07 V optimum is superseded by the AC/startup-inclusive +21.85 V candidate. G1 remains OPEN.
+
+## G1 active ECC88 heater-reference single-fault envelope — 2026-11-30T10:17:33+02:00
+
+- [x] Created `docs/G1_ACTIVE_ECC88_XLR_HEATER_REFERENCE_FAULT_ENVELOPE_REV0_1.md` and reproducible calculation `analysis/xlr/ecc88_heater_reference_fault_envelope.py`.
+- [x] Executed the analytical calculation: 6.3 V RMS balanced heater end peak is 4.45477 V; allowable reference interval remains −11.84733 V to +55.54523 V for the stated candidate cathode/startup envelope.
+- [x] Calculated reference-loss/grounded case (0 V): limiting cathode-positive H-K stress 108.15267 V, margin 11.84733 V.
+- [x] Calculated illustrative +60 V stuck-high case: startup heater-positive H-K stress 64.45477 V, exceeding the stated 60 V limit by 4.45477 V.
+- [x] Calculated illustrative −15 V stuck-low case: maximum-signal cathode-positive H-K stress 123.15267 V, exceeding the stated 120 V limit by 3.15267 V.
+- [ ] Replace illustrative fault voltages with fault states derived from an actual heater-reference schematic and component open/short analysis; no reference circuit is selected.
+- [ ] Add winding imbalance, mains/regulation tolerance, reference ripple/ramp, cathode transient bounds and tube spread; confirm JJ interpretation of AC H-K ratings.
+- [ ] No SPICE/LTspice simulation, Monte Carlo, physical measurement or qualified safety review has occurred. G1 remains OPEN.
+
+Analytical voltage-boundary calculation only. The 0 V loss-of-elevation case passes this limited screen; the illustrative high/low faults do not. No topology or safety approval is implied.
