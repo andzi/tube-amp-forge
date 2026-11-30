@@ -239,12 +239,10 @@ This corrects the interpretation of the earlier 49.9 pF estimate without changin
 
 ## 12. E88CC heater-cathode polarity correction — 2026-11-30T21:10:00+02:00
 
-The earlier +80 V heater-elevation candidate was incorrectly assessed as compliant. JJ's official E88CC datasheet states (U_{+k/f-}=120\ V) and (U_{-k/f+}=60\ V): cathode positive relative to heater is limited to 120 V, while cathode negative relative to heater is limited to 60 V.
+The earlier +80 V heater-elevation candidate was incorrectly assessed as compliant. JJ's official E88CC datasheet states U+k/f− = 120 V and U−k/f+ = 60 V: cathode positive relative to heater is limited to 120 V, while cathode negative relative to heater is limited to 60 V.
 
 At the input-triode Q-point, Vk≈2.45 V. With heater elevation +80 V:
-[
-V_{k-h}=2.45-80=-77.55\ V
-]
+\(V_{K-H}=2.45-80=-77.55\ \mathrm{V}\)
 This exceeds the −60 V limit by 17.55 V. The previous statement that all nominal H-K values were within limits is withdrawn.
 
 Carry +40 V as a revised phono heater-elevation candidate, independent of the +80 V DC grid reference used by the E88CC and ECC83S followers. At nominal Q-points, Vk−Vh is −37.55 V (E88CC input), +41.65 V (E88CC follower), −38.95 V (ECC83S post-RIAA gain), and +40.76 V (ECC83S final follower). With a center-referenced 6.3 V RMS winding, approximately ±4.45 V peak heater waveform about the reference gives worst absolute differences of 42.0 V, 46.1 V, 43.4 V and 45.2 V respectively. The E88CC input remains within its 60 V negative limit with approximately 18.0 V static-waveform margin.
