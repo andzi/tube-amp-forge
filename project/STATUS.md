@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:16:50+02:00
+**Last updated:** 2026-11-30T09:17:48+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -283,9 +283,9 @@ Manufacturer-datasheet arithmetic only. No SPICE simulation, transformer charact
 Datasheet/model arithmetic only. No SPICE simulation, physical measurement, safety review, topology approval or G1 closure is claimed. G1 remains OPEN.
 
 
-## G1 active ECC88 differential proposed operating-point calculation — 2026-11-30T09:16:50+02:00
+## G1 active ECC88 differential proposed operating-point calculation — 2026-11-30T09:17:48+02:00
 
-- [x] Created and linked `docs/G1_ACTIVE_ECC88_DIFFERENTIAL_PROPOSED_OPERATING_POINT_REV0_1.md`.
+- [x] Created and linked `docs/G1_ACTIVE_ECC88_DIFFERENTIAL_PROPOSED_OPERATING_POINT_REV0_1.md`; corrected the effective plate-load and gain rounding after rechecking the Koren derivative calculation.
 - [x] Screened a proposed 180 V active XLR arrangement using one ECC88 long-tailed differential pair and one ECC88 dual cathode-follower output stage per channel.
 - [x] With an ideal 16.23 mA tail current boundary condition and 10 kΩ plate loads, the Koren DC solution is 8.114 mA per differential triode, 98.864 V plate, 2.028 V common cathode, 96.836 V plate-to-cathode and 0.786 W plate dissipation.
 - [x] With 98.864 V direct-coupled follower grids, 180 V plates and 10 kΩ cathode resistors, the Koren solution is 10.016 mA, 100.161 V cathode, −1.297 V grid-to-cathode, 79.839 V plate-to-cathode and 0.800 W plate dissipation per follower.
