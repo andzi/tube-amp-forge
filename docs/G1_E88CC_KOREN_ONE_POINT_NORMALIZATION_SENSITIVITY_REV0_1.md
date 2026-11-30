@@ -104,3 +104,15 @@ This calculation does not change the hazardous B+ architecture or establish safe
 **Not performed:** JJ graph digitization, nonlinear curve fitting, independent validation, LTspice/SPICE simulation, Monte Carlo, physical tube measurement, hardware work, qualified safety review, component selection, PSU architecture selection, topology approval or G1 closure.
 
 G1 remains OPEN.
+
+
+## Independent equation re-execution — 2026-11-30T17:29:00+02:00
+
+- [x] Independently re-evaluated the repository's stated Koren equations and DC root equations in Python using the recorded model parameters and candidate assumptions; this was an independent equation re-execution, not execution of the committed script from a clean checkout.
+- [x] Reproduced the original typical-point result: 13.226126 mA, 11.442879 mA/V, 3.067182 kΩ and μ=35.09739.
+- [x] Reproduced the one-point normalized KG1=173.4386 and the candidate DC points: pair cathode 2.066027 V; follower cathode 100.267610 V; follower current 10.026761 mA.
+- [x] Cross-checked the unnormalized candidate: pair cathode 1.970795 V; follower cathode 100.161206 V; follower current 10.016121 mA.
+- [ ] The committed script itself has not been run from a clean checkout. Multi-point curve digitization, fitting and independent validation remain blocked by the absence of a calibrated numerical curve dataset.
+- [ ] No SPICE simulation, physical measurement or design approval occurred.
+
+This re-execution confirms the recorded arithmetic only. It does not improve the model's evidence status or validate the one-point-normalized model.
