@@ -454,3 +454,16 @@ Analytical one-point normalization only. The original and normalized parameter s
 - [ ] No curve coordinates were entered, no fit was run, no model was validated, and no LTspice/SPICE simulation, Monte Carlo, physical measurement, safety review, component selection, PSU architecture selection, topology approval or G1 closure occurred.
 
 The model-validation work is at procedure/tooling stage only. The original and one-point-normalized Koren parameter sets remain unselected sensitivity cases; G1 remains OPEN.
+
+
+## JJ Electronic E88CC / 6922 datasheet Markdown transcription — 2026-11-30T10:10:11+02:00
+
+- [x] Opened the official two-page JJ Electronic E88CC/6922 PDF and transcribed its identification, pin connections, heater data, typical operating point, limiting values, capacitances and mechanical drawing callouts into `docs/datasheets/JJ_E88CC_6922_DATASHEET_TRANSCRIPTION.md`.
+- [x] Described the transfer and plate-characteristic graph axes, curve families and labels without inventing numerical curve coordinates.
+- [x] Added the datasheet transcription to the repository README index.
+- [x] Recorded source URL, page count, transcription method, limitations and the fact that the source PDF revision/date and SHA-256 were not available from the retrieved document/runtime.
+- [ ] Obtain and archive the original PDF bytes with a SHA-256 checksum when repository source-file archival is available; preserve the manufacturer's PDF as the primary authority.
+- [ ] Digitize the actual plate and transfer curves using the existing protocol; the Markdown transcription is not a curve-digitization dataset.
+- [ ] No Koren fit, model validation, circuit simulation, physical measurement, safety review, topology approval or G1 closure is claimed.
+
+This is a manufacturer-data transcription only. It does not approve any E88CC operating point or project design choice. G1 remains OPEN.
