@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 1.4  
-**Date:** 2026-11-30T18:41:45+02:00 (revision 1.4)  
+**Revision:** 1.5  
+**Date:** 2026-11-30T18:41:45+02:00 (revision 1.5)  
 **Status:** Current D-026 candidate and load schedule in Section 11; earlier D-023 line-stage circuit remains rejected  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
@@ -336,7 +336,7 @@ Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-
 
 Section 10 records the corrected known-load subtotal before a replacement line stage was selected. D-026 now carries a two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower inside global negative feedback. The supporting report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`; the calculation script is `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`.
 
-The D-026 line-stage candidate adds **7.114 mA stereo** on the provisional 250 V domain and **7.56 VA** heater load. Its modelled 1 kHz active gain is +22.644 dB into 100 kΩ. The conditional +10.012 dB connector-gain allocation is based on the provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss, D-025 RCA transfer of −0.612 dB, and a D-022 XLR closed-loop transfer target of −0.612 dB. The tone-network loss and XLR feedback target remain unverified.
+The D-026 line-stage candidate adds **7.114 mA stereo** on the provisional 250 V domain and **7.56 VA** heater load. Its ideal-source quasi-static 1 kHz active gain is +22.644 dB into 100 kΩ; MNA with explicit source/grid-stopper cases gives +22.586 dB nominal and +22.517 dB stress. The preferred compensation candidate is 22 pF across the second-stage grid and plate. The conditional connector-gain allocation is +10.012 dB ideal-source quasi-static, +9.954 dB nominal MNA and +9.885 dB stress MNA. It uses the provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss and D-025 RCA transfer of −0.612 dB; carry −0.612 dB as the D-022 XLR closed-loop transfer target. The tone-network loss and XLR feedback target remain unverified.
 
 Updated conditional system load schedule including D-026:
 
@@ -350,7 +350,7 @@ The 250 V total includes MM input gain 3.294 mA, MM post-RIAA stage 5.422 mA, D-
 
 The updated audio/indicator heater load is **40.32 VA**: eight E88CC, six ECC83S (two MM post-RIAA plus four line-stage tubes), two ECC99 and two 6E5. Adding a separate rectifier heater gives **46.62 VA** for the EZ81 winding option or **49.82 VA** for the GZ34S winding option. These are nominal current × voltage sums only. No transformer VA, secondary RMS current, rectifier/filter waveform, startup margin, mains tolerance, tube variation, PSU loss or thermal allowance is established.
 
-The D-026 circuit remains a quasi-static model candidate. It has not been run in LTspice/SPICE, checked for feedback stability, validated against JJ curves throughout the trajectory, measured or safety-reviewed. G1/G3 remain open.
+The D-026 nonlinear screen remains quasi-static. A separate small-signal MNA stability screen is now recorded in Section 12, but no LTspice/SPICE simulation, JJ curve validation throughout the trajectory, physical measurement or qualified safety review has occurred. G1/G3 remain open.
 
 
 ## 12. D-026 small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
@@ -363,6 +363,6 @@ The separate MNA report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md`; it
 | Response at 50 kHz relative to 1 kHz | −0.368 dB | −0.155 dB |
 | Phase margin | 85.80° | 72.29° |
 | Gain margin | 29.24 dB | 22.26 dB |
-| Effective input capacitance at 1 kHz | 8.146 pF | 17.840 pF |
+| Effective input capacitance at 1 kHz | 8.162 pF | 18.018 pF |
 
-The 22 pF compensation gives a useful margin improvement in the linearized MNA screen. It is not a released component choice or a physical stability result. The D-026 input load for G3 screening is now 1 MΩ || 8.15 pF nominal and 1 MΩ || 17.84 pF stress; 35.9 pF remains a historical stress case for the rejected D-023 stage. Full LTspice with exact layout parasitics, actual D-022/D-025 input networks, tone/DIRECT network, cable/load envelope and tube/component corners remains open. No SPICE simulation or physical measurement is claimed.
+The 22 pF compensation gives a useful margin improvement in the linearized MNA screen. It is not a released component choice or a physical stability result. The D-026 input load for G3 screening is now 1 MΩ || 8.16 pF nominal and 1 MΩ || 18.02 pF stress; 35.9 pF remains a historical stress case for the rejected D-023 stage. Full LTspice with exact layout parasitics, actual D-022/D-025 input networks, tone/DIRECT network, cable/load envelope and tube/component corners remains open. No SPICE simulation or physical measurement is claimed.
