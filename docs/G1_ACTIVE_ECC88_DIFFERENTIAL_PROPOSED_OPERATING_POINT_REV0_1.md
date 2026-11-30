@@ -1,7 +1,8 @@
 # G1 Active ECC88 Differential XLR — Proposed DC and Signal-Level Design Screen
 
-**Created:** 2026-11-30T09:16:50+02:00  
-**Status:** Preliminary analytical proposal; no schematic, tube operating point, rail or architecture approved  
+**Created:** 2026-11-30T09:16:50+02:00
+**Revision:** 0.2 (operating-point correction 2026-11-30T09:46:00+02:00)  
+**Status:** Preliminary analytical proposal; operating-point arithmetic corrected, no schematic, tube operating point, rail or architecture approved  
 **Gate:** G1 OPEN  
 **Requirements:** SYS-002, OUT-002, OUT-006, OUT-007, OUT-009, OUT-010, PERF-001, PERF-002–005, PERF-007, PSU-001/002, SAFE-001–004  
 **Model:** `simulation/models/JJ_Triodes_Koren.lib`, JJ-E88CC subcircuit; Koren DC equation  
@@ -72,13 +73,13 @@ Koren-model solution at the assumed 180 V rail:
 |---|---:|
 | Anode current | 8.1136 mA |
 | Plate voltage | 98.864 V |
-| Common cathode voltage | 2.0284 V |
-| Grid-to-cathode voltage | −2.0284 V |
-| Anode-to-cathode voltage | 96.8356 V |
-| Plate dissipation | 0.7857 W |
-| Local gm | 9.745 mA/V |
-| Local rp | 3.497 kΩ |
-| Local μ | 34.08 |
+| Common cathode voltage | 1.9708 V |
+| Grid-to-cathode voltage | −1.9708 V |
+| Anode-to-cathode voltage | 96.8932 V |
+| Plate dissipation | 0.7862 W |
+| Local gm | 10.001 mA/V |
+| Local rp | 3.424 kΩ |
+| Local μ | 34.24 |
 
 Additional passive stresses:
 - Each 10 kΩ plate resistor drops 81.136 V and dissipates approximately 0.658 W.
@@ -111,16 +112,16 @@ The follower is within the stated JJ nominal plate-voltage, cathode-current and 
 At the differential-pair operating point:
 
 \[
-R_{a,eff}=10\,k\Omega\parallel3.497\,k\Omega=2.591\,k\Omega
+R_{a,eff}=10\,k\Omega\parallel3.424\,k\Omega=2.551\,k\Omega
 \]
 
 For an ideal high-impedance tail current source, differential input to either one plate has approximate gain:
 
 \[
-A_{v,plate,leg}\approx\frac{g_mR_{a,eff}}{2}=12.65\;V/V
+A_{v,plate,leg}\approx\frac{g_mR_{a,eff}}{2}=12.75\;V/V
 \]
 
-The model's exact rounded calculation is approximately 12.62 V/V. The pair's differential plate-to-plate gain is approximately 25.25 V/V.
+The model's exact rounded calculation is approximately 12.75 V/V. The pair's differential plate-to-plate gain is approximately 25.51 V/V.
 
 For the cathode follower loaded by the 4.975 kΩ odd-mode equivalent load:
 
@@ -136,14 +137,14 @@ A_{v,CF}\approx\frac{g_mR_{K,eff}}{g_mR_{K,eff}+1+R_{K,eff}/r_p}
 Thus the first-order differential closed-chain voltage gain is approximately:
 
 \[
-A_{v,diff}\approx25.25(0.947)=23.9\;V/V
+A_{v,diff}\approx25.51(0.947)=24.15\;V/V
 \]
 
 At 5.00 V RMS differential output:
 - each XLR leg is 2.50 V RMS;
 - each leg is 3.536 V peak;
 - the differential pair must deliver approximately 2.64 V RMS / 3.73 V peak at each follower grid;
-- required differential-pair input is approximately 0.209 V RMS differential;
+- required differential-pair input is approximately 0.207 V RMS differential;
 - the follower cathode swings approximately ±3.536 V peak around 100.16 V DC;
 - follower anode-to-cathode voltage remains approximately 79.84 V DC ±3.54 V peak.
 
@@ -208,7 +209,7 @@ This excludes any additional tube used as a physical tail-current source. A tube
 ## 9. Heater-to-cathode reference optimization
 
 The calculated cathode DC levels are approximately:
-- differential-pair cathodes: 2.03 V;
+- differential-pair cathodes: 1.97 V;
 - output-follower cathodes: 100.16 V.
 
 JJ's asymmetric limits are:
@@ -218,7 +219,7 @@ JJ's asymmetric limits are:
 Let the common heater reference be (V_H). Nominal margins are:
 
 \[
-M_{input}=60-(V_H-2.03)=62.03-V_H
+M_{input}=60-(V_H-1.97)=61.97-V_H
 \]
 
 \[
@@ -228,7 +229,7 @@ M_{follower}=120-(100.16-V_H)=19.84+V_H
 Equating the two margins gives:
 
 \[
-V_H\approx21.10\;V
+V_H\approx21.07\;V
 \]
 
 At this nominal elevation, both calculated polarities have approximately 40.9 V of margin to the respective JJ limit. A +21 V heater reference is therefore a promising common reference for the two cathode-voltage domains in this candidate.
