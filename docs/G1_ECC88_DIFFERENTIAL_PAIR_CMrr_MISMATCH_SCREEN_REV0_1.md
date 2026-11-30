@@ -1,7 +1,8 @@
 # G1 ECC88 Differential Pair — Small-Signal CMRR and Mismatch Screen
 
-**Created:** 2026-11-30T09:40:50+02:00  
-**Revision:** 0.2  
+**Created:** 2026-11-30T09:40:50+02:00
+**Correction:** 2026-11-30T09:46:00+02:00  
+**Revision:** 0.3  
 **Status:** Preliminary analytical small-signal calculation; no circuit or CMRR target approved  
 **Gate:** G1 OPEN  
 **Requirements:** SYS-002, OUT-002, OUT-006, OUT-007, OUT-009, PERF-007, PSU-001/002, SAFE-001–004  
@@ -22,8 +23,8 @@ Per channel, at the candidate operating point:
 
 | Parameter | Value | Status |
 |---|---:|---|
-| ECC88 local transconductance, each triode | 9.745 mS | Third-party JJ Koren model local value; not curve-validated |
-| ECC88 local plate resistance, each triode | 3.497 kΩ | Same model point; not guaranteed |
+| ECC88 local transconductance, each triode | 10.001 mS | Third-party JJ Koren model local value; not curve-validated |
+| ECC88 local plate resistance, each triode | 3.424 kΩ | Same model point; not guaranteed |
 | Plate load, nominal | 10.000 kΩ | Proposed value |
 | Tail impedance, low-frequency case | 135.9 kΩ | Prior unvalidated MPSA42 model-derived screen |
 | Tail impedance, 20 kHz case | 122.6 kΩ | Prior simplified CJC shunt estimate |
@@ -74,26 +75,26 @@ At (Z_t=122.6\;k\Omega), corresponding to the prior simplified 20 kHz tail-imped
 | Case | Differential output from 1 V CM input | Calculated pair CMRR |
 |---|---:|---:|
 | Perfectly matched triodes and loads | 0 V in ideal arithmetic | Ideal by symmetry |
-| Plate loads 10.1 kΩ / 9.9 kΩ | 0.205 mV | 101.81 dB |
-| gm mismatch ±1% | 15.16 mV | 64.43 dB |
-| gm mismatch ±5% | 75.82 mV | 50.43 dB |
-| rp mismatch ±5% | 74.84 mV | 50.55 dB |
-| Plate loads ±1% plus gm ±1% | 15.37 mV | 64.31 dB |
+| Plate loads 10.1 kΩ / 9.9 kΩ | 0.202 mV | 102.03 dB |
+| gm mismatch ±1% | 32.64 mV | 60.25 dB |
+| gm mismatch ±5% | 163.21 mV | 46.25 dB |
+| rp mismatch ±5% | 161.91 mV | 46.32 dB |
+| Plate loads ±1% plus gm ±1% | 15.45 mV | 64.36 dB |
 
 At the same mismatch assumptions, the calculated CMRR versus tail impedance is:
 
 | Tail impedance | Plate loads ±1% | gm mismatch ±1% | gm mismatch ±5% |
 |---:|---:|---:|---:|
-| 125 Ω resistor | 50.06 dB | 38.17 dB | 24.18 dB |
-| 51.3 kΩ | 94.26 dB | 63.84 dB | 49.84 dB |
-| 122.6 kΩ | 101.81 dB | 64.43 dB | 50.43 dB |
-| 135.9 kΩ | 102.70 dB | 64.47 dB | 50.47 dB |
-| 500 kΩ | 114.01 dB | 64.77 dB | 50.77 dB |
+| 125 Ω resistor | 50.23 dB | 34.38 dB | 20.39 dB |
+| 51.3 kΩ | 94.49 dB | 56.44 dB | 42.45 dB |
+| 122.6 kΩ | 102.03 dB | 60.25 dB | 46.25 dB |
+| 135.9 kΩ | 102.93 dB | 60.60 dB | 46.61 dB |
+| 500 kΩ | 114.23 dB | 63.50 dB | 49.50 dB |
 
 ### Interpretation
 
 1. Increasing tail impedance from 51.3 kΩ to 500 kΩ improves the ±1% gm-mismatch result by less than 1 dB in this model. Once the common cathode node is sufficiently stiff in common-mode, triode mismatch dominates.
-2. A ±1% gm mismatch produces approximately 64 dB pair CMRR in this illustrative model. A ±5% mismatch produces approximately 50 dB.
+2. A ±1% gm mismatch produces approximately 60 dB pair CMRR in this illustrative model. A ±5% mismatch produces approximately 50 dB.
 3. The ±1% plate-load mismatch case is much less limiting with the high-impedance tail because common-mode signal produces little branch-current change.
 4. The 125 Ω resistor tail performs poorly for all mismatch cases.
 5. The numerical results are sensitive to the assumed local gm/rp, the precise definition of mismatch, source impedances and tail impedance. They are not production guarantees.
@@ -105,9 +106,9 @@ The same nodal model can be inverted to find the symmetric mismatch limit that j
 
 | Pair CMRR screen | Each triode gm deviation | Each triode rp deviation | Each plate-load deviation |
 |---:|---:|---:|---:|
-| 60 dB | ±1.665% | ±1.687% | Greater than ±50% (not reached) |
-| 70 dB | ±0.527% | ±0.534% | ±38.94% |
-| 80 dB | ±0.167% | ±0.169% | ±12.32% |
+| 60 dB | ±1.673% | ±1.695% | Greater than ±50% (not reached) |
+| 70 dB | ±0.529% | ±0.536% | ±39.96% |
+| 80 dB | ±0.167% | ±0.170% | ±12.64% |
 
 These are model-derived mathematical limits for this simplified pair, not recommended production tolerances. The plate-load mismatch limit at 60 dB was not reached within the ±50% numerical search bound and is not a practical resistor-selection recommendation. Multiple simultaneous mismatches combine and may either reinforce or partially cancel; no cancellation credit should be taken without a full corner analysis.
 
@@ -124,6 +125,7 @@ The results emphasize that a 60 dB pair-level target would require approximately
 ## 6. Limitations
 
 - Koren local gm/rp values are from a third-party model with a material typical-point mismatch to JJ's E88CC datasheet.
+- The 2026-11-30 correction uses the model's correct plate-to-cathode voltage at the proposed LTP operating point. Previous mismatch numbers based on the inconsistent operating point are superseded.
 - No JJ curve digitization, tube pair measurement or production distribution data were used.
 - Mismatch values are illustrative, not statistically based or guaranteed.
 - Tail impedance is represented as a real resistor at each case; the real CCS is frequency-dependent and may couple reference noise.
