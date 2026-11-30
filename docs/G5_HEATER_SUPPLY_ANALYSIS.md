@@ -1,6 +1,6 @@
 # G5 Heater Supply and Reference — Preliminary Architecture
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Preliminary engineering proposal; no heater topology approved  
 **Gate:** G5 power supply  
 **Date:** 2026-11-29T22:51:21+02:00 (initial Git commit)
@@ -134,3 +134,46 @@ No SPICE simulation, physical measurement or safety review has been performed.
 The heater budget in Sections 2 and 6 uses the JJ EZ81: a separate isolated 6.3 V / 1.0 A winding (6.3 VA). With the updated line-volume buffer complement, the total nominal heater load is approximately 39.06 VA. If the GZ34S is selected instead, its heater is 5.0 V / 1.9 A (9.5 VA) and requires a separate 5 V winding; the corresponding total becomes approximately 42.26 VA.
 
 The 5 V GZ34 winding must not be shared with 6.3 V audio heaters. Rectifier heater winding isolation, regulation, startup and thermal design remain separate from the audio heater domains.
+
+
+## 11. XLR architecture-dependent heater-load correction — 2026-11-30T10:45:52+02:00
+
+The 0.60 A XLR heater allocation in Section 2 corresponds to the **LL1970 transformer candidate**, which uses one E88CC per channel (two tubes stereo). It must not be used for the active ECC88 differential candidate.
+
+The active candidate uses, per channel:
+- one E88CC dual triode as the differential voltage pair;
+- one E88CC dual triode as the two cathode-follower output legs.
+
+Therefore the active candidate requires four E88CC tubes stereo, not two.
+
+| XLR architecture | E88CC quantity stereo | Heater current at 6.3 V | Heater power |
+|---|---:|---:|---:|
+| LL1970 transformer-balanced | 2 | 0.60 A | 3.78 VA |
+| Active ECC88 differential + two followers | 4 | 1.20 A | 7.56 VA |
+| Active-stage increment | +2 | +0.60 A | +3.78 VA |
+
+Revised total nominal heater budgets:
+
+| Rectifier heater option | LL1970 XLR candidate | Active ECC88 XLR candidate |
+|---|---:|---:|
+| EZ81, separate 6.3 V / 1.0 A winding | 39.06 VA | 42.84 VA |
+| GZ34S, separate 5 V / 1.9 A winding | 42.26 VA | 46.04 VA |
+
+The active-stage total is calculated as the existing 32.76 VA audio/indicator subtotal plus 3.78 VA additional XLR heater load, then plus the rectifier heater load. These are nominal heater loads only. They are not transformer ratings and include no winding regulation, temperature-rise, startup, tolerance or design margin.
+
+### 11.1 Candidate winding-group current envelope
+
+For planning only, retaining the existing functional partition:
+
+| Winding group | LL1970 XLR option | Active ECC88 XLR option |
+|---|---:|---:|
+| MM phono gain + phono buffers (2 ECC83S + 2 E88CC) | 1.20 A at 6.3 V | 1.20 A at 6.3 V |
+| Line/tone + volume buffers (2 ECC83S + 2 E88CC) | 1.20 A at 6.3 V | 1.20 A at 6.3 V |
+| RCA output (2 ECC99) | 1.60 A at 6.3 V | 1.60 A at 6.3 V |
+| XLR output | 0.60 A at 6.3 V | 1.20 A at 6.3 V |
+| Indicators (2 × 6E5) | 0.60 A at 6.3 V | 0.60 A at 6.3 V |
+| Rectifier | EZ81: 1.00 A at 6.3 V, or GZ34S: 1.90 A at 5 V | Same |
+
+This table identifies load groups; it does not prescribe that every group must have a separate transformer winding. Winding sharing is permitted only after heater-reference common-mode voltage, isolation, hum coupling, return currents and applicable insulation requirements are evaluated. The EZ81/GZ34S heater remains a separate isolated winding because its cathode is at B+ potential.
+
+**Engineering disposition:** the transformer-balanced and active XLR options have different heater VA and winding-current consequences. The G1/G4 output-stage comparison must carry the correct alternative into G5 power calculations. No XLR topology, rectifier, winding partition or transformer is selected. No transformer VA rating, winding regulation, heater ripple or thermal result is established by this arithmetic.
