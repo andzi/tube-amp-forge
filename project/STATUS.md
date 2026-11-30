@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:46:32+02:00
+**Last updated:** 2026-11-30T10:50:31+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
