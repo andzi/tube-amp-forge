@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T10:57:19+02:00
+**Last updated:** 2026-11-30T10:58:39+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -567,3 +567,17 @@ The existing ECC83S circuit remains a useful analytical reference, but is no lon
 - [ ] No simulation, physical measurement, safety review or G4/G1 closure occurred.
 
 The candidate is promising, but its narrow modelled 1 V THD margin makes upstream distortion allocation and model validation essential. G1/G4 remain OPEN.
+
+
+## RCA ECC99 parallel-section output candidate — 2026-11-30T10:58:39+02:00
+
+- [x] Compared the D-024 single-section candidate with a parallel-section cathode follower using 22 Ω individual cathode ballast and a 2.8 kΩ common cathode return.
+- [x] Selected the parallel-section candidate as the preferred working design under delegated authority and recorded D-025, superseding D-024 as preferred candidate.
+- [x] Calculated H2–H10 THD of 0.00621% at 1 V RMS and 0.03116% at 5 V RMS, at 1 kHz into 10 kΩ.
+- [x] Calculated first-order output impedance ≈69.43 Ω magnitude at 20 Hz including the 220 µF coupling capacitor.
+- [x] Calculated stereo B+ current ≈71.38 mA; heater load remains 1.60 A / 10.08 VA.
+- [ ] Verify section mismatch/current sharing, model accuracy, thermal behavior and component tolerances; execute the committed script from a clean checkout.
+- [ ] Run LTspice AC/transient/FFT/noise analysis; measure hardware; complete DC-fault, stored-energy, heater-cathode and single-fault safety review.
+- [ ] No simulation, physical measurement, safety review, or G1/G4 closure occurred.
+
+The parallel candidate improves calculated THD and impedance margin but increases the RCA stage B+ allocation by approximately35.7mA stereo versus D-024. Reconcile this in the complete rectifier/transformer budget; PSU architecture remains unselected.
