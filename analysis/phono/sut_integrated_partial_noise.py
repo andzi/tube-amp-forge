@@ -14,6 +14,7 @@ from mm_full_chain_ac_response import stage_transfer
 from mm_blencowe_noise_screen import calculate as calculate_tube_noise
 from mm_riaa_network_noise import resistor_noise_output_psd, equilibrium_crosscheck
 from mm_stage_resistor_noise import calculate as calculate_stage_resistor_noise
+from mm_grid_reference_noise import calculate as calculate_grid_reference_noise
 
 K_B = 1.380649e-23
 TEMPERATURE_K = 293.15
@@ -139,6 +140,7 @@ def main():
     ]
     tube_stage_uV, tube_total_uV = calculate_tube_noise()
     stage_resistor_uV, stage_resistor_total_uV = calculate_stage_resistor_noise()
+    grid_reference_uV, grid_reference_total_uV = calculate_grid_reference_noise()
     riaa_noise, riaa_error = calculate_riaa_noise(frequencies)
     riaa_total_uV = sqrt(sum(x*x for x in riaa_noise)) * 1e6
 
@@ -148,6 +150,9 @@ def main():
     print("Stage plate/cathode/output-load resistor terms (uV RMS): " +
           " / ".join(f"{x:.6f}" for x in stage_resistor_uV))
     print(f"Stage resistor/output-load RSS: {stage_resistor_total_uV:.6f} uV RMS")
+    print("Q2/Q4 1 MOhm grid-reference resistor terms (uV RMS): " +
+          " / ".join(f"{x * 1e6:.6f}" for x in grid_reference_uV))
+    print(f"Q2/Q4 grid-reference resistor RSS: {grid_reference_total_uV * 1e6:.6f} uV RMS")
     print(f"N1 RIAA resistor RSS: {riaa_total_uV:.6f} uV RMS")
     print(f"N1 equilibrium cross-check max relative error: {riaa_error:.3e}")
 
@@ -158,6 +163,7 @@ def main():
         input_total_uV = sqrt(sum(x*x for x in input_parts)) * 1e6
         total_uV = sqrt(
             tube_total_uV**2 + stage_resistor_total_uV**2
+            + grid_reference_total_uV**2
             + riaa_total_uV**2 + input_total_uV**2
         )
         hgrid = signal_transfer_to_grid(1000.0, rth)
