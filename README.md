@@ -85,3 +85,5 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 ## Status
 
 This repository was initialized from the user's Lithuanian source prompt and its English Deep Research review. The first commit establishes project governance and a reconciled English working prompt; it does not represent a completed circuit design, simulation, safety assessment, or hardware build.
+
+66. [ECC83S line-stage 5 V RMS internal-swing screen](docs/G1_ECC83S_LINE_STAGE_5V_INTERNAL_SWING_SCREEN_REV0_1.md)
