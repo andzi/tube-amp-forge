@@ -1,9 +1,9 @@
 # G3 Passive Tone-Control Architecture — Preliminary Analysis
 
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Status:** Engineering proposal; no topology or values approved  
 **Gate:** G3 line/control/tone (preliminary analysis)  
-**Date:** 2026-11-29T22:44:46+02:00 (initial Git commit); revision 0.6 update 2026-11-30T09:01:27+02:00
+**Date:** 2026-11-30T18:27:22+02:00 (revision 0.7)
 
 ## 1. Objective and affected requirements
 
@@ -299,3 +299,28 @@ Before claiming the 100 Hz / 10 kHz project turnover proposals, synthesize or tr
 The exact Figure 3 schematic component labels/values are not transcribed in the project source note, and the project has not yet controlled an independently specified circuit. Therefore this revision deliberately does not invent a purported exact component set or claim an exact tone-control response.
 
 **Evidence class:** Complex impedance and divider calculations above are analytical. No network SPICE simulation, physical measurement or design approval is claimed.
+
+
+## 15. Following-stage input-load update after D-026 — 2026-11-30T18:27:22+02:00
+
+Section 14's 35.9 pF / 1 MΩ ECC83S load is the historical estimate for the D-023-rejected one-gain-stage/follower circuit. The current D-026 candidate is a two-gain-stage ECC83S global-feedback amplifier plus ECC83S follower. Its quasi-static Koren calculation gives first-stage plate gain with feedback closed of approximately −0.771 V/V. Using Cgk=1.6 pF and Cga=1.7 pF, the first-order Miller estimate becomes:
+
+\[
+C_{in}\approx C_{gk}+C_{ga}(1-A_{v,plate})
+=1.6+1.7(1+0.771)=4.61\,pF.
+\]
+
+For a provisional 1 MΩ grid-return resistor in parallel with 4.61 pF, the first-order complex-load estimates are:
+
+| Frequency | |Z| | Phase |
+|---:|---:|---:|
+| 1 kHz | 0.9996 MΩ | −1.66° |
+| 10 kHz | 960.5 kΩ | −16.15° |
+| 20 kHz | 865.3 kΩ | −30.08° |
+| 50 kHz | 568.2 kΩ | −55.38° |
+
+This is a static Miller estimate from the D-026 quasi-static model, not the complete frequency-dependent input admittance. It assumes the feedback loop remains effective at the frequency of interest; loop gain/phase, tube capacitances at all nodes, interstage coupling, wiring/socket capacitance and parasitics can change the result. Do not use the 4.61 pF estimate as a substitute for an AC simulation of the complete D-026 circuit.
+
+For the next tone-network synthesis iteration, replace the 35.9 pF historical load with the **D-026 provisional 1 MΩ || 4.61 pF screening load**, but run sensitivity cases including 35.9 pF as a stress/reference case until the full AC input admittance is available. Recompute the complete tone/DIRECT transfer with actual source impedance and network values. No exact tone-network values or response compliance are established by this update.
+
+D-026 line-stage details: `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_1.md`. The stage remains an engineering-selected candidate; G3 remains OPEN.
