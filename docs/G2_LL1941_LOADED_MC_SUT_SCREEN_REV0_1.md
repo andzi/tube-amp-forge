@@ -98,8 +98,8 @@ The loaded model reduces gain materially compared with the ideal-ratio estimates
 
 | Cartridge / ratio | Secondary noise density | Flat 20 kHz noise | Signal/noise |
 |---|---:|---:|---:|
-| DL-103, 1:16 | 12.02 nV/√Hz | 1.690 µV RMS | 67.26 dB |
-| DL-103, 1:32 | 18.93 nV/√Hz | 2.673 µV RMS | 65.60 dB |
+| DL-103, 1:16 | 11.95 nV/√Hz | 1.690 µV RMS | 67.26 dB |
+| DL-103, 1:32 | 18.90 nV/√Hz | 2.673 µV RMS | 65.60 dB |
 | Quintet Red, 1:16 | 6.10 nV/√Hz | 0.862 µV RMS | 78.92 dB |
 | Quintet Red, 1:32 | 10.40 nV/√Hz | 1.471 µV RMS | 79.40 dB |
 
