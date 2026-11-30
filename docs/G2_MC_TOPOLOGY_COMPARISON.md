@@ -208,3 +208,10 @@ The LL1941 loaded calculations remain first-order resistive estimates: no magnet
 ## 12. Shared MM/RIAA gain correction — 2026-11-30
 
 The integrated shared MM/RIAA gain is corrected from approximately 41.35 dB to 41.41 dB. The former gain calculation counted the E88CC follower's approximately 90 Ω output resistance twice. The loaded LL1941 values above are updated in `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` revision 0.3. Ideal-ratio outputs in Section 3 are also updated to the corrected 41.412 dB gain. Cartridge loading conclusions and the LL1941 loaded secondary signal calculations are unchanged.
+
+
+## LL1941 1 kHz first-follower overload follow-on — 2026-11-30T23:55:00+02:00
+
+The first-order overload screen in docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md uses the loaded LL1941 secondary signals and the existing Q1/Q2 operating points. At a 5× cartridge-output stress case, the Quintet Red at 1:32 is estimated to drive the Q2 E88CC follower grid to +0.207 V peak relative to its cathode, beyond the approximate Vgk=0 positive-grid boundary. The same cartridge at 1:16 remains at approximately −0.619 V peak, and the DL-103 at 1:16 remains at approximately −1.120 V.
+
+Carry 1:16 as the default LL1941 ratio for both reference cartridges. Do not carry 1:32 as the default for the present shared MM front-end; retain it only as a conditional future option after complete overload analysis or a changed front-end. This is a first-order small-signal boundary screen, not a grid-current model or transient simulation. The 5× stress multiplier is an engineering assumption, not an approved groove-velocity requirement.
