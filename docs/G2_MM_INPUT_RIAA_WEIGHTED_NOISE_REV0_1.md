@@ -2,6 +2,7 @@
 
 **Revision:** 0.1  
 **Status:** Analytical noise-source calculation; proposal only  
+**Recorded:** 2026-11-30T22:38:27+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Gate:** G2 PHONO MM/MC
 
 ## 1. Objective
@@ -41,9 +42,9 @@ The superposition result and equilibrium result agree to numerical precision.
 
 ## 4. Results
 
-<text>All noise figures are RMS, output-referred over 20 Hz–20 kHz.</text>
+All noise figures are RMS, output-referred over 20 Hz–20 kHz.
 
-| Total cartridge capacitance | Cartridge winding | 49.3 kΩ load | 1 MΩ grid leak | Total phono-output noise | Equivalent E88CC-grid noise |
+| Total cartridge capacitance | Cartridge winding | 49.3 kΩ load | 1 MΩ grid leak | Total phono-output noise | Equivalent input noise referred to G1 at 1 kHz |
 |---:|---:|---:|---:|---:|---:|
 | 150 pF | 48.56 µV | 67.14 µV | 14.97 µV | 84.20 µV | 0.716 µV |
 | 200 pF | 48.76 µV | 68.61 µV | 15.30 µV | 85.55 µV | 0.727 µV |
