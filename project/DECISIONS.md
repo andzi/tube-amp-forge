@@ -366,3 +366,18 @@ A 512-phase quasi-static calculation gives line-stage H2–H10 THD of 0.002390% 
 **Verification performed:** The nonlinear analytical model was evaluated in Python/NumPy/SciPy at 512 and 1024 phase samples. The small-signal MNA was evaluated interactively in Python/NumPy/SciPy; its return-ratio determinant identity was cross-checked to below 2e−10 residual. The reports and scripts were created and fetched from the repository for content inspection; the committed scripts were not separately executed from a checkout in this runtime. No LTspice/SPICE simulation, physical measurement or qualified safety review occurred.
 
 **Supersedes:** D-023 remains in force for the rejected original single-gain-stage/follower circuit. D-026 selects a different candidate; it does not alter the requirements baseline or close G1/G3.
+
+
+## D-027 — User approval of G1 system architecture baseline
+
+**Recorded:** 2026-11-30T21:08:18+02:00 (Europe/Vilnius)  
+**Status:** User-approved G1 architecture baseline; detailed implementation and downstream gates remain open  
+**Approving authority:** User, explicit approval in project conversation on 2026-11-30: “approve”
+
+**Decision statement:** The user explicitly approves `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1 as the G1 system-level architecture baseline. Approval covers the six material architecture statements in Section 8: (1) dedicated preamplifier PSU, separate from any power-amplifier supply, with internally segregated PHONO, line/output, indicator and low-voltage/digital domains; (2) dedicated RCA and true-balanced XLR output stages, selectable so only the selected mode is connected; (3) D-022/D-025/D-026 retained as working line/RCA/XLR candidate blocks for downstream engineering, not frozen circuits; (4) common stereo volume and physical passive-tone DIRECT behavior, while T-pad, buffer and reference-pad implementations remain proposals; (5) approximately +10 dB net connector-to-connector line-gain design target within PERF-011, subject to complete loaded analysis; and (6) 10 kΩ remains the mandatory performance-test load, without silently defining it as the minimum normal operating load.
+
+**Scope and exclusions:** This approval passes G1's system-architecture gate only. It does not amend the approved requirements baseline, approve detailed component values or complete circuit schematics, freeze candidate circuits, select transformer/rectifier/heater implementation, approve construction, or pass G2–G8. All limitations and unresolved items in the approved package remain in force. In particular, tone-network synthesis, XLR feedback/impedance and load envelope, PSU sizing, heater partition, safety/EMC review, integrated simulation and physical verification remain assigned to their downstream gates.
+
+**Evidence:** The approved package revision 0.1 and its six explicit review statements in Section 8. The user's approval was unambiguous in direct response to the request to approve that package.
+
+**Affected files:** `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md`, `project/DECISIONS.md`, `project/STATUS.md`.
