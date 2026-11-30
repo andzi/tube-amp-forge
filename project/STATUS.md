@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T20:48:00+02:00
+**Last updated:** 2026-11-30T21:05:00+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,7 +29,7 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.34; G1 remaining-work review is revision 0.8; source/gain budget is revision 0.18. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. G1 still requires a consistent block diagram/interface schedule, conditional source-to-output gain budget, rail-separated power envelope, cross-document consistency and explicit user approval of the architecture package. D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.35; consolidated G1 approval package is `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1; G1 remaining-work review is revision 0.8; source/gain budget is revision 0.18. The scope has been reconciled with `docs/ARCHITECTURE_AND_WORKFLOW.md`: exact tone synthesis is G3, detailed XLR design is G4, transformer/heater design is G5, safety review is G6, and integrated simulation/verification is G7/G8—not G1 exit blockers. The consolidated package now contains the block diagram/control states, interface schedule, conditional source-to-output gain budget, rail-separated B+/heater envelope, alternatives, risks and gate ownership. G1 remains open for cross-document final audit and explicit user approval. D-022/D-025/D-026 remain engineering-selected candidates, not frozen circuits. No definitive connector gain is claimed while tone and XLR feedback transfers remain unresolved. Conditional system screening totals including D-026 are 203.404–222.904 mA B+ across 250 V / 180 V domains, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters; these are not transformer ratings. Full downstream design and verification remain mandatory.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
@@ -657,3 +657,14 @@ This is a workflow/document-control correction only. No technical requirement, c
 - [ ] Continue G1 interface schedule and rail-separated power reconciliation; assemble the architecture approval package.
 
 These are conditional gain-allocation calculations, not integrated circuit simulation, connector measurement, or PERF-002/PERF-005 compliance evidence. No requirement or topology approval changed.
+
+
+## G1 architecture decision package — 2026-11-30T21:05:00+02:00
+
+- [x] Created `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md` revision 0.1, consolidating functional signal/control architecture, interface schedule, conditional source-to-output gain, rail-separated B+/heater candidate loads, architecture alternatives, risks and G1 decision requests.
+- [x] Carried the user's separate supply-architecture instruction as a dedicated preamplifier PSU, not shared with a power amplifier. Clarified that PH-005 separately requires a filtered PHONO branch, while the PHONO rectifier/transformer partition remains a G2/G5 comparison.
+- [x] Updated `docs/G1_SYSTEM_ARCHITECTURE.md` to revision 0.35 to remove ambiguity between the dedicated preamplifier PSU and the unresolved internal PHONO rectifier split.
+- [x] Added the package to the README index.
+- [ ] Complete cross-document final audit and submit G1 for explicit user approval.
+
+The package preserves D-022/D-025/D-026 as engineering-selected working candidates, not frozen circuits. The +9.954 dB nominal / +9.885 dB stress RCA allocations remain conditional; XLR transfer remains a target only. The 203.404–222.904 mA B+ and 40.32 VA audio/indicator heater figures remain candidate load sums, not transformer ratings. No LTspice/SPICE simulation, physical measurement, transformer sizing, qualified safety/EMC assessment or gate approval was performed.
