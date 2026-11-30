@@ -159,15 +159,21 @@ With C = 22 µF, Rs = 90 Ω and Rg = 1 MΩ:
 
 ### 11.2 Interstage coupling capacitor
 
-The 22 µF capacitor between the gain-stage plate and the cathode-follower grid sees, in the simplified small-signal model, the gain-stage output resistance in series with the 1 MΩ follower-grid return:
+The 22 µF capacitor between the gain-stage plate and the cathode-follower grid sees the gain-stage output resistance in series with the 1 MΩ follower-grid return. The gain-stage output resistance must include cathode degeneration:
 
 \\[
-R_{eq}=1\\;M\\Omega +(47\\;k\\Omega \\parallel 66.77\\;k\\Omega)
+R_{out}=47\\;k\\Omega \\parallel [r_p+(\\mu+1)R_k]
 \\]
 
-- Gain-stage plate resistance model: 47 kΩ || 66.77 kΩ = 27.70 kΩ
-- Equivalent resistance: approximately 1.0277 MΩ
-- First-order pole: **0.007040 Hz**
+Using the model-derived local values gives approximately 40.34 kΩ, so:
+
+\\[
+R_{eq}=1\\;M\\Omega+40.34\\;k\\Omega=1.04034\\;M\\Omega
+\\]
+
+- First-order pole: **0.006954 Hz**
+
+This corrects the earlier 27.70 kΩ / 0.007040 Hz simplification, which omitted the cathode-degeneration contribution to output resistance.
 
 This excludes frequency dependence of the tube stage and any parasitic capacitance.
 
@@ -208,3 +214,55 @@ Thus, in this simplified model, the 22 µF coupling capacitors do not materially
 - Verify the full assembled AC response with actual component tolerances and the final output-stage load; confirm the lower corner with measurement on a safely constructed prototype.
 
 **Evidence classification:** first-order analytical RC calculation only. No SPICE run, physical measurement, topology approval or gate closure is claimed.
+
+
+## 12. Quasi-static nonlinear headroom and harmonic screen — 2026-11-30T09:05:56+02:00
+
+### 12.1 Objective and method
+
+A reproducible numerical quasi-static calculation is available at `analysis/line_stage/ecc83_line_stage_quasistatic.py`. It evaluates the curated JJ ECC83S Koren DC current law at 1 kHz sine-wave phase points, includes the model's grid-current diode and 2 kΩ grid-current resistor, solves the common-cathode stage and loaded cathode follower, and extracts harmonics 2–10 by Fourier projection. It is **not** an LTspice run or a full transient circuit simulation.
+
+The gain-stage output resistance includes cathode degeneration:
+
+\\[
+R_{out}=R_P\\parallel[r_p+(\\mu+1)R_K]=40.34\\;k\\Omega
+\\]
+
+This corrected value is used as the interstage Thevenin source resistance. The 22 µF coupling capacitors are treated as ideal shorts at 1 kHz; the output load is 50 kΩ AC-coupled to the cathode follower. The follower's 1 MΩ grid return is referenced to 80 V. The first ECC83S grid input is prescribed; the tone network and volume control are not included.
+
+### 12.2 DC model cross-check
+
+| Quantity | Numerical Koren result | Existing candidate |
+|---|---:|---:|
+| Gain-stage current | 0.8230 mA | 0.829 mA |
+| Gain-stage plate | 211.320 V | 211.05 V |
+| Gain-stage cathode | 1.860 V | 1.873 V |
+| Gain-stage output resistance | 40.340 kΩ | 40.34 kΩ |
+| Follower current | 2.0091 mA | 2.009 mA |
+| Follower cathode | 80.765 V | 80.765 V |
+| Follower grid-to-cathode | −0.765 V | −0.765 V |
+
+This verifies that the numerical solver reproduces the candidate's stated DC point; it does not independently validate the model against all JJ curves or validate distortion accuracy.
+
+### 12.3 Results at two signal levels
+
+All results are one-channel, 1 kHz, with a 50 kΩ resistive AC load at the follower output.
+
+| First ECC83S grid input | Follower fundamental | THD, H2–H10 | Maximum Vgk | Minimum Vgk | Peak grid current |
+|---:|---:|---:|---:|---:|---:|
+| 0.080 V RMS | 1.006 V RMS | 0.0967% | −0.719 V | −0.811 V | 0 mA |
+| 1.050 V RMS | 13.121 V RMS | 1.4175% | −0.199 V | −1.425 V | 0 mA |
+
+At the 1.050 V RMS internal-grid stress case, the calculated minimum negative-bias margin is approximately **199 mV** before the grid reaches 0 V relative to the cathode. This is close in scale to the earlier 155 mV first-order estimate and confirms that the maximum-boost case has limited grid-bias margin. The model predicts no positive-grid conduction at this exact input amplitude.
+
+At approximately 1.006 V RMS follower output, the model predicts 0.0967% H2–H10 distortion. This is a material warning relative to the system's 0.01% 1 kHz requirement, but it is **not a compliance result**: model distortion accuracy is not validated, this is an internal line-stage node rather than the final output connector, and the complete output-stage/feedback architecture is not included. If distortion generated here is not enclosed by system-level feedback, a downstream local feedback loop cannot remove it.
+
+### 12.4 Interpretation and next verification
+
+- The operating point is internally consistent with the curated Koren model.
+- The 1.05 V RMS maximum-boost case leaves only about 0.20 V negative Vgk margin under the 50 kΩ load assumption. Tone-network loading, component tolerance and tube spread could reduce this margin.
+- The model predicts appreciable even-order distortion at modest internal output level. Before changing the circuit, validate the Koren model against JJ ECC83S plate curves over the actual signal trajectory and run an independent SPICE transient/FFT analysis with the complete coupling network.
+- Evaluate lower preceding gain, redistributed gain, a more linear line-stage topology, or feedback enclosing the source of distortion. These are proposals only; no topology/value is approved.
+- Repeat at 100 kΩ and 1 MΩ, with actual tone-control boost extremes, source impedance, coupling capacitors, Miller capacitance, tube parameter variation and component tolerances.
+
+**Evidence classification:** numerical quasi-static evaluation of the existing Koren equation. No LTspice/SPICE transient, physical measurement, THD acceptance test, design approval or G1 closure is claimed.
