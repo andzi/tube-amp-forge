@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:20:33+02:00
+**Last updated:** 2026-11-30T22:22:04+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -746,3 +746,15 @@ This correction invalidates the former +80 V MM heater-elevation proposal. The +
 - [ ] Integrate cartridge source loading with the complete RIAA transfer and perform MM noise and overload/headroom calculations.
 
 The loading calculation is an analytical lumped R-L-C screen only. It does not change requirements, approve an input capacitance or loading value, or close G2.
+
+
+## G2 MM input thermal-noise screen — 2026-11-30T22:22:04+02:00
+
+- [x] Created `docs/G2_MM_INPUT_THERMAL_NOISE_REV0_1.md` and reproducible `analysis/phono/mm_input_thermal_noise.py`.
+- [x] Calculated the passive input-node thermal noise using the 1.3 kΩ / 700 mH cartridge proxy, 49.3 kΩ shunt load, 2.2 µF coupling capacitor, 1 MΩ grid leak and both 81.24 pF / 99.93 pF input-capacitance estimates.
+- [x] Integrated each resistor contribution over 20 Hz–20 kHz at 293.15 K: total 2.885 µV RMS and 2.938 µV RMS respectively. The 49.3 kΩ shunt resistor dominates this flat-band input-node result.
+- [x] Independently cross-checked the sum of individual noise sources against the equilibrium relation (S_v=4kT\Re\{Z_{th}\}); results agree to numerical precision.
+- [ ] Add validated tube input noise and all RIAA/following-stage resistor noise; integrate the complete RIAA-weighted output-noise spectrum.
+- [ ] Complete cartridge-envelope overload/headroom calculations.
+
+The result is a passive input-network noise calculation only, not a tube-noise prediction, RIAA-weighted noise result, S/N prediction, SPICE simulation or measurement. G2 remains open.
