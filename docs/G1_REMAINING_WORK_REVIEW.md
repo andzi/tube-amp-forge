@@ -1,7 +1,7 @@
 # G1 Remaining-Work Engineering Review
 
-**Revision:** 0.3  
-**Recorded:** 2026-11-30T18:32:09+02:00 (revision 0.3; Europe/Vilnius)  
+**Revision:** 0.4  
+**Recorded:** 2026-11-30T18:41:45+02:00 (revision 0.4; Europe/Vilnius)  
 **Status:** Historical analytical review with current D-022/D-025/D-026 supersession addendum; proposals and unresolved items only  
 **Gate:** G1 system architecture — OPEN  
 **Authority:** `docs/FINAL_REQUIREMENTS.md` revision 0.4 and approved decisions D-017 through D-021  
@@ -242,9 +242,9 @@ G1 remains OPEN. This note does not close G1 or authorize construction.
 
 This review's Sections 2–7 are a 01:17 snapshot and contain earlier candidate descriptions. The current controlled architecture is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.28. Apply the following supersession when using this review:
 
-- **Line stage:** D-023 rejects the former one-gain-stage ECC83S/follower circuit. D-026 now carries two ECC83S common-cathode gain stages plus ECC83S cathode follower inside global negative feedback. Candidate values and model results are in `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`.
+- **Line stage:** D-023 rejects the former one-gain-stage ECC83S/follower circuit. D-026 now carries two ECC83S common-cathode gain stages plus ECC83S cathode follower inside global negative feedback, with 22 pF local compensation across the second-stage grid and plate. Candidate values are in `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md`; the small-signal MNA screen is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`.
 - **Line-stage gain:** D-026 modelled active gain is +22.644 dB into 100 kΩ. With provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss and D-025 RCA transfer of −0.612 dB, conditional RCA connector gain is +10.012 dB. Carry −0.612 dB as the D-022 XLR closed-loop transfer target for gain matching. Tone loss, DIRECT matching and XLR feedback remain unverified. The earlier +9.36/+9.98 dB figures in this review are superseded.
-- **Tone-network input load:** the 35.9 pF / 1 MΩ estimate in Section 2.2 belongs to the rejected line-stage candidate. D-026 gives a quasi-static feedback-closed Miller estimate of 4.61 pF with 1 MΩ return. This is not a full AC input admittance; G3 must use it as a provisional screening case and retain 35.9 pF as a stress/reference case until the full AC loop is simulated. See `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md` revision 0.7.
+- **Tone-network input load:** the 35.9 pF / 1 MΩ estimate in Section 2.2 belongs to the rejected line-stage candidate. D-026's intrinsic static Miller estimate is 4.61 pF, but the MNA including the 22 pF compensation and stray/source/load cases gives effective input capacitances of 8.146 pF nominal and 17.840 pF stress at 1 kHz. G3 should use 1 MΩ || 8.15 pF nominal and 1 MΩ || 17.84 pF stress, retaining 35.9 pF as a historical stress/reference case until the full AC loop is simulated. See `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md` revision 0.7.
 - **Output architecture:** D-025 parallel-section ECC99 is the RCA working candidate. D-022 active ECC88 differential output is the XLR working candidate; LL1970 is a fallback comparison, not the current lead candidate. Detailed circuits and feedback remain G4 work.
 - **Power:** including D-026, conditional B+ current is 203.404–222.904 mA across 250 V / 180 V domains, with nominal tube-load DC power 43.374–46.891 W. Audio/indicator heater load is 40.32 VA; separate rectifier-heater alternatives give 46.62 VA (EZ81) or 49.82 VA (GZ34S). These are load sums, not transformer ratings.
 
