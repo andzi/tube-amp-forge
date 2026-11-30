@@ -1,0 +1,165 @@
+# G2 — LL1941 SUT-Fed MC Integrated Partial Noise Screen
+
+**Revision:** 0.1  
+**Recorded:** 2026-11-30T23:08:53+02:00 (Europe/Vilnius)  
+**Status:** Analytical partial-noise comparison; proposal only  
+**Gate:** G2 PHONO MM/MC — OPEN
+
+## 1. Objective
+
+Extend the LL1941 loaded-gain/DCR screen by propagating the cartridge, transformer-winding, 47 kΩ secondary-load and MM input-grid thermal noise through the same candidate MM/RIAA chain. Combine those terms with the existing Blencowe empirical four-triode noise estimate and N1 RIAA resistor noise at one output reference plane and one common 200 Hz–20 kHz bandwidth.
+
+Affected requirements: IN-003, PH-001 through PH-005, SYS-002 and DATA-001. The 47 kΩ secondary load and MC loading/gain remain proposals, not approved requirements.
+
+## 2. Source data and assumptions
+
+### 2.1 Manufacturer data
+
+**Lundahl LL1941** manufacturer datasheet:
+- Turns ratios: 1:16 (series/series) and 1:32 (parallel/series).
+- Each primary winding DCR: 0.8 Ω.
+- Each secondary winding DCR: 105 Ω.
+- Published frequency response: 10 Hz–100 kHz ±1.0 dB with 10 Ω source and open-circuit secondaries (unloaded).
+
+For the two connection options this gives:
+- 1:16: primary DCR = 1.6 Ω; secondary DCR = 210 Ω.
+- 1:32: primary DCR = 0.4 Ω; secondary DCR = 210 Ω.
+
+The open-secondary response specification is not a loaded response measurement for the cartridge and 47 kΩ input condition.
+
+**Cartridge reference cases:**
+- Denon DL-103: 0.3 mV at 1 kHz, 50 mm/s; 40 Ω electrical impedance at 1 kHz, ±20%; recommended load at least 100 Ω when not using a transformer.
+- Ortofon MC Quintet Red: 0.5 mV at 1 kHz, 5 cm/s; 7 Ω DC internal impedance; recommended load greater than 20 Ω.
+
+The Denon 40 Ω and Ortofon 7 Ω values are treated as resistive source proxies for this first-order calculation. They are not broadband impedance models.
+
+### 2.2 Circuit and thermal assumptions
+
+- Secondary load: 47.0 kΩ, provisional.
+- Secondary input grid return: 1 MΩ.
+- Input coupling capacitor: 2.2 µF.
+- Fixed secondary-side shunt capacitance: 50 pF.
+- E88CC input Miller capacitance: 31.24 pF, calculated from JJ typical Cgk/Cga at the candidate gain. JJ values are typical, without stated tolerance.
+- No external cable is assumed between the internal SUT secondary and the E88CC input; the fixed 50 pF is retained as a lumped allowance. An external SUT or additional secondary cable requires a new capacitance model.
+- Resistor temperature: 293.15 K.
+- Bandwidth: 200 Hz–20 kHz, 100,001 logarithmically spaced points. This preserves the lower limit of the Blencowe tube-noise evidence.
+- The shared MM/RIAA candidate is unchanged: E88CC input/follower, passive N1 network and ECC83S post-RIAA gain/follower.
+
+The Blencowe tube-noise model and N1 resistor-noise model are the same as those documented in the G2 MM integrated partial-noise report. Their limitations apply unchanged.
+
+## 3. Equivalent-circuit calculation
+
+For turns ratio \(n=N_s/N_p\), cartridge source resistance \(R_c\), primary DCR \(R_p\), secondary DCR \(R_s\), and secondary load \(R_L\):
+
+\[
+R_{th,s}=n^2(R_c+R_p)+R_s
+\]
+
+\[
+V_{oc,s}=nV_{cart}
+\]
+
+The first-order cartridge-side reflected load is:
+
+\[
+R_{cart}=R_p+\frac{R_L+R_s}{n^2}
+\]
+
+The secondary is represented by \(V_{oc,s}\) in series with \(R_{th,s}\), feeding 47 kΩ, 50 pF fixed shunt capacitance, a 2.2 µF coupling capacitor and the 1 MΩ || 31.24 pF input grid.
+
+The source, 47 kΩ load and 1 MΩ grid-return resistor are represented by uncorrelated Norton thermal-noise sources. Their spectra are propagated through the two-node complex admittance network and the full candidate MM/RIAA transfer. The resulting output spectra are RSS-combined with the four Blencowe tube contributions and the N1 RIAA resistor contributions.
+
+## 4. Loaded operating cases
+
+| Cartridge / ratio | Reflected cartridge load | Secondary Thevenin resistance | 1 kHz phono output |
+|---|---:|---:|---:|
+| DL-103, 1:16 | 186.0 Ω | 10.860 kΩ | 0.4547 V RMS |
+| Quintet Red, 1:16 | 186.0 Ω | 2.412 kΩ | 0.8933 V RMS |
+| Quintet Red, 1:32 | 46.5 Ω | 7.788 kΩ | 1.6042 V RMS |
+
+The 1:16 case satisfies both cited cartridge loading recommendations. The 1:32 case satisfies the Quintet Red's >20 Ω recommendation, but must not be used for the cited DL-103 because 46.5 Ω is below its ≥100 Ω recommendation.
+
+The calculated 1 kHz phono outputs are slightly below the earlier DCR-only figures because this model also includes the 1 MΩ grid return, coupling capacitor and input capacitance in the secondary loading.
+
+## 5. Integrated partial noise results
+
+All terms below are output-referred to the phono output and integrated over 200 Hz–20 kHz.
+
+### 5.1 Shared MM/RIAA noise terms
+
+| Noise source | Output contribution |
+|---|---:|
+| Blencowe four-triode shot/flicker estimate | 76.6849 µV RMS |
+| N1 RIAA resistor noise | 12.8508 µV RMS |
+
+These terms are common to the three SUT cases. The Blencowe result remains an average historical-valve estimate, not a JJ-specific prediction.
+
+### 5.2 SUT secondary/input network
+
+| Case | SUT source + winding DCR | 47 kΩ load | 1 MΩ grid return | Input-network RSS |
+|---|---:|---:|---:|---:|
+| DL-103, 1:16 | 78.2429 µV | 37.6100 µV | 8.1548 µV | 87.1950 µV |
+| Quintet Red, 1:16 | 43.4645 µV | 9.8455 µV | 2.1383 µV | 44.6169 µV |
+| Quintet Red, 1:32 | 70.1279 µV | 28.5459 µV | 6.1900 µV | 75.9678 µV |
+
+The higher 1:32 ratio reflects more cartridge and primary winding resistance to the secondary and raises both signal and source-noise voltage. The 47 kΩ load resistor noise also depends on the loaded secondary Thevenin impedance.
+
+### 5.3 Total included-source subtotal
+
+| Case | 1 kHz phono signal | Partial output-noise RSS | Partial signal/noise ratio |
+|---|---:|---:|---:|
+| DL-103, 1:16 | 0.4547 V RMS | 116.8275 µV RMS | 71.80 dB |
+| Quintet Red, 1:16 | 0.8933 V RMS | 89.6458 µV RMS | 79.97 dB |
+| Quintet Red, 1:32 | 1.6042 V RMS | 108.7052 µV RMS | 83.38 dB |
+
+The signal/noise ratios are only ratios of the modeled 1 kHz reference signal to this **partial, unweighted 200 Hz–20 kHz noise subtotal**. They are not complete phono S/N predictions, do not include A-weighting and are not compared against an approved PHONO S/N requirement.
+
+The 1:32 Quintet case improves this partial ratio relative to 1:16 because the signal rises more than the included noise. It also raises the 1 kHz phono output to about 1.60 V RMS; the resulting downstream line-stage headroom must be checked at the actual volume/tone operating condition. Volume attenuation downstream cannot protect an overloaded phono stage.
+
+## 6. Cross-checks
+
+1. **Input-network equilibrium check:** at 20 Hz, 200 Hz, 1 kHz, 10 kHz and 20 kHz, the sum of the three input-network resistor/source noise contributions agrees with \(4kT\Re\{Z_{th}\}\). Maximum relative error across the checked cases/frequencies is below \(7\times10^{-16}\).
+2. **N1 RIAA equilibrium check:** the R1/R2/grid-return resistor-noise superposition agrees with the passive-network equilibrium result after subtracting the 90 Ω source termination's thermal noise; maximum relative error at the same five frequencies is below \(6\times10^{-16}\).
+3. **Dimensional check:** all Norton noise sources are A²/Hz; complex transfer magnitudes squared convert them to output V²/Hz; integration over frequency gives V².
+4. **Signal check:** the loaded secondary-to-grid network transfer is included explicitly. The calculated 1 kHz outputs differ by less than approximately 0.1 dB from the earlier DCR-only loaded screen.
+
+These are analytical/numerical checks, not an LTspice simulation or physical measurement.
+
+## 7. Limitations and unresolved items
+
+The model excludes:
+- LL1941 magnetizing inductance, leakage inductance, winding capacitance, core loss/nonlinearity, frequency-dependent loss and loaded frequency response.
+- Cartridge impedance variation with frequency, cartridge tolerances and cable capacitance on the primary side.
+- Core/magnetic pickup, chassis/transformer coupling, hum, grounding and physical layout.
+- Thermal noise of remaining tube-stage cathode/plate/grid-stopper and bias/reference resistors.
+- Any additional equivalent-source noise associated with the E88CC follower beyond the Blencowe intrinsic tube-noise model.
+- Tube-to-tube noise variation, microphonics, heater hum, B+ ripple, rectifier coupling and downstream line-stage noise.
+- Noise below 200 Hz, above 20 kHz and any final measurement weighting.
+
+The Blencowe constants are historical average-population values; candidate gm/Q-points are based on a third-party Koren model with a material E88CC typical-point mismatch. The transformer model is resistive and does not establish loaded frequency response or low-frequency core margin.
+
+## 8. Engineering disposition
+
+**Classification:** manufacturer specifications / analytical calculation / assumptions / engineering judgment.  
+**Status:** proposal only; no transformer, MC loading, ratio switching, tube type or circuit value approved.
+
+The loaded 1:16 configuration is the conservative common candidate for the two cited cartridge examples. The 1:32 configuration remains a possible high-gain option for the Quintet Red but has higher input loading and phono-output level. No final selection is made until transformer frequency response, overload and full noise evidence are available.
+
+## 9. Remaining work
+
+1. Obtain or measure LL1941 equivalent-circuit parameters and loaded frequency response with representative cartridge impedances and the actual secondary load.
+2. Complete frequency-dependent cartridge/SUT/RIAA response and low-frequency core-flux checks.
+3. Add all remaining stage-resistor and bias/reference noise.
+4. Validate the E88CC model over the relevant operating region and obtain representative tube-noise spectra.
+5. Complete nonlinear overload/headroom through all four MM stages for the 1:16 and 1:32 cases across the frequency/groove-velocity envelope.
+6. Compare the shared filtered PHONO branch with a dedicated rectifier/transformer using ripple and coupling calculations.
+
+No SPICE simulation, transformer measurement, physical noise measurement, qualified safety review or G2 gate closure is claimed.
+
+## 10. Sources
+
+1. Lundahl Transformers, LL1941 manufacturer datasheet: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf
+2. Lundahl Transformers, Moving Coil Input transformer range: https://www.lundahltransformers.com/moving-coil-input/
+3. Denon, DL-103 owner's manual: https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf
+4. Ortofon, MC Quintet Red official product page: https://ortofon.us/products/mc-quintet-red
+5. Merlin Blencowe, “Noise in Triodes with Particular Reference to Phono Preamplifiers,” JAES, Vol. 61, No. 11, pp. 911–916, November 2013 (user-supplied PDF; repository binary archive still outstanding).
