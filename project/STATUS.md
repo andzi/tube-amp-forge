@@ -1079,3 +1079,7 @@ The ECC99 point and THD are exploratory Koren-model calculations only. No manufa
 - [ ] Recalculate the shorted-input A-weighted noise on the final follower architecture; do not carry the former 85.032 µV figure forward as the current design estimate.
 
 The previous partial noise calculations remain useful for understanding the former candidate but are not the current redesign noise budget.
+
+## G2 final-follower tube-family comparison — 2026-11-30T23:59:30+02:00
+
+At the exploratory required point (Vpk=163 V, Vgk=−7 V), the curated Koren models predict ECC83S effectively cut off, E88CC only 0.055 mA / 0.105 mS, and ECC99 2.374 mA / 2.720 mS per section. This supports investigating ECC99 rather than retaining ECC83S or substituting E88CC at the same bias. It does not validate ECC99 at this point; manufacturer-curve extraction remains the next evidence gate.
