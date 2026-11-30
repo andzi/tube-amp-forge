@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:40:00+02:00
+**Last updated:** 2026-11-30T23:45:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1019,3 +1019,16 @@ The VREF source itself was treated as ideal and noiseless only to isolate resist
 - [ ] Execute the exact integrated scripts from a clean checkout. The attempted public GitHub clone failed because github.com DNS resolution was unavailable in this environment; this is an environment limitation, not a script result.
 
 The numerical table remains based on independent Python evaluation of the transfer equations. The committed integrated scripts are not yet execution-verified.
+
+## G2 +80 V follower grid-reference supply sensitivity — 2026-11-30T23:45:00+02:00
+
+- [x] Re-solved Q2 E88CC and Q4 ECC83S candidate operating points for VREF offsets from −5 V to +5 V using the existing Koren model equations.
+- [x] Calculated approximately 1.18%/V and 1.21%/V current sensitivity for Q2 and Q4 respectively; ±0.5 V reference error produces approximately ±0.6% current movement.
+- [x] Calculated common VREF noise sensitivity: 1 nV/√Hz white-equivalent gives approximately 0.3748 µV RMS unweighted or 0.3276 µV RMS A-weighted output noise over 200 Hz–20 kHz.
+- [x] Recommended a regulated low-noise +80 V auxiliary reference with separate local left/right RC isolation; rejected an unregulated B+ divider as the baseline.
+- [x] Added docs/G2_PHONO_80V_GRID_REFERENCE_SUPPLY_SCREEN_REV0_1.md and indexed it in README.
+- [ ] Design the exact regulator from the selected upstream source and actual device voltage ratings; calculate resistor/capacitor stresses, ripple, startup, fault and thermal behavior.
+- [ ] Verify channel-to-channel coupling and the full 22 Hz–22 kHz reference-noise contribution.
+- [ ] Keep the +80 V grid reference distinct from the +40 V heater elevation.
+
+Provisional supply-design targets are ±0.5 V DC regulation and ≤10 nV/√Hz equivalent 200 Hz–20 kHz noise; these are engineering proposals, not approved PHONO requirements. No regulator was simulated or measured, no safety review occurred, and G2/G5 remain OPEN.
