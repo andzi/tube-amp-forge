@@ -4,7 +4,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 
 **Project language:** English  
 **Design authority:** approved requirements and decisions recorded in this repository  
-**Current phase:** G1 system architecture (preliminary architecture proposal in progress; G0 passed)  
+**Current phase:** G2 phono engineering (G1 passed; G2 open)  
 **Safety classification:** hazardous mains and high-voltage equipment; not a beginner construction project
 
 ## Start here
@@ -119,3 +119,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 85. [Reproducible LL1941 loaded MC SUT calculation](analysis/phono/ll1941_loaded_screen.py)
 86. [G2 direct active MC input-noise budget](docs/G2_ACTIVE_MC_NOISE_BUDGET_SCREEN_REV0_1.md)
 87. [Reproducible active MC noise-budget calculation](analysis/phono/active_mc_noise_budget.py)
+
+
+88. [G2 Ortofon 2M Red MM cartridge loading response screen](docs/G2_MM_CARTRIDGE_LOADING_RESPONSE_REV0_1.md)
+89. [Reproducible MM cartridge R-L-C loading calculation](analysis/phono/mm_cartridge_loading_response.py)
