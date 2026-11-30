@@ -183,3 +183,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 126. [G2 ECC99 curve digitization and Koren validation protocol](docs/G2_ECC99_CURVE_DIGITIZATION_AND_KOREN_VALIDATION_PROTOCOL_REV0_1.md)
 127. [Reproducible ECC99 Koren curve fitting utility](analysis/phono/fit_ecc99_koren_from_digitized_curves.py)
+
+128. [G2 ECC99 PHONO follower B+ and heater impact](docs/G2_ECC99_PHONO_FOLLOWER_POWER_IMPACT_REV0_1.md)
