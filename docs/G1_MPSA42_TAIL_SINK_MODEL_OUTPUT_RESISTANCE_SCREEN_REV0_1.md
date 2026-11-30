@@ -33,7 +33,7 @@ This is a third-party device model mirrored in a project repository, not an onse
 From the corrected NPN tail-sink screen, per channel:
 
 - (I_C=16.227\;mA)
-- (V_C=2.0284\;V)
+- (V_C=1.9708\;V)
 - (V_B=0.700\;V)
 - (V_{CE}=2.0284\;V), because the illustrative emitter is at 0 V
 - (R_E=296.3\;\Omega), unbypassed
@@ -62,8 +62,8 @@ r_o\approx\frac{V_{AF}+V_{CE}}{I_C}
 Using the Central Semiconductor model's (V_{AF}=9.2909\;V):
 
 \[
-r_o\approx\frac{9.2909+2.0284}{0.016227}
-\approx697.6\;\Omega
+r_o\approx\frac{9.2909+1.9708}{0.016227}
+\approx694.0\;\Omega
 \]
 
 The emitter-degenerated output resistance is then approximately:
@@ -74,10 +74,10 @@ R_{tail,DC}\approx F r_o+R_E
 
 \[
 R_{tail,DC}\approx194.4(697.6)+296.3
-\approx135.9\;k\Omega
+\approx135.2\;k\Omega
 \]
 
-This model-based estimate is above the 51.3 kΩ first-order 60 dB CMRR sizing threshold, but below the 0.5 MΩ investigation target. Using the ECC88 candidate (g_m=9.745\;mS):
+This model-based estimate is above the 51.3 kΩ first-order 60 dB CMRR sizing threshold, but below the 0.5 MΩ investigation target. Using the ECC88 candidate (g_m=10.001\;mS):
 
 \[
 CMRR_{1st}\approx20\log_{10}(2g_mR_{tail})
@@ -105,10 +105,10 @@ Treating this capacitance as a simple shunt to an AC-grounded base gives:
 
 \[
 R_{tail,20k}\approx135.9\;k\Omega\parallel1.256\;M\Omega
-\approx122.6\;k\Omega
+\approx122.1\;k\Omega
 \]
 
-The corresponding first-order CMRR screen is approximately 67.6 dB. This simplified calculation does not include the full transistor hybrid-π network, base-reference impedance, emitter-node coupling, board parasitics or the full differential-pair AC circuit. It is not a substitute for AC simulation with a validated model.
+The corresponding first-order CMRR screen is approximately 67.8 dB. This simplified calculation does not include the full transistor hybrid-π network, base-reference impedance, emitter-node coupling, board parasitics or the full differential-pair AC circuit. It is not a substitute for AC simulation with a validated model.
 
 ## 6. Interpretation
 
@@ -137,3 +137,8 @@ The model's VAF is low enough that emitter degeneration is helpful but does not 
 **Not performed:** LTspice simulation, model fitting/validation, transistor curve digitization, physical measurement, temperature sweep, Monte Carlo, safety review, hardware work, component selection or topology approval.
 
 G1 remains OPEN.
+
+
+## Operating-point correction — 2026-11-30T09:46:00+02:00
+
+The ECC88 common-cathode voltage was recalculated with the Koren equation evaluated at plate-to-cathode voltage. The corrected candidate node is 1.9708 V at 16.2272 mA total tail current. Any earlier 2.0284 V references in this note are superseded. These tail-device calculations remain preliminary model-based screens and do not approve a topology or PSU rail.
