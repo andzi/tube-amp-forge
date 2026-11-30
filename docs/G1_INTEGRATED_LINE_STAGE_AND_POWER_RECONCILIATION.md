@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 1.0  
-**Date:** 2026-11-30T18:08:55+02:00 (revision 1.0)  
+**Revision:** 1.1  
+**Date:** 2026-11-30T18:11:39+02:00 (revision 1.1)  
 **Status:** Historical analytical reconciliation; ECC83S line-stage gain results superseded by D-023; current load correction recorded in Section 10  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
@@ -315,8 +315,18 @@ The optional 0D3 regulator branch is not carried in the current baseline candida
 
 D-023 rejects the unbypassed ECC83S gain-stage/cathode-follower circuit used in Sections 3–5 for the previous connector-gain arithmetic. Therefore the +9.36 dB RCA and +9.98 dB XLR values in the historical calculations are not current architecture predictions. They are retained as a record of the rejected candidate only. A replacement tube-only line/tone recovery stage and the D-022 active ECC88 XLR differential feedback gain must be defined before connector gain, source levels and integrated headroom can be recalculated.
 
-The 201.97–221.47 mA B+ total in the prior Section 9 update includes 5.676 mA from the rejected ECC83S line-stage candidate. Removing that allocation gives a **196.29–215.79 mA known-load subtotal across provisional rails**, excluding the replacement line/tone stage. The previous 36.54 VA heater sum includes 3.78 VA for the same rejected line-stage tube allocation; the corrected known audio/indicator heater subtotal is **32.76 VA**, excluding the replacement stage. Neither subtotal is a transformer rating or complete power budget. No replacement-stage current/heater demand, winding RMS current, rectifier/filter waveform, startup margin or thermal allowance is included.
+The 201.97–221.47 mA B+ total in the prior Section 9 update includes 5.676 mA from the rejected ECC83S line-stage candidate. Removing that allocation gives a **196.29–215.79 mA known-load subtotal**, excluding the replacement line/tone stage. The conditional rail split is:
 
-Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-022 (active ECC88 differential XLR stage). The detailed output stages remain unverified. The current line-stage candidate is unresolved. The 250 V / 180 V / 270 V-centre-tap rail labels remain provisional domain assumptions, not approved rail specifications.
+| Candidate rail | Included branches | Current | Nominal DC power |
+|---|---|---:|---:|
+| 250 V | MM input gain 3.294 mA + MM post-RIAA 5.422 mA + ECC99 RCA 71.38 mA + 6E5 planning load 9.38–9.48 mA | 89.476–89.576 mA | 22.369–22.394 W |
+| 180 V | MM RIAA followers 24.014 mA + volume buffers 16–24 mA + active ECC88 XLR 66.8–78.2 mA | 106.814–126.214 mA | 19.227–22.719 W |
+| **Total** | **Replacement line stage excluded** | **196.290–215.790 mA** | **41.596–45.113 W** |
+
+Cross-check: 89.476 + 106.814 = 196.290 mA; 89.576 + 126.214 = 215.790 mA. DC power is calculated rail by rail as \(P=\sum V_i I_i\), not by multiplying the mixed-rail current by one voltage. This schedule assumes the MM input and post-RIAA branches, RCA and indicator loads on 250 V, and the MM RIAA followers, volume buffers and active XLR stage on 180 V. These rail values are provisional operating assumptions, not selected supply voltages.
+
+The previous 36.54 VA heater sum includes 3.78 VA for the rejected ECC83S line-stage tube allocation. The corrected known audio/indicator heater subtotal is **32.76 VA**, excluding the replacement stage. Adding the separate rectifier heater gives 39.06 VA (EZ81 option) or 42.26 VA (GZ34S option), still before the replacement line-stage heater load. Neither the DC-power figures nor heater sums are transformer ratings. No replacement-stage current/heater demand, winding RMS current, rectifier/filter waveform, startup margin, PSU losses or thermal allowance is included.
+
+Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-022 (active ECC88 differential XLR stage). The detailed output stages remain unverified. The replacement line-stage candidate is unresolved. The 250 V / 180 V rail assignments are provisional domain assumptions, not approved rail specifications.
 
 **Disposition:** This note is a historical reconciliation plus a corrected known-load subtotal. Its earlier line-stage gain and headroom conclusions are superseded. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing, qualified safety review or gate approval is claimed.
