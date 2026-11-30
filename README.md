@@ -117,3 +117,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 84. [G2 LL1941 loaded MC SUT gain/loading/noise screen](docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_1.md)
 85. [Reproducible LL1941 loaded MC SUT calculation](analysis/phono/ll1941_loaded_screen.py)
+86. [G2 direct active MC input-noise budget](docs/G2_ACTIVE_MC_NOISE_BUDGET_SCREEN_REV0_1.md)
+87. [Reproducible active MC noise-budget calculation](analysis/phono/active_mc_noise_budget.py)
