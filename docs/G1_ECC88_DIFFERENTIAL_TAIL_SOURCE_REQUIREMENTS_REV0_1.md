@@ -23,10 +23,10 @@ The parent candidate uses, per channel:
 - Both grids nominally at 0 V DC.
 - Plate loads: 10.0 kΩ each.
 - Koren-model symmetrical operating point: 8.1136 mA per triode.
-- Shared cathode node: 2.0284 V.
+- Shared cathode node: 1.9708 V.
 - Ideal tail current: 16.227 mA.
 
-JJ's E88CC datasheet gives a typical transconductance of 12.5 mA/V at its stated 90 V, −1.3 V, 15 mA operating point. The actual candidate model local gm is 9.745 mA/V at the proposed 8.114 mA operating point. Both are retained below to show the sensitivity; neither is a guaranteed production value.
+JJ's E88CC datasheet gives a typical transconductance of 12.5 mA/V at its stated 90 V, −1.3 V, 15 mA operating point. The actual candidate model local gm is 10.001 mA/V at the proposed 8.114 mA operating point. Both are retained below to show the sensitivity; neither is a guaranteed production value.
 
 ## 3. DC tail-element arithmetic
 
@@ -34,14 +34,14 @@ For a resistor from the common cathode node to signal reference:
 
 \[
 R_{tail,DC}=\frac{V_k}{I_{tail}}
-=\frac{2.0284}{0.016227}
+=\frac{1.9708}{0.016227}
 =125.0\;\Omega
 \]
 
 Its nominal dissipation is:
 
 \[
-P_R=V_k I_{tail}=2.0284(0.016227)=32.9\;\text{mW}
+P_R=V_k I_{tail}=1.9708(0.016227)=31.96\;\text{mW}
 \]
 
 This resistor can reproduce the nominal DC current at one operating point, but it is not a high-impedance current source. Its current changes with cathode-node voltage, tube parameters, grid common-mode voltage and temperature. A practical resistor rating cannot be selected from the 32.9 mW nominal value alone; fault and transient stress plus derating remain to be assessed.
@@ -60,18 +60,18 @@ Using the JJ typical-point gm of 12.5 mS:
 
 | Tail impedance | Approximate CMRR ratio | Approximate CMRR |
 |---:|---:|---:|
-| 125 Ω | 3.125 | 9.9 dB |
+| 121.5 Ω | 3.125 | 9.9 dB |
 | 4.00 kΩ | 100 | 40 dB |
 | 40.0 kΩ | 1,000 | 60 dB |
 | 400 kΩ | 10,000 | 80 dB |
 
-Using the candidate model local gm of 9.745 mS, the corresponding impedance requirements are:
+Using the candidate model local gm of 10.001 mS, the corresponding impedance requirements are:
 
 | Approximate CMRR target | Required tail impedance |
 |---:|---:|
 | 40 dB | 5.13 kΩ |
-| 60 dB | 51.3 kΩ |
-| 80 dB | 513 kΩ |
+| 60 dB | 50.0 kΩ |
+| 80 dB | 500 kΩ |
 
 The simple 125 Ω resistor is therefore inadequate if the design is to pursue high CMRR. The result is not a claim that the complete XLR stage achieves any listed CMRR value.
 
@@ -124,3 +124,8 @@ The next calculation must compare actual low-compliance CCS implementations and 
 **Not performed:** full circuit solution with a physical CCS, tube-variation sweep, curve digitization, SPICE simulation, nonlinear transient/THD, physical measurement, safety review, component selection or architecture approval.
 
 G1 remains OPEN.
+
+
+## Operating-point correction — 2026-11-30T09:46:00+02:00
+
+The ECC88 common-cathode voltage was recalculated with the Koren equation evaluated at plate-to-cathode voltage. The corrected candidate node is 1.9708 V at 16.2272 mA total tail current. Any earlier 2.0284 V references in this note are superseded. These tail-device calculations remain preliminary model-based screens and do not approve a topology or PSU rail.
