@@ -1,6 +1,6 @@
 # G2 MM Phono — Interstage Buffer and RIAA Drive Comparison
 
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Engineering proposal; no topology or operating point approved  
 **Gate:** G2 phono  
 **Date:** 2026-11-29T23:49:24+02:00 (initial Git commit)
@@ -104,12 +104,12 @@ For the representative Ortofon 2M Red (5.5 mV at 1 kHz), the provisional 10 dB n
 |---|---:|
 | E88CC input gain stage | +25.62 dB |
 | E88CC interstage cathode follower | −0.42 dB |
-| Buffered N1 RIAA network | −20.15 dB |
+| Buffered N1 RIAA network, loaded-node-to-grid transfer | −20.080 dB |
 | ECC83S post-RIAA gain stage | +36.54 dB |
 | ECC83S final cathode follower | −0.24 dB |
-| **Net MM phono gain** | **+41.35 dB** |
+| **Net MM phono gain** | **+41.41 dB** |
 
-This predicts approximately 0.642 V RMS at the phono output from 5.5 mV RMS, or approximately 2.03 V RMS after the provisional +10 dB line stage.
+This predicts approximately 0.647 V RMS at the phono output from 5.5 mV RMS, or approximately 2.05 V RMS after the provisional +10 dB line stage.
 
 The proposed per-channel DC currents are:
 - E88CC input gain triode: approximately 1.65 mA.
@@ -166,3 +166,12 @@ No LTspice simulation, physical measurement or qualified safety review has been 
 ## 9. Heater-cathode rating correction — 2026-11-30T21:10:00+02:00
 
 The previous +80 V heater elevation is withdrawn. With E88CC input cathode ≈2.45 V, it would create Vk−Vh≈−77.55 V, exceeding JJ's negative 60 V heater-cathode limit. Carry +40 V as the revised heater-elevation candidate; keep the +80 V follower grid references separate. Nominal static and center-referenced heater-waveform checks are documented in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.4. No startup/shutdown, reference-loss, heater-fault or single-fault verification is claimed.
+
+
+## 10. Integrated gain reference-plane correction — 2026-11-30
+
+The standalone N1 network result of 20.152 dB insertion loss uses a 90 Ω Thevenin source. The earlier integrated gain budget also used an E88CC follower gain already calculated into the RIAA input impedance, thereby counting the follower's approximately 90 Ω output resistance twice.
+
+For the integrated cascade, use the loaded follower gain (−0.425 dB) followed by the network transfer from the actual loaded follower-output node to the ECC83S grid (−20.080 dB). The standalone 20.152 dB source-referenced network result and its 5,000-trial source-impedance tolerance study remain valid in their stated reference plane; they are not the correct factor to multiply after the already-loaded follower gain.
+
+Corrected total MM gain is +41.412 dB (41.41 dB rounded), giving approximately 0.647 V RMS from 5.5 mV RMS at 1 kHz. This is a calculation-reference correction only; no circuit values or requirements are approved.
