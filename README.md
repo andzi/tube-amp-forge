@@ -95,3 +95,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 69. [ECC83S source/tone-extrema calculation script](analysis/line_stage/ecc83_source_tone_extrema_screen.py)
 
 70. [XLR conservative output-impedance design target screen](docs/G1_XLR_OUTPUT_IMPEDANCE_CONSERVATIVE_TARGET_SCREEN_REV0_1.md)
+
+71. [RCA ECC99 cathode-follower output-stage screen](docs/G4_RCA_ECC99_CATHODE_FOLLOWER_SCREEN_REV0_1.md)
+72. [ECC99 RCA output-stage calculation script](analysis/rca/ecc99_cathode_follower_screen.py)
