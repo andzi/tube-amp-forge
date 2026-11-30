@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:38:27+02:00
+**Last updated:** 2026-11-30T22:40:34+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -842,3 +842,16 @@ No SPICE simulation or physical measurement was performed. The result is a nomin
 - [ ] Establish a defensible tube-noise model and integrate the complete output-noise spectrum before making S/N claims.
 
 This is not a complete MM noise or S/N result: tube noise, RIAA resistor noise, supply hum/ripple, line-stage noise and physical pickup are omitted. No noise target is approved; G2 remains open.
+
+
+## G2 passive N1 RIAA resistor-noise screen — 2026-11-30T22:40:34+02:00
+
+- [x] Created `docs/G2_MM_RIAA_NETWORK_NOISE_REV0_1.md` and reproducible `analysis/phono/mm_riaa_network_noise.py`.
+- [x] Built a four-node complex admittance model of the N1 network and transferred the R1=10.2 kΩ, R2=806 Ω and ECC83S 1 MΩ grid-return resistor noise through the post-RIAA gain stage and final follower.
+- [x] Integrated 20 Hz–20 kHz at 293.15 K: R1 7.678 µV RMS, R2 12.030 µV RMS, grid return 0.868 µV RMS; RSS total 14.298 µV RMS at the phono output, equivalent to 0.122 µV RMS at the E88CC input grid using the 1 kHz gain reference.
+- [x] Cross-checked the resistor-source superposition against the equilibrium 4kT Re{Zth} result after subtracting the 90 Ω source termination's own thermal noise; results agree to numerical precision.
+- [x] Combined the known cartridge/input and N1 resistor contributions: approximately 85.403–87.977 µV RMS at the phono output for 150–300 pF total cartridge loading.
+- [ ] Add noise from remaining stage resistors, all tube noise, and the 90 Ω follower's actual tube-noise contribution.
+- [ ] Integrate the complete output-noise spectrum and compare against an approved PHONO S/N test condition.
+
+This is still not a complete MM noise or S/N result. Tube noise, other resistor noise, supply hum/ripple, line-stage noise and physical pickup remain omitted. No noise target is approved; G2 remains open.
