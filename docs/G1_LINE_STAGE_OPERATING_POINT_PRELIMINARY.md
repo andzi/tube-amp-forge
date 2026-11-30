@@ -266,3 +266,12 @@ At approximately 1.006 V RMS follower output, the model predicts 0.0967% H2–H1
 - Repeat at 100 kΩ and 1 MΩ, with actual tone-control boost extremes, source impedance, coupling capacitors, Miller capacitance, tube parameter variation and component tolerances.
 
 **Evidence classification:** numerical quasi-static evaluation of the existing Koren equation. No LTspice/SPICE transient, physical measurement, THD acceptance test, design approval or G1 closure is claimed.
+
+
+## 13. Manufacturer-curve review and expanded signal/load sweep — 2026-11-30T09:11:42+02:00
+
+The manufacturer ECC83S datasheet has now been retrieved and its typical point and published transfer/plate-curve domains identified. The model's 250 V / −2 V typical-point current is approximately 1.261 mA versus the datasheet's 1.2 mA (+5.1%). This is only a single-point check; numerical digitization and point-by-point curve residual analysis have not yet been performed.
+
+An expanded quasi-static input-level/load sweep is documented in `docs/G1_ECC83S_MODEL_CURVE_AND_LEVEL_SWEEP_REV0_1.md`. Across 50 kΩ, 100 kΩ and 1 MΩ follower loads, the model predicts approximately 0.097–0.100% H2–H10 at 0.080 V RMS gain-grid input, increasing to approximately 1.42–1.47% at 1.050 V RMS. This trend is a model warning only, not a valid THD prediction or acceptance result. The first triode's 1.050 V RMS signal trajectory is approximately 188–230 V plate-to-cathode and −2.42 to −1.36 V grid-to-cathode.
+
+Before topology selection, digitize the JJ curves, calculate model residuals in this actual operating region, and independently run a complete SPICE transient/FFT with preserved simulator evidence. No numerical datasheet-curve digitization, SPICE run, physical measurement or design approval is claimed.
