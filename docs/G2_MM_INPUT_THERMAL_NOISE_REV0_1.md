@@ -2,6 +2,7 @@
 
 **Revision:** 0.1  
 **Status:** Analytical noise-source screen; proposal only  
+**Recorded:** 2026-11-30T22:22:04+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Gate:** G2 PHONO MM/MC  
 **Calculation:** `analysis/phono/mm_input_thermal_noise.py`
 
@@ -57,7 +58,7 @@ The two methods agree to the reported numerical precision.
 
 ## 4. Results
 
-<text>All values are RMS input-node noise over a flat 20 Hz–20 kHz bandwidth.</text>
+All values are RMS input-node noise over a flat 20 Hz–20 kHz bandwidth.
 
 | Noise contribution | 81.24 pF case | 99.93 pF case |
 |---|---:|---:|
