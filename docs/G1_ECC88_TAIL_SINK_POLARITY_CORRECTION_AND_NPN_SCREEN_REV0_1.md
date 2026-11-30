@@ -115,7 +115,7 @@ The base reference must be AC-bypassed/decoupled in a manner that does not injec
 
 The single-transistor sink has approximately 1.97 V nominal (V_{CE}) at the proposed ECC88 tail node. It therefore has substantially more nominal active-region voltage than a source that would require two stacked base-emitter junction drops, but the margin must be checked over the actual common-mode and startup range.
 
-| Candidate | Expected output resistance | Compliance impact at 2.03 V tail node | Current disposition |
+| Candidate | Expected output resistance | Compliance impact at 1.97 V tail node | Current disposition |
 |---|---|---|---|
 | NPN sink with emitter degeneration | Intrinsic (r_o) multiplied by approximately 194 in this illustrative bias | Lowest headroom burden; nominal transistor (V_{CE}\approx1.97\;V) | Best candidate to characterize first |
 | NPN Wilson sink | Can improve mirror accuracy and output resistance; exact result depends on topology and device matching | Additional junction/stack headroom; likely limited margin at a 1.97 V output node | Do not select without a fully drawn topology and verified minimum-compliance analysis |
@@ -123,7 +123,7 @@ The single-transistor sink has approximately 1.97 V nominal (V_{CE}) at the prop
 | Tube CCS | Thermionic active element, but adds heater/B+ load and another operating point | Device choice and available cathode-node voltage must be solved | Retain as an alternative, not calculated here |
 | Negative-rail resistor | Simple and can provide adequate DC voltage drop | Tail impedance remains approximately the resistor value | Does not meet the high-impedance screen without a very large resistor and corresponding rail/current redesign |
 
-No universal compliance voltage is assigned to “Wilson” or “cascode”: both names cover different circuits. A valid comparison requires a specific schematic, transistor types, bias references and worst-case node voltages. At this stage, claiming a numerical Wilson/cascode advantage would be false precision. Their extra device stack is a concern because the nominal tail node is only 2.028 V above signal reference.
+No universal compliance voltage is assigned to “Wilson” or “cascode”: both names cover different circuits. A valid comparison requires a specific schematic, transistor types, bias references and worst-case node voltages. At this stage, claiming a numerical Wilson/cascode advantage would be false precision. Their extra device stack is a concern because the nominal tail node is only 1.971 V above signal reference.
 
 ## 7. Sensitivity and control limitations
 
