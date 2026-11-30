@@ -18,7 +18,7 @@ This is not a schematic, component selection, PSU decision, safety certification
 Per channel, retain the parent candidate values solely as calculation inputs:
 
 - Tail collector current target: 16.227 mA.
-- Common-cathode / sink collector node: 2.0284 V nominal.
+- Common-cathode / sink collector node: 1.9708 V nominal.
 - Illustrative low-side NPN emitter: 0 V.
 - Illustrative base reference: +0.700 V.
 - Illustrative negative rail: −5.000 V.
@@ -127,7 +127,7 @@ The reference-to-current sensitivity is approximately:
 
 Therefore 1 µV RMS reference noise would produce about 0.162 µA RMS current modulation, or 10 ppm (0.001%) of the nominal tail current in the idealized loop. This is approximately 50 times more current-sensitive per volt than the 296.3 Ω open-loop emitter-resistor candidate. The benefit is reduced sensitivity to transistor VBE and beta; the cost is a much tighter reference/op-amp noise and offset requirement.
 
-If the same illustrative −5 V rail is used, the emitter sits near −4.900 V at a 100 mV sense drop. With the collector node at +2.028 V, the NPN would have about 6.93 V VCE nominal. This is more collector-emitter headroom than the simple 0 V-emitter candidate, but it relies on the unapproved negative rail and does not establish the op-amp's common-mode range, output swing, startup state or minimum compliance. It also introduces:
+If the same illustrative −5 V rail is used, the emitter sits near −4.900 V at a 100 mV sense drop. With the collector node at  +1.971 V, the NPN would have about 6.87 V VCE nominal. This is more collector-emitter headroom than the simple 0 V-emitter candidate, but it relies on the unapproved negative rail and does not establish the op-amp's common-mode range, output swing, startup state or minimum compliance. It also introduces:
 - op-amp input offset, voltage/current noise, bias current and stability;
 - reference noise and drift;
 - loop compensation and capacitive-load stability;
@@ -192,3 +192,8 @@ The tail network is part of a hazardous high-voltage assembly. This analysis doe
 **Not performed:** component selection, detailed regulator schematic, validated transistor/op-amp models, guaranteed temperature analysis, LTspice/SPICE simulation, Monte Carlo, physical measurement, thermal test, safety review, hardware work, PSU architecture selection or G1 closure.
 
 G1 remains OPEN.
+
+
+## Operating-point correction — 2026-11-30T09:46:00+02:00
+
+The ECC88 common-cathode voltage was recalculated with the Koren equation evaluated at plate-to-cathode voltage. The corrected candidate node is 1.9708 V at 16.2272 mA total tail current. Any earlier 2.0284 V references in this note are superseded. These tail-device calculations remain preliminary model-based screens and do not approve a topology or PSU rail.
