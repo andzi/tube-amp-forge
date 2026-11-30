@@ -336,7 +336,7 @@ Current output candidates are D-025 (parallel-section ECC99 RCA follower) and D-
 
 Section 10 records the corrected known-load subtotal before a replacement line stage was selected. D-026 now carries a two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower inside global negative feedback. The supporting report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_1.md`; the calculation script is `analysis/line_stage/ecc83_global_feedback_line_stage_screen.py`.
 
-The D-026 line-stage candidate adds **7.114 mA stereo** on the provisional 250 V domain and **7.56 VA** heater load. Its modelled 1 kHz active gain is +22.644 dB into 100 kΩ. The conditional +10.024 dB connector-gain allocation is based on the provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss, D-025 RCA transfer of −0.60 dB, and a D-022 XLR closed-loop transfer target of −0.60 dB. The tone-network loss and XLR feedback target remain unverified.
+The D-026 line-stage candidate adds **7.114 mA stereo** on the provisional 250 V domain and **7.56 VA** heater load. Its modelled 1 kHz active gain is +22.644 dB into 100 kΩ. The conditional +10.012 dB connector-gain allocation is based on the provisional 6.02 dB T-pad loss, 6.00 dB tone-flat / matched DIRECT loss, D-025 RCA transfer of −0.612 dB, and a D-022 XLR closed-loop transfer target of −0.612 dB. The tone-network loss and XLR feedback target remain unverified.
 
 Updated conditional system load schedule including D-026:
 
