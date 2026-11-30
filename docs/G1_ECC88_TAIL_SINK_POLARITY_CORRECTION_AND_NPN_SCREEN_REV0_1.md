@@ -100,11 +100,11 @@ At 25 °C, using (V_T=25.85\;mV), (I_C=16.227\;mA), β=25 and (R_E=296.3\;\Omega
 - emitter-degeneration multiplier (1+(g_m+1/r_\pi)R_E\approx194.4).
 
 For the preceding first-order CMRR screen:
-- 51.3 kΩ tail impedance (about 60 dB first-order screen) requires intrinsic (r_o\approx262\;\Omega);
+- 50.0 kΩ tail impedance (about 60 dB first-order screen) requires intrinsic (r_o\approx256\;\Omega);
 - 0.500 MΩ investigation target (about 80 dB first-order screen) requires intrinsic (r_o\approx2.57\;k\Omega).
 
 Using the rough relation (r_o\approx V_A/I_C), these correspond to effective Early voltages of approximately:
-- 4.26 V for 51.3 kΩ;
+- 4.15 V for 50.0 kΩ;
 - 41.7 V for 0.500 MΩ.
 
 These are **required transistor characteristics**, not MPSA42 specifications or measured results. The datasheet does not guarantee either output resistance. Thus the MPSA42 plus emitter resistor is a promising low-compliance topology for investigation, but the required 0.5 MΩ target is not yet demonstrated.
@@ -113,12 +113,12 @@ The base reference must be AC-bypassed/decoupled in a manner that does not injec
 
 ## 6. Compliance and Wilson/cascode comparison
 
-The single-transistor sink has approximately 2.03 V nominal (V_{CE}) at the proposed ECC88 tail node. It therefore has substantially more nominal active-region voltage than a source that would require two stacked base-emitter junction drops, but the margin must be checked over the actual common-mode and startup range.
+The single-transistor sink has approximately 1.97 V nominal (V_{CE}) at the proposed ECC88 tail node. It therefore has substantially more nominal active-region voltage than a source that would require two stacked base-emitter junction drops, but the margin must be checked over the actual common-mode and startup range.
 
 | Candidate | Expected output resistance | Compliance impact at 2.03 V tail node | Current disposition |
 |---|---|---|---|
-| NPN sink with emitter degeneration | Intrinsic (r_o) multiplied by approximately 194 in this illustrative bias | Lowest headroom burden; nominal transistor (V_{CE}\approx2.03\;V) | Best candidate to characterize first |
-| NPN Wilson sink | Can improve mirror accuracy and output resistance; exact result depends on topology and device matching | Additional junction/stack headroom; likely limited margin at a 2.03 V output node | Do not select without a fully drawn topology and verified minimum-compliance analysis |
+| NPN sink with emitter degeneration | Intrinsic (r_o) multiplied by approximately 194 in this illustrative bias | Lowest headroom burden; nominal transistor (V_{CE}\approx1.97\;V) | Best candidate to characterize first |
+| NPN Wilson sink | Can improve mirror accuracy and output resistance; exact result depends on topology and device matching | Additional junction/stack headroom; likely limited margin at a 1.97 V output node | Do not select without a fully drawn topology and verified minimum-compliance analysis |
 | NPN cascode sink | Can raise output resistance by reducing output-device voltage variation | Extra stacked device consumes scarce collector-to-emitter headroom; may force one device toward saturation | Poor first choice under the present low-compliance condition |
 | Tube CCS | Thermionic active element, but adds heater/B+ load and another operating point | Device choice and available cathode-node voltage must be solved | Retain as an alternative, not calculated here |
 | Negative-rail resistor | Simple and can provide adequate DC voltage drop | Tail impedance remains approximately the resistor value | Does not meet the high-impedance screen without a very large resistor and corresponding rail/current redesign |
