@@ -1,6 +1,6 @@
 # G2 MM Phono — Interstage Buffer and RIAA Drive Comparison
 
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Engineering proposal; no topology or operating point approved  
 **Gate:** G2 phono  
 **Date:** 2026-11-29T23:49:24+02:00 (initial Git commit)
@@ -142,8 +142,8 @@ This is still a proposal. Do not freeze tube types, operating points, heater ref
 
 ## 7. Safety, reliability and verification
 
-- The proposed 250 V and 180 V plate rails and 80 V bias/heater reference are hazardous DC domains. No unqualified construction, live probing or servicing is authorized.
-- Verify E88CC and ECC83S heater-cathode limits in normal operation, startup, shutdown and single-fault conditions; the shared 80 V heater reference serves triodes at substantially different cathode potentials.
+- The proposed 250 V and 180 V plate rails, +40 V phono heater elevation and separate +80 V follower grid-bias reference are hazardous DC domains. No unqualified construction, live probing or servicing is authorized.
+- Verify E88CC and ECC83S heater-cathode limits in normal operation, startup, shutdown and single-fault conditions. The former 80 V heater elevation violated the E88CC input triode's −60 V limit; the revised +40 V heater elevation is separate from the +80 V follower grid-bias reference.
 - Confirm the 180 V E88CC follower rail and 250 V gain rails remain within anode-voltage and dissipation limits at high mains/no load.
 - Keep the MC/MM input and first ECC83S stage physically separated from rectifier charging loops, mains transformer flux, relays and Bluetooth RF.
 - Simulate the complete E88CC/ECC83S stages using the curated Koren models and compare model curves to JJ datasheet curves before trusting AC/transient results. The E88CC model shows a material typical-point mismatch and is not yet validated.
@@ -161,3 +161,8 @@ No LTspice simulation, physical measurement or qualified safety review has been 
 - Koren tube model library (CC0, third-party JJ parameter fits): https://github.com/smalcolmbrown/Koren_Tubes
 
 **Evidence classification:** Tube ratings and typical parameters are sourced manufacturer data. Network responses, gain arithmetic, dissipation and Monte Carlo statistics are analytical calculations for explicit assumptions. No LTspice run, nonlinear tube simulation, physical measurement or gate approval is claimed.
+
+
+## 9. Heater-cathode rating correction — 2026-11-30T21:10:00+02:00
+
+The previous +80 V heater elevation is withdrawn. With E88CC input cathode ≈2.45 V, it would create Vk−Vh≈−77.55 V, exceeding JJ's negative 60 V heater-cathode limit. Carry +40 V as the revised heater-elevation candidate; keep the +80 V follower grid references separate. Nominal static and center-referenced heater-waveform checks are documented in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md` revision 0.4. No startup/shutdown, reference-loss, heater-fault or single-fault verification is claimed.
