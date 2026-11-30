@@ -173,3 +173,8 @@ The partial SUT-fed noise totals in Section 5.3 omitted MM stage plate/cathode r
 ## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
 
 The previous SUT-fed partial totals omitted Q2/Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 51.6576 µV RMS RSS, updating the partial totals to 133.1926 µV (DL-103 1:16), 110.1270 µV (Quintet Red 1:16) and 126.1286 µV (Quintet Red 1:32). The corresponding 1 kHz signal / 200 Hz–20 kHz unweighted partial-noise ratios are 70.66 dB, 78.18 dB and 82.09 dB. The prior partial totals are superseded. The real +80 V reference source noise/output impedance remain excluded.
+
+
+## Applicability after Q4 headroom rejection — 2026-11-30T23:59:00+02:00
+
+All SUT-fed partial noise totals in this report and its follow-ons use the former ECC83S Q4 final follower with a 1 MΩ grid return. That Q4 operating point has since been rejected for headroom in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. The totals remain historical evidence for that candidate only; they are not the current redesign noise budget. Recalculate the complete SUT-fed MC noise budget after the final-follower topology and grid-return value are validated. The exploratory ECC99 candidate currently carries a 200 kΩ grid return and has no ECC99 tube-noise model or measurement.
