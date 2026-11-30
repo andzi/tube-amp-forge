@@ -1,6 +1,6 @@
 # G2 MM Phono — Preliminary Input, RIAA and Output Stage Operating Point
 
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G2 phono  
 **Date:** 2026-11-30T00:09:13+02:00 (initial Git commit)
@@ -223,3 +223,15 @@ No LTspice simulation, physical measurement or qualified safety review has been 
 ## 11. Koren common-cathode voltage-reference correction — 2026-11-30T09:46:00+02:00
 
 The common-cathode solver previously used plate-to-ground voltage as the Koren equation's anode input. The subcircuit uses plate-to-cathode voltage. The input E88CC and post-RIAA ECC83S points above have been recalculated using Vpk = Vplate − Vk. The E88CC and ECC83S follower calculations were already using plate-to-cathode voltage and remain unchanged. The corrected total stereo phono B+ current is 32.69 mA and corrected net 1 kHz gain is 41.34 dB. The previous figures are superseded. No SPICE run or physical measurement is implied.
+
+
+## 11. E88CC input-capacitance manufacturer-data cross-check — 2026-11-30T21:10:00+02:00
+
+The 49.9 pF Miller estimate in Sections 3 and 6 uses the third-party Koren model capacitance parameters (Cgk = 3.7 pF, Cga = 2.3 pF). The JJ E88CC datasheet typical capacitances are Cgk = 3.1 pF and Cga = 1.4 pF. At the same estimated stage voltage gain of 19.1 V/V:
+
+- JJ typical-data estimate: 3.1 + 1.4(1 + 19.1) = 31.24 pF.
+- Koren-parameter estimate: 3.7 + 2.3(1 + 19.1) = 49.93 pF.
+
+With the netlist's 50 pF fixed input shunt allowance, the corresponding total estimates are approximately 81.2 pF and 99.9 pF. The 99.9 pF value is not a manufacturer-typical nominal result; it is the estimate using the unvalidated third-party model capacitances. The datasheet values are typical, not guaranteed maximums, and the Koren model values are not validated. Actual tube/socket/relay/layout capacitance and tube spread remain to be established and measured. Do not claim a 100 pF maximum is met from either estimate alone.
+
+This corrects the interpretation of the earlier 49.9 pF estimate without changing the proposed circuit or approving PH-002's capacitance value.
