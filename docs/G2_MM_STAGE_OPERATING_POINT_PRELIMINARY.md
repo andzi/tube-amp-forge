@@ -1,6 +1,7 @@
 # G2 MM Phono — Preliminary Input, RIAA and Output Stage Operating Point
 
 **Revision:** 0.5  
+**Updated:** 2026-11-30T22:29:22+02:00 (Europe/Vilnius)  
 **Status:** Proposed operating-point set for simulation; not approved or frozen  
 **Gate:** G2 phono  
 **Date:** 2026-11-30T00:09:13+02:00 (initial Git commit)
