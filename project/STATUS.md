@@ -690,7 +690,7 @@ This is document/equation cross-checking only. No integrated simulation, physica
 - [x] Independently reconstructed the buffered N1 network as a complex AC nodal model using the integrated candidate values and load. Reproduced −20.1518 dB absolute transfer at 1 kHz and 0.03718 dB maximum normalized error over 10 Hz–50 kHz. This is analytical cross-checking, not SPICE or measurement.
 - [x] Created `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_1.md` and `analysis/phono/ll1941_loaded_screen.py`, including LL1941 primary/secondary winding DCR, reflected cartridge loading, loaded gain, reference phono/system levels and a limited thermal-noise screen.
 - [x] Corrected the prior ideal-ratio SUT gain estimates using LL1941 DCR. With 47 kΩ secondary load, the first-order effective cartridge loads are 186.0 Ω at 1:16 and 46.5 Ω at 1:32. The 1:16 case satisfies both cited cartridge loading recommendations; 1:32 is not suitable for the Denon DL-103's ≥100 Ω recommendation.
-- [x] Identified zero nominal margin in the MM input capacitance estimate: 50 pF fixed netlist capacitance plus approximately 49.9 pF modelled Miller capacitance totals approximately 99.9 pF, before unmodelled parasitics and tolerance.
+- [x] Cross-checked the E88CC MM input Miller estimate against JJ typical capacitances (Cgk=3.1 pF, Cga=1.4 pF) and the third-party Koren model values (3.7 pF, 2.3 pF): first-order estimates are 31.24 pF and 49.93 pF respectively, or 81.2 pF / 99.9 pF including the candidate 50 pF fixed allowance. The earlier description of 99.9 pF as nominal was incorrect; it is the Koren-parameter estimate.
 - [ ] Complete MM input-capacitance allocation and validate the E88CC model over the operating/signal trajectory.
 - [ ] Complete nonlinear overload/headroom analysis through all MM/MC stages, especially the 1:32 Quintet Red case.
 - [ ] Complete input-referred tube-noise and hum analysis; current SUT noise figures exclude the active phono stage and RIAA weighting.
@@ -711,3 +711,14 @@ No LTspice/SPICE simulation, physical transformer measurement, hardware noise me
 - [ ] Complete phono overload, RIAA tolerance, supply-ripple and loading analysis.
 
 No LTspice/SPICE simulation, physical noise measurement, qualified safety review or G2 gate approval occurred.
+
+
+## G2 E88CC input-capacitance correction — 2026-11-30T21:10:00+02:00
+
+- [x] Identified and corrected an interpretation error: the 49.9 pF Miller estimate used the third-party Koren model capacitances, not the JJ manufacturer typical capacitances.
+- [x] Recalculated the first-order Miller estimate at 19.1 V/V using JJ typical Cgk=3.1 pF and Cga=1.4 pF: 31.24 pF. The Koren-parameter estimate remains 49.93 pF. With 50 pF fixed input capacitance, the corresponding totals are 81.2 pF and 99.9 pF.
+- [x] Created corrected LL1941 report revision 0.2, updated MM operating-point report to revision 0.3, MM analysis to revision 0.7 and MC comparison to revision 0.6. Updated README to point to the corrected report.
+- [ ] Establish actual input-capacitance budget including socket, relay, grid stopper and wiring, then verify by measurement on hardware.
+- [ ] Validate E88CC Koren capacitance and current parameters against manufacturer curves; datasheet capacitances are typical values without stated tolerances.
+
+This correction supersedes the earlier status wording that called 99.9 pF the nominal estimate. No circuit value, requirement or design approval was changed.
