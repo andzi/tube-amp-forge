@@ -1126,3 +1126,14 @@ These are conditional DC/heater planning sums only. No transformer, rectifier, w
 - [ ] Validate the ECC99 model against JJ curves before using any candidate current, resistor, output impedance or THD value.
 
 The −7.0 V power report is superseded by rev0.2. The −7.5 V point remains exploratory; no hardware design or G5 gate closure is claimed.
+
+## G2 full-chain 1 kHz headroom with ECC99 Q4 — 2026-11-30T23:59:58+02:00
+
+- [x] Screened the 5× Quintet Red / LL1941 1:16 chain with provisional ECC99 Q4 at Vgk=−7.5 V.
+- [x] Calculated peak Vgk margins: Q1 −2.393 V, Q2 −0.619 V, Q3 −0.953 V, Q4 −0.994 V.
+- [x] Identified Q2 E88CC as the limiting section in the 1:16 case; all four stages remain below the approximate positive-grid boundary in the Koren screen.
+- [x] Confirmed Quintet Red / LL1941 1:32 at 5× still exceeds the Q2 and Q4 boundaries.
+- [x] Added docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md and updated the MC topology comparison.
+- [ ] Validate Q4 ECC99 model against JJ curves; validate Q2 E88CC model and actual tube margin; perform full-band nonlinear overload analysis with a justified cartridge/groove-velocity envelope.
+
+The 5× multiplier is an engineering assumption; no final overload requirement is assigned. No SPICE simulation, physical measurement or gate closure is claimed.
