@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.33  
-**Date:** 2026-11-30T18:51:24+02:00 (revision 0.33)  
+**Revision:** 0.34  
+**Date:** 2026-11-30T20:48:00+02:00 (revision 0.34)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -407,12 +407,19 @@ This section is the current cross-document disposition after D-022 through D-026
 
 G1 shall close the coherent functional architecture, interface schedule, evidence-based source/gain budget to the extent permitted by selected architecture, and domain-level B+/heater load envelope, with explicit unresolved dependencies. It does **not** require completing the G2 phono circuit, G3 tone/volume implementation, G4 output feedback/CMRR/load-stability design, G5 transformer/rectifier/filter/winding design, or G6 qualified safety assessment. Those detailed designs remain later-gate work. However, G1 must not claim a numerical gain budget that relies on a rejected circuit, or present mixed-rail current as a single-rail power rating.
 
-### Immediate continuation order
+### Immediate continuation order — G1 scope
 
-1. Run the full two-channel LTspice model for D-026 with the 22 pF stage-2 compensation, exact tube models, layout parasitics and actual D-022/D-025 input networks; complete frequency-response, loop-stability, input/output-admittance, tube-curve, tolerance and maximum-boost headroom checks.
-2. Recalculate connector gain and source-by-source level/headroom using the replacement line block, current D-025 RCA candidate and D-022 active XLR candidate, explicitly including the XLR differential feedback gain.
-3. Reconcile source/load interface assumptions and state which are test conditions versus normal operating envelopes.
-4. Keep power reporting separated by provisional rail domain; current D-026 screening totals are 203.404–222.904 mA and 43.374–46.891 W B+ across the provisional 250 V / 180 V rails, with 40.32 VA audio/indicator heaters. Defer transformer VA and rectifier/filter sizing to G5.
-5. Update the project status and G1 exit-evidence checklist only after the revised calculations and artifacts have been checked.
+1. Reconcile the complete functional block diagram and interface schedule against the approved requirements, including source selection, volume, tone/DIRECT, indicators, output selection, mute/protection and power domains.
+2. Rebuild the conditional source-to-output gain budget using D-026/D-025/D-022 working candidates. Show LINE and phono source cases, output-mode differences and volume/tone assumptions. Do not claim a definitive connector gain while tone-network and XLR feedback transfers remain unresolved; exclude all D-023-dependent figures.
+3. Reconcile the B+ load by provisional rail and the heater load by functional domain. Preserve the current D-026 candidate envelope of 203.404–222.904 mA across 250 V / 180 V rails, 43.374–46.891 W nominal B+ DC load and 40.32 VA audio/indicator heaters only as conditional sums, not transformer or rectifier ratings.
+4. Record source/load assumptions as either approved acceptance conditions, representative design cases or open downstream definitions. The 10 kΩ load is an approved performance-test load, not a confirmed minimum operating load.
+5. Prepare a concise architecture alternatives and risk package, identify which candidate decisions require explicit user approval, and submit the G1 package for gate review.
 
-No new topology is approved by this reconciliation. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed.
+Detailed exact tone-network synthesis and boost/headroom are G3; complete XLR feedback/CMRR/output-impedance and cable-load design is G4; transformer/rectifier/filter/heater-winding calculations are G5; qualified safety/EMC review is G6; full integrated LTspice and reproducible verification are G7/G8. They remain mandatory downstream work, but are not prerequisites for G1 closure under the scope boundary above.
+
+No new topology or requirement is approved by this reconciliation. G1 remains OPEN. No SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed.
+
+
+## 15. G1 gate-scope consistency correction — 2026-11-30T20:48:00+02:00
+
+The earlier Section 14 immediate continuation list mixed G1 architecture evidence with detailed G3/G4/G5/G6/G7/G8 implementation and verification tasks. This revision aligns the continuation sequence with the explicit G1 scope boundary in Section 14 and the staged gate table in `docs/ARCHITECTURE_AND_WORKFLOW.md`. Detailed subsystem work remains mandatory at its assigned later gate; it is not deleted or waived. The G1 remaining-work review revision 0.8 carries the corresponding blocker/dependency reclassification. No requirement, topology, or approval status is changed.
