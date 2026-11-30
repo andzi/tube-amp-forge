@@ -238,3 +238,27 @@
 **Approval evidence:** User message in this project conversation dated 2026-11-29 explicitly approving `docs/FINAL_REQUIREMENTS.md` revision 0.4 as the project requirements baseline.
 
 **Supersedes:** None.
+
+
+## D-022 — Conservative XLR output-impedance design target
+
+**Recorded:** 2026-11-30T10:50:31+02:00 (Europe/Vilnius)  
+**Status:** Engineering-selected working target under user's delegated engineering authority; verification open
+
+**Decision statement:** Carry an XLR design target of no more than 60 Ω per driven leg and no more than 120 Ω differential from 20 Hz to 20 kHz. This deliberately satisfies either plausible interpretation of PERF-007 (per-leg or differential) with margin. PERF-007 itself remains unchanged at ≤150 Ω.
+
+**Context and affected requirements:** OUT-002, OUT-006, OUT-007, OUT-009, OUT-010 and PERF-007.
+
+**Options considered:** Design only to ≤150 Ω differential; design only to ≤150 Ω per leg; or adopt a stricter paired target. The stricter paired target is selected for development because the requirement's measurement convention remains unspecified and the stricter target avoids relying on that ambiguity.
+
+**Technical rationale and evidence:** Existing preliminary active-ECC88 analysis estimates approximately 177–180 Ω differential open-loop, approximately 88.5–90 Ω per leg under ideal symmetry. Using the scalar screening relation Zout,CL ≈ Zout,OL/(1+T), reducing 90 Ω to 60 Ω requires T ≥0.50. This is a screening calculation only; the actual differential/common-mode feedback system requires multi-loop AC and stability analysis.
+
+**Assumptions and limitations:** Symmetrical legs; preliminary small-signal output-impedance estimate; no validated tube model, physical tail source, output parasitics, feedback schematic, LTspice analysis or physical measurement. The 60 Ω/120 Ω targets are design targets, not verified performance.
+
+**Implications:** Carry the active ECC88 differential tube stage with two tube cathode-follower legs as the leading XLR candidate and design feedback toward the conservative target. Retain the LL1970 transformer option as a fallback comparison until full low-frequency, THD, impedance and stability evidence is available. Report per-leg, differential and common-mode impedances separately.
+
+**Approval / delegation evidence:** User's instruction in this project conversation on 2026-11-30: “Make decisions yourself to reach the final requirements.” This is a delegated engineering selection for continued design work, not user approval of a completed schematic, safety review or phase gate.
+
+**Affected files:** `docs/G1_XLR_OUTPUT_IMPEDANCE_CONSERVATIVE_TARGET_SCREEN_REV0_1.md`, `docs/G1_XLR_DIFFERENTIAL_DRIVER_CALCULATIONS_REV0_1.md`, `project/STATUS.md`, `README.md`.
+
+**Verification performed:** New calculation note created in the repository. Follow-up fetch verification is required. No simulation, measurement or safety review occurred.
