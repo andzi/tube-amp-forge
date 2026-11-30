@@ -309,4 +309,4 @@
 
 **Affected files:** `docs/G4_OUTPUT_STAGE_COMPARISON.md`, `docs/G4_RCA_ECC99_CATHODE_FOLLOWER_SCREEN_REV0_1.md`, `analysis/rca/ecc99_cathode_follower_screen.py`, `README.md`, `project/STATUS.md`.
 
-**Verification performed:** Analytical calculation script was executed with Python/NumPy/SciPy. The script, report and repository records are to be fetched after commit for content verification. No SPICE simulation, physical measurement or safety review occurred.
+**Verification performed:** The analytical equations were evaluated with Python/NumPy/SciPy; the committed reproduction script, report and repository records were fetched again and content-checked. The committed script itself has not been separately executed from a checkout. No SPICE simulation, physical measurement or safety review occurred.
