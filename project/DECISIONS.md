@@ -262,3 +262,27 @@
 **Affected files:** `docs/G1_XLR_OUTPUT_IMPEDANCE_CONSERVATIVE_TARGET_SCREEN_REV0_1.md`, `docs/G1_XLR_DIFFERENTIAL_DRIVER_CALCULATIONS_REV0_1.md`, `project/STATUS.md`, `README.md`.
 
 **Verification performed:** The new calculation note, decision entry, README index and STATUS entry were fetched again from the default branch and checked for the recorded content. No simulation, measurement or safety review occurred.
+
+
+## D-023 — Do not carry the present ECC83S line stage as the final design baseline
+
+**Recorded:** 2026-11-30T10:52:03+02:00 (Europe/Vilnius)  
+**Status:** Engineering rejection of this candidate as the baseline; redesign required
+
+**Decision statement:** The present unbypassed ECC83S common-cathode gain stage followed by an ECC83S cathode follower, at the documented 250 V / 47 kΩ / 2.26 kΩ / 40.2 kΩ candidate values and without a feedback loop enclosing the gain stage, shall not be carried forward as the final line-stage baseline. Preserve it as a comparison/reference candidate only. Develop a lower-distortion tube-only line-stage architecture with explicit feedback boundaries and verify it against the connector-level requirements.
+
+**Context and affected requirements:** SYS-002, PERF-001 through PERF-007, PERF-011, OUT-007 and SIM-001.
+
+**Options considered:** Retain the current candidate unchanged; retain it only as a reference; or attempt to recover its upstream distortion using downstream-only feedback. The candidate is retained only as a reference. Downstream-only feedback is not assumed to cancel distortion generated upstream of its loop.
+
+**Technical rationale and evidence:** The analytical quasi-static JJ ECC83S Koren calculation reports 0.09885% H2–H10 THD at 1.000 V RMS internal follower output into the proposed 1 MΩ output-stage input load, approximately 9.9 times the PERF-002 numerical limit of 0.01%. At 5.000 V RMS internal output it reports 0.50165%, approximately five times the PERF-005 limit of 0.1%. A separate representative 2.1 V RMS LINE / maximum-volume / maximum-boost case predicts approximately 13.1–13.25 V RMS internal follower output and 1.42–1.47% THD. These are model-derived internal-node estimates, not connector-level test results. The JJ ECC83S Koren model has not been validated against manufacturer curves over the signal trajectory, so the results are a strong design warning rather than a definitive measured failure.
+
+**Assumptions and limitations:** The rejection applies to the present circuit and operating-point candidate without an enclosing feedback loop; it does not reject the ECC83S tube type in every possible circuit. Model validation, exact tone network, output-stage input impedance, complete feedback topology and connector-level simulation remain outstanding.
+
+**Implications:** Redesign the common line/tone gain/recovery stage around a lower-distortion tube topology and a fully defined feedback boundary. Preserve the approved 6–12 dB connector-to-connector gain requirement and all THD limits. Recalculate gain distribution, noise, headroom, tone-network loading, output-stage drive and B+ / heater budgets after the replacement candidate is specified.
+
+**Approval / delegation evidence:** User's instruction on 2026-11-30: “Make decisions yourself to reach the final requirements.” This is an engineering rejection of a candidate under delegated authority, not a change to any user-approved requirement or a phase-gate approval.
+
+**Affected files:** `project/DECISIONS.md`, `project/STATUS.md`, and the evidence report `docs/G1_ECC83S_LINE_STAGE_GAIN_AND_TONE_EXTREMA_SCREEN_REV0_1.md`.
+
+**Verification performed:** The supporting calculation report and current governing documents were fetched from the repository before recording this decision. The decision and status updates require post-write fetch verification. No SPICE simulation, physical measurement or safety review occurred.
