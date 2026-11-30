@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:05:56+02:00
+**Last updated:** 2026-11-30T09:11:42+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -246,3 +246,15 @@ Analytical RC screening only; no SPICE simulation, physical measurement, approva
 - [ ] Validate model distortion against JJ curves and independent SPICE transient/FFT before design conclusions; complete source/tone network and output-stage loop are not included.
 
 Numerical quasi-static model analysis only. No SPICE transient, physical measurement, topology approval, safety review or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 ECC83S manufacturer-curve and nonlinear level/load review — 2026-11-30T09:11:42+02:00
+
+- [x] Retrieved the JJ Electronic ECC83S manufacturer datasheet and identified its typical operating point plus transfer and plate-curve ranges.
+- [x] Created `docs/G1_ECC83S_MODEL_CURVE_AND_LEVEL_SWEEP_REV0_1.md` and linked it from README and the line-stage candidate note.
+- [x] Extended the quasi-static sensitivity analysis across 0.080–1.050 V RMS gain-grid input and 50 kΩ / 100 kΩ / 1 MΩ follower loads. The same Koren model predicts approximately 0.097–0.100% H2–H10 at the 0.080 V RMS case and 1.42–1.47% at 1.050 V RMS.
+- [x] Calculated first-triode voltage/current trajectories and confirmed they fall within the plotted manufacturer curve axes.
+- [ ] Digitize JJ transfer/plate curves and calculate point-by-point model residuals over the actual trajectory. This has not been done; the current typical-point check is insufficient to validate distortion.
+- [ ] Independently run and preserve a complete LTspice transient/FFT and compare harmonic results before any THD conclusion or topology change.
+
+This is manufacturer-source review and analytical quasi-static sensitivity work only. No curve digitization, SPICE simulation, physical measurement, topology approval, safety review or G1 closure is claimed. G1 remains OPEN.
