@@ -891,3 +891,22 @@ The calculation omits flicker noise, gas/grid-current noise, microphonics, heate
 - [ ] Obtain representative noise measurements for the actual tube population/operating points or otherwise validate the average-valve model's applicability.
 
 The 76.685 µV RMS result is a model-based average-tube estimate, not a JJ-specific prediction, complete phono noise floor, S/N result, SPICE simulation or physical measurement. The E88CC Koren gm/Q-point uncertainty remains material. G2 remains OPEN.
+
+
+## G2 MM integrated partial noise budget — 2026-11-30T23:06:39+02:00
+
+- [x] Reopened the user-supplied six-page Blencowe paper and independently re-executed the empirical tube-noise equations/transfer calculation over the stated 200 Hz–20 kHz band (100,001 logarithmic points). The four-stage RSS result reproduces as 76.6849 µV RMS.
+- [x] Combined the Blencowe tube estimate with the cartridge/input passive-network thermal noise and N1 RIAA resistor noise at the same output reference plane and bandwidth.
+- [x] Calculated N1 resistor contributions of 5.1376 µV (10.2 kΩ), 11.7660 µV (806 Ω) and 0.5558 µV (1 MΩ grid return), RSS 12.8508 µV RMS.
+- [x] Calculated input-network contributions for 150–300 pF total cartridge capacitance. The 49.3 kΩ load resistor is the largest included passive input-noise term.
+- [x] Calculated partial known-source RSS totals of 108.5017–110.5386 µV RMS for the 150–300 pF capacitance scenarios. These are not complete noise-floor or S/N results.
+- [x] Independently cross-checked input and N1 resistor-noise superposition against passive-network equilibrium relations at five spot frequencies; relative discrepancies were below 6e-16.
+- [x] Added `docs/G2_MM_INTEGRATED_PARTIAL_NOISE_BUDGET_REV0_1.md` and `analysis/phono/mm_integrated_partial_noise_budget.py`; linked both in README.
+- [ ] Add thermal noise from remaining stage resistors, cathode/plate networks and reference circuits; resolve any additional source-equivalent noise from the E88CC follower.
+- [ ] Obtain frequency-resolved noise evidence at the candidate operating points or measure representative tubes.
+- [ ] Define approved MM cartridge/cable capacitance envelope and PH-002 loading; no loading value is approved.
+- [ ] Define PHONO noise measurement bandwidth, weighting, source termination and reference signal before an S/N claim.
+- [ ] Complete full-band nonlinear overload/headroom through all four MM stages and MC alternatives.
+- [ ] Compare shared filtered PHONO supply branch against dedicated rectifier/transformer using ripple/coupling analysis.
+
+The partial RSS excludes other stage-resistor noise, supply ripple/hum, heater coupling, microphonics, layout pickup and line-stage noise. Blencowe constants are historical average-valve estimates; Koren-derived Q-points/gm remain uncertain. The original Blencowe PDF binary is still not in `docs/sources/`; it remains attached to the project conversation. No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
