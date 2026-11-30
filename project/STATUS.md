@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T08:57:00+02:00  
+**Last updated:** 2026-11-30T09:01:27+02:00  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -111,6 +111,17 @@ This update is analytical documentation only. No SPICE simulation, physical meas
 - [ ] Heater regulation, heater-to-cathode transient/fault checks and complete per-triode operating-point closure remain open.
 
 Analytical arithmetic/documentation only. No SPICE simulation, physical measurement, transformer selection, qualified safety review, or G1 approval is claimed. G1 remains OPEN.
+
+## G3 tone-network load correction — 2026-11-30T09:01:27+02:00
+
+- [x] Advanced `docs/G3_PASSIVE_TONE_CONTROL_ANALYSIS.md` to revision 0.6 with corrected complex input-load calculations for the ECC83S 1 MΩ || 35.9 pF candidate.
+- [x] Corrected the earlier inaccurate impedance magnitudes: 975.5 kΩ at 1 kHz, 405.3 kΩ at 10 kHz, 216.4 kΩ at 20 kHz and 88.32 kΩ at 50 kHz; phase is also recorded.
+- [x] Added a parametric Thevenin-output-resistance loading calculation. For a purely resistive network output resistance, 24.0 kΩ causes approximately 0.5 dB loading loss at 50 kHz; 1 kΩ causes approximately 0.0092 dB in the simplified model.
+- [x] Corrected the corresponding load values in `docs/G1_LINE_STAGE_OPERATING_POINT_PRELIMINARY.md`.
+- [ ] Exact passive tone-network synthesis remains open: the controlled project schematic, R/C values and potentiometer track model are not yet present. No component set or response curve was invented.
+- [ ] Complete complex transfer still requires the tone network's frequency- and control-dependent output Thevenin impedance, actual 89.7 Ω buffer source model, DIRECT/reference path and ECC83S input model.
+
+This is an analytical correction and sensitivity calculation only. No tone-network SPICE simulation, physical measurement, topology approval or gate closure is claimed. G1 remains OPEN.
 
 ## Evidence policy
 
