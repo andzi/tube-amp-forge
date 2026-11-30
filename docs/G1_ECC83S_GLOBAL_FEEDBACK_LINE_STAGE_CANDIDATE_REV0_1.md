@@ -90,8 +90,8 @@ The script solves the nonlinear Koren current equations at 512 equally spaced ph
 
 | Line-stage output | Required input | H2–H10 THD | Relevant node ranges |
 |---:|---:|---:|---|
-| 1.070 V RMS | 0.078919 V RMS | **0.002383%** | Gain-stage plates 197.276–197.449 V and 195.777–198.947 V; follower cathode 79.245–82.284 V |
-| 5.360 V RMS | 0.395344 V RMS | **0.012081%** | Gain-stage plates 196.926–197.793 V and 189.408–205.292 V; follower cathode 73.150–88.375 V |
+| 1.073 V RMS | 0.078919 V RMS | **0.002390%** | Gain-stage plates 197.276–197.449 V and 195.777–198.947 V; follower cathode 79.245–82.284 V |
+| 5.365 V RMS | 0.395344 V RMS | **0.012093%** | Gain-stage plates 196.926–197.793 V and 189.408–205.292 V; follower cathode 73.150–88.375 V |
 
 At the 5.360 V RMS condition:
 - Gain-triode plate dissipation remains approximately 0.151 W maximum in the modelled waveform.
@@ -99,7 +99,7 @@ At the 5.360 V RMS condition:
 - Follower plate dissipation peaks at approximately 0.406 W.
 - Follower cathode-resistor dissipation peaks at approximately 0.194 W.
 
-A 1024-phase repeat produced 0.002383337% and 0.012081466%, respectively, confirming numerical convergence against the 512-phase results to the shown precision. This is a numerical phase-sampling cross-check, not an independent model or simulator validation.
+A 1024-phase repeat produced 0.002390025% and 0.012093002%, respectively, confirming numerical convergence against the 512-phase results to the shown precision. This is a numerical phase-sampling cross-check, not an independent model or simulator validation.
 
 ## 6. Connector gain allocation and output-stage distortion budget
 
@@ -124,8 +124,8 @@ D-025 separately reports 0.00621% at 1 V RMS and 0.03116% at 5 V RMS. A conserva
 
 | Connector output | Line-stage THD | D-025 RCA-stage THD | Conservative sum | Approved limit |
 |---:|---:|---:|---:|---:|
-| 1 V RMS | 0.002383% | 0.00621% | **0.008593%** | 0.010% |
-| 5 V RMS | 0.012081% | 0.03116% | **0.043241%** | 0.100% |
+| 1 V RMS | 0.002383% | 0.00621% | **0.008600%** | 0.010% |
+| 5 V RMS | 0.012081% | 0.03116% | **0.043253%** | 0.100% |
 
 This gives approximately 14.1% relative margin to the 1 V limit and 56.8% to the 5 V limit in the separate-model magnitude-sum screen. The 1 V margin is not generous. The output-stage figures come from a separate model calculation; this is not a cascaded system simulation and does not include tube mismatch or tolerance.
 
