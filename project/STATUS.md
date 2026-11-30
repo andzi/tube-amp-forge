@@ -527,3 +527,17 @@ The 0.4880% result is an internal-node, 50 kΩ-load quasi-static model result, n
 - [x] Corrected the G5 heater budget to distinguish two E88CC tubes for the LL1970 option from four E88CC tubes for the active differential XLR option: total nominal heater load is 39.06/42.84 VA with EZ81, or 42.26/46.04 VA with GZ34S, respectively. See docs/G5_HEATER_SUPPLY_ANALYSIS.md revision 0.3. These are nominal loads, not transformer ratings.
 
 - [x] Added the reproducibility script analysis/line_stage/ecc83_source_tone_extrema_screen.py for the integrated source/tone-extrema Koren calculation; report links the script. The calculation remains analytical and model-limited, not SPICE or connector-level verification.
+
+
+## Conservative XLR output-impedance target — 2026-11-30T10:50:31+02:00
+
+- [x] User delegated engineering choices to the assistant to advance the design toward the approved requirements.
+- [x] Selected a conservative XLR working target of ≤60 Ω per leg and ≤120 Ω differential from 20 Hz to 20 kHz, leaving 20% margin to PERF-007's 150 Ω limit under either plausible measurement interpretation.
+- [x] Calculated a preliminary scalar feedback requirement T ≥0.50 from the existing 88.5–90 Ω per-leg / 177–180 Ω differential open-loop estimate.
+- [x] Created `docs/G1_XLR_OUTPUT_IMPEDANCE_CONSERVATIVE_TARGET_SCREEN_REV0_1.md` and recorded D-022.
+- [ ] Define the actual differential/common-mode feedback circuit; run LTspice loop-gain, stability and output-impedance analyses across tube/component/load variation.
+- [ ] Validate the ECC88 model and replace the ideal tail source.
+- [ ] Measure per-leg and differential output impedance on hardware.
+- [ ] No simulation, measurement, safety review, output topology freeze or G1/G4 closure occurred.
+
+The target is an engineering design basis under delegated authority, not a verified circuit result. G1 remains OPEN.
