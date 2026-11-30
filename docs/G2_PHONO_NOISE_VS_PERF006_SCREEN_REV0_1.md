@@ -1,7 +1,7 @@
 # G2 — PHONO Noise Screen Against PERF-006
 
 **Revision:** 0.1  
-**Recorded:** 2026-11-30T23:14:54+02:00 (Europe/Vilnius)  
+**Recorded:** 2026-11-30T23:25:00+02:00 (Europe/Vilnius)  
 **Status:** Scope interpretation resolved by approved D-017; PHONO-specific noise limits remain TBD  
 **Gate:** G2 PHONO / system performance — OPEN
 
