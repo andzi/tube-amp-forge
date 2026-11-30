@@ -384,7 +384,7 @@ These remain engineering-selected candidates, not approved schematics. No comple
 
 
 
-**Revision 0.30 MNA update:** the D-026 22 pF stage-2 grid-to-plate compensation candidate gives nominal/stress phase margins 85.80° / 72.29° and gain margins 29.24 / 22.26 dB in the small-signal MNA screen. The effective input capacitance is 8.162 pF nominal / 18.018 pF stress at 1 kHz; use these as G3 screening loads, with 35.9 pF retained as a historical stress case for D-023. See `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md` and `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. This is not SPICE or physical verification.
+**Revision 0.30 MNA update:** the D-026 22 pF stage-2 grid-to-plate compensation candidate gives nominal/stress phase margins 85.80° / 72.29° and gain margins 29.24 / 22.26 dB in the small-signal MNA screen. The effective input capacitance is 8.162 pF nominal / 18.018 pF stress at 1 kHz; use these as G3 screening loads, with 35.9 pF retained as a historical stress case for D-023. See `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md` and `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. This is not SPICE or physical verification.
 
 **Revision 0.24 correction:** the previous 201.97–221.47 mA / 36.54 VA candidate totals included the D-023-rejected line-stage allocation. The current known-load subtotal is 196.29–215.79 mA and 32.76 VA, excluding the replacement line/tone stage. Its actual loads remain unknown.
 
