@@ -1,6 +1,6 @@
 # G2 — Direct Active MC Input Noise and Gain Budget
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Analytical feasibility budget; no active tube topology selected  
 **Gate:** G2 PHONO MM/MC  
 **Recorded:** 2026-11-30T21:09:00+02:00 (Europe/Vilnius)  
@@ -8,7 +8,7 @@
 
 ## 1. Objective
 
-Quantify the source-noise floor and required additional gain for a direct active MC stage ahead of the existing 41.34 dB MM/RIAA candidate. This defines a measurable noise target for the active tube alternative without inventing a tube-noise figure.
+Quantify the source-noise floor and required additional gain for a direct active MC stage ahead of the existing 41.412 dB MM/RIAA candidate. This defines a measurable noise target for the active tube alternative without inventing a tube-noise figure.
 
 Affected requirements: PH-003/004, IN-003, SYS-002, PERF-006/012 and DATA-001.
 
@@ -24,7 +24,7 @@ Assumptions:
 - Source impedances treated as purely resistive for the thermal-noise screen.
 - System reference output 2.00 V RMS.
 - Provisional line-stage gain +10.0 dB.
-- Existing MM/RIAA gain +41.34 dB at 1 kHz.
+- Existing MM/RIAA gain +41.412 dB at 1 kHz.
 - Active MC pre-gain is inserted ahead of the existing MM/RIAA chain.
 - Noise sources are uncorrelated and compared at the input; no tube-noise, grid-current, hum, resistor-network, RIAA-weighting or bandwidth contribution is included.
 
@@ -76,12 +76,12 @@ V_{phono,target}=rac{2.00}{10^{10/20}}=0.63246 V_{RMS}
 G_{phono}=20log_{10}left(rac{V_{phono,target}}{V_{cartridge}}ight)
 ]
 
-| Cartridge | Required total phono gain | Additional gain ahead of 41.34 dB MM/RIAA chain |
+| Cartridge | Required total phono gain | Additional gain ahead of 41.412 dB MM/RIAA chain |
 |---|---:|---:|
-| DL-103 | 66.48 dB | 25.14 dB |
-| Quintet Red | 62.04 dB | 20.70 dB |
+| DL-103 | 66.48 dB | 25.07 dB |
+| Quintet Red | 62.04 dB | 20.63 dB |
 
-At these respective gains, both reference cartridges produce approximately 5.42 mV RMS at the input of the shared MM/RIAA chain. This is close to the 5.5 mV MM reference case. It is gain allocation only; no active-stage circuit, noise, distortion, overload or stability result is implied.
+At these respective gains, both reference cartridges produce approximately 5.38 mV RMS at the input of the shared MM/RIAA chain. This is close to the 5.5 mV MM reference case. It is gain allocation only; no active-stage circuit, noise, distortion, overload or stability result is implied.
 
 ## 6. SUT comparison implications
 
@@ -107,3 +107,8 @@ No LTspice/SPICE noise simulation, physical noise measurement, qualified safety 
 - Existing project gain and SUT analyses: `docs/G2_MM_PHONO_STAGE_ANALYSIS.md`, `docs/G2_MC_TOPOLOGY_COMPARISON.md`, `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_1.md`.
 
 **Evidence classification:** Cartridge specifications are manufacturer data. Thermal-noise and gain figures are analytical calculations. Source-resistance simplification and the 1 dB/3 dB added-noise limits are explicit assumptions/design screens. No tube noise or circuit performance is claimed.
+
+
+## 9. Shared MM/RIAA gain correction — 2026-11-30
+
+The MM/RIAA gain used for this budget is corrected from 41.34 dB to 41.412 dB after removing a double-counted 90 Ω E88CC follower source impedance. The required total phono gains and cartridge thermal-noise densities are unchanged. The additional active MC gain ahead of the MM chain is now 25.066 dB for the DL-103 and 20.629 dB for the Quintet Red. Each gives approximately 5.376 mV RMS at the MM-chain input for the 2 V system reference and provisional +10 dB line gain.
