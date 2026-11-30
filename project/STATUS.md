@@ -986,3 +986,13 @@ The largest newly included term is the Q1 1.5 kΩ unbypassed cathode resistor at
 - [ ] Include bias-reference, grid-stopper, capacitor, B+ ripple, heater and line-stage noise; extend to the approved bandwidth.
 
 This is a model-based compatibility screen, not a measured S/N result. The A-weighting transfer is based on IEC 61672-1:2013; no analyzer conformity is claimed. No SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
+
+## G2 PHONO noise requirement scope — 2026-11-30T23:25:00+02:00
+
+- [x] Reopened D-017 and confirmed PERF-006 is scoped to the line preamplifier; D-017 explicitly says its targets do not automatically redefine MM/MC phono-stage performance.
+- [x] Corrected docs/G2_PHONO_NOISE_VS_PERF006_SCREEN_REV0_1.md. Its 78.94 dB result under a provisional +10 dB gain is retained only as an illustration, not a PERF-006 failure or compliance result.
+- [ ] Define separate MM and MC noise requirements: input-referred equivalent noise and cartridge-referenced S/N, source impedance/cartridge sensitivity, gain, volume state, weighting and integration bandwidth.
+- [ ] Extend the noise model to the D-017 22 Hz–22 kHz A-weighted band. The Blencowe empirical source used for the current model specifies 200 Hz–20 kHz; lower-band behavior needs separate evidence or measurement.
+- [ ] Add omitted reference/grid-stopper/capacitor/supply/heater/line-stage sources and validate with representative tube measurements.
+
+No approved requirements baseline or D-017 decision was changed. No numeric PHONO S/N limit is assigned by this engineering disposition. G2 remains OPEN; no SPICE simulation, physical measurement or gate closure is claimed.
