@@ -706,7 +706,7 @@ No LTspice/SPICE simulation, physical transformer measurement, hardware noise me
 - [x] Calculated the additional active gain needed for the 2 V system reference: 25.14 dB for the 0.3 mV DL-103 and 20.70 dB for the 0.5 mV Quintet Red, using the provisional +10 dB line gain and existing +41.34 dB MM/RIAA candidate.
 - [x] Derived 1 dB added-noise screens of 0.4095 nV/√Hz (DL-103) and 0.1713 nV/√Hz (Quintet Red). No tube-noise prediction is claimed; direct active MC remains open pending validated noise evidence.
 - [x] Updated `docs/G2_MC_TOPOLOGY_COMPARISON.md` to revision 0.5 so its earlier ideal-ratio LL1941 output figures are explicitly superseded by the loaded DCR screen.
-- [ ] Execute both committed calculation scripts from a clean checkout and independently inspect their output.
+- [ ] Execute both committed calculation scripts from a clean checkout and independently inspect their output. A clean clone was attempted in this runtime but blocked because DNS could not resolve github.com; no checkout execution is claimed.
 - [ ] Develop a justified E88CC/ECC88 noise model or obtain physical input-noise measurements; compare complete RIAA-weighted active and SUT noise.
 - [ ] Complete phono overload, RIAA tolerance, supply-ripple and loading analysis.
 
