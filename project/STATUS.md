@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T23:35:00+02:00
+**Last updated:** 2026-11-30T23:40:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1010,3 +1010,12 @@ No approved requirements baseline or D-017 decision was changed. No numeric PHON
 - [ ] Run updated scripts from a clean checkout and compare with independent calculations.
 
 The VREF source itself was treated as ideal and noiseless only to isolate resistor noise; this is not an acceptable final supply assumption. No SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
+
+## G2 noise-script unit correction — 2026-11-30T23:40:00+02:00
+
+- [x] Found an integration-script unit mismatch: the new grid-reference module returns volts RMS, while the other groups are in microvolts RMS.
+- [x] Corrected both MM and SUT RSS expressions to convert the new term to microvolts before combination.
+- [x] Reopened both corrected scripts and the follow-on report.
+- [ ] Execute the exact integrated scripts from a clean checkout. The attempted public GitHub clone failed because github.com DNS resolution was unavailable in this environment; this is an environment limitation, not a script result.
+
+The numerical table remains based on independent Python evaluation of the transfer equations. The committed integrated scripts are not yet execution-verified.
