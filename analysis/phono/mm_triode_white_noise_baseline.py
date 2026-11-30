@@ -10,7 +10,7 @@ from math import log10, pi, sqrt
 
 from mm_full_chain_ac_response import (
     GM1, GM2, GM3, GM4, RP1, RP2, RP3, RP4,
-    cc_gain, follower_gain, riaa_zin, riaa_node_to_grid,
+    cc_gain, follower_gain, riaa_zin, riaa_node_to_grid, stage_transfer,
 )
 
 K_B = 1.380649e-23
@@ -66,10 +66,7 @@ def calculate():
 
     output = [sqrt(trapz(frequencies, psd)) for psd in spectra]
     total = sqrt(sum(x*x for x in output))
-    gain_1k = abs(sum(stage_transfers(1_000.0)[0:1]))
-                 if False else abs(__import__(
-                     "mm_full_chain_ac_response"
-                 ).stage_transfer(1_000.0)))
+    gain_1k = abs(stage_transfer(1_000.0)))
     return {
         "equivalent_input_noise_nV_rtHz": [x*1e9 for x in en],
         "gm_mS": [x*1e3 for x in GMS],
