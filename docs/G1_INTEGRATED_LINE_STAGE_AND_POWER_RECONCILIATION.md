@@ -1,7 +1,7 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 1.3  
-**Date:** 2026-11-30T18:32:09+02:00 (revision 1.3)  
+**Revision:** 1.4  
+**Date:** 2026-11-30T18:41:45+02:00 (revision 1.4)  
 **Status:** Current D-026 candidate and load schedule in Section 11; earlier D-023 line-stage circuit remains rejected  
 **Gate:** G1 system architecture (OPEN)  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4. This note does not approve tube types, operating points, topology or transformer ratings.
@@ -351,3 +351,18 @@ The 250 V total includes MM input gain 3.294 mA, MM post-RIAA stage 5.422 mA, D-
 The updated audio/indicator heater load is **40.32 VA**: eight E88CC, six ECC83S (two MM post-RIAA plus four line-stage tubes), two ECC99 and two 6E5. Adding a separate rectifier heater gives **46.62 VA** for the EZ81 winding option or **49.82 VA** for the GZ34S winding option. These are nominal current × voltage sums only. No transformer VA, secondary RMS current, rectifier/filter waveform, startup margin, mains tolerance, tube variation, PSU loss or thermal allowance is established.
 
 The D-026 circuit remains a quasi-static model candidate. It has not been run in LTspice/SPICE, checked for feedback stability, validated against JJ curves throughout the trajectory, measured or safety-reviewed. G1/G3 remain open.
+
+
+## 12. D-026 small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
+
+The separate MNA report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`; its calculation script is `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. The model includes tube inter-electrode capacitances, 0.47 µF input/interstage coupling, 220 µF output coupling, 30 kΩ / 22 µF global feedback, 22 pF stage-2 grid-to-plate compensation, 1 MΩ grid returns, grid stoppers, source resistance, 100 kΩ output-stage input and explicit nominal/stress stray-capacitance assumptions.
+
+| MNA result | Nominal | Stress |
+|---|---:|---:|
+| Active gain at 1 kHz | +22.586 dB | +22.517 dB |
+| Response at 50 kHz relative to 1 kHz | −0.368 dB | −0.155 dB |
+| Phase margin | 85.80° | 72.29° |
+| Gain margin | 29.24 dB | 22.26 dB |
+| Effective input capacitance at 1 kHz | 8.146 pF | 17.840 pF |
+
+The 22 pF compensation gives a useful margin improvement in the linearized MNA screen. It is not a released component choice or a physical stability result. The D-026 input load for G3 screening is now 1 MΩ || 8.15 pF nominal and 1 MΩ || 17.84 pF stress; 35.9 pF remains a historical stress case for the rejected D-023 stage. Full LTspice with exact layout parasitics, actual D-022/D-025 input networks, tone/DIRECT network, cable/load envelope and tube/component corners remains open. No SPICE simulation or physical measurement is claimed.
