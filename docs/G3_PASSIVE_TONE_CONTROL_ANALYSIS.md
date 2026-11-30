@@ -312,7 +312,7 @@ C_{in}\approx C_{gk}+C_{ga}(1-A_{v,plate})
 
 For a provisional 1 MΩ grid-return resistor in parallel with 4.61 pF, the first-order complex-load estimates are:
 
-| Frequency | |Z| | Phase |
+| Frequency | Impedance magnitude | Phase |
 |---:|---:|---:|
 | 1 kHz | 0.9996 MΩ | −1.66° |
 | 10 kHz | 960.5 kΩ | −16.15° |
