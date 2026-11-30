@@ -113,3 +113,10 @@ No LTspice/SPICE noise simulation, physical noise measurement, qualified safety 
 ## 9. Shared MM/RIAA gain correction — 2026-11-30
 
 The MM/RIAA gain used for this budget is corrected from 41.34 dB to 41.412 dB after removing a double-counted 90 Ω E88CC follower source impedance. The required total phono gains and cartridge thermal-noise densities are unchanged. The additional active MC gain ahead of the MM chain is now 25.066 dB for the DL-103 and 20.629 dB for the Quintet Red. Each gives approximately 5.376 mV RMS at the MM-chain input for the 2 V system reference and provisional +10 dB line gain.
+
+
+## 10. Candidate E88CC input-noise feasibility follow-on — 2026-11-30T23:10:12+02:00
+
+The follow-on screen in docs/G2_ACTIVE_MC_E88CC_INPUT_NOISE_FEASIBILITY_REV0_1.md applies the Blencowe empirical average-triode model to the existing MM E88CC input operating point (Ia=1.6313 mA, gm=4.3784 mS). It estimates 4.683 nV/√Hz at 1 kHz and 0.55084 µV RMS EIN over 200 Hz–20 kHz.
+
+This is substantially above the source-noise-based active-stage ceilings previously calculated for the DL-103 and Quintet Red. The present MM E88CC input section is therefore not a credible direct-active MC input under a 1–3 dB added-noise screen. This is not a rejection of all active tube MC topologies: a dedicated tube type, parallel sections or different operating point require a separate calculation and representative noise evidence. The result remains a literature-based average-tube estimate with material Koren gm/Q-point uncertainty; it is not JJ-specific measurement or an approved noise requirement.
