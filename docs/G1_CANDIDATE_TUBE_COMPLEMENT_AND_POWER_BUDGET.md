@@ -58,7 +58,7 @@ Manufacturer datasheet heater ratings used:
 | 6E5 | 2 | 0.30 A | 0.60 A | 3.78 VA |
 | **Audio + indicators subtotal** | **18** | — | **6.40 A** | **40.32 VA** |
 | EZ81 rectifier | 1 | 1.00 A | 1.00 A | 6.30 VA |
-| **Total with EZ81 heater** | **19** | — | **7.40 A equivalent at mixed voltages** | **46.62 VA** |
+| **Total with EZ81 heater** | **19** | — | **7.40 A aggregate on separate same-voltage windings** | **46.62 VA** |
 
 This is a nominal heater load sum only. It is not a transformer rating. Winding partition and heater reference are not selected:
 - EZ81 requires a separate heater winding because its cathode is at B+ potential; do not casually share its heater with low-voltage audio heaters.
