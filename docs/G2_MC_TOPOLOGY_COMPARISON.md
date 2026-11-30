@@ -1,6 +1,7 @@
 # G2 MC Input — SUT versus Active Tube Gain
 
 **Revision:** 0.7  
+**Updated:** 2026-11-30T22:29:22+02:00 (Europe/Vilnius)  
 **Status:** Engineering comparison; proposal only  
 **Gate:** G2 phono (preliminary analysis)  
 **Date:** 2026-11-29T22:46:21+02:00 (initial Git commit)
@@ -192,7 +193,7 @@ No SPICE simulation, physical measurement or safety review has been performed fo
 
 ## 11. Loaded LL1941 DCR follow-on — 2026-11-30
 
-The ideal turns-ratio output estimates in Sections 3 and 8 are superseded for the LL1941 candidate by `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` revision 0.2. That follow-on includes the published primary and secondary winding DCR and the provisional 47 kΩ secondary load.
+The ideal turns-ratio output estimates in Sections 3 and 8 are superseded for the LL1941 candidate by `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` revision 0.3. That follow-on includes the published primary and secondary winding DCR and the provisional 47 kΩ secondary load.
 
 Key corrected results:
 - LL1941 effective cartridge load: approximately 186.0 Ω at 1:16 and 46.5 Ω at 1:32.
