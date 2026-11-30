@@ -1,9 +1,9 @@
 # G1 Source and Gain Budget — Engineering Note
 
-**Revision:** 0.15  
-**Status:** Historical analytical working note; previous connector-gain results superseded by D-023  
+**Revision:** 0.16  
+**Status:** Historical source/gain scenarios; current conditional D-026 gain allocation is recorded in Section 9; earlier connector-gain figures are superseded  
 **Gate:** G1 system architecture (OPEN)  
-**Date:** 2026-11-29T22:43:35+02:00 (initial Git commit)
+**Date:** 2026-11-30T18:32:09+02:00 (revision 0.16)
 
 ## 1. Objective and affected requirements
 
