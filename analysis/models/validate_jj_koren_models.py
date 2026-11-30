@@ -19,19 +19,19 @@ def softplus(x):
     return max(x, 0.0) + log1p(exp(-abs(x)))
 
 
-def current(va, vgk, m):
-    if va <= 0:
+def current(vpk, vgk, m):
+    if vpk <= 0:
         return 0.0
-    e1 = va / m["kp"] * softplus(
-        m["kp"] * (1.0 / m["mu"] + (vgk + m["vct"]) / sqrt(m["kvb"] + va * va))
+    e1 = vpk / m["kp"] * softplus(
+        m["kp"] * (1.0 / m["mu"] + (vgk + m["vct"]) / sqrt(m["kvb"] + vpk * vpk))
     )
     return 2.0 * max(e1, 0.0) ** m["ex"] / m["kg1"]
 
 
-def small_signal(va, vgk, m, step=1e-3):
-    ip = current(va, vgk, m)
-    gm = (current(va, vgk + step, m) - current(va, vgk - step, m)) / (2 * step)
-    gp = (current(va + step, vgk, m) - current(va - step, vgk, m)) / (2 * step)
+def small_signal(vpk, vgk, m, step=1e-3):
+    ip = current(vpk, vgk, m)
+    gm = (current(vpk, vgk + step, m) - current(vpk, vgk - step, m)) / (2 * step)
+    gp = (current(vpk + step, vgk, m) - current(vpk - step, vgk, m)) / (2 * step)
     rp = 1.0 / gp
     return ip, gm, rp, gm * rp
 
@@ -81,8 +81,8 @@ def main():
         "JJ-ECC99": (150.0, -4.0, 18.0e-3, 9.5e-3, 2.3e3, 22.0),
     }
     print("Model vs JJ published typical-point screen (analytical Koren equation)")
-    for name, (va, vgk, ref_i, ref_gm, ref_rp, ref_mu) in typical.items():
-        ip, gm, rp, mu = small_signal(va, vgk, MODELS[name])
+    for name, (vpk, vgk, ref_i, ref_gm, ref_rp, ref_mu) in typical.items():
+        ip, gm, rp, mu = small_signal(vpk, vgk, MODELS[name])
         print(f"{name}:")
         print(f"  Ia {ip*1e3:.3f} mA vs {ref_i*1e3:.3f} mA ({(ip/ref_i-1)*100:+.1f}%)")
         print(f"  gm {gm*1e3:.3f} mA/V vs {ref_gm*1e3:.3f} mA/V ({(gm/ref_gm-1)*100:+.1f}%)")
