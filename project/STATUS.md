@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T11:01:20+02:00
+**Last updated:** 2026-11-30T18:08:55+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -29,11 +29,11 @@
 
 ## Downstream work (not G0 exit criteria)
 
-- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Preliminary proposal documented in `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.13; standards/manufacturer interface scenarios, conditional gain arithmetic, dual-6E5 loads, candidate tube complement, preliminary MM/line operating points and revised 120–160 mA base B+ estimate are documented. Complete output-stage integration, rail-by-rail power/transformer budget and material architecture decisions remain open.
+- [ ] G1: system block diagram, source/load interfaces, and gain/power budget. **Authorized; in progress.** Current architecture reconciliation is `docs/G1_SYSTEM_ARCHITECTURE.md` revision 0.24. D-022/D-025 carry the active ECC88 XLR and parallel-section ECC99 RCA candidates; D-023 rejects the previous ECC83S line-stage circuit. Consequently the earlier +9.36/+9.98 dB connector-gain figures are superseded. The known-load screening subtotal is 196.29–215.79 mA B+ and 32.76 VA heaters, excluding the replacement line/tone stage. Complete replacement-stage design, source-by-source gain/headroom, interface closure and updated power budget remain open.
 - [ ] G1/G4: confirm whether 10 kΩ is the minimum operating load for both output types; define representative amplifier input/cable loads.
 - [ ] G2: confirm MM connector/cable capacitance and MC loading/cartridge envelope; complete phono noise, overload/headroom and RIAA acceptance verification. A preliminary MM gain/operating-point candidate now exists.
 - [ ] G2/G5: compare shared filtered phono supply branch against dedicated rectifier/transformer.
-- [ ] G4: define XLR per-leg/differential output impedance, balance and CMRR; compare/recommend RCA and XLR topologies.
+- [ ] G4: complete the selected D-022 active ECC88 XLR and D-025 parallel ECC99 RCA circuits; calculate feedback, impedance, balance/CMRR, THD, load stability and fault behavior. D-022's impedance values remain design targets only.
 - [ ] G3: compare motorized potentiometer and relay-switched resistor attenuator; select exact line gain using system gain budget.
 - [ ] G3: engineer dual 6E5 channel indicators (detector, calibration, response, loading/isolation and supply).
 - [ ] G5: compare AC/DC heater supplies and complete B+ / heater calculations.
@@ -605,3 +605,15 @@ The parallel candidate improves calculated THD and impedance margin but increase
 - [ ] Synthesize the exact passive tone network and calculate its loaded response with the replacement line-stage input.
 - [ ] Complete replacement line-stage design and integrated source/gain/THD/noise/headroom budget.
 - [ ] No complete schematic, SPICE simulation, physical measurement, safety review or G1 closure occurred.
+
+
+## G1 architecture reconciliation correction — 2026-11-30T18:08:55+02:00
+
+- [x] Reconciled `docs/G1_SYSTEM_ARCHITECTURE.md` to revision 0.23 and then corrected its current power summary in revision 0.24; committed and re-fetched the document.
+- [x] Marked the former +9.36 dB RCA / +9.98 dB XLR connector-gain figures as superseded because they rely on the D-023-rejected ECC83S line stage and obsolete XLR gain assumptions.
+- [x] Cross-checked the integrated 201.97–221.47 mA B+ / 36.54 VA heater sum and found that it includes the rejected line-stage allocation (5.676 mA / 3.78 VA). Corrected current known-load subtotals to 196.29–215.79 mA B+ and 32.76 VA heaters, both excluding the replacement line/tone stage.
+- [ ] Design the replacement tube-only line/tone recovery stage and calculate its B+ current, heater load, gain, input admittance, headroom and distortion.
+- [ ] Recalculate the complete source-to-output gain/headroom budget with D-022/D-025 and the replacement line stage.
+- [ ] Update the integrated reconciliation note and complete the remaining G1 interface/power evidence review.
+
+No G1 gate closure, complete circuit, SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed.
