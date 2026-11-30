@@ -236,6 +236,8 @@ At this nominal elevation, both calculated polarities have approximately 40.9 V 
 
 This is only a static arithmetic optimization. The heater reference supply, winding isolation, startup/shutdown trajectory, open-reference fault, heater-to-cathode leakage, ripple and tolerance must be designed and reviewed. Do not implement the reference from this calculation alone.
 
+**Superseding startup/AC calculation:** the static +21.07 V optimum above does not include the 6.3 V RMS AC heater waveform or the cathode-at-0-V startup condition. The subsequent [startup-inclusive H-K screen](G1_ACTIVE_ECC88_XLR_HEATER_REFERENCE_STARTUP_SCREEN_REV0_1.md) derives a provisional feasible common-reference interval of −11.85 V to +55.55 V and a maximin target of approximately +21.85 V DC, with approximately 33.70 V nominal margin to each polarity limit when the heater waveform is balanced about its midpoint. This remains an analytical proposal, not a selected heater reference or winding.
+
 ## 10. Balance, common-mode and feedback issues
 
 The differential pair needs a high-output-impedance tail source and matched plate loads to achieve good single-ended-to-differential conversion and common-mode rejection. The ideal tail source used for the DC and gain calculations has infinite small-signal output resistance; no real implementation has been chosen.
