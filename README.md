@@ -65,6 +65,8 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 55. [Active ECC88 XLR nonlinear headroom calculation script](analysis/xlr/active_ecc88_nonlinear_headroom_screen.py)
 56. [Active ECC88 XLR nonlinear mismatch sensitivity](docs/G1_ACTIVE_ECC88_XLR_NONLINEAR_MISMATCH_SCREEN_REV0_1.md)
 57. [Active ECC88 XLR nonlinear mismatch calculation script](analysis/xlr/active_ecc88_nonlinear_mismatch_screen.py)
+58. [ECC88 Koren one-point normalization sensitivity](docs/G1_E88CC_KOREN_ONE_POINT_NORMALIZATION_SENSITIVITY_REV0_1.md)
+59. [ECC88 Koren one-point normalization calculation script](analysis/xlr/e88cc_koren_one_point_normalization.py)
 
 ## Repository principles
 
