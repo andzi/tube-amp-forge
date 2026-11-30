@@ -56,6 +56,27 @@ def cmrr_db(gm1, rp1, ra1, gm2, rp2, ra2, ztail):
     return 20.0 * log10(abs(vd_to_diff / vcm_to_diff)), vcm_to_diff, vd_to_diff
 
 
+def mismatch_limit(target_db, parameter, ztail=122_600.0):
+    """Return symmetric +/- mismatch around nominal giving target CMRR."""
+    low, high = 0.0, 0.5
+    for _ in range(80):
+        delta = (low + high) / 2.0
+        if parameter == "gm":
+            values = (gm * (1 + delta), rp, ra, gm * (1 - delta), rp, ra)
+        elif parameter == "rp":
+            values = (gm, rp * (1 + delta), ra, gm, rp * (1 - delta), ra)
+        elif parameter == "ra":
+            values = (gm, rp, ra * (1 + delta), gm, rp, ra * (1 - delta))
+        else:
+            raise ValueError("parameter must be gm, rp or ra")
+        db, _, _ = cmrr_db(*values, ztail)
+        if db >= target_db:
+            low = delta
+        else:
+            high = delta
+    return (low + high) / 2.0
+
+
 def main():
     gm = 9.745e-3       # S, JJ E88CC Koren local value at candidate point
     rp = 3497.0         # ohm, same Koren local point
@@ -76,6 +97,12 @@ def main():
             db, vcm, vd = cmrr_db(*values, ztail)
             result = "ideal (matched)" if db == float("inf") else f"{db:8.2f} dB"
             print(f"{label:27s} {result:>16s}  Vcm->Vdiff={vcm:+.6g} V")
+    print("\\nSymmetric +/- single-parameter mismatch limits at 122.6 kΩ:")
+    for target in (60.0, 70.0, 80.0):
+        gm_limit = 100.0 * mismatch_limit(target, "gm")
+        rp_limit = 100.0 * mismatch_limit(target, "rp")
+        ra_limit = 100.0 * mismatch_limit(target, "ra")
+        print(f"{target:.0f} dB: gm +/-{gm_limit:.4f}%, rp +/-{rp_limit:.4f}%, Ra +/-{ra_limit:.4f}%")
 
 
 if __name__ == "__main__":
