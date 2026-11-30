@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T21:10:00+02:00
+**Last updated:** 2026-11-30T22:20:33+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -734,3 +734,15 @@ This correction supersedes the earlier status wording that called 99.9 pF the no
 - [ ] Recheck the heater reference against the complete preamplifier tube complement and separate heater domains.
 
 This correction invalidates the former +80 V MM heater-elevation proposal. The +40 V value is an engineering candidate only; it is not a user-approved design decision or a qualified safety clearance.
+
+
+## G2 MM cartridge loading response screen — 2026-11-30T22:20:33+02:00
+
+- [x] Created `docs/G2_MM_CARTRIDGE_LOADING_RESPONSE_REV0_1.md` and reproducible `analysis/phono/mm_cartridge_loading_response.py`.
+- [x] Calculated the E88CC input Miller-capacitance estimates using JJ typical capacitances (31.24 pF) and the unvalidated Koren capacitances (49.93 pF); including the candidate's assumed 50 pF fixed shunt gives 81.24 pF and 99.93 pF respectively. Neither is a guaranteed maximum.
+- [x] Calculated the representative Ortofon 2M Red series-RL / 47 kΩ-parallel-C response for 150, 200, 250 and 300 pF total capacitance over 20 Hz–20 kHz. At 20 kHz, the model gives −5.774, −6.785, −8.025 and −9.302 dB relative to 1 kHz respectively; the loaded peak rises to approximately +0.995 dB at 300 pF.
+- [x] Cross-checked the undamped LC resonance by the closed-form equation and reran the 100,001-point logarithmic sweep independently in Python. No SPICE or physical measurement was performed.
+- [ ] Define the intended MM cartridge compatibility envelope and actual cable/arm capacitance; calculate practical switched-capacitor values and tolerance/parasitic sensitivity.
+- [ ] Integrate cartridge source loading with the complete RIAA transfer and perform MM noise and overload/headroom calculations.
+
+The loading calculation is an analytical lumped R-L-C screen only. It does not change requirements, approve an input capacitance or loading value, or close G2.
