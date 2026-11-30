@@ -229,3 +229,10 @@ The cited GZ34S 250 mA capacitor-input examples are 27.096 mA above the upper DC
 If the optional 0D3/VR150 branch replaces the 9.38–9.48 mA unregulated indicator load, the updated screening range becomes approximately **210.21–252.79 mA**. Its upper case exceeds the cited 250 mA GZ34S examples, before design margin. Keep the regulator excluded from the baseline candidate unless the complete supply is redesigned and revalidated.
 
 No rectifier operating point, transformer secondary, reservoir capacitor, filter topology, winding RMS current, transformer VA or safety behavior is selected by this update. G5 remains OPEN.
+
+
+## PHONO branch RC isolation follow-on — 2026-11-30T23:10:12+02:00
+
+See docs/G2_PHONO_BPLUS_BRANCH_RC_SCREEN_REV0_1.md for a conditional calculation using the current candidate stereo PHONO loads (24.014 mA on the 180 V follower domain and 8.676 mA on the 250 V gain domain). A nominal 250 V-to-180 V resistor dropper would require approximately 2.915 kΩ, dissipate 1.681 W and exhibit ±7 V / ±14 V rail shift for illustrative ±10% / ±20% current changes. Ideal two-section RC ripple attenuation was calculated for both domains, but actual source impedance, transformer regulation, stage supply sensitivity, capacitor parasitics and startup/fault behavior remain open.
+
+This does not select shared or dedicated rectification, a transformer, rectifier, B+ rail, resistor or capacitor. G5 remains OPEN.
