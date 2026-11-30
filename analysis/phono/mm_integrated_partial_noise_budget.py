@@ -20,6 +20,7 @@ from mm_riaa_network_noise import (
     resistor_noise_output_psd, equilibrium_crosscheck,
 )
 from mm_stage_resistor_noise import calculate as calculate_stage_resistor_noise
+from mm_grid_reference_noise import calculate as calculate_grid_reference_noise
 
 F_MIN, F_MAX, POINTS = 200.0, 20_000.0, 100_001
 TOTAL_CAP_PF = (150.0, 200.0, 250.0, 300.0)
@@ -78,6 +79,7 @@ def main():
     ]
     tube_stage_uV, tube_total_uV = calculate_tube_noise()
     stage_resistor_uV, stage_resistor_total_uV = calculate_stage_resistor_noise()
+    grid_reference_uV, grid_reference_total_uV = calculate_grid_reference_noise()
     riaa_rms, riaa_error = calculate_riaa_resistor_noise(frequencies)
 
     print("Partial MM phono noise budget")
@@ -89,6 +91,9 @@ def main():
     print("Stage plate/cathode/output-load resistor terms (uV RMS): " +
           ", ".join(f"{x:.6f}" for x in stage_resistor_uV))
     print(f"Stage resistor/output-load RSS: {stage_resistor_total_uV:.6f} uV RMS")
+    print("Q2/Q4 1 MOhm grid-reference resistor terms (uV RMS): " +
+          ", ".join(f"{x * 1e6:.6f}" for x in grid_reference_uV))
+    print(f"Q2/Q4 grid-reference resistor RSS: {grid_reference_total_uV * 1e6:.6f} uV RMS")
     print("N1 RIAA resistor terms (R1, R2, 1M grid), uV RMS: " +
           ", ".join(f"{x * 1e6:.6f}" for x in riaa_rms))
     print(f"N1 RIAA resistor RSS: {sqrt(sum(x*x for x in riaa_rms))*1e6:.6f} uV RMS")
@@ -105,6 +110,7 @@ def main():
             subtotal = sqrt(
                 tube_total_uV**2
                 + stage_resistor_total_uV**2
+                + grid_reference_total_uV**2
                 + input_total**2 * 1e12
                 + sum(x*x for x in riaa_rms) * 1e12
             )
