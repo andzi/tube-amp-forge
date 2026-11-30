@@ -163,3 +163,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 114. [G2 active MC E88CC input-noise feasibility screen](docs/G2_ACTIVE_MC_E88CC_INPUT_NOISE_FEASIBILITY_REV0_1.md)
 
 115. [G2 PHONO B+ branch RC isolation screen](docs/G2_PHONO_BPLUS_BRANCH_RC_SCREEN_REV0_1.md)
+
+116. [G2 MM stage resistor thermal-noise follow-on](docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md)
+117. [Reproducible MM stage resistor thermal-noise calculation](analysis/phono/mm_stage_resistor_noise.py)
