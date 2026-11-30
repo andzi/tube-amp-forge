@@ -1,7 +1,8 @@
 # G1 ECC83S Two-Stage Global-Feedback Line-Stage Candidate
 
-**Created:** 2026-11-30T18:24:18+02:00  
-**Revision:** 0.1  
+**Created:** 2026-11-30T18:24:18+02:00
+**Updated:** 2026-11-30T18:32:09+02:00  
+**Revision:** 0.2  
 **Status:** Engineering-selected candidate under delegated authority; analytical screening only; not a frozen or approved circuit  
 **Gate:** G1 OPEN  
 **Requirements:** SYS-002, PERF-001…PERF-007, PERF-011, OUT-006, OUT-007, SIM-001  
@@ -90,14 +91,14 @@ The script solves the nonlinear Koren current equations at 512 equally spaced ph
 
 | Line-stage output | Required input | H2–H10 THD | Relevant node ranges |
 |---:|---:|---:|---|
-| 1.073 V RMS | 0.078919 V RMS | **0.002390%** | Gain-stage plates 197.276–197.449 V and 195.777–198.947 V; follower cathode 79.245–82.284 V |
-| 5.365 V RMS | 0.395344 V RMS | **0.012093%** | Gain-stage plates 196.926–197.793 V and 189.408–205.292 V; follower cathode 73.150–88.375 V |
+| 1.073 V RMS | 0.079140 V RMS | **0.002390%** | Gain-stage plates 197.276–197.449 V and 195.779–198.945 V; follower cathode 79.247–82.282 V |
+| 5.365 V RMS | 0.395713 V RMS | **0.012093%** | Gain-stage plates 196.928–197.792 V and 189.435–205.266 V; follower cathode 73.176–88.350 V |
 
-At the 5.360 V RMS condition:
-- Gain-triode plate dissipation remains approximately 0.151 W maximum in the modelled waveform.
-- Follower current is approximately 1.508–2.510 mA.
-- Follower plate dissipation peaks at approximately 0.406 W.
-- Follower cathode-resistor dissipation peaks at approximately 0.194 W.
+At the 5.365 V RMS condition:
+- Gain-triode plate dissipation peaks at approximately 0.167 W in the modelled waveform.
+- Follower current is approximately 1.510–2.508 mA.
+- Follower plate dissipation peaks at approximately 0.4055 W.
+- Follower cathode-resistor dissipation peaks at approximately 0.1942 W.
 
 A 1024-phase repeat produced 0.002390025% and 0.012093002%, respectively, confirming numerical convergence against the 512-phase results to the shown precision. This is a numerical phase-sampling cross-check, not an independent model or simulator validation.
 
@@ -108,28 +109,28 @@ The project working gain definition is connector-to-connector gain at maximum vo
 Using provisional losses:
 - 50 kΩ T-pad at maximum setting: −6.02 dB.
 - Passive tone network flat loss / matched DIRECT reference pad: −6.00 dB (not synthesized or verified).
-- D-025 parallel ECC99 RCA stage: approximately −0.60 dB.
+- D-025 parallel ECC99 RCA stage: approximately −0.612 dB (1.000 V output / 1.073 V input; 5.000 V output / 5.365 V input).
 - Proposed active line-stage gain: +22.644 dB.
 
 Conditional net RCA gain:
 [
-22.644-6.02-6.00-0.60=+10.024 mathrm{dB}.
+22.644 - 6.02 - 6.00 - 0.612 = +10.012 dB.
 ]
 
-For matched XLR gain, carry a D-022 closed-loop differential-stage target of approximately −0.60 dB, so the common line-stage gain allocation can remain the same. The D-022 feedback network is not yet designed; this is a target, not a result.
+For matched XLR gain, carry a D-022 closed-loop differential-stage target of approximately −0.612 dB, so the common line-stage gain allocation can remain the same. The D-022 feedback network is not yet designed; this is a target, not a result.
 
-For 1 V RMS RCA connector output, the line stage must deliver approximately 1.07 V RMS to the D-025 stage. For 5 V RMS connector output, it must deliver approximately 5.36 V RMS. The line-stage THD values above are evaluated at those internal levels.
+For 1 V RMS RCA connector output, the line stage must deliver approximately 1.073 V RMS to the D-025 stage. For 5 V RMS connector output, it must deliver approximately 5.365 V RMS. The line-stage THD values above are evaluated at those internal levels.
 
 D-025 separately reports 0.00621% at 1 V RMS and 0.03116% at 5 V RMS. A conservative upper bound on the combined H2–H10 THD magnitude is the sum of the two stage THD magnitudes (no beneficial harmonic phase cancellation credited):
 
 | Connector output | Line-stage THD | D-025 RCA-stage THD | Conservative sum | Approved limit |
 |---:|---:|---:|---:|---:|
-| 1 V RMS | 0.002383% | 0.00621% | **0.008600%** | 0.010% |
-| 5 V RMS | 0.012081% | 0.03116% | **0.043253%** | 0.100% |
+| 1 V RMS | 0.002390% | 0.00621% | **0.008600%** | 0.010% |
+| 5 V RMS | 0.012093% | 0.03116% | **0.043253%** | 0.100% |
 
-This gives approximately 14.1% relative margin to the 1 V limit and 56.8% to the 5 V limit in the separate-model magnitude-sum screen. The 1 V margin is not generous. The output-stage figures come from a separate model calculation; this is not a cascaded system simulation and does not include tube mismatch or tolerance.
+This gives approximately 14.0% relative margin to the 1 V limit and 56.7% to the 5 V limit in the separate-model magnitude-sum screen. The 1 V margin is not generous. The output-stage figures come from a separate model calculation; this is not a cascaded system simulation and does not include tube mismatch or tolerance.
 
-For XLR, the earlier D-022 no-feedback ideal-symmetry model reports 0.000269% at 1 V and 0.006727% at 5 V. Adding these magnitudes to the line-stage values gives 0.002652% and 0.018808%, respectively, but the XLR feedback circuit, balance and mismatch behavior remain open. Do not treat these sums as an XLR compliance prediction.
+For XLR, the earlier D-022 no-feedback ideal-symmetry model reports 0.000269% at 1 V and 0.006727% at 5 V. Adding these magnitudes to the line-stage values gives 0.002659% and 0.018820%, respectively, but the XLR feedback circuit, balance and mismatch behavior remain open. Do not treat these sums as an XLR compliance prediction.
 
 ## 7. System power-budget update if this candidate is retained
 
