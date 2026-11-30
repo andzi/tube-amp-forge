@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T09:13:20+02:00
+**Last updated:** 2026-11-30T09:16:50+02:00
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -281,3 +281,20 @@ Manufacturer-datasheet arithmetic only. No SPICE simulation, transformer charact
 - [ ] Define a complete active differential circuit and calculate both triodes' DC operating points, dissipation, common-mode, swing, CMRR, heater-cathode stress and feedback stability.
 
 Datasheet/model arithmetic only. No SPICE simulation, physical measurement, safety review, topology approval or G1 closure is claimed. G1 remains OPEN.
+
+
+## G1 active ECC88 differential proposed operating-point calculation — 2026-11-30T09:16:50+02:00
+
+- [x] Created and linked `docs/G1_ACTIVE_ECC88_DIFFERENTIAL_PROPOSED_OPERATING_POINT_REV0_1.md`.
+- [x] Screened a proposed 180 V active XLR arrangement using one ECC88 long-tailed differential pair and one ECC88 dual cathode-follower output stage per channel.
+- [x] With an ideal 16.23 mA tail current boundary condition and 10 kΩ plate loads, the Koren DC solution is 8.114 mA per differential triode, 98.864 V plate, 2.028 V common cathode, 96.836 V plate-to-cathode and 0.786 W plate dissipation.
+- [x] With 98.864 V direct-coupled follower grids, 180 V plates and 10 kΩ cathode resistors, the Koren solution is 10.016 mA, 100.161 V cathode, −1.297 V grid-to-cathode, 79.839 V plate-to-cathode and 0.800 W plate dissipation per follower.
+- [x] Screened 5 V RMS differential / 10 kΩ headroom: approximately 0.209 V RMS differential input, 2.64 V RMS per follower grid and 2.50 V RMS per output leg in the linear small-signal model.
+- [x] Screened follower output impedance at approximately 88.5 Ω per leg / 177–180 Ω differential including the provisional 470 µF output coupling capacitor at 20 Hz. Compliance depends on the still-unresolved PERF-007 XLR convention.
+- [x] Calculated approximately 13.05 W stereo tube-load DC power on the assumed 180 V rail and 7.56 VA nominal heater load for four E88CC tubes; an actual tube tail source would add load.
+- [x] Optimized the common heater reference for the two nominal cathode-voltage domains: approximately +21.1 V gives about 40.9 V nominal margin to both asymmetric JJ heater-cathode limits.
+- [ ] Select and calculate the physical tail-current source, including compliance, startup, fault state and supply demand.
+- [ ] Digitize JJ E88CC curves and validate the model in the actual proposed operating regions; Koren typical-point mismatch remains material.
+- [ ] Complete full nonlinear THD, CMRR, noise, frequency response, feedback stability, output protection and safety analysis.
+
+This is a Koren-model analytical proposal only. The 180 V rail, topology and all component values remain unapproved. No SPICE simulation, physical measurement, safety review or G1 closure is claimed. G1 remains OPEN.
