@@ -1,6 +1,6 @@
 # G1 Integrated Line-Stage and Power Reconciliation
 
-**Revision:** 0.8  
+**Revision:** 0.9  
 **Date:** 2026-11-30T01:02:23+02:00 (initial Git commit; converted from GitHub UTC timestamp)  
 **Status:** Preliminary analytical reconciliation; proposals only  
 **Gate:** G1 system architecture (OPEN)  
@@ -287,3 +287,25 @@ No LTspice simulation, physical measurement, hardware work or qualified safety r
 
 
 **Revision 0.8 correction (2026-11-30T01:08:42+02:00; Git commit timestamp):** Assigned the unregulated 6E5 planning load to the 250 V candidate domain for a complete conditional rail-current/power sum. With the proposed 12.007 mA/channel volume buffer, the candidate branch currents sum to 127.8–159.9 mA and tube-load rail power is 28.99–37.65 W before PSU losses. If the volume buffer remains at 8 mA/channel, the low-end rail-power estimate is approximately 27.55 W. The optional 0D3 case is separately treated as an upstream 240–350 V branch.
+
+
+## 9. Reconciliation update after RCA/XLR candidate selections — 2026-11-30T10:59:52+02:00
+
+This section supersedes the earlier candidate output-stage current rows in Section 3. D-025 now carries the parallel-section ECC99 RCA output candidate, and D-022 carries the active ECC88 differential XLR candidate.
+
+| Function | Current working candidate | Stereo B+ current |
+|---|---|---:|
+| MM input gain + RIAA follower | 2 E88CC, prior operating-point estimate | 27.31 mA |
+| MM post-RIAA gain + buffer | 2 ECC83S, prior operating-point estimate | 5.42 mA |
+| Volume buffers | 2 E88CC, exploratory 8–12 mA/tube | 16–24 mA |
+| LINE/tone gain/recovery | 2 ECC83S complement retained provisionally; present circuit topology rejected by D-023 | 5.68 mA provisional only |
+| RCA output | 2 ECC99, both sections paralleled per channel, D-025 | 71.38 mA |
+| XLR output | 4 E88CC, active differential pair plus two cathode followers per channel | 66.8–78.2 mA over the modelled 5 V swing; 72.52 mA nominal |
+| 6E5 indicators | 2 tubes, existing planning estimate | 9.38–9.48 mA |
+| **Updated screening total** | No load margin included | **201.97–221.47 mA** |
+
+The range uses the low/high XLR current over its modelled output swing, the 16–24 mA volume-buffer envelope, and the 9.38–9.48 mA 6E5 planning range. It is not a guaranteed maximum or transformer/rectifier rating. It excludes tolerance, tube spread, ageing, mains variation, startup and all unmodelled loads.
+
+The heater allocation becomes eight E88CC, four ECC83S, two ECC99 and two 6E5: 36.54 VA audio/indicator heater load. Add a separate 6.3 V / 1 A EZ81 winding (6.3 VA) or 5 V / 1.9 A GZ34S winding (9.5 VA), giving 42.84 VA or 46.04 VA nominal total respectively.
+
+The optional 0D3 regulator branch is not carried in the current baseline candidate: its previously estimated replacement load would raise the B+ envelope to 208.78–251.36 mA, brushing/exceeding the GZ34S 250 mA examples with no margin. GZ34S remains the leading rectifier candidate; no transformer voltage, reservoir capacitor, filter topology or PSU architecture is selected.
