@@ -22,19 +22,19 @@ def softplus(x):
     return max(x, 0.0) + log1p(exp(-abs(x)))
 
 
-def current(va, vgk, m):
-    if va <= 0:
+def current(vpk, vgk, m):
+    if vpk <= 0:
         return 0.0
-    e1 = va / m["kp"] * softplus(
-        m["kp"] * (1.0 / m["mu"] + (vgk + m["vct"]) / msqrt(m["kvb"] + va * va))
+    e1 = vpk / m["kp"] * softplus(
+        m["kp"] * (1.0 / m["mu"] + (vgk + m["vct"]) / msqrt(m["kvb"] + vpk * vpk))
     )
     return 2.0 * max(e1, 0.0) ** m["ex"] / m["kg1"]
 
 
-def small_signal(va, vgk, m, step=1e-3):
-    ip = current(va, vgk, m)
-    gm = (current(va, vgk + step, m) - current(va, vgk - step, m)) / (2 * step)
-    gp = (current(va + step, vgk, m) - current(va - step, vgk, m)) / (2 * step)
+def small_signal(vpk, vgk, m, step=1e-3):
+    ip = current(vpk, vgk, m)
+    gm = (current(vpk, vgk + step, m) - current(vpk, vgk - step, m)) / (2 * step)
+    gp = (current(vpk + step, vgk, m) - current(vpk - step, vgk, m)) / (2 * step)
     return ip, gm, 1.0 / gp, gm / gp
 
 
