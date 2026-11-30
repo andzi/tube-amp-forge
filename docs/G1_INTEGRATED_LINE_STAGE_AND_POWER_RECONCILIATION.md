@@ -355,7 +355,7 @@ The D-026 circuit remains a quasi-static model candidate. It has not been run in
 
 ## 12. D-026 small-signal MNA AC and stability update — 2026-11-30T18:41:45+02:00
 
-The separate MNA report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_1.md`; its calculation script is `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. The model includes tube inter-electrode capacitances, 0.47 µF input/interstage coupling, 220 µF output coupling, 30 kΩ / 22 µF global feedback, 22 pF stage-2 grid-to-plate compensation, 1 MΩ grid returns, grid stoppers, source resistance, 100 kΩ output-stage input and explicit nominal/stress stray-capacitance assumptions.
+The separate MNA report is `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md`; its calculation script is `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. The model includes tube inter-electrode capacitances, 0.47 µF input/interstage coupling, 220 µF output coupling, 30 kΩ / 22 µF global feedback, 22 pF stage-2 grid-to-plate compensation, 1 MΩ grid returns, grid stoppers, source resistance, 100 kΩ output-stage input and explicit nominal/stress stray-capacitance assumptions.
 
 | MNA result | Nominal | Stress |
 |---|---:|---:|
