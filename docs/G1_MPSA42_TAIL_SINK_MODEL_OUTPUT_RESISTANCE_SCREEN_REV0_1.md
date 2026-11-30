@@ -35,7 +35,7 @@ From the corrected NPN tail-sink screen, per channel:
 - (I_C=16.227\;mA)
 - (V_C=1.9708\;V)
 - (V_B=0.700\;V)
-- (V_{CE}=2.0284\;V), because the illustrative emitter is at 0 V
+- (V_{CE}=1.9708\;V), because the illustrative emitter is at 0 V
 - (R_E=296.3\;\Omega), unbypassed
 - conservative analytical β assumption = 25
 - (g_m=I_C/V_T=0.6277\;S), using (V_T=25.85\;mV) at 25 °C
@@ -73,11 +73,11 @@ R_{tail,DC}\approx F r_o+R_E
 \]
 
 \[
-R_{tail,DC}\approx194.4(697.6)+296.3
+R_{tail,DC}\approx194.4(694.0)+296.3
 \approx135.2\;k\Omega
 \]
 
-This model-based estimate is above the 51.3 kΩ first-order 60 dB CMRR sizing threshold, but below the 0.5 MΩ investigation target. Using the ECC88 candidate (g_m=10.001\;mS):
+This model-based estimate is above the 50.0 kΩ first-order 60 dB CMRR sizing threshold, but below the 0.5 MΩ investigation target. Using the ECC88 candidate (g_m=10.001\;mS):
 
 \[
 CMRR_{1st}\approx20\log_{10}(2g_mR_{tail})
@@ -92,34 +92,34 @@ The model gives (C_{JC}=9.8356\;pF), (V_{JC}=0.35\;V), and (M_{JC}=0.28065). Wit
 
 \[
 C_{JC,eff}\approx\frac{C_{JC}}{(1+V_R/V_{JC})^{M_{JC}}}
-\approx6.33\;pF
+\approx6.40\;pF
 \]
 
 At 20 kHz:
 
 \[
-|X_{CJC}|=\frac{1}{2\pi fC}\approx1.256\;M\Omega
+|X_{CJC}|=\frac{1}{2\pi fC}\approx1.244\;M\Omega
 \]
 
 Treating this capacitance as a simple shunt to an AC-grounded base gives:
 
 \[
-R_{tail,20k}\approx135.9\;k\Omega\parallel1.256\;M\Omega
+R_{tail,20k}\approx135.2\;k\Omega\parallel1.256\;M\Omega
 \approx122.1\;k\Omega
 \]
 
-The corresponding first-order CMRR screen is approximately 67.8 dB. This simplified calculation does not include the full transistor hybrid-π network, base-reference impedance, emitter-node coupling, board parasitics or the full differential-pair AC circuit. It is not a substitute for AC simulation with a validated model.
+The corresponding first-order CMRR screen is approximately 67.7 dB. This simplified calculation does not include the full transistor hybrid-π network, base-reference impedance, emitter-node coupling, board parasitics or the full differential-pair AC circuit. It is not a substitute for AC simulation with a validated model.
 
 ## 6. Interpretation
 
 | Screen | Model-based estimate | Disposition |
 |---|---:|---|
-| 51.3 kΩ minimum first-order tail-impedance screen | 135.9 kΩ at low frequency; about 122.6 kΩ at 20 kHz in the simple capacitance screen | Passes this one unvalidated model case only |
+| 51.3 kΩ minimum first-order tail-impedance screen | 135.2 kΩ at low frequency; about 122.0 kΩ at 20 kHz in the simple capacitance screen | Passes this one unvalidated model case only |
 | 0.5 MΩ investigation target | Not reached | Fails this model case |
 | Complete XLR CMRR | Not calculated | Open |
 | Guaranteed MPSA42 output resistance | Not specified by datasheet | Not established |
 
-The model's VAF is low enough that emitter degeneration is helpful but does not reach the 0.5 MΩ investigation target. A Wilson or cascode might raise output resistance, but the available tail-node compliance is only about 2.03 V; no such topology should be adopted until a specific circuit demonstrates adequate minimum compliance and startup/fault behavior.
+The model's VAF is low enough that emitter degeneration is helpful but does not reach the 0.5 MΩ investigation target. A Wilson or cascode might raise output resistance, but the available tail-node compliance is only about 1.97 V; no such topology should be adopted until a specific circuit demonstrates adequate minimum compliance and startup/fault behavior.
 
 ## 7. Required validation
 
