@@ -177,3 +177,8 @@ The original 108.50–110.54 µV RMS subtotal above omitted Q1/Q2/Q3/Q4 plate/ca
 ## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
 
 The previous corrected subtotal still omitted Q2 and Q4 1 MΩ grid-return resistor thermal noise to the proposed +80 V reference. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 48.6725 µV (Q2) and 17.3061 µV (Q4), RSS 51.6576 µV RMS. The current included-source MM subtotal is therefore 125.9532–127.7121 µV RMS for 150–300 pF total cartridge capacitance, 200 Hz–20 kHz unweighted. The prior 114.8725–116.7984 µV values are superseded. The reference supply's own noise and output impedance remain excluded.
+
+
+## Applicability after Q4 headroom rejection — 2026-11-30T23:59:00+02:00
+
+All partial MM noise totals in this report and its follow-ons use the former ECC83S Q4 final follower with a 1 MΩ grid return. That Q4 operating point has since been rejected for headroom in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. The totals remain historical evidence for that candidate only; they are not the current redesign noise budget. Recalculate the complete MM noise budget after the final-follower topology and grid-return value are validated. The exploratory ECC99 candidate currently carries a 200 kΩ grid return and has no ECC99 tube-noise model or measurement.
