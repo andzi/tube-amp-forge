@@ -910,3 +910,20 @@ The 76.685 µV RMS result is a model-based average-tube estimate, not a JJ-speci
 - [ ] Compare shared filtered PHONO supply branch against dedicated rectifier/transformer using ripple/coupling analysis.
 
 The partial RSS excludes other stage-resistor noise, supply ripple/hum, heater coupling, microphonics, layout pickup and line-stage noise. Blencowe constants are historical average-valve estimates; Koren-derived Q-points/gm remain uncertain. The original Blencowe PDF binary is still not in `docs/sources/`; it remains attached to the project conversation. No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
+
+## G2 LL1941 SUT-fed MC integrated partial noise screen — 2026-11-30T23:09:40+02:00
+
+- [x] Used Lundahl's manufacturer LL1941 winding DCR and connection ratios with the Denon DL-103 and Ortofon Quintet Red manufacturer cartridge reference data.
+- [x] Built a secondary-side two-node complex network including SUT Thevenin resistance (cartridge plus primary/secondary DCR), provisional 47 kΩ load, 2.2 µF coupling, 1 MΩ grid return, 50 pF fixed shunt and 31.24 pF JJ-typical E88CC Miller estimate.
+- [x] Propagated the SUT source/winding, 47 kΩ load and 1 MΩ grid-return thermal noise through the candidate MM/RIAA chain; combined with the existing Blencowe four-triode estimate and N1 RIAA resistor noise over 200 Hz–20 kHz.
+- [x] Calculated partial output-noise RSS of 116.83 µV (DL-103 1:16), 89.65 µV (Quintet Red 1:16) and 108.71 µV (Quintet Red 1:32). These are partial unweighted estimates, not complete S/N results.
+- [x] Calculated loaded 1 kHz phono outputs of 0.4547 V, 0.8933 V and 1.6042 V respectively using the full secondary-to-grid and MM/RIAA transfer.
+- [x] Cross-checked the input network against 4kT Re{Zth} at five spot frequencies for all three cases; relative discrepancies were below 7e-16.
+- [x] Added `docs/G2_MC_SUT_INTEGRATED_PARTIAL_NOISE_SCREEN_REV0_1.md` and `analysis/phono/sut_integrated_partial_noise.py`; linked both in README.
+- [ ] Obtain LL1941 equivalent-circuit parameters or loaded frequency-response data; current SUT model is resistive only.
+- [ ] Add remaining stage-resistor/reference noise and physical pickup/hum terms.
+- [ ] Validate the E88CC model/noise estimate and obtain representative tube-noise data.
+- [ ] Complete full-band nonlinear overload/headroom and SUT low-frequency core-flux checks.
+- [ ] Compare shared filtered PHONO branch with dedicated rectifier/transformer.
+
+No transformer measurement, SPICE simulation, physical noise measurement, qualified safety review or G2 gate closure is claimed.
