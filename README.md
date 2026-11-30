@@ -173,3 +173,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 120. [Reproducible MM follower grid-reference resistor noise calculation](analysis/phono/mm_grid_reference_noise.py)
 
 121. [G2 PHONO +80 V grid-reference supply sensitivity](docs/G2_PHONO_80V_GRID_REFERENCE_SUPPLY_SCREEN_REV0_1.md)
+
+122. [G2 LL1941 MC input overload screen](docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md)
