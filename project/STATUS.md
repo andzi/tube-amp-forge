@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T02:07:04+02:00  
+**Last updated:** 2026-11-30T08:42:20+02:00  
 **Overall phase:** System architecture (G1)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 explicitly approved by the user on 2026-11-29; G1 authorized  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -80,11 +80,22 @@ These are preliminary analytical documents only. No subsystem gate is passed, no
 
 ## Output-stage engineering queue
 
+- [x] Created `docs/G1_XLR_DIFFERENTIAL_DRIVER_CALCULATIONS_REV0_1.md` revision 0.1: quantified LL1970 winding ratios/tertiary feedback voltage, first-order output-impedance/feedback screens, active ECC88 differential candidate output loading/impedance, and heater-load comparison. Both remain proposals; no feedback circuit, operating point or topology is approved.
 - [ ] Compare tube-only active differential XLR implementations: dedicated differential tube stage versus single-ended voltage stage plus active tube phase splitter.
 - [ ] Compare active differential tube XLR against transformer-balanced XLR, retaining D-004's required alternatives.
 - [ ] Evaluate global-feedback and no-global-feedback variants without assuming feedback is required.
 - [ ] Compare dedicated single-ended RCA tube buffer against shared-stage derivation and recommend the better fit to approved requirements.
 - [ ] Calculate gain/headroom, differential and per-leg swing, current, THD, noise, output impedance, balance/CMRR, capacitive-load behavior, power and thermal margins using candidate datasheets.
+
+## G1 XLR differential-driver calculation update — 2026-11-30T08:42:20+02:00
+
+- [x] Created `docs/G1_XLR_DIFFERENTIAL_DRIVER_CALCULATIONS_REV0_1.md` revision 0.1 and linked it from the README.
+- [x] Interpreted the LL1970 manufacturer winding diagram: two 1-ratio secondary windings in series give a 5.5:1 differential ratio; the 0.5-ratio tertiary winding gives an ideal feedback voltage equal to 0.25 times differential output voltage.
+- [x] Calculated 1.25 V RMS ideal tertiary voltage at 5 V RMS differential output, and a first-order 0.677 loop-gain magnitude screen for a hypothetical 150 Ω differential output impedance target using the existing 251.6 Ω open-loop estimate. This is not a feedback design or stability result.
+- [x] Screened the active ECC88 candidate at approximately 80 Ω per leg / 160 Ω differential and 7.56 VA nominal stereo heater load, versus 3.78 VA for the two-ECC88 LL1970 driver candidate.
+- [ ] Complete both output-stage schematics, operating points, full loop models, frequency response, THD, CMRR, noise, cable/load stability and single-fault protection.
+
+This update is analytical documentation only. No SPICE simulation, physical measurement, transformer characterization, qualified safety review or architecture approval is claimed. G1 remains OPEN.
 
 ## Evidence policy
 
