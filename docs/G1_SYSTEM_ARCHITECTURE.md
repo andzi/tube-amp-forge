@@ -1,7 +1,7 @@
 # G1 System Architecture — Preliminary Engineering Baseline
 
-**Revision:** 0.32  
-**Date:** 2026-11-30T18:48:27+02:00 (revision 0.32)  
+**Revision:** 0.33  
+**Date:** 2026-11-30T18:51:24+02:00 (revision 0.33)  
 **Status:** Engineering proposal for review; G1 OPEN  
 **Authority:** User-approved requirements baseline `docs/FINAL_REQUIREMENTS.md` revision 0.4 (approval recorded as D-021; current status copy is revision 0.5)  
 **Purpose:** Develop the system-level signal, control and power architecture, with candidate tube functions and operating points where useful, without freezing unapproved component choices or safety-critical construction parameters.
@@ -380,11 +380,11 @@ These remain engineering-selected candidates, not approved schematics. No comple
 
 ## 14. Current G1 reconciliation and supersession control — 2026-11-30T18:08:55+02:00
 
-**Revision 0.27 D-026 update:** the preferred line-stage working candidate now adds 7.114 mA stereo B+ current on the provisional 250 V domain and 7.56 VA heaters. Updated conditional system totals including D-026 are 203.404–222.904 mA, 43.374–46.891 W B+ DC power, and 40.32 VA audio/indicator heaters. The active gain is +22.644 dB; connector gain is conditionally +10.012 dB RCA with a −0.612 dB XLR closed-loop matching target. Full AC/stability and tone-network verification remain open.
+**Revision 0.27 D-026 update:** the preferred line-stage working candidate now adds 7.114 mA stereo B+ current on the provisional 250 V domain and 7.56 VA heaters. Updated conditional system totals including D-026 are 203.404–222.904 mA, 43.374–46.891 W B+ DC power, and 40.32 VA audio/indicator heaters. The ideal-source quasi-static active gain is +22.644 dB; MNA gain is +22.586 dB nominal / +22.517 dB stress. Connector gain is conditionally +10.012 dB ideal-source / +9.954 dB nominal MNA / +9.885 dB stress MNA RCA with a −0.612 dB XLR closed-loop matching target. Preliminary small-signal MNA stability and response screening is recorded below; full LTspice and tone-network verification remain open.
 
 
 
-**Revision 0.30 MNA update:** the D-026 22 pF stage-2 grid-to-plate compensation candidate gives nominal/stress phase margins 85.80° / 72.29° and gain margins 29.24 / 22.26 dB in the small-signal MNA screen. The effective input capacitance is 8.162 pF nominal / 18.018 pF stress at 1 kHz; use these as G3 screening loads, with 35.9 pF retained as a historical stress case for D-023. See `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md` and `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. This is not SPICE or physical verification.
+**Revision 0.30 MNA update:** the D-026 22 pF stage-2 grid-to-plate compensation candidate gives nominal/stress phase margins 85.80° / 72.29° and gain margins 29.24 / 22.26 dB in the small-signal MNA screen. The effective input capacitance is 8.162 pF nominal / 18.018 pF stress at 1 kHz; use these as G3 screening loads, with 35.9 pF retained as a historical stress case for D-023. See `docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md`, `docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md` and `analysis/line_stage/ecc83_global_feedback_ac_mna.py`. This is not SPICE or physical verification.
 
 **Revision 0.24 correction:** the previous 201.97–221.47 mA / 36.54 VA candidate totals included the D-023-rejected line-stage allocation. The current known-load subtotal is 196.29–215.79 mA and 32.76 VA, excluding the replacement line/tone stage. Its actual loads remain unknown.
 
@@ -395,7 +395,7 @@ This section is the current cross-document disposition after D-022 through D-026
 | Area | Current G1 disposition | Evidence / status |
 |---|---|---|
 | Functional routing | Source-specific MM/MC front ends feed the manual line-level relay selector; Bluetooth is separately selectable; common stereo volume, tube buffer, passive tone/DIRECT, line/tone recovery, output-mode selection and output mute/fault control remain the proposed system flow. | Functional architecture proposal; no complete schematic. |
-| Line/tone recovery | D-026 two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower, enclosed by global feedback. | Engineering-selected candidate; +22.644 dB ideal-source quasi-static gain; MNA response / phase / gain margins screened with 22 pF compensation; full LTspice, tube-curve validation and complete-system THD remain open. |
+| Line/tone recovery | D-026 two-stage ECC83S common-cathode amplifier plus ECC83S cathode follower, enclosed by global feedback. | Engineering-selected candidate; +22.644 dB ideal-source quasi-static gain, +22.586 / +22.517 dB MNA nominal/stress; 22 pF compensation MNA gives 0 to −0.368 / −0.155 dB response, 85.80° / 72.29° phase margin and 29.24 / 22.26 dB gain margin; full LTspice, tube-curve validation and complete-system THD remain open. |
 | RCA output | Dedicated ECC99 per channel with both triode sections paralleled through individual 22 Ω cathode ballast resistors, common 2.8 kΩ cathode return and 220 µF output coupling. | D-025 engineering-selected candidate; mismatch, thermal, fault and complete-circuit verification open. D-025 supersedes D-024. |
 | XLR output | Active tube-only ECC88 differential voltage stage with two tube cathode-follower output legs per channel; LL1970 remains a comparison/fallback, not the current lead candidate. | D-022 engineering-selected candidate; differential feedback network, loop gain, balance, CMRR, THD, noise and stability are not designed/simulated. |
 | Output impedance | Carry ≤60 Ω per driven leg and ≤120 Ω differential as conservative XLR development targets; preserve PERF-007 unchanged pending controlled measurement-definition closure. | D-022; target only, not verified performance. |
