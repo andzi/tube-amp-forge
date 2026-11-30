@@ -614,6 +614,7 @@ The parallel candidate improves calculated THD and impedance margin but increase
 - [x] Cross-checked the integrated 201.97–221.47 mA B+ / 36.54 VA heater sum and found that it includes the rejected line-stage allocation (5.676 mA / 3.78 VA). Corrected current known-load subtotals to 196.29–215.79 mA B+ and 32.76 VA heaters, both excluding the replacement line/tone stage.
 - [ ] Design the replacement tube-only line/tone recovery stage and calculate its B+ current, heater load, gain, input admittance, headroom and distortion.
 - [ ] Recalculate the complete source-to-output gain/headroom budget with D-022/D-025 and the replacement line stage.
-- [ ] Update the integrated reconciliation note and complete the remaining G1 interface/power evidence review.
+- [x] Updated `docs/G1_INTEGRATED_LINE_STAGE_AND_POWER_RECONCILIATION.md` to revision 1.0 and `docs/G1_SOURCE_AND_GAIN_BUDGET.md` to revision 0.13, explicitly superseding the rejected-line-stage connector-gain figures and correcting the known-load subtotal.
+- [ ] Complete the remaining G1 interface/power evidence review and recalculate source-to-output gain after replacement-stage and XLR feedback candidates exist.
 
 No G1 gate closure, complete circuit, SPICE simulation, physical measurement, transformer sizing or qualified safety review is claimed.
