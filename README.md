@@ -108,7 +108,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 78. [Updated G1 system architecture after output-stage decisions](docs/G1_SYSTEM_ARCHITECTURE.md)
 
-79. [ECC83S two-stage global-feedback line-stage candidate report](docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_3.md)
+79. [ECC83S two-stage global-feedback line-stage candidate report](docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md)
 80. [Reproducible ECC83S global-feedback line-stage calculation script](analysis/line_stage/ecc83_global_feedback_line_stage_screen.py)
-81. [D-026 ECC83S small-signal MNA AC and stability report](docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_2.md)
+81. [D-026 ECC83S small-signal MNA AC and stability report](docs/G1_ECC83S_GLOBAL_FEEDBACK_AC_MNA_REV0_3.md)
 82. [Reproducible D-026 ECC83S AC MNA calculation script](analysis/line_stage/ecc83_global_feedback_ac_mna.py)
