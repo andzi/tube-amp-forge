@@ -862,7 +862,7 @@ This is still not a complete MM noise or S/N result. Tube noise, other resistor 
 - [x] Reviewed published audio-band measurements for JJ E88CC and ECC83S. The reported 30 Hz–8 kHz input-referred noise includes white, 1/f and other inherent device noise, but test currents and conditions do not match all four candidate triode operating points; the E88CC sample set also excluded five high-noise sections.
 - [x] Reviewed the AES paper abstract reporting flicker-dominated audio-band noise in most tested triodes and an operating-current dependence.
 - [x] Recorded applicability limits and the evidence required before assigning a quantitative tube-noise spectrum in `docs/G2_MM_TUBE_NOISE_EVIDENCE_SCREEN_REV0_1.md`.
-- [ ] Obtain and review the full AES paper and its equations/data.
+- [x] Obtained and reviewed the complete six-page Blencowe AES paper, including Eqs. (1)–(7), Table 1, measured plots and practical conclusions; applied the ECC88/ECC83 empirical constants in a 200 Hz–20 kHz candidate-stage noise screen.
 - [ ] Calculate a separate white-noise baseline from actual candidate gm values; do not treat it as complete audio-band tube noise.
 - [ ] Establish frequency-resolved tube-noise evidence at or near the candidate operating points before combining with passive resistor noise.
 
@@ -878,3 +878,16 @@ The RF JJ noise figures are not used in the audio-band calculation. No complete 
 - [x] Added `analysis/phono/mm_triode_white_noise_baseline.py` and `docs/G2_MM_TRIODE_WHITE_NOISE_BASELINE_REV0_1.md`.
 
 The calculation omits flicker noise, gas/grid-current noise, microphonics, heater hum, B+ ripple, tube spread and layout pickup. The equivalent-resistance approximation is not a validated audio-band spectrum. The repository script was not executed in a clean checkout and no SPICE noise simulation or physical measurement was performed. G2 remains open.
+
+
+## G2 Blencowe empirical triode-noise screen — 2026-11-30T23:00:56+02:00
+
+- [x] Received and inspected the complete six-page user-supplied Blencowe paper, JAES Vol. 61, No. 11 (November 2013), pp. 911–916.
+- [x] Transcribed the shot/flicker equations and Table 1 constants for ECC88 and ECC83; applied the paper's stated +3 dB correction for a single ECC83 section because its averaged ECC83 data use both sections in parallel.
+- [x] Propagated the empirical shot-plus-1/f noise PSD from each candidate triode grid through the existing complex MM stage transfers over the paper's 200 Hz–20 kHz bandwidth (100,001 logarithmic points).
+- [x] Calculated individual phono-output contributions of 36.451, 3.851, 67.350 and 0.996 µV RMS; four-triode RSS contribution 76.685 µV RMS.
+- [x] Added the calculation script and report; linked both from README.
+- [ ] Extend the tube-noise model below 200 Hz and integrate cartridge/input/RIAA resistor noise and tube noise together over one approved S/N bandwidth/reference plane.
+- [ ] Obtain representative noise measurements for the actual tube population/operating points or otherwise validate the average-valve model's applicability.
+
+The 76.685 µV RMS result is a model-based average-tube estimate, not a JJ-specific prediction, complete phono noise floor, S/N result, SPICE simulation or physical measurement. The E88CC Koren gm/Q-point uncertainty remains material. G2 remains OPEN.
