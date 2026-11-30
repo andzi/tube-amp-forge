@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-11-30T22:24:00+02:00
+**Last updated:** 2026-11-30T22:26:14+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -772,3 +772,16 @@ The result is a passive input-network noise calculation only, not a tube-noise p
 - [ ] Validate the E88CC Koren model against multiple JJ curves before relying on predicted distortion.
 
 This is a quasi-static third-party-model screen of the first triode only. Grid current, frequency-dependent capacitance, RIAA/following stages, supply dynamics and physical behavior are omitted. No SPICE simulation or measurement was performed; no phono THD target or circuit value is approved.
+
+
+## G2 E88CC input and RIAA-driver coupled headroom screen — 2026-11-30T22:26:14+02:00
+
+- [x] Created `docs/G2_E88CC_MM_TWO_STAGE_HEADROOM_REV0_1.md` and reproducible `analysis/phono/e88cc_mm_two_stage_headroom.py`.
+- [x] Coupled the Koren-model input-triode plate waveform into the E88CC cathode follower, including the 1 kHz magnitude of the existing N1 RIAA input impedance (10.876 kΩ) as a resistive load approximation.
+- [x] Calculated H2–H10 distortion and operating envelopes for 2M Red reference/10× velocity and both LL1941 loaded Quintet/Denon reference cases. The 2M Red 50 cm/s case gives 1.0001 V RMS at the follower output, 0.069253% H2–H10 THD, 11.668–12.344 mA follower current and 1.164–1.197 W plate dissipation.
+- [x] Cross-checked harmonic results at 4,096 and 8,192 phase points; small-signal gain is approximately 25.194 dB, consistent with the earlier +25.62 dB input-stage / −0.42 dB follower allocation.
+- [ ] Replace the 1 kHz resistive load approximation with the full complex N1 network and frequency-dependent model.
+- [ ] Continue through the ECC83S post-RIAA stage and final follower, especially under low-frequency RIAA boost and high groove velocity.
+- [ ] Validate the E88CC model across JJ curves and include rail/component/tube variation before using THD or dissipation as design predictions.
+
+This remains a two-triode quasi-static third-party-model screen. It is not a full phono overload analysis, SPICE simulation, measurement, or safety assessment.
