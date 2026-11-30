@@ -2,6 +2,7 @@
 
 **Revision:** 0.1  
 **Status:** Preliminary Koren-model calculation; proposal only  
+**Recorded:** 2026-11-30T22:24:00+02:00 (Europe/Vilnius; Git commit timestamp)  
 **Gate:** G2 PHONO MM/MC  
 **Calculation:** `analysis/phono/e88cc_mm_input_quasistatic.py`
 
