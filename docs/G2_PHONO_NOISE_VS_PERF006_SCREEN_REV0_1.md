@@ -96,3 +96,8 @@ The frequency-weighting curve used is the standard A-weighting transfer associat
 ## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
 
 The earlier 71.4235 µV RMS A-weighted shorted-input subtotal omitted Q2 and Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 46.1424 µV RMS A-weighted RSS, giving a revised included-source subtotal of 85.0320 µV RMS A-weighted over 200 Hz–20 kHz. This remains a partial model result, not a PERF-006 failure or compliance result; D-017 continues to scope PERF-006 to the line preamplifier.
+
+
+## Applicability after Q4 headroom rejection — 2026-11-30T23:59:00+02:00
+
+The 85.0320 µV RMS shorted-input A-weighted subtotal above uses the former ECC83S Q4 final follower and 1 MΩ grid return. Q4 has since been rejected for headroom. This subtotal is historical for that candidate only and must not be used as the current MM/MC redesign noise estimate. Recalculate after the final follower and grid-return network are validated. PERF-006 remains scoped to the line preamplifier under D-017.
