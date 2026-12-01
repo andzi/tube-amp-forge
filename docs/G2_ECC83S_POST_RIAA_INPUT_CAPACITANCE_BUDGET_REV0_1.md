@@ -37,15 +37,11 @@ The reference ECC83S Q3 stage has a Koren-derived small-signal gain of 67.1094 V
 
 ### Manufacturer-typical capacitances
 
-[
-C_{in,JJ}=1.6 + 1.7 × (1 + 67.1094) = 117.386 pF
-]
+`Cin,JJ = 1.6 + 1.7 × (1 + 67.1094) = 117.386 pF`
 
 ### Third-party Koren model capacitances
 
-[
-C_{in,Koren}=2.3 + 2.4 × (1 + 67.1094) = 165.763 pF
-]
+`Cin,Koren = 2.3 + 2.4 × (1 + 67.1094) = 165.763 pF`
 
 The existing 170 pF lumped grid-load assumption is therefore close to the Koren-derived intrinsic Miller estimate. It is not the Miller estimate from JJ typical capacitances alone.
 
@@ -60,7 +56,7 @@ To retain the existing 170 pF network model while making its provenance explicit
 | Existing lumped model value | 170.000 pF |
 | Third-party Koren intrinsic Miller estimate | 165.763 pF |
 
-The 52.214 pF remainder is an assumed allowance for socket, wiring, layout and other shunt parasitics. It has not been measured or bounded from a physical layout. It must not be presented as a verified parasitic value.
+The 52.614 pF remainder is an assumed allowance for socket, wiring, layout and other shunt parasitics. It has not been measured or bounded from a physical layout. It must not be presented as a verified parasitic value.
 
 The actual Q3 gain is frequency-dependent and the Miller expression is a first-order approximation. The complete complex stage model, including grid/anode capacitance, plate-node impedance, following load and wiring, is required for final response prediction.
 
@@ -70,7 +66,7 @@ Using the corrected 86.1377187 Ω E88CC Q2 source resistance, existing RIAA valu
 
 | Total ECC83S grid capacitance | 1 kHz insertion loss | Maximum normalized error, 10 Hz–50 kHz |
 |---:|---:|---:|
-| 117.786 pF (JJ typical Miller, zero added parasitic) | −20.14611 dB | 0.03217 dB |
+| 117.386 pF (JJ typical Miller, zero added parasitic) | −20.14611 dB | 0.03217 dB |
 | 137.386 pF | −20.14701 dB | 0.03296 dB |
 | 157.386 pF | −20.14746 dB | 0.03337 dB |
 | 167.386 pF | −20.14837 dB | 0.03417 dB |
@@ -98,8 +94,8 @@ The other Monte Carlo distributions remain as recorded there. The run is a linea
 ## 7. Engineering disposition
 
 - Retain 170 pF as the provisional lumped total grid-load value for the current buffered N1 candidate, but label it as a conservative Koren-nearby estimate plus unverified parasitic allowance.
-- Use 117.786 pF as the JJ-typical first-order intrinsic Miller comparison point, not as a guaranteed minimum.
-- Do not claim that 52.214 pF of socket/layout capacitance exists; measure or calculate it from the actual layout.
+- Use 117.386 pF as the JJ-typical first-order intrinsic Miller comparison point, not as a guaranteed minimum.
+- Do not claim that 52.614 pF of socket/layout capacitance exists; measure or calculate it from the actual layout.
 - Do not treat either datasheet typical capacitance or Koren model capacitance as a guaranteed production bound.
 - The standalone N1 Monte Carlo now spans the JJ-typical lower comparison point through 204 pF, but its uniform distribution is an assumed uncertainty model.
 - The PH-001 requirements baseline specifies 3180/318/75 µs but does not state a numerical maximum RIAA response error. This report does not assign one.
@@ -117,4 +113,4 @@ No SPICE simulation, physical capacitance measurement, prototype test, requireme
 
 ## Arithmetic and notation correction — 2026-12-01
 
-A review of the Miller arithmetic found that the previously entered 117.786 pF value was 0.400 pF too high. Recalculation gives 1.6 + 1.7 × (1 + 67.1094) = 117.386 pF. The corresponding 170 pF parasitic remainder is 52.614 pF. The lower Monte Carlo endpoint and derived results were corrected. The complete small-signal nodal calculation with the actual Q3 gm/rp, cathode bypass and JJ typical electrode capacitances gives approximately 117.403 pF at 1 kHz, consistent with the first-order estimate to about 0.017 pF. The equation notation in this note was also corrected to avoid malformed rendered math. No circuit or requirement changed.
+A review of the Miller arithmetic found that the previously entered 117.386 pF value was 0.400 pF too high. Recalculation gives 1.6 + 1.7 × (1 + 67.1094) = 117.386 pF. The corresponding 170 pF parasitic remainder is 52.614 pF. The lower Monte Carlo endpoint and derived results were corrected. The complete small-signal nodal calculation with the actual Q3 gm/rp, cathode bypass and JJ typical electrode capacitances gives approximately 117.403 pF at 1 kHz, consistent with the first-order estimate to about 0.017 pF. The equation notation in this note was also corrected to avoid malformed rendered math. No circuit or requirement changed.
