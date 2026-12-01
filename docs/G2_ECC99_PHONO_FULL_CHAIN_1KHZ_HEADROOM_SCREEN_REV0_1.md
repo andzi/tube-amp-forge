@@ -13,42 +13,58 @@ Check the complete candidate MM/RIAA chain at 1 kHz with the provisional ECC99 Q
 
 - Quintet Red loaded LL1941 1:16 secondary signal: 7.610 mV RMS at 5 cm/s.
 - Stress multiplier: 5×, giving 38.050 mV RMS at the Q1 grid. This is an engineering assumption, not an approved groove-velocity requirement.
-- Q1 loaded gain: 19.0947 V/V at 1 kHz.
-- Q2 loaded follower gain: 0.952305 V/V.
+- Q1 loaded gain: 19.0947 V/V at 1 kHz; Q1 cathode small-signal gain: 0.97327 V/V from the two-node common-cathode model using gm=4.378 mS, rp=6.96 kΩ, Ra=100 kΩ and Rk=1.5 kΩ.
+- Q2 loaded cathode-follower gain: 0.952305 V/V.
 - RIAA network transfer to Q3 grid: 0.0990810 V/V.
-- Q3 loaded gain: 67.1094 V/V.
-- ECC99 Q4 candidate: two sections in parallel, Vgk=−7.5 V, 200 kΩ grid return, 100 kΩ output load.
-- Approximate grid-current warning boundary: Vgk=0 V. This is not a grid-current model.
+- Q3 ECC83S post-RIAA stage: Vgk,Q=−1.049 V; 470 µF cathode bypass; Q3 grid signal is therefore treated as essentially the full small-signal Vgk signal at 1 kHz.
+- Q3 loaded gain with the leading 470 kΩ Q4 grid-return candidate: 63.707 V/V.
+- ECC99 Q4 candidate: two sections in parallel, Vgk,Q=−7.5 V, Rk common=34.954 kΩ, 22 Ω per-section ballast, 100 kΩ output load.
+- Q4 grid-return value 470 kΩ is a provisional analysis candidate, not an approved value.
+- Approximate Vgk=0 boundary is used only as a screening marker. It is not a physical grid-current model.
 
-## 3. Signal levels and positive-grid margins
+## 3. Corrected instantaneous grid-to-cathode signal
 
-| Stage | Q-point Vgk | AC grid signal RMS | Positive peak Vgk | Margin to Vgk=0 |
-|---|---:|---:|---:|---:|
-| Q1 E88CC input gain | −2.447 V | 38.050 mV | −2.393 V | 2.393 V |
-| Q2 E88CC RIAA follower | −1.646 V | 726.55 mV | −0.619 V | 0.619 V |
-| Q3 ECC83S post-RIAA gain | −1.049 V | 68.554 mV | −0.953 V | 0.953 V |
-| Q4 ECC99 parallel follower | −7.500 V | 4.6006 V | −0.994 V | 0.994 V |
+The previous headroom calculation incorrectly added the full cathode-follower grid input signal to the quiescent Vgk while holding the cathode fixed. That is not valid for Q2 or Q4: their cathodes follow the grid. The instantaneous relation is:
 
-The Q1 plate signal is 0.7266 V RMS; Q2 cathode signal is 0.6919 V RMS; Q3 plate/Q4 grid signal is 4.6006 V RMS. The provisional ECC99 Q4 quasi-static calculation gives 4.3191 V RMS output and H2–H10 THD 0.04424%.
+\[
+v_{gk}(t)=V_{gk,Q}+v_g(t)-v_k(t)
+\]
 
-Q2 is now the closest to the positive-grid boundary, with approximately 0.619 V peak margin. Q4 has approximately 0.994 V margin. The 1:16 case therefore passes this first-order boundary screen, but the margin is not yet a production tolerance result.
+For Q2, the first-order AC Vgk signal is (1−Av) times the grid signal. For Q4, the phase-by-phase nonlinear solver now calculates each section's cathode as the common output node plus its individual 22 Ω ballast drop, and evaluates instantaneous Vgk directly.
+
+For the 5× Quintet Red / LL1941 1:16 case with 470 kΩ Q4 grid return:
+
+| Stage | Q-point Vgk | AC grid signal RMS | Corrected peak Vgk | Method |
+|---|---:|---:|---:|---|
+| Q1 E88CC input gain | −2.447 V | 38.050 mV | −2.446 V | Two-node small-signal cathode tracking |
+| Q2 E88CC RIAA follower | −1.646 V | 726.55 mV | −1.597 V | (1−0.952305) cathode-follower tracking |
+| Q3 ECC83S post-RIAA gain | −1.049 V | 68.554 mV | −0.952 V | 470 µF cathode bypass; 1 kHz |
+| Q4 ECC99 parallel follower | −7.500 V | 4.3673 V | −7.129 V | 8192-phase nonlinear Koren solution |
+
+Q4's complete calculated instantaneous Vgk range is −7.880 to −7.129 V. The modelled Q4 output is 4.1001 V RMS, with H2–H10 THD 0.041981%. The corrected result shows that Q4 cathode tracking keeps its Vgk close to its quiescent value; the previous fixed-cathode estimate of −1.324 V was wrong.
+
+Q3 is the closest stage to the approximate Vgk=0 boundary in this 1:16 5× case, at approximately −0.952 V. Q2's corrected margin is approximately 1.597 V, not 0.619 V. These remain model-based 1 kHz screens, not production margins.
 
 ## 4. Cartridge / SUT comparison at 5×
 
-| Cartridge / ratio | Q2 maximum Vgk | ECC99 Q4 maximum Vgk | First-order result |
-|---|---:|---:|---|
-| 2M Red MM, 5× | Below 0 V with substantial margin | Below 0 V with substantial margin | Passes this boundary screen |
-| DL-103, LL1941 1:16, 5× | Below 0 V with substantial margin | Below 0 V with substantial margin | Passes this boundary screen |
-| Quintet Red, LL1941 1:16, 5× | −0.619 V | −0.994 V | Passes; Q2 is limiting |
-| Quintet Red, LL1941 1:32, 5× | +0.207 V | approximately +4.24 V | Fails; do not use 1:32 as default |
+The table compares the 5× reference cases using the same candidate Q-points. Q2 uses cathode-follower tracking; Q3 is treated as a bypassed common-cathode stage; Q4 uses the nonlinear phase solver.
 
-The 1:16 SUT ratio remains the preferred default among the screened LL1941 options. The 1:32 Quintet Red case exceeds both the Q2 and Q4 approximate positive-grid boundaries at the assumed 5× stress level.
+| Cartridge / ratio | Q1 peak Vgk | Q2 peak Vgk | Q3 peak Vgk | Q4 peak Vgk | First-order result |
+|---|---:|---:|---:|---:|---|
+| 2M Red MM | −2.446 V | −1.611 V | −0.979 V | −7.231 V | All remain below Vgk=0 |
+| DL-103, LL1941 1:16 | −2.446 V | −1.622 V | −0.999 V | −7.309 V | All remain below Vgk=0 |
+| Quintet Red, LL1941 1:16 | −2.446 V | −1.597 V | −0.952 V | −7.129 V | All remain below Vgk=0 |
+| Quintet Red, LL1941 1:32 | −2.444 V | −1.558 V | −0.874 V | −6.838 V | All remain below Vgk=0 in this 1 kHz model |
+
+For the 1:32 Quintet case, Q4 grid drive is 7.8773 V RMS and the nonlinear Koren screen gives 7.3949 V RMS output, 0.07626% H2–H10 THD, and instantaneous Vgk from −8.194 to −6.838 V. This is not a complete overload approval: line-stage maximum level, transformer response/core flux, low-frequency RIAA boost, high-frequency groove velocity, tube spread and actual grid-current behavior remain to be checked.
+
+The previous conclusion that 1:32 exceeds Q2 and Q4 positive-grid boundaries was based on treating both follower cathodes as fixed. That conclusion is withdrawn. The 1:32 option remains a higher-output candidate and is not the preferred default pending full-chain gain, line-stage headroom, SUT loading/noise and frequency-response analysis. It is unsuitable for the cited DL-103 if its reflected cartridge load is below the manufacturer's ≥100 Ω recommendation.
 
 ## 5. Engineering disposition
 
-Carry LL1941 1:16 as the default MC ratio candidate, subject to complete transformer, frequency-response, noise and nonlinear-overload analysis. Do not carry 1:32 as the default with the current shared MM/RIAA chain.
+The 470 kΩ Q4 grid-return candidate remains provisional. The corrected 1 kHz calculation does not identify Q2 or Q4 positive-grid operation as the limiting mechanism at the 5× Quintet Red / LL1941 1:16 case. Q3 has the smallest calculated negative-grid margin, approximately 0.952 V, because it is a bypassed common-cathode gain stage. The Q2 cathode follows its grid, and the Q4 parallel ECC99 cathode follower follows its grid.
 
-The ECC99 Q4 candidate removes the previous Q4 headroom failure at the 1:16 stress case in the current Koren calculation. Q2 E88CC now has the smallest grid-current margin and should be the next headroom focus if the approved groove-velocity envelope requires more than the assumed 5× level.
+Do not infer a maximum groove-velocity multiplier from these nominal calculations. The models omit physical grid current, tube variation and full-band nonlinear behavior. The 5× multiplier remains an engineering stress assumption, not an approved requirement.
 
 ## 6. Limitations
 
