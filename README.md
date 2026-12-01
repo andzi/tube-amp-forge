@@ -250,3 +250,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 168. [G1 D-026 ECC83S resistor thermal-noise MNA screen](docs/G1_D026_ECC83_RESISTOR_NOISE_MNA_REV0_1.md)
 169. [Reproducible D-026 resistor thermal-noise MNA calculation](analysis/line_stage/d026_ecc83_resistor_noise_mna.py)
+
+170. [G3 low-loss symmetric James-family passive tone candidate](docs/G3_SYMMETRIC_JAMES_TONE_NETWORK_CANDIDATE_REV0_1.md)
+171. [Reproducible loaded passive tone-network MNA and tolerance screen](analysis/volume_control/symmetric_james_tone_network_candidate.py)
