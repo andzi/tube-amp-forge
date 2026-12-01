@@ -73,9 +73,9 @@ The source, 47 kΩ load and 1 MΩ grid-return resistor are represented by uncorr
 
 | Cartridge / ratio | Reflected cartridge load at 1 kHz | Secondary Thevenin resistance | 1 kHz phono output |
 |---|---:|---:|---:|
-| DL-103, 1:16 | 177.681 − j4.016 Ω (|Z| = 177.726 Ω) | 10.860 kΩ | 0.4547 V RMS |
-| Quintet Red, 1:16 | 177.681 − j4.016 Ω (|Z| = 177.726 Ω) | 2.412 kΩ | 0.8933 V RMS |
-| Quintet Red, 1:32 | 44.420 − j1.004 Ω (|Z| = 44.432 Ω) | 7.788 kΩ | 1.6042 V RMS |
+| DL-103, 1:16 | 177.681 − j4.016 Ω (Z magnitude = 177.726 Ω) | 10.860 kΩ | 0.4547 V RMS |
+| Quintet Red, 1:16 | 177.681 − j4.016 Ω (Z magnitude = 177.726 Ω) | 2.412 kΩ | 0.8933 V RMS |
+| Quintet Red, 1:32 | 44.420 − j1.004 Ω (Z magnitude = 44.432 Ω) | 7.788 kΩ | 1.6042 V RMS |
 
 The 1:16 case satisfies both cited cartridge loading recommendations. The 1:32 case satisfies the Quintet Red's >20 Ω recommendation, but must not be used for the cited DL-103 because 46.5 Ω is below its ≥100 Ω recommendation.
 
@@ -240,6 +240,6 @@ The corrected 1 kHz secondary load is calculated as the parallel combination of 
 
 The 1:16 result remains above the DL-103 ≥100 Ω minimum and Quintet Red >20 Ω minimum. The 1:32 Quintet Red result remains above 20 Ω; the corresponding DL-103 use remains invalid. The 1 kHz signal and noise results in Sections 4–5 do not change because their complex network calculation already included the 1 MΩ grid-return branch and capacitances; only the reflected-load reporting was inconsistent.
 
-The selectable-load E96 networks in `analysis/phono/sut_integrated_partial_noise.py` were also updated to account for the complete MM input network. Corrected nominal external resistor arrangements are: 1:16 40 Ω = 12.1 kΩ || 47 kΩ; 100 Ω = 56.2 kΩ || 47 kΩ; 500 Ω = 147 kΩ with 47 kΩ removed. For 1:32: 40 Ω = 402 kΩ || 47 kΩ; 100 Ω = 113 kΩ with 47 kΩ removed; 500 Ω = 1.24 MΩ with 47 kΩ removed. These are analytical 1 kHz settings, not approved component selections. The 1:32 / 500 Ω case remains materially complex at 1 kHz because of reflected capacitance and requires frequency-dependent verification.
+The selectable-load E96 networks in `analysis/phono/sut_integrated_partial_noise.py` were also updated to account for the complete MM input network. Corrected nominal external resistor arrangements are: 1:16 40 Ω = 12.1 kΩ || 47 kΩ; 100 Ω = 56.6 kΩ || 47 kΩ; 500 Ω = 147 kΩ with 47 kΩ removed. For 1:32: 40 Ω = 402 kΩ || 47 kΩ; 100 Ω = 115 kΩ with 47 kΩ removed; 500 Ω = 1.24 MΩ with 47 kΩ removed. These are analytical 1 kHz settings, not approved component selections. The 1:32 / 500 Ω case remains materially complex at 1 kHz because of reflected capacitance and requires frequency-dependent verification.
 
 This correction does not change the noise totals or the fixed-47-kΩ output levels. The updated script now reports the complex reflected cartridge load and checks the DL-103 minimum against its real part. No transformer measurement, SPICE simulation or physical test was performed.
