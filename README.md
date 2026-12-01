@@ -229,3 +229,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 154. [G3 50 kΩ binary T-pad output-capacitance budget](docs/G3_TPAD_OUTPUT_CAPACITANCE_BUDGET_REV0_1.md)
 155. [Reproducible T-pad output-capacitance budget calculation](analysis/volume_control/tpad_output_capacitance_budget.py)
+
+156. [G3 T-pad and E88CC volume-buffer input-capacitance screen](docs/G3_TPAD_BUFFER_INPUT_CAPACITANCE_SCREEN_REV0_1.md)
+157. [Reproducible T-pad / E88CC buffer capacitance calculation](analysis/volume_control/tpad_buffer_input_capacitance_screen.py)
