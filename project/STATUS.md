@@ -1382,3 +1382,12 @@ For two identical, perfectly coupled primary halves, the ideal series-to-paralle
 - [x] Added `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md` and `analysis/phono/ll1941_loaded_lm_requirement.py`; indexed both in README.md.
 
 The calculation establishes required Lm, not actual LL1941 Lm or loaded response. The ideal 1:32 scaling is a hypothetical sensitivity only. Leakage inductance, winding capacitance, core loss/nonlinearity, frequency-dependent winding resistance, cartridge reactance and level-dependent core behavior remain excluded. No SPICE simulation, transformer measurement, physical test, circuit approval or G2 gate closure is claimed.
+
+
+## G2 LL1941 PH-003 secondary-load resistor tolerance screen — 2026-12-01T15:52:00+02:00
+
+- [x] Calculated deterministic worst-case cartridge-referred load ranges for all six 1:16/1:32, 40/100/500 Ω E96 secondary-load networks.
+- [x] Compared ±1% and ±5% secondary-load resistor scenarios. Resistor-only error is approximately ±0.94–1.00% for ±1% parts and ±4.70–4.99% for ±5% parts.
+- [x] Added `docs/G2_LL1941_LOAD_RESISTOR_TOLERANCE_REV0_1.md` and `analysis/phono/ll1941_load_resistor_tolerance.py`; indexed both in README.md.
+
+Transformer DCR tolerance, relay contact resistance, wiring resistance, cartridge impedance variation and temperature effects remain excluded. This is deterministic corner analysis, not Monte Carlo. No resistor grade, load value, relay topology or circuit is approved.
