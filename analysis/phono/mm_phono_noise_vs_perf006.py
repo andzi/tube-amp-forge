@@ -98,7 +98,7 @@ def main():
             input_grid_uV,
         )
         total = sqrt(sum(x*x for x in groups))
-        print(f"\\nQ4 output load: {output_load/1e3:.1f} kOhm")
+        print(f"\nQ4 output load: {output_load/1e3:.1f} kOhm")
         print("A-weighted 200 Hz-20 kHz, output-referred")
         print(f"  Blencowe tube RSS: {groups[0]:.6f} uV RMS")
         print(f"  Stage resistor/output-load RSS: {groups[1]:.6f} uV RMS")
