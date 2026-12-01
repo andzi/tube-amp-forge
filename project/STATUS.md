@@ -1948,3 +1948,11 @@ This uses a 1 kHz scalar transfer with the combined MNA response envelope, not a
 - [x] Added 1 Ω switched-secondary-contact sensitivity (<0.003 Ω cartridge-referred at 1 kHz), cited NIST NBS Circular 31 for annealed-copper α20, and updated the calculation/report.
 
 The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumptions, not manufacturer data or measured winding conditions. The high-frequency complex load is not automatically a violation of the manufacturer's resistive-load recommendation, but it precludes describing these settings as broadband resistive loads. No hardware measurements, load/ratio approval or G2 gate closure are claimed.
+
+
+## G2 bench protocol threshold reconciliation — 2026-12-02
+
+- Found that Section 6 of `docs/G2_LL1941_BENCH_CHARACTERIZATION_PROTOCOL_PROPOSAL_REV0_1.md` still contained the superseded resistive-only Lm thresholds after the complete-interface recalculation.
+- Replaced its threshold table with all 12 corrected E96 cases from `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md`, including both DL-103 40 Ω characterization-only cases.
+- Re-fetched the protocol and inspected the corrected table and explanatory text. The stale protocol values are superseded; no underlying calculation result was changed by this documentation correction.
+- The bench protocol remains a proposal and still requires the actual low-voltage transformer measurements. No ratio/load approval or G2 gate closure is implied.
