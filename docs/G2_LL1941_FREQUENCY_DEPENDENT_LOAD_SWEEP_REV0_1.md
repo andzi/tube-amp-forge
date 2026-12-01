@@ -76,3 +76,15 @@ The higher-capacitance cases are stress scenarios, not measured system loads. Th
 5. Do not select 1:32 high-load settings until measured complex response and overload evidence are available.
 
 No SPICE simulation, transformer measurement, physical test, requirement change or G2 gate closure is claimed.
+
+
+## 8. Reproducibility and corrected-load follow-on — 2026-12-02
+
+Added `analysis/phono/ll1941_frequency_dependent_load_sweep.py` to reproduce the six corrected E96 networks at 20 Hz and 20 kHz, including the 150 pF and 300 pF total-capacitance stress envelopes at 20 kHz. The calculation was independently re-evaluated in the analysis runtime using the complete complex network. All twelve baseline endpoint impedances in Section 4 agree with the independent calculation to the displayed 0.001 Ω precision; the capacitance-stress endpoint values in Section 5 are also reproduced by the same model formulation.
+
+The following previously identified follow-on calculations have now been recorded:
+- Corrected selectable-load MC partial-noise calculation at the 100 kΩ maximum-volume output load: `docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md`.
+- Corrected E96-load Q1/Q2 1 kHz overload screen: `docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md`.
+- Corrected E96-load four-triode 1 kHz overload screen: `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`.
+
+These follow-ons address only the stated first-order analytical scopes. They do not provide measured LL1941 response, full-band nonlinear overload, a complete noise floor, grid-current behavior, or approval of any load/ratio. The original Sections 1–7 remain valid for the defined ideal-ratio + nominal-DCR interface-impedance model.
