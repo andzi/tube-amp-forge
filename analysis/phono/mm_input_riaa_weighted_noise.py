@@ -117,7 +117,7 @@ def main():
     print("RIAA-weighted MM input passive-network noise")
     print("T=293.15 K; bandwidth=20 Hz-20 kHz; 300001 log points")
     for output_load in (100e3, 50e3):
-        print(f"\\nQ4 output load: {output_load/1e3:.1f} kOhm")
+        print(f"\nQ4 output load: {output_load/1e3:.1f} kOhm")
         print(f"Small-signal phono gain at 1 kHz: "
               f"{20.0*log10(abs(stage_transfer(1000.0, output_load))):.6f} dB")
         for cm, label in ((CM_JJ_PF, "JJ typical Miller"),
