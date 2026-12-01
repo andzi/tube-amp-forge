@@ -95,3 +95,23 @@ The unbypassed Q1 cathode resistor is a significant modeled noise source. This d
 The two integrated scripts now import the common stage-resistor calculation. Their exact committed versions have been read back, but a clean-checkout execution has not yet been performed.
 
 No SPICE simulation, physical noise measurement, tube characterization, qualified safety review or G2 gate closure is claimed.
+
+
+## Proposed 50 kΩ T-pad input-load sensitivity — 2026-12-01
+
+The original calculation above uses a 100 kΩ output-load resistor. Repeating the same 200 Hz–20 kHz Norton-noise propagation with a 50 kΩ resistive termination gives:
+
+| Resistor noise source | Output contribution |
+|---|---:|
+| Q1 100 kΩ plate resistor | 5.2173 µV RMS |
+| Q1 1.5 kΩ unbypassed cathode resistor | 37.1262 µV RMS |
+| Q2 6.8 kΩ cathode resistor | 0.0529 µV RMS |
+| Q3 180 kΩ plate resistor | 1.9358 µV RMS |
+| Q3 1.5 kΩ cathode resistor, 470 µF bypassed | 0.0051 µV RMS |
+| Q4 40.2 kΩ cathode resistor | 0.0433 µV RMS |
+| 50 kΩ output termination resistor | 0.0388 µV RMS |
+| **RSS** | **37.5410 µV RMS** |
+
+The 50 kΩ termination changes the modeled stage-resistor RSS by only −0.183 µV relative to the 100 kΩ case. The actual proposed T-pad ladder is not a single resistor; its resistor-network noise versus attenuation setting is not included. This is a first-order matched-load approximation, not the final volume-control noise model.
+
+The calculation function and script now accept an explicit output-load argument and the command-line run prints both 100 kΩ and 50 kΩ cases. The script was inspected after editing but has not been executed as a file in this runtime.
