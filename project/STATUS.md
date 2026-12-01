@@ -1190,3 +1190,12 @@ The earlier 6.106 pF / 130.3 kHz / −0.1011 dB result is superseded. The correc
 - [x] Recorded the solver correction in docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md.
 
 This confirms the numerical model result is reproducible with the corrected implementation; it does not validate the Koren model against JJ curves or model physical grid current. No SPICE simulation or measurement was performed.
+
+
+## G2 manufacturer PDF source-access update — 2026-12-01
+
+- [x] Opened the current official JJ ECC99 two-page PDF in the web document viewer; read the current 3.5 W rating and typical capacitance values from page 1 and visually inspected the plate/transfer graph on page 2.
+- [x] Opened the official JJ E88CC two-page PDF and visually inspected its plate/transfer graph page.
+- [ ] The web-rendered pages are not original source files in the repository/runtime. Archive the original PDF bytes, record SHA-256, preserve native-resolution graph images and digitize with calibrated axes before entering curve points.
+
+Source inspection improves confidence in the transcribed specifications but does not count as calibrated curve digitization, model validation or simulation.
