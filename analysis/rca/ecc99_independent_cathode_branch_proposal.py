@@ -100,6 +100,18 @@ def screen_mode(branch_count,qp,samples=N_SAMPLES):
     return results
 
 
+def existing_parallel_open_fault():
+    rcommon=2800.0
+    rballast=22.0
+    def residual(ia):
+        vk=ia*(rcommon+rballast)
+        return triode_current(BPLUS-vk,VREF-vk)-ia
+    ia=brentq(residual,1e-10,0.15)
+    vk=ia*(rcommon+rballast)
+    return dict(current=ia,vpk=BPLUS-vk,vgk=VREF-vk,
+                plate_power=ia*(BPLUS-vk))
+
+
 def main():
     qp=q_point()
     z2_1k=qp["z_branch_midband"]/2.0
@@ -127,11 +139,14 @@ def main():
                   f"cathode resistor avg/peak={r['cathode_power_avg']:.4f}/"
                   f"{r['cathode_power_peak']:.4f} W")
 
+    old_fault=existing_parallel_open_fault()
     existing_short_i=BPLUS/(2800.0+22.0)
     independent_short_i=BPLUS/RK_SECTION
     print("\nSingle-fault comparison:")
     print(f"  Existing common-cathode stage, one section open: "
-          f"remaining section current=35.03 mA, plate dissipation=5.295 W.")
+          f"remaining section current={old_fault['current']*1e3:.2f} mA, "
+          f"Vpk={old_fault['vpk']:.2f} V, Vgk={old_fault['vgk']:.2f} V, "
+          f"plate dissipation={old_fault['plate_power']:.3f} W.")
     print(f"  Existing common-cathode stage, plate-cathode short: "
           f"feed current~{existing_short_i*1e3:.2f} mA, 2.8 kOhm resistor "
           f"power~{existing_short_i**2*2800.0:.2f} W.")
