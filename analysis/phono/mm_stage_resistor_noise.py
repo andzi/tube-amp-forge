@@ -143,7 +143,7 @@ def main():
     )
     for output_load in (100e3, 50e3):
         values, total = calculate(output_load)
-        print(f"\\nOutput load: {output_load/1e3:.1f} kOhm")
+        print(f"\nOutput load: {output_load/1e3:.1f} kOhm")
         print(f"Thermal noise, {F_MIN:.0f} Hz–{F_MAX:.0f} Hz, {POINTS} log points")
         for name, value in zip(names, values):
             label = name.replace("100 kOhm", f"{output_load/1e3:.1f} kOhm")
