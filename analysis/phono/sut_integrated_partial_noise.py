@@ -146,7 +146,7 @@ def main():
         riaa_noise, riaa_error = calculate_riaa_noise(frequencies, output_load)
         riaa_total_uV = sqrt(sum(x*x for x in riaa_noise)) * 1e6
 
-        print(f"\\nMC partial noise budget; Q4 load={output_load/1e3:.1f} kOhm")
+        print(f"\nMC partial noise budget; Q4 load={output_load/1e3:.1f} kOhm")
         print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
         print(f"Temperature: {TEMPERATURE_K:.2f} K")
         print(f"Blencowe tube-noise RSS: {tube_total_uV:.6f} uV RMS")
@@ -172,7 +172,7 @@ def main():
             hgrid = signal_transfer_to_grid(1000.0, rth)
             output_signal = abs(voc * hgrid * stage_transfer(1000.0, output_load))
             partial_snr = 20.0 * log10(output_signal / (total_uV * 1e-6))
-            print(f"\\n{cartridge}, LL1941 1:{ratio}")
+            print(f"\n{cartridge}, LL1941 1:{ratio}")
             print(f"  effective cartridge load: {cartridge_load:.3f} ohm")
             print(f"  secondary Thevenin resistance: {rth:.3f} ohm")
             print(f"  output at 1 kHz: {output_signal:.6f} V RMS")
