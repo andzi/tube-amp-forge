@@ -154,7 +154,7 @@ def calculate(output_load_ohm=R_OUTPUT):
 
 def main():
     for output_load in (100e3, 50e3):
-        print(f"\\nQ4 output load: {output_load/1e3:.1f} kOhm")
+        print(f"\nQ4 output load: {output_load/1e3:.1f} kOhm")
         print("RIAA N1 resistor thermal noise, 293.15 K, 20 Hz-20 kHz")
         print("90 ohm E88CC follower output resistance used as noiseless source termination")
         print(calculate(output_load))
