@@ -199,7 +199,7 @@ Key corrected results:
 - LL1941 effective cartridge load: approximately 186.0 Ω at 1:16 and 46.5 Ω at 1:32.
 - DL-103 at 1:16: 3.899 mV loaded secondary signal, approximately 0.459 V phono output and 1.451 V system output under the provisional gain assumptions.
 - Quintet Red at 1:32: 13.726 mV loaded secondary signal, approximately 1.615 V phono output and 5.107 V system output under the same assumptions.
-- The 1:32 DL-103 configuration remains unsuitable because 46.5 Ω is below its manufacturer's ≥100 Ω recommendation.
+- The 1:32 DL-103 configuration is unsuitable with the fixed 47 kΩ secondary load because 46.5 Ω is below its manufacturer's ≥100 Ω recommendation; a switched 102 kΩ or 511 kΩ secondary load can meet the recommendation.
 - The follow-on also includes a source-plus-transformer DCR/load thermal-noise screen. It is not a full phono S/N prediction.
 
 The LL1941 loaded calculations remain first-order resistive estimates: no magnetizing/leakage inductance, winding capacitance, core nonlinearity, frequency-dependent cartridge impedance, tube noise, SPICE simulation or physical measurement is included. No transformer, load or MC topology is approved.
