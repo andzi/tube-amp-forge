@@ -120,3 +120,10 @@ The MM/RIAA gain used for this budget is corrected from 41.34 dB to 41.412 dB af
 The follow-on screen in docs/G2_ACTIVE_MC_E88CC_INPUT_NOISE_FEASIBILITY_REV0_1.md applies the Blencowe empirical average-triode model to the existing MM E88CC input operating point (Ia=1.6313 mA, gm=4.3784 mS). It estimates 4.683 nV/√Hz at 1 kHz and 0.55084 µV RMS EIN over 200 Hz–20 kHz.
 
 This is substantially above the source-noise-based active-stage ceilings previously calculated for the DL-103 and Quintet Red. The present MM E88CC input section is therefore not a credible direct-active MC input under a 1–3 dB added-noise screen. This is not a rejection of all active tube MC topologies: a dedicated tube type, parallel sections or different operating point require a separate calculation and representative noise evidence. The result remains a literature-based average-tube estimate with material Koren gm/Q-point uncertainty; it is not JJ-specific measurement or an approved noise requirement.
+
+
+## Proposed 50 kΩ phono output-load sensitivity — 2026-12-01
+
+The existing 41.412 dB MM/RIAA gain assumes a 100 kΩ output load. The proposed 50 kΩ T-pad input termination reduces the calculated 1 kHz MM/RIAA gain to approximately 41.370 dB. The required total phono gains remain 66.48 dB (DL-103) and 62.04 dB (Quintet Red), but the additional gain ahead of the MM/RIAA chain becomes approximately 25.11 dB and 20.67 dB respectively. The change is only +0.042 dB and does not alter the active-stage input-noise ceilings in Section 4.
+
+The 50 kΩ output termination is not approved, and the actual T-pad network noise is not included. The active MC stage remains unselected; no validated tube-noise model or measurement is available for a dedicated low-noise input device.
