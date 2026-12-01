@@ -226,3 +226,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 152. [G3 50 kΩ binary T-pad source-impedance sensitivity](docs/G3_TPAD_SOURCE_IMPEDANCE_SENSITIVITY_REV0_1.md)
 153. [Reproducible T-pad source-impedance sensitivity calculation](analysis/volume_control/tpad_source_impedance_sensitivity.py)
+
+154. [G3 50 kΩ binary T-pad output-capacitance budget](docs/G3_TPAD_OUTPUT_CAPACITANCE_BUDGET_REV0_1.md)
+155. [Reproducible T-pad output-capacitance budget calculation](analysis/volume_control/tpad_output_capacitance_budget.py)
