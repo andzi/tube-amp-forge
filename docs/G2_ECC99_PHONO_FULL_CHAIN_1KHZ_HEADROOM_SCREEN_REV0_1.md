@@ -60,3 +60,12 @@ The ECC99 Q4 candidate removes the previous Q4 headroom failure at the 1:16 stre
 - The 5× multiplier is an engineering assumption, not an approved performance requirement.
 
 No SPICE simulation, physical measurement or safety review is claimed.
+
+
+## Q3 loading correction for the ECC99 grid return — 2026-12-01
+
+The original screen's Q3 gain of 67.1094 V/V and Q4 grid drive of 4.6006 V RMS assumed a 1 MΩ Q3 AC load. That is inconsistent with the proposed 200 kΩ ECC99 Q4 grid return. Q3's source resistance is approximately 180 kΩ || 68.7 kΩ = 49.72 kΩ. The 200 kΩ return therefore lowers Q3 gain to 56.420 V/V and reduces the actual 5× Quintet Red / LL1941 1:16 Q4 grid drive to 3.8678 V RMS. Q4 peak Vgk becomes −2.030 V, giving 2.03 V margin to the approximate Vgk=0 boundary. Q2 remains limiting at −0.619 V.
+
+The follow-on grid-return sweep identifies 470 kΩ as the leading provisional candidate, not an approved value. At 470 kΩ, Q3 gain is 63.707 V/V, Q4 grid drive is 4.3673 V RMS and peak Vgk is −1.324 V. Q2 remains the limiting stage in the 1:16 case. At 1 MΩ, the Q4 grid drive returns to 4.6006 V RMS and peak Vgk is −0.994 V. The 1:32 case still exceeds the Q2 and Q4 positive-grid boundaries for all compared values.
+
+The original 4.6006 V RMS input remains a valid standalone, more severe ECC99 follower stress test, but it is not the actual full-chain grid drive when Q4's grid-return resistor is below 1 MΩ. The corrected gain, noise and loading trade-off is in docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md and the reproducible script analysis/phono/ecc99_q3_loading_full_chain_correction.py. No circuit value or gain is approved.
