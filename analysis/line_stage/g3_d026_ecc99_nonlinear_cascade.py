@@ -130,14 +130,19 @@ def analyse(target_rms):
         "line_harmonics": line_h, "cascade_harmonics": cascade_h,
         "line_rows": line_rows, "grid": grid, "cathode": cathode,
         "current": current, "common_cathode": common_cathode,
-        "line_p1_max": float(p1.max()), "line_p2_max": float(p2.max()),
-        "line_p3_max": float(p3.max()), "line_rk3_max": float(rk3.max()),
+        "line_p1_avg": float(p1.mean()), "line_p1_max": float(p1.max()),
+        "line_p2_avg": float(p2.mean()), "line_p2_max": float(p2.max()),
+        "line_p3_avg": float(p3.mean()), "line_p3_max": float(p3.max()),
+        "line_rk3_avg": float(rk3.mean()), "line_rk3_max": float(rk3.max()),
         "ecc99_vgk_range": (float((grid-cathode).min()), float((grid-cathode).max())),
         "ecc99_vpk_range": (float((ecc.BPLUS-cathode).min()), float((ecc.BPLUS-cathode).max())),
         "ecc99_current_range_mA": (float(current.min()*1e3), float(current.max()*1e3)),
+        "ecc99_plate_power_avg": float(p_plate.mean()),
         "ecc99_plate_power_max": float(p_plate.max()),
         "ecc99_common_node_range": (float(common_cathode.min()), float(common_cathode.max())),
+        "ecc99_common_resistor_power_avg": float(p_common.mean()),
         "ecc99_common_resistor_power_max": float(p_common.max()),
+        "ecc99_ballast_power_avg": float(p_ballast.mean()),
         "ecc99_ballast_power_max": float(p_ballast.max()),
         "verify_rms": hi_rms, "verify_thd": hi_thd,
     }
@@ -167,21 +172,27 @@ def main():
         print(f"  D-026 follower cathode range: "
               f"{min(p['vk3'] for p in r['line_rows']):.3f}.."
               f"{max(p['vk3'] for p in r['line_rows']):.3f} V")
-        print(f"  D-026 max plate dissipation: Q1={r['line_p1_max']:.4f} W, "
-              f"Q2={r['line_p2_max']:.4f} W, follower={r['line_p3_max']:.4f} W")
-        print(f"  D-026 follower cathode resistor peak power: {r['line_rk3_max']:.4f} W")
+        print(f"  D-026 average/peak plate dissipation: "
+              f"Q1={r['line_p1_avg']:.4f}/{r['line_p1_max']:.4f} W, "
+              f"Q2={r['line_p2_avg']:.4f}/{r['line_p2_max']:.4f} W, "
+              f"follower={r['line_p3_avg']:.4f}/{r['line_p3_max']:.4f} W")
+        print(f"  D-026 follower cathode resistor average/peak power: "
+              f"{r['line_rk3_avg']:.4f}/{r['line_rk3_max']:.4f} W")
         print(f"  ECC99 Vgk range: {r['ecc99_vgk_range'][0]:.3f}.."
               f"{r['ecc99_vgk_range'][1]:.3f} V")
         print(f"  ECC99 Vpk range: {r['ecc99_vpk_range'][0]:.3f}.."
               f"{r['ecc99_vpk_range'][1]:.3f} V")
         print(f"  ECC99 current/section: {r['ecc99_current_range_mA'][0]:.3f}.."
               f"{r['ecc99_current_range_mA'][1]:.3f} mA")
-        print(f"  ECC99 max plate dissipation/section: {r['ecc99_plate_power_max']:.4f} W "
-              f"(screen limit {ECC99_PLATE_DISSIPATION_SCREEN_W:.1f} W)")
-        print(f"  ECC99 common 2.8 kOhm resistor peak power: "
+        print(f"  ECC99 average/peak plate dissipation/section: "
+              f"{r['ecc99_plate_power_avg']:.4f}/{r['ecc99_plate_power_max']:.4f} W "
+              f"(average screen limit {ECC99_PLATE_DISSIPATION_SCREEN_W:.1f} W)")
+        print(f"  ECC99 common 2.8 kOhm resistor average/peak power: "
+              f"{r['ecc99_common_resistor_power_avg']:.4f}/"
               f"{r['ecc99_common_resistor_power_max']:.4f} W "
               f"(10 W rating class proposed)")
-        print(f"  ECC99 22 ohm ballast peak power/section: "
+        print(f"  ECC99 22 ohm ballast average/peak power/section: "
+              f"{r['ecc99_ballast_power_avg']:.5f}/"
               f"{r['ecc99_ballast_power_max']:.5f} W")
 
     print("\nNo grid current, tube spread, ageing, parasitics, noise, PSU/heater coupling, "
