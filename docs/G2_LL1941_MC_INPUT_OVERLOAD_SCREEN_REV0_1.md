@@ -20,43 +20,35 @@ Check whether the loaded LL1941 1:16 and 1:32 MC configurations drive the first 
 - A 5× cartridge-output multiplier is used as a high-groove-velocity stress case (25 cm/s equivalent for a cartridge specified at 5 cm/s). This is an engineering stress assumption, not an approved groove-velocity requirement.
 - The 1 kHz small-signal gain is assumed linear up to the estimated Q2 grid-current boundary. This assumption is checked only as a boundary screen, not as a nonlinear simulation.
 
-## 3. Q2 positive-grid boundary
+## 3. Corrected Q2 instantaneous Vgk method
 
-The approximate onset boundary for positive grid-to-cathode voltage is \(V_{gk}=0\). The maximum sinusoidal RMS signal at the Q1 grid that would bring the Q2 grid to this boundary is:
+The earlier boundary calculation assumed that the Q2 cathode remained fixed while the full Q1 plate signal appeared at the Q2 grid. Q2 is an E88CC cathode follower; its cathode follows the grid. Its instantaneous grid-to-cathode voltage must be calculated as:
 
 \[
-V_{in,max}=
-\frac{|V_{gk,Q2}|}{\sqrt{2}|A_{v,Q1}|}
-=\frac{1.6465}{\sqrt{2}\times19.0947}
-=60.97\ \mathrm{mV RMS}
+v_{gk,Q2}(t)=V_{gk,Q2}+v_{g,Q2}(t)-v_{k,Q2}(t)
 \]
 
-This is an approximate small-signal boundary. Actual grid current begins progressively and depends on tube characteristics; the Koren model used for the gain calculation does not model grid current.
+The checked-in quasi-static calculation in analysis/phono/e88cc_mm_two_stage_headroom.py solves both the Q1 common-cathode stage and the loaded Q2 follower at each phase, then evaluates the actual grid-minus-cathode voltage. This is more appropriate than applying the full grid voltage to the DC Vgk. The Koren model still omits physical grid current and is not validated across the full waveform.
 
-## 4. Results at 4× and 5× reference signal
+## 4. Corrected results at 4× and 5× reference signal
 
-| Cartridge / ratio | Reference at Q1 grid | Q1 output at 5× | Q2 maximum \(V_{gk}\) at 4× | Q2 maximum \(V_{gk}\) at 5× |
-|---|---:|---:|---:|---:|
-| DL-103, 1:16 | 3.899 mV RMS | 0.372 V RMS | −1.225 V | −1.120 V |
-| Quintet Red, 1:16 | 7.610 mV RMS | 0.727 V RMS | −0.825 V | −0.619 V |
-| Quintet Red, 1:32 | 13.726 mV RMS | 1.310 V RMS | −0.164 V | **+0.207 V** |
+| Cartridge / ratio | Q2 maximum Vgk at 4× | Q2 maximum Vgk at 5× |
+|---|---:|---:|
+| DL-103, 1:16 | −1.626 V | −1.621 V |
+| Quintet Red, 1:16 | −1.607 V | −1.598 V |
+| Quintet Red, 1:32 | −1.576 V | −1.558 V |
 
-At the 5× stress level:
-- DL-103 at 1:16 remains approximately 1.12 V below the positive-grid boundary.
-- Quintet Red at 1:16 remains approximately 0.62 V below the boundary.
-- Quintet Red at 1:32 crosses the boundary by approximately 0.21 V. This is a credible grid-current/overload warning, not a validated clipping prediction.
+At the 5× stress level, all three cases remain below the approximate Vgk=0 marker in the Q2 model. The previous values (−1.120 V, −0.619 V and +0.207 V) are invalid because they treated the Q2 cathode as fixed. In particular, the prior claim that Quintet Red 1:32 crosses the Q2 positive-grid boundary is withdrawn.
 
-The 1:32 Quintet Red configuration reaches the estimated positive-grid boundary at approximately 4.44× its 5 cm/s reference output (about 22.2 cm/s equivalent). The 1:16 configuration reaches it at approximately 8.01× reference (about 40.1 cm/s equivalent), before allowing for tube spread, Q-point variation, transformer response and nonlinear gain compression.
+The Q2 cathode tracking is strong: at 5× the grid waveform is substantially followed by the cathode, so only the grid-minus-cathode difference changes Vgk. These are nominal Koren-model results and do not establish a safe groove-velocity limit or account for tube variation, grid current, nonlinear compression or frequency-dependent RIAA behavior.
 
 ## 5. Q1 input-grid check
 
-The Q1 E88CC input triode has nominal \(V_{gk}=-2.447\ \mathrm{V}\). At the 5× Quintet Red 1:32 case, its own input grid peak is only approximately 97 mV, so Q1's own positive-grid boundary is not the first limitation in this 1 kHz calculation. Q2's follower grid is the limiting point because Q1 amplifies the cartridge signal by approximately 19.1 V/V before driving Q2.
+The Q1 E88CC input triode has nominal \(V_{gk}=-2.447\ \mathrm{V}\). The same phase-resolved Q1 calculation gives maximum Vgk values of approximately −2.410 V for Quintet Red 1:16 at 5× and −2.380 V for 1:32 at 5×. Q1 and Q2 both remain below the approximate Vgk=0 marker in this 1 kHz calculation. The post-RIAA Q3 stage is closer to the boundary in the corrected full-chain screen; see docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
 
 ## 6. Engineering disposition
 
-**Recommendation:** carry LL1941 1:16 as the default MC ratio for both cited reference cartridges. It satisfies the cited cartridge loading recommendations and retains materially more Q2 positive-grid margin for the 5× signal stress case.
-
-Do not carry LL1941 1:32 as the default for the 0.5 mV Quintet Red in the present shared MM front-end. Retain 1:32 only as an optional future setting for lower-output/lower-velocity cases after full overload analysis, or if the first-stage gain/attenuation and buffer architecture is changed and rechecked. The 1:32 DL-103 case is independently unsuitable because its reflected load is below the manufacturer's ≥100 Ω recommendation.
+**Recommendation:** retain LL1941 1:16 as the conservative shared default candidate because it accommodates both cited cartridge loading recommendations, including the DL-103. The corrected 1 kHz Q1/Q2 screen does not show a positive-grid boundary crossing at 5× for Quintet Red 1:32. Therefore, 1:32 should not be rejected on the former Q2 grid-boundary calculation. It remains a conditional higher-gain option for the Quintet Red only; full-chain Q3/Q4, output-level, line-stage, transformer core/response, noise and frequency-dependent overload checks remain required. The 1:32 DL-103 case is independently unsuitable because its reflected load is below the manufacturer's ≥100 Ω recommendation.
 
 This is an engineering recommendation, not an approved transformer ratio, relay scheme, MC loading requirement or final overload limit.
 
@@ -77,3 +69,10 @@ This is an engineering recommendation, not an approved transformer ratio, relay 
 - Cartridge reference outputs and recommended loads: manufacturer data cited in docs/G2_MC_TOPOLOGY_COMPARISON.md.
 
 **Evidence classification:** manufacturer cartridge/transformer data; analytical Koren-model operating point and small-signal gain; assumed 5× overload stress; engineering recommendation. No simulation or measurement is claimed.
+
+
+## Cathode-follower tracking correction — 2026-12-01
+
+The earlier Section 3–6 Q2 boundary values treated the Q2 cathode as fixed. The corrected phase-resolved calculation evaluates Q2 Vgk from the instantaneous grid and cathode voltages. At the 5× Quintet Red / LL1941 1:16 case, Q2 maximum Vgk is −1.598 V; at 1:32 it is −1.558 V. Both remain negative in this 1 kHz model. The prior 1:32 positive-grid failure and the derived 4.44× boundary multiplier are withdrawn.
+
+The full-chain correction in docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md additionally shows that Q3 is the closest stage to Vgk=0 for these candidate cases, not Q2. No final overload limit or SUT ratio is approved.
