@@ -247,7 +247,7 @@ The Section 11 output-referred noise values above use the superseded D-023 line-
 
 A new partial reassessment is recorded in `docs/G3_VOLUME_CONTROL_PARTIAL_NOISE_REASSESSMENT_REV0_1.md` with reproducible calculation `analysis/volume_control/tpad_buffer_partial_noise.py`. It uses the D-026 nominal MNA gain (+22.586 dB), a proposed −6.00 dB tone-flat loss, a proposed −0.62 dB RCA output-stage correction and an estimated E88CC buffer gain of 0.959813:
 - Conditional buffer-grid-to-RCA gain: +15.6097 dB.
-- T-pad resistor noise alone, 20 Hz–20 kHz: 17.064 µV RMS at the RCA connector (unweighted).
+- T-pad resistor noise alone, 20 Hz–20 kHz: 17.062 µV RMS at the RCA connector (unweighted).
 - Over the common 200 Hz–20 kHz band, T-pad noise is 16.985 µV RMS and the Blencowe average-ECC88 buffer-noise estimate is 3.979 µV RMS at the RCA connector; their RSS is 17.445 µV RMS.
 
 The tube-noise term uses average ECC88 constants and a Koren-model candidate operating point; it is not JJ-specific measured noise. The 200 Hz–20 kHz partial result must not be presented as a complete A-weighted PERF-006 result. The tone network and RCA transfer remain candidates. No XLR output-referred number is carried forward because the active XLR feedback/output transfer remains unresolved.
