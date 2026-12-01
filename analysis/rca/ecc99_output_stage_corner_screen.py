@@ -182,6 +182,15 @@ def summarise(results, mode):
     print(f"  output impedance range "
           f"{min(r['zout_ohm'] for r in results):.2f}.."
           f"{max(r['zout_ohm'] for r in results):.2f} Ohm")
+    for label, corner in (("worst THD", worst_thd), ("worst plate power", worst_plate)):
+        verified = screen_case(
+            corner["B"], corner["Rk"], corner["Rb"], corner["Rl"],
+            corner["Vref"], N_VERIFY
+        )
+        for target in (1.0, 5.0):
+            print(f"  1024-point verification — {label}, {target:.0f} V: "
+                  f"THD={verified['levels'][target]['thd']:.6f} %, "
+                  f"average plate={verified['levels'][target]['plate_power_avg']:.4f} W/section")
 
 
 def main():
