@@ -26,7 +26,7 @@ The cartridge impedances are frequency-independent resistive proxies. Manufactur
 
 The SUT Thevenin resistance and open-circuit secondary voltage are:
 
-`Rth = n²(Rc + Rp)`, `Voc = n Vcart`.
+`Rth = n²(Rc + Rp) + Rs`, `Voc = n Vcart`.
 
 The secondary network is evaluated as a two-node admittance system with the complete coupling/grid branch. The resulting 1 kHz E88CC Q1 grid signal is multiplied by 5 and passed to the existing quasi-static Q1/Q2 solver. Q1 and Q2 instantaneous Vgk are evaluated from the solved plate/cathode states, including cathode-follower tracking at Q2.
 
