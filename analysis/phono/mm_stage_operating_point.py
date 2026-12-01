@@ -73,7 +73,7 @@ def solve_cf(vb, vg, rk, model):
     vk = i * rk
     ip, gm, rp, mu = small_signal(vb-vk, vg-vk, model)
     return dict(i=i, vk=vk, vgk=vg-vk, vpk=vb-vk, gm=gm, rp=rp, mu=mu,
-                pd=(vb-vk)*i, rk_power=vk*vk/rk, rout=1.0/gm)
+                pd=(vb-vk)*i, rk_power=vk*vk/rk, rout=1.0/(gm + 1.0/rp + 1.0/rk))
 
 
 def cc_gain(gm, rp, ra, rl, rk, ck, freq):
