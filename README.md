@@ -319,3 +319,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [Phono-to-line maximum-volume source-level interface screen](docs/G2_G3_PHONO_TO_LINE_SOURCE_LEVEL_INTERFACE_REV0_1.md)
 [Reproducible phono-to-line source-level calculation](analysis/phono/phono_to_line_source_level_interface.py)
+
+[D-026 feasibility screen with corrected MC phono stress levels](docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md)
+[Reproducible D-026 MC phono stress feasibility calculation](analysis/phono/phono_to_line_d026_feasibility_screen.py)
