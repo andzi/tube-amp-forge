@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-01T16:50:00+02:00
+**Last updated:** 2026-12-01T17:00:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1443,3 +1443,12 @@ Commits: `23d6cd175b3cad66e49578bffefea1d880f227dc` (calculation script), `7387f
 - [x] Added `docs/G3_TPAD_SOURCE_IMPEDANCE_SENSITIVITY_REV0_1.md` and `analysis/volume_control/tpad_source_impedance_sensitivity.py`; indexed both in README.md.
 
 Commits: `3f36a18851c6cdf6e5a7d1e767e9cc8ea0bdc852` (script), `3c5127c7a67c53434d5933105553084bec38e199` (report), and `042c7fdfe3faf013e8bf582e49eecb2bd46cc94f` (README). Nodal calculations were executed in the analysis runtime; committed script read-back/execution from repository runtime remains outstanding. The 2.2 kΩ source is a sensitivity bound, not an actual selected source specification. Actual source selector output impedance, channel mismatch, relay contacts, parasitics and frequency dependence remain open. No SPICE simulation, physical measurement or design approval is claimed.
+
+
+## G3 relay T-pad output-capacitance budget — 2026-12-01T17:00:00+02:00
+
+- [x] Used the all-code 25 kΩ output Thevenin result to calculate the additional 20 kHz attenuation caused by lumped output-node capacitance.
+- [x] Calculated maximum total capacitance of 48.58 pF for a 0.10 dB allocation, 77.48 pF for 0.25 dB and 111.19 pF for the full 0.50 dB PERF-001 allowance.
+- [x] Added `docs/G3_TPAD_OUTPUT_CAPACITANCE_BUDGET_REV0_1.md` and `analysis/volume_control/tpad_output_capacitance_budget.py`; indexed both in README.md.
+
+Commits: `301a976aa4c588caf93504fc107135c38a284aae` (script), `74089a3400340daf65e467011a9ab9c4d21d2f39` (report), and `6b4b08c992af80bb905a0608ba191a2e8bbee5c9` (README). This is a lumped single-pole interface constraint, not a complete AC simulation. Actual E88CC buffer input capacitance, relay/layout parasitics and downstream response remain unknown. The 0.10 dB value is a proposed allocation, not an approved requirement. No SPICE simulation, physical measurement or design approval is claimed.
