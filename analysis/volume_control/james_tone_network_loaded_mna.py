@@ -2,108 +2,97 @@
 """Loaded James passive tone-stack screen for Tube Amp Forge.
 
 Nodal AC model of the complete James network in Vargas Patron (2004),
-including source resistance, split potentiometer tracks, R5, D-026 1 MOhm
-grid return and equivalent input capacitance. This is analytical MNA, not
-SPICE. Requires Python 3, NumPy and SciPy.
+including finite source resistance, split potentiometer tracks, R5,
+D-026 1 MOhm grid return and equivalent input capacitance. Analytical MNA,
+not SPICE. Requires Python 3, NumPy and SciPy.
 """
 import numpy as np
 from scipy.optimize import differential_evolution
 
-# Vargas Patron's published standard-value design example.
 R1, R2, R3, R4, R5, R6 = 10e3, 100e3, 1e3, 5e3, 500e3, 500e3
 C1, C2, C3, C4 = 47e-9, 470e-9, 820e-12, 8.2e-9
-R_SOURCE = 150.0                 # candidate maximum source resistance
-R_D026 = 1e6                     # D-026 grid return
-C_D026_STRESS = 18.661e-12       # D-026 50 kHz equivalent-C stress case
+R_SOURCE = 150.0
+R_D026 = 1e6
+C_D026_STRESS = 18.661e-12
 FREQUENCIES = np.logspace(1, np.log10(50e3), 250)
 
 
-def solve_linear(y, rhs):
-    return np.linalg.solve(y, rhs)
-
-
-def stamp_branch(y, a, b, admittance):
+def stamp(y, a, b, value):
     if a is not None:
-        y[a, a] += admittance
+        y[a, a] += value
     if b is not None:
-        y[b, b] += admittance
+        y[b, b] += value
     if a is not None and b is not None:
-        y[a, b] -= admittance
-        y[b, a] -= admittance
+        y[a, b] -= value
+        y[b, a] -= value
 
 
 def transfer(frequency, bass_fraction, treble_fraction, source_r=R_SOURCE,
              d026_c=C_D026_STRESS, d026_r=R_D026):
-    """Vout/Videal-source. Pot fractions run top-to-bottom, 0..1."""
+    """Vout/Videal source. Pot fractions run top-to-bottom, 0..1."""
     w = 2.0 * np.pi * frequency
-    y = np.zeros((6, 6), dtype=complex)
-    rhs = np.zeros(6, dtype=complex)
+    y = np.zeros((7, 7), dtype=complex)
+    rhs = np.zeros(7, dtype=complex)
 
     def resistor(a, b, r):
-        stamp_branch(y, a, b, 1.0 / r)
+        stamp(y, a, b, 1.0 / r)
 
     def capacitor(a, b, c):
-        stamp_branch(y, a, b, 1j * w * c)
+        stamp(y, a, b, 1j * w * c)
 
-    # Nodes: bass top, bass bottom, bass wiper, treble top, treble bottom,
-    # output. Ideal 1 V source is represented by its Norton equivalent.
-    source_series = source_r + R1
-    resistor(None, 0, source_series)
-    rhs[0] += 1.0 / source_series
+    # Nodes: source node, bass top, bass bottom, bass wiper,
+    # treble top, treble bottom, output.
+    resistor(None, 0, source_r)
+    rhs[0] += 1.0 / source_r
+    resistor(0, 1, R1)
 
-    # Bass pot; C1 and C2 connect the respective ends to the wiper.
-    resistor(0, 2, max(R2 * bass_fraction, 1e-9))
-    resistor(2, 1, max(R2 * (1.0 - bass_fraction), 1e-9))
-    capacitor(0, 2, C1)
-    capacitor(1, 2, C2)
-    resistor(1, None, R3)
+    resistor(1, 3, max(R2 * bass_fraction, 1e-9))
+    resistor(3, 2, max(R2 * (1.0 - bass_fraction), 1e-9))
+    capacitor(1, 3, C1)
+    capacitor(2, 3, C2)
+    resistor(2, None, R3)
 
-    # Link from bass wiper to output and output shunt/load.
-    resistor(2, 5, R4)
-    resistor(5, None, R5)
-    resistor(5, None, d026_r)
-    capacitor(5, None, d026_c)
+    resistor(3, 6, R4)
+    resistor(6, None, R5)
+    resistor(6, None, d026_r)
+    capacitor(6, None, d026_c)
 
-    # Treble branch: C3 from ideal source to top of pot; C4 from bottom
-    # of pot to ground. Pot wiper is the output node.
-    y_c3 = 1j * w * C3
-    y[3, 3] += y_c3
-    rhs[3] += y_c3
-    resistor(3, 5, max(R6 * treble_fraction, 1e-9))
-    resistor(5, 4, max(R6 * (1.0 - treble_fraction), 1e-9))
-    capacitor(4, None, C4)
+    capacitor(0, 4, C3)
+    resistor(4, 6, max(R6 * treble_fraction, 1e-9))
+    resistor(6, 5, max(R6 * (1.0 - treble_fraction), 1e-9))
+    capacitor(5, None, C4)
 
-    return solve_linear(y, rhs)[5]
+    return np.linalg.solve(y, rhs)[6]
 
 
 def output_impedance(frequency, bass_fraction, treble_fraction,
                      source_r=R_SOURCE):
-    """Output impedance with source shorted and D-026 load removed."""
+    """Output impedance with ideal source set to zero and D-026 load removed."""
     w = 2.0 * np.pi * frequency
-    y = np.zeros((6, 6), dtype=complex)
-    rhs = np.zeros(6, dtype=complex)
+    y = np.zeros((7, 7), dtype=complex)
+    rhs = np.zeros(7, dtype=complex)
 
     def resistor(a, b, r):
-        stamp_branch(y, a, b, 1.0 / r)
+        stamp(y, a, b, 1.0 / r)
 
     def capacitor(a, b, c):
-        stamp_branch(y, a, b, 1j * w * c)
+        stamp(y, a, b, 1j * w * c)
 
-    resistor(None, 0, source_r + R1)
-    resistor(0, 2, max(R2 * bass_fraction, 1e-9))
-    resistor(2, 1, max(R2 * (1.0 - bass_fraction), 1e-9))
-    capacitor(0, 2, C1)
-    capacitor(1, 2, C2)
-    resistor(1, None, R3)
-    resistor(2, 5, R4)
-    resistor(5, None, R5)
-    y_c3 = 1j * w * C3
-    y[3, 3] += y_c3
-    resistor(3, 5, max(R6 * treble_fraction, 1e-9))
-    resistor(5, 4, max(R6 * (1.0 - treble_fraction), 1e-9))
-    capacitor(4, None, C4)
-    rhs[5] = 1.0
-    return solve_linear(y, rhs)[5]
+    resistor(None, 0, source_r)
+    resistor(0, 1, R1)
+    resistor(1, 3, max(R2 * bass_fraction, 1e-9))
+    resistor(3, 2, max(R2 * (1.0 - bass_fraction), 1e-9))
+    capacitor(1, 3, C1)
+    capacitor(2, 3, C2)
+    resistor(2, None, R3)
+    resistor(3, 6, R4)
+    resistor(6, None, R5)
+    capacitor(0, 4, C3)
+    resistor(4, 6, max(R6 * treble_fraction, 1e-9))
+    resistor(6, 5, max(R6 * (1.0 - treble_fraction), 1e-9))
+    capacitor(5, None, C4)
+    rhs[6] = 1.0
+    return np.linalg.solve(y, rhs)[6]
 
 
 def db(value):
@@ -112,9 +101,7 @@ def db(value):
 
 def main():
     def flat_objective(x):
-        response = np.array([
-            db(transfer(f, x[0], x[1])) for f in FREQUENCIES
-        ])
+        response = [db(transfer(f, x[0], x[1])) for f in FREQUENCIES]
         return float(np.ptp(response))
 
     result = differential_evolution(
@@ -122,9 +109,7 @@ def main():
         seed=1, tol=1e-9, polish=True
     )
     bass, treble = result.x
-    response = np.array([
-        db(transfer(f, bass, treble)) for f in FREQUENCIES
-    ])
+    response = np.array([db(transfer(f, bass, treble)) for f in FREQUENCIES])
     print("James passive tone-stack loaded MNA screen (not SPICE)")
     print(f"Source resistance: {R_SOURCE:.3f} ohm")
     print(f"D-026 load: {R_D026/1e6:.3f} Mohm || {C_D026_STRESS*1e12:.3f} pF")
