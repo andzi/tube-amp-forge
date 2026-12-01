@@ -123,3 +123,65 @@ No SPICE simulation, transformer measurement, physical test, circuit approval or
 The required Lm values in Section 4 are calculated for ideal target cartridge-referred resistive loads (40/100/500 Ω). Those target-load requirements remain valid as abstract design points. However, the E96 resistor arrangements cited as their implementation were synthesized using a resistive-only secondary load and winding DCR equation. They omit the 1 MΩ grid-return branch, 2.2 µF coupling capacitor, 50 pF fixed shunt and 31.24 pF E88CC input capacitance in the integrated MM interface.
 
 The corrected 1 kHz complex load network and E96 candidates are recorded in `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md`. The Section 4 Lm requirement values must not be interpreted as measured Lm requirements for the former E96 networks. Recalculate frequency-dependent Req and loaded response at 20 Hz with the corrected interface before using a specific resistor setting to claim the 1 dB criterion. No LL1941 parameter or load setting is approved.
+
+
+## Complete MM-interface loaded-Lm recalculation — 2026-12-02
+
+**Correction status:** This addendum supersedes the Section 4 numerical table and the E96 implementation assumptions in Sections 2–5 for the six corrected load arrangements. The earlier table remains historical and is not a result for the corrected networks.
+
+### Corrected inputs
+
+The calculation now uses the complete secondary-side network from `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md` and `docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md`:
+
+- 1 MΩ grid return behind 2.2 µF coupling capacitor;
+- 50 pF fixed shunt plus 31.24 pF E88CC input-capacitance estimate;
+- secondary winding DCR 210 Ω;
+- primary DCR 1.6 Ω at 1:16 and 0.4 Ω at 1:32;
+- corrected external E96 arrangements: 1:16 = 12.1 kΩ || 47 kΩ, 59 kΩ || 47 kΩ, 147 kΩ; 1:32 = 402 kΩ || 47 kΩ, 116 kΩ, 1.24 MΩ.
+
+The cartridge source resistances remain frequency-independent proxies (DL-103 40 Ω; Quintet Red 7 Ω). The 1:16/100 Ω setting is 59 kΩ || 47 kΩ, not the superseded 53.6 kΩ || 47 kΩ. The 1:32 settings likewise use the corrected complete-interface networks.
+
+### Method
+
+At each frequency, the secondary load is evaluated as a complex impedance:
+
+`Z_g=(1/R_g+j\omega C_g)^{-1}`
+
+`Z_b=(j\omega C_c)^{-1}+Z_g`
+
+`Z_s=(1/R_{ext}+j\omega C_{fixed}+1/Z_b)^{-1}`
+
+The primary-referred transformer load is `Z_L=(R_s+Z_s)/n^2`; the cartridge source resistance plus primary DCR is `Z_{src}=R_c+R_p`. The transfer with Lm is calculated from `Z_p=Z_L || j\omega L_m` and `H=Z_p/(Z_{src}+Z_p)`. The required Lm is the numerical root for `|H(Lm)|/|H(Lm→∞)| = 10^{-1/20}` at 20 Hz. This normalizes out the resistive/capacitive loading and isolates the additional loss caused by the shunt-Lm branch.
+
+### Corrected results
+
+| Ratio | Cartridge | Nominal load label | Corrected external network | Zsecondary at 20 Hz (Ω) | Required primary Lm (H) | Loss with hypothetical 0.363 H |
+|---|---|---:|---|---:|---:|---:|
+| 1:16 | DL-103 | 40 Ω* | 12.1 kΩ || 47 kΩ | 9530.964 − j1.256 | 0.310750 | −0.7545 dB |
+| 1:16 | DL-103 | 100 Ω | 59 kΩ || 47 kΩ | 25493.483 − j8.986 | 0.459896 | −1.5095 dB |
+| 1:16 | DL-103 | 500 Ω | 147 kΩ | 128160.697 − j227.092 | 0.600576 | −2.3272 dB |
+| 1:16 | Quintet Red | 40 Ω | 12.1 kΩ || 47 kΩ | 9530.964 − j1.256 | 0.109695 | −0.1015 dB |
+| 1:16 | Quintet Red | 100 Ω | 59 kΩ || 47 kΩ | 25493.483 − j8.986 | 0.123876 | −0.1290 dB |
+| 1:16 | Quintet Red | 500 Ω | 147 kΩ | 128160.697 − j227.092 | 0.132218 | −0.1467 dB |
+| 1:32 | DL-103 | 40 Ω* | 402 kΩ || 47 kΩ | 40380.996 − j22.545 | 0.312730 | −0.7633 dB |
+| 1:32 | DL-103 | 100 Ω | 116 kΩ | 103942.886 − j149.376 | 0.451833 | −1.4653 dB |
+| 1:32 | DL-103 | 500 Ω | 1.24 MΩ | 553551.714 − j4236.749 | 0.587276 | −2.2486 dB |
+| 1:32 | Quintet Red | 40 Ω | 402 kΩ || 47 kΩ | 40380.996 − j22.545 | 0.097505 | −0.0803 dB |
+| 1:32 | Quintet Red | 100 Ω | 116 kΩ | 103942.886 − j149.376 | 0.107858 | −0.0981 dB |
+| 1:32 | Quintet Red | 500 Ω | 1.24 MΩ | 553551.714 − j4236.749 | 0.114142 | −0.1097 dB |
+
+*The 40 Ω DL-103 cases are characterization calculations only; they violate the cartridge manufacturer's ≥100 Ω recommended load and are not acceptable operating settings.
+
+### Cross-checks and interpretation
+
+- The committed calculation uses 120-iteration bisection in log10(Lm). An independently coded linear-Lm bisection in the analysis runtime reproduced all 12 roots to better than 1.1×10⁻¹² relative difference.
+- At each calculated threshold, the 20 Hz relative transfer is 0.891251, equal to −1.000 dB. Sample checks at 25, 30, 50, 100, 200, 1000 and 20000 Hz show the additional Lm loss relaxing toward 0 dB above 20 Hz in this lumped model.
+- The previous resistive-only values (for example 0.4576 H for DL-103 1:16/100 Ω) are superseded; the corrected complete-interface result is 0.459896 H. The 1:16/500 Ω result changes to 0.600576 H.
+- The hypothetical 0.363 H reference remains an inferred scenario, not a measured LL1941 parameter. At that scenario, the DL-103 corrected 100 Ω and 500 Ω settings exceed the 1 dB loss criterion; the Quintet Red cases remain within it in this first-order model.
+- The result is a requirement on effective primary-referred Lm for the stated connected configuration. It is not evidence that the physical LL1941 meets it.
+
+### Limitations
+
+This remains a first-order linear transformer model. It excludes leakage inductance, distributed winding capacitance, core loss/nonlinearity, frequency-dependent winding resistance, cartridge inductance/complex impedance, cable capacitance on the primary side, magnetic pickup and level-dependent core behavior. The 31.24 pF is a candidate estimate, not a measured total capacitance. No transformer was measured; no SPICE simulation or physical test was performed; no ratio/load selection or G2 gate closure is approved.
+
+**Reproducibility:** `analysis/phono/ll1941_loaded_lm_requirement.py` now implements the corrected complex-network calculation. Its output was executed in the analysis runtime before this repository update.
