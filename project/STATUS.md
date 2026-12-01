@@ -1347,3 +1347,8 @@ The previous rejection of LL1941 1:32 for the DL-103 applied only to the fixed 4
 ### Q4 model cross-check note
 
 A subsequent model-identity check confirmed the 17.95047 V RMS Q4 boundary is from the ECC83S Koren model used by the reference full-chain script, with the 50 kΩ AC load and the existing 2.00907 mA / 80.76476 V quiescent point. The initial suspicion that this boundary belonged to the ECC99 candidate was a false alarm. The low-frequency report/script now explicitly marks the Quintet Red 1:32 Q4 crossing as a linear-chain extrapolation because Q3 crosses first.
+
+
+## G2 LL1941 reflected-capacitance sensitivity — 2026-12-01
+
+The 150–300 pF MM/RIAA secondary input-capacitance sweep reflects through the ideal LL1941 ratio as 38.4–76.8 nF at 1:16 and 153.6–307.2 nF at 1:32. The corresponding cartridge-inductance values for a simple 20 kHz LC resonance are 0.825–1.649 mH (1:16) and 0.206–0.412 mH (1:32). A 25 µH illustrative cartridge-inductance assumption gives resonances of 115–162 kHz and 57–81 kHz respectively; this inductance is not verified for either cartridge. The SUT report records the calculation and its limitations. LL1941 winding parasitics and actual loaded response remain unmodelled; no capacitance limit or ratio is approved.
