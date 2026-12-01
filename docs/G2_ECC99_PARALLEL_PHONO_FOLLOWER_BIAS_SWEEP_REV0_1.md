@@ -68,3 +68,8 @@ Replacing the former 4.01815 mA stereo ECC83S Q4 load adds only 0.98682 mA to th
 - The 5× signal stress is an engineering assumption, not an approved groove-velocity requirement.
 
 No model validation, SPICE simulation, physical measurement or safety review is claimed.
+
+
+## Q3 loading clarification — 2026-12-01
+
+The 4.6006 V RMS input used for this bias sweep is retained as a standalone Q4 capability stress point. It was originally associated with the full-chain 5× Quintet Red / LL1941 1:16 case using a 1 MΩ Q3 load. The proposed Q4 grid-return resistor loads Q3 through the 22 µF coupling capacitor, so the actual full-chain drive is lower for grid returns below 1 MΩ: approximately 3.868 V RMS at 200 kΩ and 4.367 V RMS at 470 kΩ. See docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md. The −7.5 V bias sweep remains a standalone stress comparison; its reported 4.6006 V input is not the corrected full-chain signal for the 200 kΩ or 470 kΩ options.
