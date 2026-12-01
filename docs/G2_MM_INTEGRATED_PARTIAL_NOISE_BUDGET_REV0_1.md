@@ -179,6 +179,35 @@ The original 108.50–110.54 µV RMS subtotal above omitted Q1/Q2/Q3/Q4 plate/ca
 The previous corrected subtotal still omitted Q2 and Q4 1 MΩ grid-return resistor thermal noise to the proposed +80 V reference. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 48.6725 µV (Q2) and 17.3061 µV (Q4), RSS 51.6576 µV RMS. The current included-source MM subtotal is therefore 125.9532–127.7121 µV RMS for 150–300 pF total cartridge capacitance, 200 Hz–20 kHz unweighted. The prior 114.8725–116.7984 µV values are superseded. The reference supply's own noise and output impedance remain excluded.
 
 
-## Applicability after Q4 headroom rejection — 2026-11-30T23:59:00+02:00
+## Applicability after ECC83S Q4 reassessment — 2026-12-01
 
-All partial MM noise totals in this report and its follow-ons use the former ECC83S Q4 final follower with a 1 MΩ grid return. That Q4 operating point has since been rejected for headroom in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. The totals remain historical evidence for that candidate only; they are not the current redesign noise budget. Recalculate the complete MM noise budget after the final-follower topology and grid-return value are validated. The exploratory ECC99 candidate currently carries a 200 kΩ grid return and has no ECC99 tube-noise model or measurement.
+The earlier rejection of the original ECC83S Q4 was withdrawn after correcting the cathode-follower Vgk calculation. The ECC83S Q4 with its 1 MΩ grid return remains the reference candidate, pending full-band overload, actual T-pad loading and noise-source completion. The original 100 kΩ noise budget remains a valid analytical baseline for that load. The proposed 50 kΩ load sensitivity is added below; neither output load is an approved volume-control interface. The actual T-pad resistor network noise is not included.
+
+
+## Proposed 50 kΩ T-pad input-load sensitivity — 2026-12-01
+
+All calculations were repeated with a 50 kΩ resistive output termination, representing the proposed T-pad input load. The 100 kΩ results above are retained as the comparison baseline.
+
+### 50 kΩ load: common stage-noise groups
+
+| Included group | Output noise |
+|---|---:|
+| Blencowe four-triode empirical noise | 76.3134 µV RMS |
+| Q1–Q4 plate/cathode resistors and 50 kΩ output termination | 37.5410 µV RMS |
+| Q2/Q4 1 MΩ grid-reference resistors | 51.4074 µV RMS |
+| N1 RIAA resistors | 12.7885 µV RMS |
+
+### 50 kΩ load: MM cartridge/input-network cases
+
+| Total cartridge capacitance | Cartridge R | 49.3 kΩ load | 1 MΩ input grid | Input-network RSS | Partial all-source RSS |
+|---:|---:|---:|---:|---:|---:|
+| 150 pF | 32.0516 µV | 66.5319 µV | 14.7568 µV | 75.3097 µV | 125.3431 µV |
+| 200 pF | 32.3503 µV | 68.0021 µV | 15.0836 µV | 76.8006 µV | 126.2445 µV |
+| 250 pF | 32.6359 µV | 68.8311 µV | 15.2680 µV | 77.6913 µV | 126.7883 µV |
+| 300 pF | 32.9095 µV | 69.2421 µV | 15.3594 µV | 78.1883 µV | 127.0935 µV |
+
+The 50 kΩ termination changes the modeled partial all-source RSS from 125.9532–127.7121 µV RMS (100 kΩ case) to 125.3431–127.0935 µV RMS. The 1 kHz signal gain also falls by approximately 0.0422 dB, so the partial signal/noise ratio changes very little.
+
+This remains a partial 200 Hz–20 kHz unweighted estimate. It excludes the real +80 V reference source noise/output impedance, the actual T-pad resistor-network noise versus attenuation setting, component excess noise, B+ ripple, heater hum, magnetic/electric pickup, microphonics, noise outside 200 Hz–20 kHz and actual tube-population spread. The 50 kΩ load is a first-order termination assumption only.
+
+The scripts analysis/phono/mm_integrated_partial_noise_budget.py, mm_stage_resistor_noise.py, mm_grid_reference_noise.py, mm_blencowe_noise_screen.py and mm_riaa_network_noise.py now accept an explicit output-load argument; the integrated script prints both 100 kΩ and 50 kΩ cases. The committed scripts were inspected after editing but have not been executed as files in this runtime. The reported 50 kΩ numbers were independently recalculated in Python from the stated complex transfer and noise equations. No SPICE noise simulation or physical measurement is claimed.
