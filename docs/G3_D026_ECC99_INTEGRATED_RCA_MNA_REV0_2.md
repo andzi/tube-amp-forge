@@ -131,3 +131,33 @@ No SPICE simulation, physical measurement, requirement verification, design appr
 ### Datasheet-copy capacitance sensitivity
 
 The R-Type and The Tube Store copies list Ca=0.91 pF for system I and 0.81 pF for system II. A JJtubes.eu copy lists 0.91 pF for both systems. Rev 0.2 uses the 0.91/0.81 pF pair. Replacing system II's 0.81 pF with 0.91 pF changes the calculated ECC99 input-impedance magnitude at 50 kHz by less than 0.00005%; this copy discrepancy is not material to the reported integration results.
+
+## 10. Erratum — gain and flat-response figures — 2026-12-01
+
+An independent reproduction of the committed `analysis/line_stage/g3_tone_d026_ecc99_integrated_mna_rev0_2.py` found that Sections 4 and 7 mixed the earlier D-026-only result (which used a 100 kΩ output-load placeholder) with the integrated model. The committed integrated script instead removes that 100 kΩ placeholder and drives the proposed ECC99 input network, whose grid-return is 1 MΩ. The earlier reported RCA gain and flat-response figures are therefore superseded. The return-ratio/stability results and the stated output-impedance values reproduce to rounding.
+
+Corrected results from the integrated script's stated matrix:
+
+| Result | Nominal | Stress |
+|---|---:|---:|
+| RCA output gain at 1 kHz | **+15.8260 dB** | **+15.7902 dB** |
+| Conditional system gain after T-pad −6.0206 dB and E88CC buffer −0.3563 dB | **+9.4492 dB** | **+9.4134 dB** |
+| Relative response minimum, 10 Hz–50 kHz | **−0.3940 dB at 50 kHz** | **−0.2074 dB at 50 kHz** |
+| Relative response maximum, 10 Hz–50 kHz | **+0.00003 dB at 2.33 kHz** | **+0.00001 dB at 0.94 kHz** |
+| Peak-to-peak response variation | **0.3940 dB** | **0.2074 dB** |
+
+The corrected nominal flat response remains within PERF-001's ±0.5 dB band in this linearized model, but its margin to the −0.5 dB boundary is only approximately 0.106 dB before component, tube, cable, layout and measurement effects. The conditional gain remains inside PERF-011's +6 to +12 dB band. These remain model results, not requirement verification.
+
+The independently reproduced 1 kHz tone-corner RCA gains are:
+- Nominal: both boost +15.9703 dB; both cut +15.8212 dB; bass boost/treble cut +16.2400 dB; bass cut/treble boost +15.5853 dB.
+- Stress: both boost +15.9345 dB; both cut +15.7854 dB; bass boost/treble cut +16.2042 dB; bass cut/treble boost +15.5495 dB.
+
+The reproduced return-ratio results remain consistent with Section 6 to rounding. Across the tested control corners, nominal phase margin is 85.40–85.78° and gain margin 28.80–29.15 dB; stress phase margin is 72.99–73.46° and gain margin 22.11–22.51 dB. The determinant-identity residuals at 1 kHz, gain crossover and phase crossover remain below 2.5e−10 in the tested cases.
+
+Output-impedance spot checks from the same matrix: 69.42 Ω magnitude at 20 Hz, 59.26 Ω at 1 kHz, 59.25 Ω at 20 kHz and 59.23 Ω at 50 kHz. The 20 Hz phase is approximately −31.4°; the impedance magnitude is not purely resistive.
+
+**Cause and impact:** the earlier gain/response table was carried over from the D-026-only MNA, then combined with the ECC99 follower's −0.612 dB transfer. That omitted the gain/response change caused by replacing the D-026 100 kΩ placeholder with the integrated 1 MΩ ECC99 grid-return network. No change to the committed script was required; the report's numerical summary was inconsistent with that script.
+
+**Verification performed:** the full 32-unknown matrix formulation, including the actual 1 MΩ grid return, JJ datasheet capacitances, 10 kΩ RCA load, nominal/stress parasitics and feedback network, was independently reconstructed and evaluated in the analysis runtime. Tone-corner gains, 301-point 10 Hz–50 kHz flat sweeps, return-ratio crossings, determinant identity and output-impedance spot checks were recalculated. The committed script was fetched and inspected but was not executed from a project checkout. No SPICE simulation, physical measurement or hardware verification is claimed.
+
+Use the corrected values in this erratum in preference to the superseded values in Sections 4 and 7. The ECC99 grid-return, grid stoppers and bias reference remain proposals; G1/G3/G4 gates remain open.
