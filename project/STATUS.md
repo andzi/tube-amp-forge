@@ -1148,3 +1148,17 @@ The 5× multiplier is an engineering assumption; no final overload requirement i
 - [ ] Recalculate the loaded RIAA response, full noise budget, 180 V branch current and full-band overload after model validation.
 
 This is a Koren/Blencowe sensitivity result only. The E88CC model mismatch and incomplete manufacturer-curve digitization prevent selecting a new Q2 resistor.
+
+## G2 ECC99 manufacturer-capacitance / Koren-subcircuit audit — 2026-12-01
+
+- [x] Cross-checked the current official JJ ECC99 datasheet: 3.5 W per-section anode dissipation, Cgk=5.8 pF, Cga=5.1 pF, and Ca=0.91/0.81 pF for sections I/II.
+- [x] Identified that the third-party Koren ECC99 subcircuit instead contains CCG=2.3 pF, CGP=2.2 pF and CCP=1.0 pF; its grid capacitances are not JJ typical values.
+- [x] Independently calculated the 200 kΩ grid-return pole: JJ-capacitance estimate 130.3 kHz / −0.1011 dB at 20 kHz; unmodified Koren-subcircuit estimate 327.2 kHz / −0.0162 dB.
+- [x] Confirmed the resistor-only 200 Hz–20 kHz thermal-noise integral remains approximately 7.98 µV RMS at the grid node at 293.15 K.
+- [x] Recorded the current official 3.5 W rating and the conflicting older 5 W mirror; retained 3.5 W as the design source value.
+- [x] Added docs/G2_ECC99_MANUFACTURER_CAPACITANCE_MODEL_AUDIT_REV0_1.md.
+- [ ] Archive original official ECC99/E88CC PDFs and record hashes; digitize calibrated curve coordinates with uncertainty.
+- [ ] Create a provenance-preserving JJ-capacitance-adjusted ECC99 model variant before any LTspice full-chain Q4 simulation.
+- [ ] Validate nonlinear ECC99/E88CC models on independent manufacturer curves, then recalculate Q2/Q4, full-chain AC/noise/overload and supply budgets.
+
+This audit does not validate the nonlinear Koren current law, select a circuit value, run LTspice, measure hardware or close G2. G2 remains OPEN.
