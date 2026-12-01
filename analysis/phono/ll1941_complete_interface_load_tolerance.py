@@ -102,7 +102,7 @@ def main():
     print("Assumed DCR ±10% at 20 C; copper alpha=0.00393/K; winding temperature 0..60 C")
     print("Minimum-load corner: external resistors -1%, DCR -10%, winding 0 C")
     print("name, Zcart_1k_worstlow_ohm, Zcart_20k_worstlow_ohm, "
-          "|Zcart_20k|_ohm, first_frequency_|Z|_below_100Hz")
+          "|Zcart_20k|_ohm, first_frequency_|Z|_below_100ohm_Hz")
     for name, case in CASES.items():
         z1 = cartridge_impedance(case, -0.01, 1000.0, 0.0, -0.10)
         z20 = cartridge_impedance(case, -0.01, 20_000.0, 0.0, -0.10)
