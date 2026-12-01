@@ -180,6 +180,8 @@ def report_case(cartridge, ratio, secondary_load_ohm, target_load,
         f"{cartridge}, 1:{ratio}, target={target_load:.0f} ohm, "
         f"actual={cartridge_load:.3f} ohm, secondary={secondary_load_ohm:.1f} ohm"
     )
+    if cartridge == "Denon DL-103" and cartridge_load < 100.0:
+        print("  WARNING: reflected load is below the manufacturer's >=100 ohm minimum; sensitivity only")
     print(f"  Q1 grid signal after coupling: {abs(voc*hgrid)*1e3:.4f} mV RMS")
     print(f"  phono output: {output_signal:.6f} V RMS")
     print("  source / secondary-load / 1M grid noise: " +
