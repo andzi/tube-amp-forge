@@ -92,7 +92,12 @@ def solve_phase(vin, r_k, v_common_q):
         return vnode / r_k + load_current - N_SECTIONS * ia
 
     vnode = brentq(node_residual, 1.0, 150.0, xtol=1e-11, rtol=1e-12)
-    return vnode, current_at_node(vin, vnode)
+    ia = current_at_node(vin, vnode)
+    # The section cathode includes its individual ballast resistor. Vgk must
+    # use the instantaneous cathode voltage, not the fixed quiescent node.
+    vk_section = vnode + ia * R_BALLAST_OHM
+    vgk = GRID_REF_V + vin - vk_section
+    return vnode, ia, vgk
 
 
 def nonlinear_screen():
@@ -100,11 +105,13 @@ def nonlinear_screen():
     phase = 2.0 * pi * np.arange(N_PHASES) / N_PHASES
     output = np.empty(N_PHASES)
     currents = np.empty(N_PHASES)
+    vgk_values = np.empty(N_PHASES)
     for i, p in enumerate(phase):
         vin = sqrt(2.0) * INPUT_RMS_V * np.sin(p)
-        vnode, ia = solve_phase(vin, r_k, vq)
+        vnode, ia, vgk = solve_phase(vin, r_k, vq)
         output[i] = vnode - vq
         currents[i] = ia
+        vgk_values[i] = vgk
 
     spectrum = np.fft.rfft(output) / N_PHASES
     harmonics = 2.0 * np.abs(spectrum)
@@ -116,6 +123,7 @@ def nonlinear_screen():
         "r_k": r_k, "gm": gm, "rp": rp, "zout": zout,
         "output_rms": output_rms, "thd": thd,
         "ia_min": float(np.min(currents)), "ia_max": float(np.max(currents)),
+        "vgk_min": float(np.min(vgk_values)), "vgk_max": float(np.max(vgk_values)),
         "vout_min": float(np.min(output)), "vout_max": float(np.max(output)),
     }
 
@@ -179,6 +187,7 @@ def main():
     print(f"Grid drive: {INPUT_RMS_V:.3f} V RMS; output: {r['output_rms']:.4f} V RMS")
     print(f"Output peak: {r['vout_min']:.4f} to {r['vout_max']:.4f} V")
     print(f"Per-section current swing: {r['ia_min']*1e3:.4f} to {r['ia_max']*1e3:.4f} mA")
+    print(f"Instantaneous Vgk range: {r['vgk_min']:.4f} to {r['vgk_max']:.4f} V")
     print(f"Quasi-static H2-H10 THD: {r['thd']*100:.5f} %")
     print(f"JJ typical-capacitance grid estimate: {c_grid*1e12:.3f} pF")
     isolated_att = 20*np.log10(abs(1/(1+1j*2*pi*20_000*R_GRID_OHM*c_grid)))
