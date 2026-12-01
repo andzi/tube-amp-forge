@@ -67,10 +67,10 @@ The ideal total resistive secondary loads for 40/100/500 Ω cartridge-referred t
 
 | Target cartridge load | Ratio | External E96 arrangement | 47 kΩ MM resistor | Actual cartridge-referred impedance at 1 kHz | Real-part error |
 |---:|---:|---|---|---:|---:|
-| 40 Ω | 1:16 | 12.1 kΩ || 47 kΩ | Present | 39.650 − j0.181 Ω; magnitude 39.650 Ω | −0.876% |
-| 100 Ω | 1:16 | 56.6 kΩ || 47 kΩ | Present | 100.196 − j1.250 Ω; magnitude 100.204 Ω | +0.196% |
+| 40 Ω | 1:16 | 12.1 kΩ ∥ 47 kΩ | Present | 39.650 − j0.181 Ω; magnitude 39.650 Ω | −0.876% |
+| 100 Ω | 1:16 | 56.6 kΩ ∥ 47 kΩ | Present | 100.196 − j1.250 Ω; magnitude 100.204 Ω | +0.196% |
 | 500 Ω | 1:16 | 147 kΩ | Removed | 500.915 − j32.616 Ω; magnitude 501.976 Ω | +0.183% |
-| 40 Ω | 1:32 | 402 kΩ || 47 kΩ | Present | 40.023 − j0.813 Ω; magnitude 40.031 Ω | +0.057% |
+| 40 Ω | 1:32 | 402 kΩ ∥ 47 kΩ | Present | 40.023 − j0.813 Ω; magnitude 40.031 Ω | +0.057% |
 | 100 Ω | 1:32 | 115 kΩ | Removed | 101.049 − j5.289 Ω; magnitude 101.187 Ω | +1.049% |
 | 500 Ω | 1:32 | 1.24 MΩ | Removed | 501.226 − j141.481 Ω; magnitude 520.812 Ω | +0.245% |
 
@@ -85,7 +85,7 @@ The real-part error is calculated relative to the nominal cartridge-referred tar
 
 The load calculation was checked two ways:
 1. Direct complex parallel/series impedance reduction.
-2. A two-node nodal-admittance solution with the transformer secondary node driven at 1 V and the MM grid node solved through the 2.2 µF coupling capacitor and 1 MΩ || 31.24 pF grid branch.
+2. A two-node nodal-admittance solution with the transformer secondary node driven at 1 V and the MM grid node solved through the 2.2 µF coupling capacitor and 1 MΩ ∥ 31.24 pF grid branch.
 
 The two methods agree within 2.5 × 10⁻⁷ Ω for the listed cases (floating-point numerical difference). Primary/secondary DCR and turns-ratio reflection were then applied separately.
 
