@@ -127,3 +127,7 @@ Next: use this manufacturer-capacitance integrated MNA for the RCA noise budget,
 6. simulation/models/JJ_Triodes_Koren.lib, third-party ECC99 gm/rp and historical capacitance comparison.
 
 No SPICE simulation, physical measurement, requirement verification, design approval or G1/G3/G4 gate closure is claimed.
+
+### Datasheet-copy capacitance sensitivity
+
+The R-Type and The Tube Store copies list Ca=0.91 pF for system I and 0.81 pF for system II. A JJtubes.eu copy lists 0.91 pF for both systems. Rev 0.2 uses the 0.91/0.81 pF pair. Replacing system II's 0.81 pF with 0.91 pF changes the calculated ECC99 input-impedance magnitude at 50 kHz by less than 0.00005%; this copy discrepancy is not material to the reported integration results.
