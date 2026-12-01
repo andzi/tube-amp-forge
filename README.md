@@ -288,3 +288,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 196. [D-026 + independent-branch ECC99 nonlinear RCA cascade](docs/G3_D026_ECC99_INDEPENDENT_BRANCH_NONLINEAR_CASCADE_REV0_1.md)
 197. [Reproducible nonlinear D-026 / independent ECC99 cascade calculation](analysis/line_stage/g3_d026_ecc99_independent_branch_nonlinear_cascade.py)
+
+198. [Integrated independent-branch ECC99 RCA noise budget and bias-reference transfer](docs/G3_D026_ECC99_INDEPENDENT_BRANCH_NOISE_MNA_REV0_1.md)
+199. [Reproducible independent-branch RCA noise MNA calculation](analysis/line_stage/g3_tone_d026_ecc99_independent_branch_noise_mna.py)
