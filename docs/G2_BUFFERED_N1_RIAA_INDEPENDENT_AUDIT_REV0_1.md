@@ -1,0 +1,105 @@
+# G2 — Buffered N1 RIAA Network Independent Calculation Audit
+
+**Revision:** 0.1  
+**Recorded:** 2026-12-01  
+**Status:** Independent analytical cross-check of existing candidate; no topology/value approval  
+**Gate:** G2 PHONO MM/MC — OPEN  
+**Audited artifacts:** `analysis/riaa/buffered_n1_ac_monte_carlo.py`, `simulation/riaa/buffered_n1_candidate.cir`, `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`
+
+## 1. Objective
+
+Independently reproduce the existing buffered N1 network's nominal normalized RIAA response and its 5,000-trial tolerance statistics, then cross-check the complex transfer using a separately formulated nodal-admittance matrix. This audit checks arithmetic and reference-plane consistency; it does not validate the tube model, physical network, component availability or RIAA requirement compliance.
+
+## 2. Baseline and assumptions
+
+The audited passive network is driven by an E88CC cathode-follower Thevenin approximation:
+- source resistance: 90 Ω;
+- source-node shunt capacitance: 10 pF;
+- input coupling: 22 µF;
+- N1: R1 = 10.2 kΩ, R2 = 806 Ω, C1 = 293 nF, C2 = 100 nF;
+- output coupling: 2.2 µF;
+- following grid return: 1 MΩ;
+- following-stage input capacitance: 170 pF.
+
+These are candidate model inputs, not approved circuit values. The 90 Ω source resistance is an engineering estimate; 170 pF is a lumped following-stage capacitance estimate. Neither is a measured bound.
+
+The ideal reference is the approved three-time-constant playback response:
+[
+H_{RIAA}(s)=rac{1+s(318\,\mu s)}{(1+s(3180\,\mu s))(1+s(75\,\mu s))}
+]
+The reported error is normalized to the candidate/reference ratio at 1 kHz.
+
+## 3. Independent nominal cross-check
+
+Two distinct numerical formulations were evaluated:
+
+1. **Series/parallel impedance reduction:** reproduce the committed script's cascade of source impedance, coupling capacitor, R1, N1 branch, output coupling and grid load.
+2. **Five-node complex nodal-admittance solution:** independently formulate the circuit as a 5 × 5 complex admittance matrix at each frequency, with the ideal source represented through its 90 Ω series resistance. The nodal solution is not a reuse of the impedance-reduction transfer expression.
+
+Both methods agree to better than 2 × 10⁻¹⁰ dB at 1 kHz and at the checked response points (numerical precision limited by floating-point arithmetic).
+
+| Metric | Independent result |
+|---|---:|
+| Absolute transfer at 1 kHz | −20.15154 dB |
+| Maximum absolute normalized RIAA error, 10 Hz–50 kHz | 0.037183 dB |
+| Frequency of maximum error | 10 Hz |
+| Error at 20 Hz | +0.03560 dB |
+| Error at 22 Hz | +0.03513 dB |
+| Error at 100 Hz | +0.02275 dB |
+| Error at 1 kHz | 0 dB by normalization |
+| Error at 20 kHz | +0.02309 dB |
+| Error at 22 kHz | +0.02317 dB |
+| Error at 50 kHz | +0.02342 dB |
+
+The committed script's reported −20.152 dB insertion loss and 0.0372 dB maximum error are reproduced. The maximum is at the lower 10 Hz endpoint, not at the upper audio band.
+
+## 4. Independent reproduction of Monte Carlo statistics
+
+The committed Monte Carlo was independently reimplemented with NumPy using the stated seed and distributions:
+- 5,000 trials per scenario;
+- seed 20261129;
+- independent uniform R1/R2 and C1/C2 tolerances as scenario inputs;
+- source resistance 90 Ω ±25%;
+- source capacitance uniformly 5–15 pF;
+- 22 µF and 2.2 µF coupling capacitors ±5%;
+- 1 MΩ grid return ±1%;
+- 170 pF following-stage capacitance ±20%;
+- worst absolute normalized error over the 501-point logarithmic 10 Hz–50 kHz grid.
+
+| RIAA R/C scenario | P50 | P90 | P95 | P99 | P99.9 | Maximum |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.1% R / 0.1% C | 0.03703 dB | 0.05201 dB | 0.05569 dB | 0.06141 dB | 0.06630 dB | 0.07007 dB |
+| 0.1% R / 1% C | 0.05215 dB | 0.07866 dB | 0.08496 dB | 0.09498 dB | 0.10268 dB | 0.10680 dB |
+| 1% R / 1% C | 0.06704 dB | 0.11617 dB | 0.13029 dB | 0.15278 dB | 0.17827 dB | 0.19039 dB |
+
+The independent results reproduce the existing report values to the shown precision. This is a reproducibility check, not an independent statistical population or worst-case guarantee: it uses the same model assumptions and seed.
+
+## 5. Reference-plane distinction confirmed
+
+The buffered N1 standalone network transfer is −20.15154 dB with a 90 Ω Thevenin source. The integrated four-triode MM chain instead uses:
+- E88CC follower gain already calculated into its loaded cathode node (approximately −0.425 dB);
+- transfer from that loaded node to the ECC83S grid, excluding a second 90 Ω source impedance (approximately −20.080 dB).
+
+The standalone −20.152 dB transfer must not be multiplied after the already-loaded follower gain. Doing so double-counts the follower's output resistance. The current integrated +41.412 dB gain record correctly uses the loaded-node reference plane.
+
+## 6. Findings and limitations
+
+- No arithmetic or transfer-function discrepancy was found in the audited standalone network or its published Monte Carlo percentiles.
+- The Monte Carlo is conditional on independent uniform tolerances. It does not represent supplier distributions, correlated capacitor temperature coefficients, aging, tube population distributions or production yield.
+- The 90 Ω ±25% source-resistance envelope and 10 pF ±5 pF source-capacitance envelope are assumptions, not demonstrated limits for the actual E88CC follower.
+- The 170 pF grid capacitance is a lumped estimate; actual ECC83S interelectrode capacitance, Miller effect, socket, wiring and layout must be established.
+- The study does not vary tube gm/rp, bias, B+ or cathode-resistor tolerance in a coupled operating-point model.
+- The nominal and Monte Carlo results are small-signal linear-network calculations. They are not LTspice runs, tube simulations, physical measurements or proof of PH-001 compliance.
+- PH-001 specifies the three time constants but does not state a numerical maximum RIAA error in the current requirements baseline. No pass/fail tolerance can be inferred or approved from this audit.
+
+## 7. Engineering disposition and next work
+
+Retain the buffered N1 network as the leading analytical candidate; do not freeze its values. The existing calculations are arithmetically reproducible, but their uncertainty is dominated by unverified interface assumptions rather than by the nominal passive RIAA component tolerances alone.
+
+Next required analytical work:
+1. derive the E88CC follower's small-signal output impedance from its actual bias, cathode resistor, load and JJ datasheet-consistent gm/rp envelope;
+2. derive the ECC83S post-RIAA input capacitance from the actual gain-stage operating point and manufacturer capacitance data, retaining socket/layout parasitics as explicit bounds;
+3. propagate the resulting correlated tube/interface envelope through the RIAA transfer and gain, without treating gm, rp, gain and Miller capacitance as independent random variables;
+4. compare the resulting error against a separately approved numerical RIAA tolerance, if one is established.
+
+No requirements or approved decisions are changed. No SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
