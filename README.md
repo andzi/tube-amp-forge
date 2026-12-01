@@ -285,3 +285,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 194. [ECC99 output-coupling capacitor short loaded DC fault screen](docs/G4_ECC99_OUTPUT_CAPACITOR_SHORT_LOADED_FAULT_REV0_1.md)
 195. [Reproducible loaded ECC99 capacitor-short fault calculation](analysis/rca/ecc99_output_capacitor_short_loaded_fault.py)
+
+196. [D-026 + independent-branch ECC99 nonlinear RCA cascade](docs/G3_D026_ECC99_INDEPENDENT_BRANCH_NONLINEAR_CASCADE_REV0_1.md)
+197. [Reproducible nonlinear D-026 / independent ECC99 cascade calculation](analysis/line_stage/g3_d026_ecc99_independent_branch_nonlinear_cascade.py)
