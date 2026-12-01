@@ -1732,3 +1732,13 @@ Commits: `cc997ca645b9be3bed850de90b244e5384543e9d` (calculation script), `83739
 - [x] Added `docs/G4_ECC99_CATHODE_RESISTOR_SHORT_FAULT_SCREEN_REV0_1.md` and `analysis/rca/ecc99_cathode_resistor_short_fault_screen.py`; appended the single-fault case to the G4 isolated-branch proposal and indexed both files in README.md.
 
 Commits: `78b6716b4f404ae6763afb3975bfdd6f9363c29e` (calculation script), `f4bd5e4fd4022a91171d7bff67c01f70e6a07354` (report), `7a3b99428691b427e3b58346c0c90eac81437050` (G4 single-fault register update), and `f13bffea069fb3bd3574c00c7291ba1ffb139360` (README index). The equations were independently evaluated in the analysis runtime; committed files were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. Positive-grid Koren outputs are explicitly invalid for protection sizing. No fuse/limiter selection, SPICE simulation, physical measurement or safety review is claimed; G4 remains OPEN.
+
+## G2 LL1941 ratio engineering recommendation — 2026-12-01
+
+- [x] Reconciled the manufacturer's LL1941 1:16 open-secondary frequency-response test with the project's loaded Lm requirements for both 1:16 and 1:32.
+- [x] Inferred approximately 0.363 H primary Lm lower bound for the specified 1:16 test (10 Ω source plus 1.6 Ω primary DCR, −1 dB at 10 Hz); ideal parallel-primary scaling gives 0.09075 H for 1:32 as a sensitivity only.
+- [x] Compared loaded 20 Hz requirements: 1:16 DL-103 requires 0.312–0.600 H and Quintet Red 0.110–0.132 H; 1:32 DL-103 0.313–0.585 H and Quintet Red 0.098–0.114 H.
+- [x] Recommended 1:16 as the more traceable preferred candidate for both cartridges pending actual loaded measurements; 1:32 remains optional only if measured Lm and response meet the requirement with margin.
+- [x] Added `docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md` and indexed it in README.md.
+
+Commit: `2e93ab5342532fc146984b8802f050ad7e068184` (recommendation), `bd5bf0d17d6ce0b1b0ac6dc3ae8f43345eb54a96` (README index). Manufacturer source is the Lundahl LL1941 datasheet, R101123, linked in the report. The 1:16 Lm value is inferred from its published test condition; 1:32 scaling is ideal sensitivity only. No transformer was measured, no circuit ratio/load was approved, no requirements changed, and G2 remains OPEN.
