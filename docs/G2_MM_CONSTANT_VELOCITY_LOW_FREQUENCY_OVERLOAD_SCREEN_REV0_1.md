@@ -53,6 +53,17 @@ The ECC83S Q4 nonlinear phase solution at 50 kΩ gives a Q4-grid input boundary 
 
 ## 4. Conditional Vgk=0 crossing frequencies
 
+At 20 Hz, the stage-by-stage screening values are:
+
+| Source case | Q1 maximum Vgk | Q2 maximum Vgk | Q3 maximum Vgk | Q4 boundary |
+|---|---:|---:|---:|---|
+| 2M Red MM, 5× | −2.420 V | −1.615 V | −0.402 V | Crossed |
+| DL-103 / LL1941 1:16, 5× | −2.428 V | −1.624 V | −0.590 V | Crossed |
+| Quintet Red / LL1941 1:16, 5× | −2.410 V | −1.604 V | −0.154 V | Crossed |
+| Quintet Red / LL1941 1:32, 5× | −2.380 V | −1.569 V | +0.566 V | Crossed |
+
+Q1 values are phase-resolved Koren estimates. Q2 values are first-order loaded cathode-follower estimates. Q3 values include the frequency-dependent cathode-bypass response. Q4 is evaluated with the nonlinear instantaneous cathode solution. Positive Q3/Q4 values indicate the approximate boundary has been crossed; the model has no grid-current law and values beyond crossing are not physical predictions.
+
 Using the constant-voltage-with-frequency assumption, the calculated crossing frequencies are:
 
 | Source case | Q4 (V_{gk}=0) crossing | Q3 (V_{gk}=0) crossing | First predicted stage |
