@@ -34,11 +34,20 @@ CASES = {
 }
 
 
-def secondary_load_impedance(resistors, tolerance=0.0, frequency_hz=F_HZ):
-    """Complex secondary load with all external resistors at one tolerance corner."""
+def secondary_load_impedance(resistors, tolerance=0.0, frequency_hz=F_HZ,
+                             switched_contact_ohm=0.0):
+    """Complex secondary load; first branch is fixed MM load when two are listed."""
     w = 2.0 * pi * frequency_hz
     s = 1j * w
-    y_resistors = sum(1.0 / (r * (1.0 + tolerance)) for r in resistors)
+    if len(resistors) == 2:
+        y_resistors = (
+            1.0 / (resistors[0] * (1.0 + tolerance))
+            + 1.0 / (resistors[1] * (1.0 + tolerance) + switched_contact_ohm)
+        )
+    else:
+        y_resistors = 1.0 / (
+            resistors[0] * (1.0 + tolerance) + switched_contact_ohm
+        )
     y_fixed = s * FIXED_CAP_F
     z_grid = 1.0 / (1.0 / GRID_OHM + s * MILLER_CAP_F)
     z_grid_branch = 1.0 / (s * COUPLING_F) + z_grid
@@ -47,9 +56,10 @@ def secondary_load_impedance(resistors, tolerance=0.0, frequency_hz=F_HZ):
 
 def cartridge_impedance(case, tolerance=0.0, frequency_hz=F_HZ,
                         winding_temp_c=DCR_REFERENCE_TEMP_C,
-                        dcr_tolerance=0.0):
+                        dcr_tolerance=0.0, switched_contact_ohm=0.0,
+                        primary_contact_ohm=0.0):
     z_secondary = secondary_load_impedance(
-        case["resistors"], tolerance, frequency_hz
+        case["resistors"], tolerance, frequency_hz, switched_contact_ohm
     )
     copper_scale = 1.0 + COPPER_ALPHA_PER_C * (
         winding_temp_c - DCR_REFERENCE_TEMP_C
@@ -57,7 +67,7 @@ def cartridge_impedance(case, tolerance=0.0, frequency_hz=F_HZ,
     dcr_scale = copper_scale * (1.0 + dcr_tolerance)
     rp = case["rp"] * dcr_scale
     rs = case["rs"] * dcr_scale
-    return rp + (rs + z_secondary) / case["n"]**2
+    return rp + primary_contact_ohm + (rs + z_secondary) / case["n"]**2
 
 
 def first_frequency_below_100(case, tolerance, winding_temp_c, dcr_tolerance):
@@ -97,8 +107,12 @@ def main():
         z1 = cartridge_impedance(case, -0.01, 1000.0, 0.0, -0.10)
         z20 = cartridge_impedance(case, -0.01, 20_000.0, 0.0, -0.10)
         crossing = first_frequency_below_100(case, 0.0, 20.0, 0.0)
+        z_contact = cartridge_impedance(
+            case, 0.0, 1000.0, 20.0, 0.0, 1.0, 0.0
+        )
         print(f"{name}, {z1.real:.3f}{z1.imag:+.3f}j, "
-              f"{z20.real:.3f}{z20.imag:+.3f}j, {abs(z20):.3f}, {crossing}")
+              f"{z20.real:.3f}{z20.imag:+.3f}j, {abs(z20):.3f}, {crossing}, "
+              f"1ohm_contact_delta={z_contact.real-cartridge_impedance(case).real:.6f}ohm")
 
     for ratio, label in ((16, "1:16 / 100 ohm"), (32, "1:32 / 100 ohm")):
         case = CASES[label]
