@@ -217,3 +217,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 146. [G2 E88CC direct-active MC noise sensitivity at JJ typical point](docs/G2_E88CC_ACTIVE_MC_NOISE_SENSITIVITY_REV0_1.md)
 147. [Reproducible E88CC active-MC noise sensitivity calculation](analysis/phono/e88cc_active_mc_noise_sensitivity.py)
+
+148. [G2 explicit MM input-network loading model cross-check](docs/G2_MM_INPUT_NETWORK_LOADING_CROSSCHECK_REV0_1.md)
+149. [Reproducible MM input-network loading cross-check](analysis/phono/mm_input_network_loading_crosscheck.py)
