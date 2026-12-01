@@ -71,13 +71,13 @@ The ideal total resistive secondary loads for 40/100/500 Ω cartridge-referred t
 | 100 Ω | 1:16 | 59 kΩ ∥ 47 kΩ | Present | 101.987 − j1.296 Ω; magnitude 101.995 Ω | +1.987% |
 | 500 Ω | 1:16 | 147 kΩ | Removed | 500.915 − j32.616 Ω; magnitude 501.976 Ω | +0.183% |
 | 40 Ω | 1:32 | 402 kΩ ∥ 47 kΩ | Present | 40.023 − j0.813 Ω; magnitude 40.031 Ω | +0.057% |
-| 100 Ω | 1:32 | 115 kΩ | Removed | 101.827 − j5.371 Ω; magnitude 101.969 Ω | +1.827% |
+| 100 Ω | 1:32 | 116 kΩ | Removed | 101.827 − j5.371 Ω; magnitude 101.969 Ω | +1.827% |
 | 500 Ω | 1:32 | 1.24 MΩ | Removed | 501.226 − j141.481 Ω; magnitude 520.812 Ω | +0.245% |
 
 The real-part error is calculated relative to the nominal cartridge-referred target. These are nominal 1 kHz calculations, not tolerance results.
 
 **Cartridge constraints:**
-- DL-103: 40 Ω settings are below its manufacturer-recommended ≥100 Ω load and are not acceptable DL-103 operating settings. The corrected 100 Ω settings are slightly above 100 Ω nominally, but resistor/winding/contact tolerances remain unassessed.
+- DL-103: 40 Ω settings are below its manufacturer-recommended ≥100 Ω load and are not acceptable DL-103 operating settings. The corrected 100 Ω settings are biased above 100 Ω nominally; the external-resistor-only ±1% corners remain above 100 Ω. Winding DCR, relay-contact and layout tolerances remain unassessed.
 - Quintet Red: all listed settings are above its manufacturer-recommended >20 Ω minimum.
 - The 1:32 / 500 Ω setting has a significant capacitive component at 1 kHz (−j141.5 Ω). It must not be described as a purely resistive 500 Ω load. Its full frequency-dependent impedance needs evaluation.
 
@@ -102,7 +102,7 @@ The two methods agree within 2.5 × 10⁻⁷ Ω for the listed cases (floating-p
 1. Re-run the integrated SUT partial-noise calculation using the corrected E96 load networks. The fixed 47 kΩ baseline noise result is unchanged; selectable-load noise values must be recalculated.
 2. Re-run the conditional low-frequency overload analysis for the corrected selectable loads. The earlier overload table used resistive-only E96 loads and is not valid for the corrected networks.
 3. Re-run the loaded-Lm sensitivity at 20 Hz using the frequency-dependent secondary load network; the earlier Lm tables remain ideal resistive target-load requirements, not results for these corrected E96 arrangements.
-4. Re-run deterministic resistor tolerance analysis using the corrected resistor networks and include winding DCR, relay contact resistance and layout parasitics when supported.
+4. Extend the completed external-resistor tolerance analysis to winding DCR, relay contact resistance and layout parasitics when supported.
 5. Include actual MM input capacitance and cable/source impedance variation in the LL1941 bench-characterization fixture.
 
 No SPICE simulation, transformer measurement, hardware noise/overload test, component selection, requirement change or G2 gate closure is claimed.
