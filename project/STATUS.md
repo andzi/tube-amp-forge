@@ -1463,3 +1463,14 @@ Commits: `301a976aa4c588caf93504fc107135c38a284aae` (script), `74089a3400340daf6
 - [x] Added `docs/G3_TPAD_BUFFER_INPUT_CAPACITANCE_SCREEN_REV0_1.md` and `analysis/volume_control/tpad_buffer_input_capacitance_screen.py`; indexed both in README.md.
 
 Commits: `9e729880d3c4ae55256e46813083b6a40c5b2060` (report), `0b5a8aefa0eff6fa26e44fcb702262191b49b51d` (script), and `e2210c34e79078fd8a24b086c4c03d84557a42ee` (README). The report and script were re-opened from the repository after creation. The closed-form equations were independently evaluated in the analysis runtime; the repository script itself was not executed in this session. The input-capacitance estimate uses a reused, model-derived E88CC cathode-follower point and excludes the actual tone-network load, socket/PCB/wiring and relay parasitics. No SPICE simulation, physical measurement or design approval is claimed.
+
+
+## G3 maximum-volume T-pad and E88CC buffer partial noise reassessment — 2026-12-01
+
+- [x] Recomputed the maximum-volume resistor-noise output transfer using the current D-026 MNA line-stage gain (+22.586 dB), candidate 0.959813 E88CC follower gain, proposed −6.00 dB tone-flat loss and proposed −0.62 dB RCA output-stage correction.
+- [x] Corrected the stale D-023-dependent RCA pad-noise estimate of 16.61 µV RMS to 17.064 µV RMS over 20 Hz–20 kHz (unweighted), conditional on the current candidate transfer.
+- [x] Applied the Blencowe average-ECC88 shot-plus-flicker model at the candidate 12.007 mA / 11.143 mS point: 0.6597 µV RMS grid-referred over 200 Hz–20 kHz; output-referred candidate buffer contribution is 3.979 µV RMS at the RCA connector.
+- [x] RSS-combined only like-bandwidth 200 Hz–20 kHz contributions: 16.985 µV pad noise and 3.979 µV buffer noise, giving 17.445 µV RMS partial unweighted output noise.
+- [x] Added `docs/G3_VOLUME_CONTROL_PARTIAL_NOISE_REASSESSMENT_REV0_1.md` and `analysis/volume_control/tpad_buffer_partial_noise.py`; corrected Section 11's obsolete output-referred values in `docs/G3_VOLUME_CONTROL_COMPARISON.md`; indexed both new files in README.md.
+
+Commits: `374545c9f78764783abfd83b6857dc0674dbdad3` (report), `a7181dde83a96500dbce7b78f814f808eb44aaa4` (initial script), `b880b553a24081662f33e765f3b768247b034c56` (corrected script transfer reference plane), `00f0dab460d7e939082fa11d076d9302b54f759a` (volume-control comparison correction), and `ba400fe6451d5633c38338e8583b476fc6075dcd` (README). The script was re-opened after correction. The equations were independently evaluated in the analysis runtime. The empirical tube-noise model is not JJ-specific and covers only 200 Hz–20 kHz; the result is not A-weighted and is not a complete PERF-006 budget. Tone-network, D-026 and RCA transfer assumptions remain candidates. XLR output-referred noise remains unresolved. No SPICE noise simulation, physical measurement or design approval is claimed.
