@@ -70,8 +70,8 @@ Nominal Q point per section:
 
 | RCA output | Grid drive per section | ECC99 THD | Average / peak plate dissipation | Average / peak 5.6 kΩ resistor power |
 |---:|---:|---:|---:|---:|
-| 1 V RMS | 1.0853 V RMS | 0.006187% | 2.681 / 2.736 W | 1.797 / 1.849 W |
-| 5 V RMS | 5.4273 V RMS | 0.031062% | 2.672 / 2.937 W | 1.802 / 2.061 W |
+| 1 V RMS | 1.0689 V RMS | 0.006187% | 2.681 / 2.704 W | 1.797 / 1.848 W |
+| 5 V RMS | 5.3446 V RMS | 0.031062% | 2.676 / 2.785 W | 1.802 / 2.060 W |
 
 Adding nominal D-026 THD magnitudes without cancellation gives 0.008681% at 1 V and 0.043693% at 5 V, below the existing 0.010% and 0.100% limits in this model.
 
