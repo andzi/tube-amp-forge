@@ -1571,3 +1571,15 @@ Commits: `36233e6da6af2898df8a59b4bdd853afb7403c05` (script), `37716fa0822d7d211
 - [x] Added `docs/G3_D026_COMBINED_TONE_LINE_STAGE_NOISE_REV0_1.md` and `analysis/line_stage/g3_tone_d026_combined_noise_mna.py`; indexed both in README.md.
 
 Commits: `7a786a50168619ea336cdbcbb48250f759ffc035` (script), `a4ca6d2566db51b78fe88f5cccd7752e0822ff03` (report), and `8974eb927b6dfa06d6515f490c6e8dc9a321777a` (README index). The combined MNA and noise integrations were independently evaluated in the analysis runtime; the committed script was inspected but not executed from a project checkout. The result excludes E88CC buffer and T-pad noise, wiper/contact noise, RCA/XLR output-stage noise, PSU/heater/layout noise, noise below 200 Hz, tube spread and ageing. No SPICE noise simulation, physical measurement, PERF-006 verification, design approval or G1/G3 gate closure is claimed.
+
+## G3 maximum-volume T-pad + E88CC + tone + D-026 partial noise budget — 2026-12-01
+
+- [x] Added maximum-volume T-pad resistor noise using Rth=25 kΩ (50 kΩ fixed series resistor || 50 kΩ E88CC grid termination) at 290 K.
+- [x] Added the empirical E88CC buffer intrinsic noise estimate (gm=11.143 mS, Ia=12.007 mA, sigma=0.6, K=6.2e−14) and candidate Av=0.959813.
+- [x] Propagated both upstream sources through the combined passive-tone + actual D-026 MNA with 150 Ω assumed active-buffer output impedance; the 150 Ω is a termination, not a Johnson-noise source.
+- [x] Combined with the existing D-026 ECC83 tube noise and all tone/D-026 resistor noise over the common 200 Hz–20 kHz band.
+- [x] Nominal total modeled partial at internal D-026 output: 24.2258 µV RMS A-weighted (30.0767 µV unweighted). Stress: 26.7982 µV RMS A-weighted (33.3796 µV unweighted).
+- [x] Conditional RCA partial after candidate −0.62 dB scalar correction: 22.5568 µV nominal / 24.9520 µV stress A-weighted. RCA output-stage noise remains excluded.
+- [x] Added `docs/G3_PREOUTPUT_PARTIAL_NOISE_BUDGET_MNA_REV0_1.md` and `analysis/line_stage/g3_preoutput_partial_noise_budget_mna.py`; indexed both in README.md.
+
+Commits: `ab1f97baa6714b354d31426cdfd62c1aaf04cf66` (script), `68ede291ba2e7c139fe5a63f49283dee4896fa5e` (report), and `6a07a4f7c2ef49c1714a6fe7211c50fc8c0559a1` (README index). The integrated noise results were independently evaluated in the analysis runtime; the committed wrapper script was inspected but not executed from a project checkout. The result remains restricted to 200 Hz–20 kHz and excludes E88CC buffer resistor noise, wiper/contact noise, RCA/XLR output-stage noise, PSU/heater/layout noise, noise below 200 Hz, tube spread and ageing. No SPICE noise simulation, physical measurement, PERF-006 verification, design approval or G1/G3 gate closure is claimed.
