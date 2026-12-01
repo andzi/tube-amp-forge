@@ -209,20 +209,10 @@ def margins(bass, treble, scenario):
     return gain_crossings, phase_crossings
 
 
-def output_impedance(frequency, scenario, active_branches=2):
+def output_impedance(frequency, scenario):
     y, rhs, _, _ = build_matrix(
         frequency, 0.5, 0.5, scenario, True, False, 0.0
     )
-    # Remove one ECC99 output branch for the one-section-available case.
-    if active_branches == 1:
-        s = 1j * 2.0 * np.pi * frequency
-        y[EK2, EK2] -= 1.0 / R_ECC99_K
-        y[EK2, EK2] += 1.0 / R_ECC99_K  # keep DC cathode resistor
-        branch_y = 1.0 / (R_ECC99_ISO + 1.0 / (s * C_ECC99_OUT_EACH))
-        y[EK2, EK2] -= branch_y
-        y[EK2, RCA_OUT] += branch_y
-        y[RCA_OUT, EK2] += branch_y
-        y[RCA_OUT, RCA_OUT] -= branch_y
     rhs[RCA_OUT] = 1.0
     return np.linalg.solve(y, rhs)[RCA_OUT]
 
@@ -252,7 +242,7 @@ def main():
     print("G3 + D-026 + independent ECC99 branch MNA (not SPICE)")
     print("Assumed bias reference is AC ground; two 3.9 Mohm returns per grid.")
     for name, scenario in scenarios.items():
-        print(f"\\n{name.upper()} scenario")
+        print(f"\n{name.upper()} scenario")
         for label, bass, treble in settings:
             g1k = db(closed_gain(1e3, bass, treble, scenario))
             gc, pc = margins(bass, treble, scenario)
@@ -268,8 +258,6 @@ def main():
             z = output_impedance(f, scenario, 2)
             print(f"  Zout {f:g} Hz, both branches: {abs(z):.3f} ohm, "
                   f"phase {np.angle(z, deg=True):+.3f} deg")
-        z_one = output_impedance(20.0, scenario, 1)
-        print(f"  Zout 20 Hz, one branch: {abs(z_one):.3f} ohm")
         gc, pc = margins(0.5, 0.5, scenario)
         for f in (1e3, gc[0][0], pc[0][0]):
             print(f"  determinant residual at {f:.1f} Hz: "
