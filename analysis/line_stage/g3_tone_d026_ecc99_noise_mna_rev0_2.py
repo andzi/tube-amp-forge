@@ -167,6 +167,18 @@ def external_load_noise(scenario):
     voltage_psd = current_psd * np.abs(z_loaded)**2
     return integrate_psd(frequencies, voltage_psd)
 
+def e88_cathode_resistor_noise(scenario):
+    """6.8 kOhm E88CC cathode resistor Norton noise at the buffer output."""
+    frequencies = np.geomspace(F_LOW, F_HIGH, N_FREQ)
+    transfer = np.zeros(N_FREQ, dtype=complex)
+    for i, f in enumerate(frequencies):
+        y, _, _, _ = ac.build_matrix(f, 0.5, 0.5, scenario, True, True, 0.0)
+        rhs = np.zeros(ac.N_TOTAL, dtype=complex)
+        rhs[ac.T_SOURCE] = 1.0  # 1 A Norton current at the buffer output node
+        transfer[i] = np.linalg.solve(y, rhs)[ac.RCA_OUT]
+    current_psd = 4.0 * K_B * TEMPERATURE_K / 6.8e3
+    return integrate_psd(frequencies, np.abs(transfer)**2 * current_psd)
+
 
 def main():
     scenarios = {
@@ -179,6 +191,7 @@ def main():
         load_u, load_a = external_load_noise(scenario)
         pad, e88 = upstream_noise(scenario)
         labels, res_u, res_a = resistor_noise(scenario)
+        e88_cathode_u, e88_cathode_a = e88_cathode_resistor_noise(scenario)
         tone_res = np.linalg.norm(res_a[:8])
         d026_res = np.linalg.norm(res_a[8:20])
         ecc99_res = np.linalg.norm(res_a[20:])
@@ -186,6 +199,7 @@ def main():
         print(f"\n{name.upper()} — 290 K, 200 Hz–20 kHz, RCA output")
         print(f"  T-pad resistor noise: {pad[1]*1e6:.5f} uV A")
         print(f"  E88CC buffer intrinsic noise: {e88[1]*1e6:.5f} uV A")
+        print(f"  E88CC 6.8 kOhm cathode resistor noise: {e88_cathode_a*1e6:.5f} uV A")
         print(f"  Tone-network resistor RSS: {tone_res*1e6:.5f} uV A")
         print(f"  D-026 resistor RSS: {d026_res*1e6:.5f} uV A")
         print(f"  ECC99 output-stage resistor RSS: {ecc99_res*1e6:.5f} uV A")
@@ -196,11 +210,11 @@ def main():
             ecc99_tube = np.linalg.norm(tu_a[3:])
             total_a = np.sqrt(
                 pad[1]**2 + e88[1]**2 + res_total**2
-                + d026_tube**2 + ecc99_tube**2
+                + d026_tube**2 + ecc99_tube**2 + e88_cathode_a**2
             )
             total_u = np.sqrt(
                 pad[0]**2 + e88[0]**2 + np.linalg.norm(res_u)**2
-                + np.linalg.norm(tu_u)**2
+                + np.linalg.norm(tu_u)**2 + e88_cathode_u**2
             )
             measured_a = np.hypot(total_a, load_a)
             print(f"  ECC99 tube sensitivity {label}: {ecc99_tube*1e6:.5f} uV A")
