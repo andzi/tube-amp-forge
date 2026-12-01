@@ -60,3 +60,10 @@ No relay topology, resistor grade, load value or circuit is approved.
 The next material uncertainty remains the actual loaded LL1941 response and its winding/core parameters. Resistor tolerance calculations cannot substitute for manufacturer equivalent-circuit data or transformer measurements.
 
 **Classification:** existing manufacturer DCR specifications; analytical worst-case calculation; assumed ±1%/±5% resistor tolerance scenarios; engineering judgment. No simulation or physical measurement is claimed.
+
+
+## Complete MM-interface correction — 2026-12-01
+
+The nominal E96 networks and tolerance results in this revision were calculated using the resistive-only secondary load and winding DCR equation. They omit the 1 MΩ grid-return branch, 2.2 µF coupling capacitor, 50 pF fixed shunt and 31.24 pF E88CC input capacitance present in the integrated MM interface. Consequently, these tolerance figures are historical resistive-only results and must not be used as tolerance verification for the current candidate load network.
+
+The corrected nominal arrangements and complex 1 kHz cartridge-referred impedances are in `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md`. A new deterministic tolerance analysis is required using those corrected networks and including winding DCR tolerance, relay contact resistance and layout parasitics when supported. No resistor grade or load selector is approved by either revision.
