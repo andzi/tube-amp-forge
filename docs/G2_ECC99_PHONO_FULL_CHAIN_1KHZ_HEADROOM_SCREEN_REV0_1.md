@@ -78,10 +78,10 @@ Do not infer a maximum groove-velocity multiplier from these nominal calculation
 No SPICE simulation, physical measurement or safety review is claimed.
 
 
-## Q3 loading correction for the ECC99 grid return — 2026-12-01
+## Q3 loading correction for the ECC99 alternative — 2026-12-01
 
-The original screen's Q3 gain of 67.1094 V/V and Q4 grid drive of 4.6006 V RMS assumed a 1 MΩ Q3 AC load. That is inconsistent with the proposed 200 kΩ ECC99 Q4 grid return. Q3's source resistance is approximately 180 kΩ || 68.7 kΩ = 49.72 kΩ. The 200 kΩ return therefore lowers Q3 gain to 56.420 V/V and reduces the actual 5× Quintet Red / LL1941 1:16 Q4 grid drive to 3.8678 V RMS. Q4 peak Vgk becomes −2.030 V, giving 2.03 V margin to the approximate Vgk=0 boundary. Q2 remains limiting at −0.619 V.
+The ECC99-specific Q3 loading correction remains valid as a conditional analysis: the Q4 grid-return resistor loads Q3 through the 22 µF coupling capacitor, and the 200/330/470 kΩ alternatives change Q3 gain, Q4 drive and the grid-return resistor noise. The 470 kΩ value remains the leading provisional ECC99-only comparison value, not an approved value.
 
-The follow-on grid-return sweep identifies 470 kΩ as the leading provisional candidate, not an approved value. At 470 kΩ, Q3 gain is 63.707 V/V, Q4 grid drive is 4.3673 V RMS and peak Vgk is −1.324 V. Q2 remains the limiting stage in the 1:16 case. At 1 MΩ, the Q4 grid drive returns to 4.6006 V RMS and peak Vgk is −0.994 V. The 1:32 case still exceeds the Q2 and Q4 positive-grid boundaries for all compared values.
+The previous Vgk conclusions in the original Q3-loading report were invalid because they treated the ECC99 cathode as fixed. The corrected phase-resolved ECC99 results are recorded in docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md: at 470 kΩ and 5× Quintet Red / LL1941 1:16, Q4 instantaneous Vgk is −7.880 to −7.129 V; at 1:32 it is −8.194 to −6.838 V. Q2 and Q3 are evaluated separately in the corrected full-chain screen above.
 
-The original 4.6006 V RMS input remains a valid standalone, more severe ECC99 follower stress test, but it is not the actual full-chain grid drive when Q4's grid-return resistor is below 1 MΩ. The corrected gain, noise and loading trade-off is in docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md and the reproducible script analysis/phono/ecc99_q3_loading_full_chain_correction.py. No circuit value or gain is approved.
+The 470 kΩ loading/noise/gain analysis applies only if the ECC99 Q4 alternative is pursued. The original ECC83S Q4 candidate retains its 1 MΩ grid-return arrangement pending its own complete loading/noise review. No tube, grid-return value or gain is approved.
