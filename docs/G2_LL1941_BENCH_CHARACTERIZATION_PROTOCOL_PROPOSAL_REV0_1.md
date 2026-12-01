@@ -1,0 +1,145 @@
+# G2 — LL1941 MC Transformer Bench Characterization Protocol
+
+**Revision:** 0.1  
+**Recorded:** 2026-12-01  
+**Status:** Proposed engineering test protocol; not an approved product requirement  
+**Gate:** G2 PHONO MM/MC — OPEN  
+**Purpose:** Obtain the physical evidence missing from the LL1941 ratio/loading analysis
+
+## 1. Objective
+
+Characterize the actual LL1941 transformer in its 1:16 and 1:32 connections under representative cartridge source impedances and secondary loads. The primary objective is to replace inferred magnetizing-inductance scenarios and ideal/resistive SUT assumptions with measured complex transfer data.
+
+This protocol is a proposal. It does not select a transformer, ratio, cartridge load, component or acceptance requirement. It does not authorize mains or high-voltage work. The transformer test fixture is a low-voltage, isolated bench setup.
+
+## 2. Existing evidence and unresolved inputs
+
+The project records the Lundahl LL1941 R101123 datasheet as specifying:
+- two 0.8 Ω primary windings and two 105 Ω secondary windings;
+- 1:16 series-primary / series-secondary and 1:32 parallel-primary / series-secondary connections;
+- 10 Hz–100 kHz ±1 dB for the 1:16 connection with a 10 Ω source and open secondaries;
+- no equivalent published low-frequency response condition for 1:32.
+
+Source: Lundahl LL1941 datasheet R101123, https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf
+
+The 1:16 0.363 H value in the existing project analysis is an inference from the published open-secondary response condition. It is not a measured transformer inductance and is not a loaded-response guarantee.
+
+Representative source models used in G2:
+- Denon DL-103: 40 Ω resistive proxy at 1 kHz; manufacturer recommended load ≥100 Ω.
+- Ortofon MC Quintet Red: 7 Ω DC resistance proxy; manufacturer recommended load >20 Ω.
+
+The 7 Ω and 40 Ω source models are screening approximations. The actual cartridge complex impedance versus frequency is not established by this protocol.
+
+## 3. Test configurations
+
+### 3.1 Winding connections
+
+Test both manufacturer-prescribed connections:
+1. 1:16: primary windings in series; secondary windings in series.
+2. 1:32: primary windings in parallel; secondary windings in series.
+
+Record the exact terminal-to-terminal wiring, polarity, grounding and measured turns ratio before each test. Do not infer winding polarity from wire colour. Confirm against the manufacturer drawing and continuity/phase checks.
+
+### 3.2 Secondary loads
+
+Use the project’s calculated E96 load arrangements, with the 47 kΩ MM input load present where applicable:
+
+| Cartridge-referred target | 1:16 secondary load arrangement | 1:32 secondary load arrangement |
+|---:|---|---|
+| 40 Ω | 12.1 kΩ ∥ 47 kΩ = 9.62 kΩ nominal | 287 kΩ ∥ 47 kΩ = 40.34 kΩ nominal |
+| 100 Ω | 53.6 kΩ ∥ 47 kΩ = 24.98 kΩ nominal | 102 kΩ = 102 kΩ nominal |
+| 500 Ω | 127 kΩ = 127 kΩ nominal | 511 kΩ = 511 kΩ nominal |
+
+The values are nominal calculated loads, not approved component selections. Measure actual resistor values and record tolerances. Include the input capacitance and wiring capacitance of the actual MM/RIAA interface in a separate test configuration; do not silently substitute a resistive-only termination for that configuration.
+
+**Cartridge constraint:** The 40 Ω load is not an acceptable DL-103 operating setting because it is below the manufacturer's ≥100 Ω recommendation. It may be tested as a characterization point, but must not be used to claim DL-103 compliance. For DL-103, report at least 100 Ω and 500 Ω. For Quintet Red, the 40/100/500 Ω points are above the stated >20 Ω minimum.
+
+## 4. Low-voltage electrical characterization
+
+Perform only with the transformer disconnected from all mains and high-voltage circuitry.
+
+Record:
+- primary and secondary winding DCR at a stated ambient temperature, using a method that does not materially heat the winding;
+- turns ratio and polarity for each connection;
+- primary-referred magnetizing inductance with the secondary open, including instrument model, test frequency, test amplitude, equivalent-circuit mode (series/parallel), winding connection and temperature;
+- leakage inductance with the appropriate winding shorted, stating exactly which winding and connection is used;
+- interwinding and winding-to-shield capacitance where the instrument and fixture permit reliable measurement.
+
+Measure magnetizing inductance at more than one frequency and test level. Report the raw complex impedance as well as the instrument's derived L value. Do not report a single Lm number without test conditions.
+
+## 5. Loaded complex frequency response
+
+For each ratio, source model and permitted secondary load:
+
+1. Drive the primary from a low-distortion, isolated signal source through the specified source resistance (7 Ω and 40 Ω). Record the generator's actual source impedance and fixture resistance.
+2. Measure complex primary voltage and complex secondary voltage simultaneously, or use a calibrated transfer measurement that preserves phase.
+3. Sweep at least 10 Hz–100 kHz where the fixture and instrumentation permit. Use a denser frequency grid around any peak, dip or phase transition.
+4. Normalize magnitude to the measured 1 kHz transfer for each configuration. Retain absolute gain separately.
+5. Record magnitude, phase, group-delay anomalies, noise floor, harmonic distortion and source/secondary levels.
+6. Repeat at multiple signal levels to identify level-dependent low-frequency loss, core nonlinearity and distortion. State primary volts RMS and frequency for every level point.
+7. Repeat after reconnecting the fixture to quantify setup repeatability.
+
+The test level must be low enough to avoid unintended core saturation during the small-signal sweep. Establish and document it experimentally; do not assume that a voltage selected for 1 kHz is safe at 10 Hz because core flux is frequency-dependent. Level sweeps must be controlled and monitored.
+
+## 6. Calculated screening thresholds for comparison
+
+The existing first-order shunt-Lm model gives the following primary-referred Lm required for no more than 1 dB attenuation at 20 Hz. These are comparison thresholds only; measured complex response is the controlling characterization result.
+
+| Cartridge source proxy | Ratio | Load | Required Lm |
+|---|---:|---:|---:|
+| DL-103, 40 Ω | 1:16 | 40 Ω* | 0.312 H |
+| DL-103, 40 Ω | 1:16 | 100 Ω | 0.458 H |
+| DL-103, 40 Ω | 1:16 | 500 Ω | 0.600 H |
+| DL-103, 40 Ω | 1:32 | 100 Ω | 0.450 H |
+| DL-103, 40 Ω | 1:32 | 500 Ω | 0.585 H |
+| Quintet Red, 7 Ω | 1:16 | 40 Ω | 0.110 H |
+| Quintet Red, 7 Ω | 1:16 | 100 Ω | 0.124 H |
+| Quintet Red, 7 Ω | 1:16 | 500 Ω | 0.132 H |
+| Quintet Red, 7 Ω | 1:32 | 40 Ω | 0.098 H |
+| Quintet Red, 7 Ω | 1:32 | 100 Ω | 0.108 H |
+| Quintet Red, 7 Ω | 1:32 | 500 Ω | 0.114 H |
+
+*40 Ω is a characterization point only for DL-103 and is below its manufacturer-recommended minimum load.
+
+The loaded response must be reported directly. Do not infer a pass from Lm alone: leakage inductance, winding capacitance, core loss, DCR, fixture capacitance and frequency-dependent source impedance can materially alter the response.
+
+## 7. Data integrity and uncertainty
+
+For every data set, preserve:
+- transformer manufacturer, exact part number, serial/lot marking and physical condition;
+- connection diagram and terminal mapping;
+- source/load circuit diagram and measured component values;
+- instrument manufacturer/model, calibration status, settings and measurement uncertainty;
+- ambient temperature;
+- raw complex data, sweep settings, source level, distortion/noise readings and instrument exports;
+- processing script, software version, calculation output and plots.
+
+Do not smooth away resonances or discard raw data. Report repeatability and uncertainty. Separate measured values from calculated values and inferred parameters.
+
+## 8. Proposed engineering evaluation criteria
+
+The following are proposed comparison criteria, not approved requirements:
+- compare loaded magnitude and phase against the intended phono input source/load envelope;
+- use ≤1 dB attenuation at 20 Hz as the existing project analytical screening threshold, not as an approved PHONO requirement;
+- identify any ratio/load combination that violates the cartridge manufacturer's minimum loading recommendation;
+- reject any configuration showing unacceptable level-dependent response, core saturation, distortion, resonance or instability for the intended signal envelope;
+- require margin beyond a nominal threshold before any component or topology recommendation.
+
+A final pass/fail limit requires a defined PHONO response requirement and an approved cartridge/source/load envelope.
+
+## 9. Safety and limitations
+
+This protocol is restricted to an isolated low-voltage transformer bench test. It is not a procedure for probing a powered preamplifier or a mains/high-voltage supply. Use appropriately rated isolated instruments and a competent technician. Never connect an earth-referenced generator or oscilloscope in a way that creates an unintended ground path through the transformer or fixture.
+
+The test does not establish full phono-stage performance, RIAA accuracy, noise, hum in the final chassis, overload with real records, EMC, insulation safety or long-term reliability. Those require separate analyses and, where applicable, physical tests.
+
+## 10. Required next evidence
+
+1. Obtain the actual LL1941 unit and confirm its identity and winding condition.
+2. Build and independently inspect a low-voltage fixture with the two prescribed winding configurations and switchable measured secondary loads.
+3. Execute the open-circuit and loaded tests above; preserve raw data.
+4. Fit any equivalent circuit only after comparing it against the measured complex response at multiple loads and levels.
+5. Recalculate the SUT-versus-active MC comparison using measured transformer data and a common RIAA-weighted noise bandwidth.
+6. Revisit the MC ratio/load recommendation only after the measurements and cartridge-loading constraints are reconciled.
+
+No transformer was measured, no SPICE simulation was run, and no MC ratio/load or PHONO requirement is approved by this protocol.
