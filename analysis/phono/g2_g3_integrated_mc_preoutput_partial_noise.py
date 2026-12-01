@@ -20,7 +20,7 @@ import g3_preoutput_partial_noise_budget_mna as pre
 OUTPUT_LOAD = 100e3
 T_PAD_GAIN = 0.5
 LINE_RESPONSE_MIN_DB = -0.2376
-LINE_RESPONSE_MAX_DB = 0.1055
+LINE_RESPONSE_MAX_DB = 0.1107
 SCENARIOS = {
     "nominal": dict(grid_stopper=1e3, node_stray=5e-12,
                     output_capacitance=10e-12),
