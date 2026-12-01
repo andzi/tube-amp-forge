@@ -1,78 +1,94 @@
 #!/usr/bin/env python3
-"""LL1941 loaded magnetizing-inductance requirement screen.
+"""LL1941 loaded magnetizing-inductance requirement using the complete MM interface.
 
-Calculates the primary-referred magnetizing inductance required to keep the
-first-order loaded low-frequency response within 1 dB at 20 Hz. This is a
-feasibility requirement, NOT a measurement or prediction of LL1941 Lm.
-
-Model: cartridge resistance + primary DCR in parallel with the reflected
-(series secondary DCR + external secondary load), with Lm shunting the
-primary. Leakage inductance, winding capacitance, core loss/nonlinearity,
-frequency-dependent DCR and cartridge reactance are omitted.
+Calculates the primary-referred Lm required for <=1 dB additional loss at
+20 Hz relative to the same loaded circuit with Lm absent. The external
+secondary resistor arrangements include the 47 kOhm MM load where specified.
+This is a first-order lumped model, not an LL1941 measurement or full model.
 """
-from math import log10, pi, sqrt
+from math import log10, pi
 
-F_MIN_HZ = 20.0
+F_HZ = 20.0
 MAX_LOSS_DB = 1.0
+GRID_OHM = 1e6
+COUPLING_F = 2.2e-6
+FIXED_CAP_F = 50e-12
+MILLER_CAP_F = 31.24e-12
 SECONDARY_DCR_OHM = 210.0
-TARGET_LOADS = (40.0, 100.0, 500.0)
 CARTRIDGES = {"Denon DL-103": 40.0, "Ortofon Quintet Red": 7.0}
 RATIOS = {
-    16: {"primary_dcr_ohm": 1.6,
-         "secondary_load_ohm": {40: 12.1e3 * 47e3 / (12.1e3 + 47e3),
-                               100: 53.6e3 * 47e3 / (53.6e3 + 47e3),
-                               500: 127e3}},
-    32: {"primary_dcr_ohm": 0.4,
-         "secondary_load_ohm": {40: 287e3 * 47e3 / (287e3 + 47e3),
-                               100: 102e3, 500: 511e3}},
+    16: {
+        "primary_dcr_ohm": 1.6,
+        "loads": {40: 12.1e3 * 47e3 / (12.1e3 + 47e3),
+                  100: 59e3 * 47e3 / (59e3 + 47e3),
+                  500: 147e3},
+    },
+    32: {
+        "primary_dcr_ohm": 0.4,
+        "loads": {40: 402e3 * 47e3 / (402e3 + 47e3),
+                  100: 116e3, 500: 1.24e6},
+    },
 }
-LM_16_SCENARIO_H = 0.363
+TARGET_MAG = 10.0 ** (-MAX_LOSS_DB / 20.0)
 
 
-def parallel(a, b):
-    return 1.0 / (1.0 / a + 1.0 / b)
+def secondary_load_ohm(frequency_hz, external_load_ohm):
+    """Complete MM interface at LL1941 secondary, excluding transformer."""
+    w = 2.0 * pi * frequency_hz
+    z_grid = 1.0 / (1.0 / GRID_OHM + 1j * w * MILLER_CAP_F)
+    z_grid_branch = 1.0 / (1j * w * COUPLING_F) + z_grid
+    y_total = (1.0 / external_load_ohm
+               + 1j * w * FIXED_CAP_F
+               + 1.0 / z_grid_branch)
+    return 1.0 / y_total
 
 
-def reflected_load_ohm(ratio, secondary_load_ohm):
-    return (secondary_load_ohm + SECONDARY_DCR_OHM) / ratio**2
-
-
-def primary_resistance_ohm(cartridge_ohm, ratio, secondary_load_ohm):
+def relative_transfer(frequency_hz, cartridge_ohm, ratio,
+                      external_load_ohm, lm_h):
+    """|H(Lm)|/|H(no Lm)| for source -> primary loaded node."""
+    w = 2.0 * pi * frequency_hz
     rp = RATIOS[ratio]["primary_dcr_ohm"]
-    return parallel(cartridge_ohm + rp,
-                    reflected_load_ohm(ratio, secondary_load_ohm))
+    z_secondary = secondary_load_ohm(frequency_hz, external_load_ohm)
+    z_load_primary = (SECONDARY_DCR_OHM + z_secondary) / ratio**2
+    z_source = cartridge_ohm + rp
+    z_lm = 1j * w * lm_h
+    z_parallel = 1.0 / (1.0 / z_load_primary + 1.0 / z_lm)
+    h_with_lm = z_parallel / (z_source + z_parallel)
+    h_without_lm = z_load_primary / (z_source + z_load_primary)
+    return abs(h_with_lm / h_without_lm)
 
 
-def required_lm_h(req_ohm):
-    # |H| = f / sqrt(f^2 + fc^2); solve |H| >= 10^(-loss/20).
-    h_min = 10.0 ** (-MAX_LOSS_DB / 20.0)
-    fc_max_hz = F_MIN_HZ * sqrt(1.0 / h_min**2 - 1.0)
-    return req_ohm / (2.0 * pi * fc_max_hz)
-
-
-def attenuation_db(f_hz, req_ohm, lm_h):
-    fc_hz = req_ohm / (2.0 * pi * lm_h)
-    return 20.0 * log10(f_hz / sqrt(f_hz**2 + fc_hz**2))
+def required_lm_h(cartridge_ohm, ratio, external_load_ohm):
+    """Bisection in log10(Lm); monotonic increasing transfer magnitude."""
+    lo, hi = -6.0, 3.0
+    for _ in range(120):
+        mid = 0.5 * (lo + hi)
+        lm = 10.0 ** mid
+        if relative_transfer(F_HZ, cartridge_ohm, ratio,
+                             external_load_ohm, lm) >= TARGET_MAG:
+            hi = mid
+        else:
+            lo = mid
+    return 10.0 ** hi
 
 
 def main():
-    print("LL1941 loaded Lm requirement: <=1.00 dB loss at 20.0 Hz")
-    print("First-order resistive source/load + primary shunt Lm model only")
-    print("ratio, cartridge, target_ohm, actual_load_ohm, R_eq_ohm, "
-          "Lm_required_H, loss_if_1_32_scaled_from_0.363H_dB")
+    print(f"LL1941 complete-interface Lm requirement at {F_HZ:g} Hz")
+    print(f"Additional loss limit: {MAX_LOSS_DB:.2f} dB")
+    print("ratio, cartridge, target_ohm, external_R_ohm, Zsec_ohm, "
+          "Lm_required_H, loss_at_0.363H_dB")
     for ratio, config in RATIOS.items():
         for cartridge, rc in CARTRIDGES.items():
-            for target in TARGET_LOADS:
-                rs = config["secondary_load_ohm"][target]
-                actual = (config["primary_dcr_ohm"]
-                          + (rs + SECONDARY_DCR_OHM) / ratio**2)
-                req = primary_resistance_ohm(rc, ratio, rs)
-                lm_req = required_lm_h(req)
-                # Explicit hypothetical ideal series/parallel scaling only.
-                lm_scaled = LM_16_SCENARIO_H if ratio == 16 else LM_16_SCENARIO_H / 4.0
-                loss_scaled = attenuation_db(F_MIN_HZ, req, lm_scaled)
-                print(f"1:{ratio}, {cartridge}, {target}, {actual:.3f}, "
-                      f"{req:.4f}, {lm_req:.5f}, {loss_scaled:.3f}")
+            for target, external in config["loads"].items():
+                lm = required_lm_h(rc, ratio, external)
+                zsec = secondary_load_ohm(F_HZ, external)
+                at_reference = relative_transfer(F_HZ, rc, ratio, external, 0.363)
+                loss = 20.0 * log10(at_reference)
+                print(f"1:{ratio}, {cartridge}, {target}, {external:.3f}, "
+                      f"{zsec.real:.3f}{zsec.imag:+.3f}j, {lm:.6f}, {loss:.4f}")
+                if cartridge == "Denon DL-103" and target == 40:
+                    print("  NOTE: 40 ohm setting is below DL-103's >=100 ohm "
+                          "recommended load; characterization only.")
 
 
 if __name__ == "__main__":
