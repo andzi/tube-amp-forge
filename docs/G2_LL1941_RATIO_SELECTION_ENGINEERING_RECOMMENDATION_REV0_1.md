@@ -45,6 +45,8 @@ The existing loaded-Lm calculation gives the following primary-referred inductan
 | Quintet Red | 1:16 | 0.109695 H | 0.123876 H | 0.132218 H |
 | Quintet Red | 1:32 | 0.097505 H | 0.107858 H | 0.114142 H |
 
+*The DL-103 40 Ω column values are characterization only and are not acceptable operating settings; the cartridge manufacturer's recommended minimum load is ≥100 Ω.
+
 Comparing these requirements with the inferred 1:16 test lower bound of 0.363 H:
 - The DL-103 40 Ω setting is not an acceptable operating load. Its corrected 1:16 100 Ω and 500 Ω settings require 0.459896 H and 0.600576 H respectively, both above the inferred 0.363 H scenario.
 - 1:16 has substantial modeled margin for Quintet Red across all three loads.
