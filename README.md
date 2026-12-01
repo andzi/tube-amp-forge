@@ -325,3 +325,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [Corrected MC phono-to-RCA nonlinear cascade screen](docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md)
 [Reproducible corrected MC phono-to-RCA cascade calculation](analysis/phono/phono_to_line_full_cascade_selectable_load.py)
+
+[Integrated MC phono + G3 pre-output partial noise estimate](docs/G2_G3_INTEGRATED_MC_PREOUTPUT_PARTIAL_NOISE_REV0_1.md)
+[Reproducible integrated MC phono / G3 noise calculation](analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py)
