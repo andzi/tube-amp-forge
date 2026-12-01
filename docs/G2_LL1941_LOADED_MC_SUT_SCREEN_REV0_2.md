@@ -261,3 +261,26 @@ The SUT load changes the loaded secondary voltage and therefore the frequency-de
 The load-dependent result confirms the trade-off: higher cartridge loading raises the SUT secondary signal and partial S/N, but reduces conditional low-frequency headroom. The 1:32 ratio remains Q3-limited under this envelope; 1:16 is Q4-limited for the listed cases. The DL-103 at 40 Ω has no predicted Q3/Q4 crossing above 20 Hz in this model, but that is not proof of real-record overload margin.
 
 These are not actual record overload limits. The constant-velocity assumption, LL1941 loaded frequency response, groove-displacement constraints and grid-current behavior remain unresolved. The 5× multiplier is not an approved requirement. No load or ratio setting is selected.
+
+
+## 15. SUT secondary-load versus partial noise/SNR sensitivity — 2026-12-01
+
+Using the E96 secondary-load arrangements from Section 13, the 50 kΩ proposed phono output load, the same Blencowe/tube/resistor noise groups as the MM/MC partial budget and a flat LL1941 frequency-response assumption gives:
+
+| Cartridge / ratio | Cartridge load | SUT/input-network RSS | Partial total output noise | Phono output at 5 cm/s | Partial S/N |
+|---|---:|---:|---:|---:|---:|
+| DL-103 / 1:16 | 40.009 Ω | 66.121 µV | 120.047 µV | 0.263 V | 66.80 dB |
+| DL-103 / 1:16 | 100.240 Ω | 80.462 µV | 128.505 µV | 0.389 V | 69.62 dB |
+| DL-103 / 1:16 | 498.514 Ω | 92.348 µV | 136.262 µV | 0.513 V | 71.51 dB |
+| Quintet Red / 1:16 | 40.009 Ω | 40.717 µV | 108.154 µV | 0.748 V | 76.79 dB |
+| Quintet Red / 1:16 | 100.240 Ω | 43.482 µV | 109.225 µV | 0.853 V | 77.85 dB |
+| Quintet Red / 1:16 | 498.514 Ω | 45.098 µV | 109.878 µV | 0.917 V | 78.43 dB |
+| Quintet Red / 1:32 | 40.045 Ω | 74.741 µV | 125.002 µV | 1.560 V | 81.93 dB |
+| Quintet Red / 1:32 | 100.214 Ω | 78.652 µV | 127.379 µV | 1.728 V | 82.65 dB |
+| Quintet Red / 1:32 | 499.629 Ω | 80.966 µV | 128.821 µV | 1.831 V | 83.05 dB |
+
+The higher cartridge load increases the loaded SUT signal and the modeled partial S/N, but it also raises the signal presented to Q3/Q4 and reduces conditional low-frequency headroom (Section 14). The 40 Ω setting gives the DL-103 the lowest modeled noise and signal, while 500 Ω gives the highest signal/SNR; cartridge manufacturer recommendations and overload must govern the choice, not S/N alone.
+
+**Noise limitations:** 200 Hz–20 kHz unweighted; source and winding DCR treated as resistive; ideal flat transformer response; equivalent secondary-load resistor at 293.15 K; empirical Blencowe tube noise; no core loss/noise, magnetization, leakage, winding capacitance, magnetic pickup, excess resistor noise, VREF source noise, heater hum, B+ ripple, tube spread or physical measurement. The T-pad output-network noise is outside this SUT input-load calculation. These are partial analytical S/N estimates, not a compliance result.
+
+The existing analysis/phono/sut_integrated_partial_noise.py still reports the 47 kΩ baseline; its load parameterization currently covers the output load, not the secondary SUT load. The nine load cases above were independently calculated in Python from the stated Thevenin and noise equations. A reproducible secondary-load sweep script remains required before these values can be treated as repeatable project calculations. No cartridge load or SUT ratio is approved.
