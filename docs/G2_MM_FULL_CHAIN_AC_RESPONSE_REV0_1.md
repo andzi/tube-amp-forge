@@ -50,16 +50,16 @@ The 50 kΩ load changes the normalized RIAA error by less than 0.0007 dB over 10
 
 Selected points:
 
-| Frequency | Candidate chain, 100 kΩ | Error, 100 kΩ | Error, 50 kΩ |
-|---:|---:|---:|---:|
-| 10 Hz | +19.773 dB | +0.030 dB | +0.029 dB |
-| 20 Hz | +19.306 dB | +0.032 dB | +0.032 dB |
-| 50 Hz | +16.973 dB | +0.027 dB | +0.027 dB |
-| 100 Hz | +13.111 dB | +0.022 dB | +0.022 dB |
-| 1 kHz | 0.000 dB | 0.000 dB | 0.000 dB |
-| 10 kHz | −13.712 dB | +0.022 dB | +0.022 dB |
-| 20 kHz | −19.597 dB | +0.023 dB | +0.023 dB |
-| 50 kHz | −27.517 dB | +0.024 dB | +0.024 dB |
+| Frequency | Candidate chain, 100 kΩ | Ideal RIAA | Error, 100 kΩ | Error, 50 kΩ |
+|---:|---:|---:|---:|---:|
+| 10 Hz | +19.773 dB | +19.743 dB | +0.030 dB | +0.029 dB |
+| 20 Hz | +19.306 dB | +19.274 dB | +0.032 dB | +0.032 dB |
+| 50 Hz | +16.973 dB | +16.946 dB | +0.027 dB | +0.027 dB |
+| 100 Hz | +13.111 dB | +13.088 dB | +0.022 dB | +0.022 dB |
+| 1 kHz | 0.000 dB | 0.000 dB | 0.000 dB | 0.000 dB |
+| 10 kHz | −13.712 dB | −13.734 dB | +0.022 dB | +0.022 dB |
+| 20 kHz | −19.597 dB | −19.620 dB | +0.023 dB | +0.023 dB |
+| 50 kHz | −27.517 dB | −27.541 dB | +0.024 dB | +0.024 dB |
 
 This is a nominal linear calculation, not a tolerance result or measurement. It indicates that the candidate's nominal RIAA response is close to ideal with the stated source/load assumptions.
 
@@ -110,9 +110,9 @@ The cartridge-source response is not a flat electrical source; these combined va
 
 1. Validate E88CC and ECC83S models against multiple JJ plate/transfer curve points.
 2. Integrate the actual proposed 50 kΩ volume-control termination and source impedance into the complete source-selector/T-pad model; the 50 kΩ load here is only a first-order termination assumption.
-2. Replace the first-stage Miller approximation with explicit interelectrode capacitances in a full small-signal nodal model.
-3. Sweep component tolerances and tube gm/rp variation in the integrated chain, not only the isolated RIAA network.
-4. Include actual cable/arm capacitance and the intended MM cartridge population.
-5. Follow with nonlinear overload and noise calculations; linear AC response does not establish headroom or S/N.
+3. Replace the first-stage Miller approximation with explicit interelectrode capacitances in a full small-signal nodal model.
+4. Sweep component tolerances and tube gm/rp variation in the integrated chain, not only the isolated RIAA network.
+5. Include actual cable/arm capacitance and the intended MM cartridge population.
+6. Follow with nonlinear overload and noise calculations; linear AC response does not establish headroom or S/N.
 
 No input load, capacitance, tube, circuit value or RIAA acceptance limit is approved by this screen. G2 remains open.
