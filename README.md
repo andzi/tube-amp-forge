@@ -309,3 +309,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [LL1941 corrected E96 selectable-load Q1/Q2 headroom screen](docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md)
 [Reproducible selectable-load Q1/Q2 headroom calculation](analysis/phono/e88cc_mm_selectable_load_headroom.py)
+
+[Corrected E96-load full-chain 1 kHz phono headroom screen](docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md)
+[Reproducible corrected E96 full-chain calculation](analysis/phono/mm_full_chain_selectable_load_1khz.py)
