@@ -1855,3 +1855,13 @@ Commits: `d08b4512282bcc54167a81287fe1c7345b0834a1` (frequency sweep report), `4
 - [x] Appended the corrected method, results, cross-checks and limitations to `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md`.
 
 This is a first-order analytical requirement calculation, not a measurement or prediction of the physical LL1941's Lm/loaded response. The hypothetical 0.363 H reference remains an inference only. No transformer test, SPICE simulation, component selection, requirement change or G2 gate closure is claimed.
+
+
+## G2 LL1941 corrected E96 selectable-load Q1/Q2 overload screen — 2026-12-02
+
+- [x] Recalculated the 1 kHz SUT-to-Q1 grid signal for all six corrected complete-MM-interface E96 secondary-load networks, both cartridge proxies and both LL1941 ratios (12 cases).
+- [x] Propagated the 5× reference stress signal through the existing phase-resolved Koren Q1/Q2 quasi-static solver, including Q2 cathode tracking.
+- [x] Independently repeated the calculation at 4096 and 8192 phase samples; displayed results converge to numerical summation precision.
+- [x] Added `analysis/phono/e88cc_mm_selectable_load_headroom.py` and `docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md`; indexed both in README.md.
+
+The screen shows no Q1/Q2 approximate Vgk=0 crossing at 1 kHz and 5× for the evaluated networks. This is only a first-two-stage analytical screen: Q3/Q4, line-stage overload, full-band RIAA response, grid current, transformer Lm/core behavior and physical response remain unassessed. DL-103 40 Ω rows are sensitivity-only and violate its ≥100 Ω recommended load. No SPICE simulation, physical test, ratio/load approval or G2 gate closure is claimed.
