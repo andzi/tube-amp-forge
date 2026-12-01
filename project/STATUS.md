@@ -1894,3 +1894,12 @@ The new figures remain partial, unweighted 200 Hz–20 kHz analytical estimates.
 - [x] Linked the corrected E96 selectable-load MC partial-noise, Q1/Q2 overload and four-triode 1 kHz overload reports from the frequency-dependent sweep report.
 
 Actual transformer loaded response, full-band nonlinear overload and physical measurements remain open. The 150/300 pF cases are assumed stress envelopes, not measured system capacitances. No transformer ratio/load approval or G2 gate closure is claimed.
+
+
+## G2/G3 phono-to-line maximum-volume source-level interface screen — 2026-12-02
+
+- [x] Compared all ten cartridge/ratio/load combinations that satisfy the cited cartridge minimum-load recommendations against the existing 1.746541 V RMS source level used for 5 V RMS RCA output in the D-026 + ECC99 nonlinear cascade.
+- [x] Calculated the attenuation required to return each 5× phono stress output to that characterized source level; the highest is 14.50 dB for Quintet Red / 1:32 / 500 Ω.
+- [x] Added `analysis/phono/phono_to_line_source_level_interface.py` and `docs/G2_G3_PHONO_TO_LINE_SOURCE_LEVEL_INTERFACE_REV0_1.md`.
+
+This is a level-budget comparison, not a line-stage overload limit. No D-026 nonlinear cascade was run at the higher phono levels; the volume attenuation calculation only returns the source to the previously characterized point. Full cross-stage overload analysis remains open. No ratio/load approval or G2/G3 gate closure is claimed.
