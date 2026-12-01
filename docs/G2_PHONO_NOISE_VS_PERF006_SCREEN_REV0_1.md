@@ -98,6 +98,26 @@ The frequency-weighting curve used is the standard A-weighting transfer associat
 The earlier 71.4235 µV RMS A-weighted shorted-input subtotal omitted Q2 and Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 46.1424 µV RMS A-weighted RSS, giving a revised included-source subtotal of 85.0320 µV RMS A-weighted over 200 Hz–20 kHz. This remains a partial model result, not a PERF-006 failure or compliance result; D-017 continues to scope PERF-006 to the line preamplifier.
 
 
-## Applicability after Q4 headroom rejection — 2026-11-30T23:59:00+02:00
+## Applicability after ECC83S Q4 reassessment — 2026-12-01
 
-The 85.0320 µV RMS shorted-input A-weighted subtotal above uses the former ECC83S Q4 final follower and 1 MΩ grid return. Q4 has since been rejected for headroom. This subtotal is historical for that candidate only and must not be used as the current MM/MC redesign noise estimate. Recalculate after the final follower and grid-return network are validated. PERF-006 remains scoped to the line preamplifier under D-017.
+The earlier rejection of the original ECC83S Q4 was withdrawn after correcting the cathode-follower Vgk calculation. The 1 MΩ ECC83S Q4 grid-return candidate remains the reference. The 85.0320 µV RMS A-weighted subtotal is still the 100 kΩ output-load case; the proposed 50 kΩ load sensitivity is added below. Neither output load is an approved volume-control interface. PERF-006 remains scoped to the line preamplifier under D-017.
+
+
+## Proposed 50 kΩ T-pad input-load sensitivity — 2026-12-01
+
+Repeating the 200 Hz–20 kHz A-weighted shorted-input calculation with a 50 kΩ resistive output termination gives:
+
+| Included source group | A-weighted output noise |
+|---|---:|
+| Four-triode Blencowe empirical noise | 61.2300 µV RMS |
+| Q1–Q4 plate/cathode/output-load resistor noise | 33.9242 µV RMS |
+| N1 RIAA resistor noise | 12.3829 µV RMS |
+| Q2/Q4 1 MΩ grid-reference resistor noise | 45.9215 µV RMS |
+| Q1 1 MΩ input grid-return resistor, input shorted | 0.0649 µV RMS |
+| **Included-source RSS** | **84.6291 µV RMS** |
+
+The 50 kΩ load changes the corrected 100 kΩ subtotal (85.0320 µV RMS) by approximately −0.40 µV. This small difference does not alter the scope interpretation. With the provisional +10 dB line gain, the 50 kΩ phono-noise contribution would be approximately 267.6 µV RMS at the system output; this remains a sensitivity illustration, not a PERF-006 failure or compliance result.
+
+The actual T-pad resistor network noise versus attenuation setting is not represented by a single 50 kΩ resistor. The 22 Hz–22 kHz result remains open because the empirical tube-noise model is not substantiated below 200 Hz. The A-weighted script analysis/phono/mm_phono_noise_vs_perf006.py has been added and the supporting noise scripts parameterized for both loads. The script was inspected after editing but has not been executed as a file in this runtime; the reported 50 kΩ values were independently recalculated in Python from the stated PSD and transfer equations.
+
+No PHONO noise limit is assigned. D-017 continues to scope PERF-006 to the line preamplifier only.
