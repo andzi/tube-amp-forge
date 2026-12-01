@@ -1288,7 +1288,7 @@ The 50 kΩ termination is an architecture proposal, not an approved interface. T
 The approved 3180/318/75 µs RIAA response raises gain substantially below 1 kHz. A 1 kHz 5× stress result alone cannot establish full-band overload. A conditional constant-cartridge-voltage / constant-groove-velocity extrapolation was calculated for the original ECC83S Q4 and proposed 50 kΩ load.
 
 - [x] Calculated the Q4 nonlinear (V_{gk}=0) input boundary at approximately 17.950 V RMS for the ECC83S Koren point and 50 kΩ load.
-- [x] Calculated conditional Q4 boundary-crossing frequencies: 2M Red 5× 78.47 Hz; DL-103 / LL1941 1:16 5× 42.35 Hz; Quintet Red / LL1941 1:16 5× 120.75 Hz; Quintet Red / LL1941 1:32 5× 249.62 Hz.
+- [x] Calculated conditional Q4 boundary-crossing frequencies: 2M Red 5× 78.47 Hz; DL-103 / LL1941 1:16 5× 42.23 Hz; Quintet Red / LL1941 1:16 5× 120.75 Hz; Quintet Red / LL1941 1:32 5× 249.62 Hz (Q4 extrapolated after Q3 boundary).
 - [x] Calculated Q3 boundary crossing for Quintet Red / LL1941 1:32 at approximately 66.86 Hz; Q3 does not cross above 20 Hz in the other listed 5× cases under the same idealization.
 - [x] Added analysis/phono/mm_constant_velocity_low_frequency_screen.py and docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md; indexed both in README.md.
 
@@ -1300,7 +1300,7 @@ These are conditional model results, not evidence that real records contain the 
 The conditional 20 Hz screen now includes Q1/Q2:
 - Q1 maximum Vgk ranges from −2.428 to −2.380 V across the four 5× cases.
 - Q2 maximum Vgk ranges from −1.624 to −1.569 V using the loaded follower small-signal model.
-- Q3 is the first predicted boundary stage for Quintet Red / LL1941 1:32 (approximately 66.86 Hz); Q4 is first for the other listed source cases.
+- Q3 is the first predicted boundary stage for Quintet Red / LL1941 1:32 (approximately 66.80 Hz); Q4 is first for the other listed source cases.
 These are conditional analytical estimates under the same constant-velocity idealization; they do not define real-record overload limits.
 
 
@@ -1332,7 +1332,7 @@ This shows that a fixed 47 kΩ termination alone does not provide the proposed a
 For the E96 load arrangements calculated for PH-003, repeated the SUT loaded-signal and conditional low-frequency overload calculations. The 5× constant-velocity boundary changes materially with selected load:
 - DL-103 / 1:16: Q4 boundary below 20 Hz at 40 Ω, 25.41 Hz at 100 Ω and 55.08 Hz at 500 Ω.
 - Quintet Red / 1:16: Q4 boundary 96.68 / 114.56 / 125.51 Hz at 40 / 100 / 500 Ω.
-- Quintet Red / 1:32: Q3 boundary 64.41 / 75.57 / 82.24 Hz at 40 / 100 / 500 Ω; Q4 is later at 242.36 / 277.04 / 299.77 Hz.
+- Quintet Red / 1:32: Q3 boundary 64.36 / 75.52 / 82.19 Hz at 40 / 100 / 500 Ω; Q4 is later at 242.36 / 277.04 / 299.77 Hz.
 
 A 200 Hz–20 kHz unweighted partial S/N sweep with 50 kΩ phono output load gives 66.80–71.51 dB for DL-103 1:16, 76.79–78.43 dB for Quintet Red 1:16 and 81.93–83.05 dB for Quintet Red 1:32 across 40–500 Ω. Higher cartridge load raises signal and modeled S/N but reduces conditional overload margin. The SUT report now includes loaded signal, low-frequency boundary and partial-noise comparisons; analysis/phono/sut_integrated_partial_noise.py now sweeps the E96 secondary loads as well as the 47 kΩ baseline.
 
