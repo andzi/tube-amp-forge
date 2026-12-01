@@ -3,7 +3,7 @@
 * This passive-network netlist has NOT been run in LTspice in the current environment.
 *
 V1 SRC 0 AC 1
-Rsrc SRC BUF_OUT 90
+Rsrc SRC BUF_OUT 86.1377
 Csrc BUF_OUT 0 10p
 *
 * Coupling and passive N1 RIAA network:
