@@ -220,3 +220,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 148. [G2 explicit MM input-network loading model cross-check](docs/G2_MM_INPUT_NETWORK_LOADING_CROSSCHECK_REV0_1.md)
 149. [Reproducible MM input-network loading cross-check](analysis/phono/mm_input_network_loading_crosscheck.py)
+
+150. [G3 50 kΩ binary T-pad all-code thermal-noise analysis](docs/G3_TPAD_ALL_CODE_NOISE_REV0_1.md)
+151. [Reproducible all-code T-pad thermal-noise calculation](analysis/volume_control/tpad_all_code_noise.py)
