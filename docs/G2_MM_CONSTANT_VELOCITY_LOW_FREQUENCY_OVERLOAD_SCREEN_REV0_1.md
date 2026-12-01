@@ -69,11 +69,11 @@ Using the constant-voltage-with-frequency assumption, the calculated crossing fr
 | Source case | Q4 (V_{gk}=0) crossing | Q3 (V_{gk}=0) crossing | First predicted stage |
 |---|---:|---:|---|
 | 2M Red MM, 5× | 78.47 Hz | Below 20 Hz | Q4 |
-| DL-103 / LL1941 1:16, 5× | 42.35 Hz | Below 20 Hz | Q4 |
+| DL-103 / LL1941 1:16, 5× | 42.23 Hz | Below 20 Hz | Q4 |
 | Quintet Red / LL1941 1:16, 5× | 120.75 Hz | Below 20 Hz | Q4 |
-| Quintet Red / LL1941 1:32, 5× | 249.62 Hz | 66.86 Hz | Q3 |
+| Quintet Red / LL1941 1:32, 5× | 249.62 Hz | 66.80 Hz | Q3 |
 
-For Q3, the calculation uses the frequency-dependent cathode-bypass impedance and the resulting grid-to-cathode small-signal transfer. For Q4, the crossing is found from the nonlinear instantaneous cathode solution, not by adding the full grid voltage to quiescent Vgk.
+For Q3, the calculation uses the frequency-dependent cathode-bypass impedance and the resulting grid-to-cathode small-signal transfer. For Q4, the crossing is found from the nonlinear instantaneous cathode solution, not by adding the full grid voltage to quiescent Vgk. The Q4 crossing listed for Quintet Red / LL1941 1:32 is a linear-chain extrapolation only: Q3 has already crossed its own Vgk=0 boundary at 66.80 Hz, so the downstream Q4 input predicted at 249.62 Hz is not a physically valid first-overload prediction.
 
 At 20 Hz, the linear Q3 calculation predicts maximum Vgk of approximately −0.402 V (2M Red), −0.590 V (DL-103 1:16), −0.154 V (Quintet 1:16) and +0.566 V (Quintet 1:32). The positive 1:32 value indicates that Q3 has crossed the approximate boundary. Q4 also crosses for all four cases under this idealized constant-velocity extrapolation. Values predicted after crossing are not physically reliable because grid current is absent from the model.
 
