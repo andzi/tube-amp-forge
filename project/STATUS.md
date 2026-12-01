@@ -1956,3 +1956,10 @@ The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumption
 - Replaced its threshold table with all 12 corrected E96 cases from `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md`, including both DL-103 40 Ω characterization-only cases.
 - Re-fetched the protocol and inspected the corrected table and explanatory text. The stale protocol values are superseded; no underlying calculation result was changed by this documentation correction.
 - The bench protocol remains a proposal and still requires the actual low-voltage transformer measurements. No ratio/load approval or G2 gate closure is implied.
+
+
+## G2 fixed-47-kΩ MC overload report supersession — 2026-12-02
+
+- Found two conclusions in `docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md` that were scoped to its fixed-47-kΩ baseline but could be misread as applying to the corrected E96 selectable loads: the categorical 1:32 DL-103 below-100 Ω statement and the “1:32 Quintet Red only” recommendation.
+- Corrected the report to distinguish its historical fixed-47-kΩ baseline from the corrected E96 100/500 Ω load cases; linked the new Q1/Q2, four-triode full-chain, complex-load and D-026 feasibility reports.
+- Re-fetched the corrected report. The old Q2 positive-grid claim remains withdrawn; the newer D-026 solver no-solution result is explicitly classified as a numerical model-domain warning, not a physical failure.
