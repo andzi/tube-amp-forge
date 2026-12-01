@@ -238,3 +238,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 160. [G3 A-weighted maximum-volume partial noise reassessment](docs/G3_VOLUME_CONTROL_A_WEIGHTED_PARTIAL_NOISE_REV0_1.md)
 161. [Reproducible A-weighted T-pad / E88CC partial noise calculation](analysis/volume_control/tpad_buffer_a_weighted_noise.py)
+
+162. [G3 D-026 input-load / passive tone-network output-resistance interface screen](docs/G3_D026_TONE_NETWORK_RTH_INTERFACE_SCREEN_REV0_1.md)
+163. [Reproducible D-026 / tone-network output-resistance calculation](analysis/volume_control/d026_tone_network_rth_interface.py)
