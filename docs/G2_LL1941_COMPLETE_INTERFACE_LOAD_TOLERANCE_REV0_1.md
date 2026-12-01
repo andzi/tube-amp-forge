@@ -145,3 +145,14 @@ A 1 Ω series contact resistance in the selected secondary resistor branch chang
 
 
 **Copper temperature-coefficient source:** NIST, *Copper Wire Tables*, NBS Circular 31, 4th edition, Section b, p. 7, gives α₂₀ = 0.00393 °C⁻¹ for standard annealed copper of 100% IACS conductivity. <https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf>. The actual LL1941 winding material/conductivity is not documented here; applying this coefficient to the transformer windings remains an engineering assumption.
+
+
+## 10. Follow-on status — 2026-12-02
+
+The original follow-on items have advanced as follows:
+1. **DCR/contact/temperature tolerance:** analytical sensitivity is now included in Section 9, but actual LL1941 winding DCR, winding temperature and relay contact resistance still require measurement/part data.
+2. **Complex impedance over frequency:** the nominal 81.24 pF interface is swept in `docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md`; 150 pF and 300 pF total-capacitance stress envelopes are included. Actual cable/MM input capacitance remains unmeasured.
+3. **Corrected E96 noise and overload:** see `docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md`, `docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md` and `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`.
+4. **Measured LL1941 loaded response:** remains open and requires an actual transformer measurement under the specified load, ratio, level, frequency and temperature conditions.
+
+The analytical follow-ons do not close G2. No physical transformer test or hardware safety review has been performed.
