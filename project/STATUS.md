@@ -1885,3 +1885,12 @@ The screen identifies Q4 as closer to the approximate Vgk=0 marker than Q3 in al
 - [x] Updated `analysis/phono/sut_integrated_partial_noise.py` to print the selectable-load sweep at both 50 kΩ and 100 kΩ output terminations; added `docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md`.
 
 The new figures remain partial, unweighted 200 Hz–20 kHz analytical estimates. They omit transformer core/magnetic pickup, VREF source noise, hum, heater/B+ coupling, remaining parasitic noise and actual tube noise spread. No SPICE noise simulation, physical measurement, load/ratio approval or G2 gate closure is claimed.
+
+
+## G2 LL1941 frequency-dependent E96 load sweep reproducibility — 2026-12-02
+
+- [x] Added `analysis/phono/ll1941_frequency_dependent_load_sweep.py` for the six corrected E96 networks at 20 Hz/20 kHz and 150/300 pF total-capacitance stress cases at 20 kHz.
+- [x] Independently recalculated the complete complex interface impedances in the analysis runtime; baseline endpoint values agree with the existing frequency-dependent report to displayed precision.
+- [x] Linked the corrected E96 selectable-load MC partial-noise, Q1/Q2 overload and four-triode 1 kHz overload reports from the frequency-dependent sweep report.
+
+Actual transformer loaded response, full-band nonlinear overload and physical measurements remain open. The 150/300 pF cases are assumed stress envelopes, not measured system capacitances. No transformer ratio/load approval or G2 gate closure is claimed.
