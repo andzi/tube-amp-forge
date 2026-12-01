@@ -1256,3 +1256,16 @@ The G1 architecture carries a proposed 50 kΩ matched T-pad volume control after
 - [x] Added the 50 kΩ load comparison to docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md.
 
 The 50 kΩ termination is still a proposed interface, not an approved requirement. Final source-selector/volume-control impedance, switching parasitics, full-band overload, noise and tolerance analysis remain open. The original ECC83S remains the reference Q4 candidate; ECC99 remains optional.
+
+
+## G2 ECC83S Q4 50 kΩ overload/power screen — 2026-12-01
+
+Using the proposed 50 kΩ matched T-pad input termination as the Q4 AC load (proposal only), the ECC83S phase-resolved Koren calculation gives at the 5× Quintet Red / LL1941 1:32 case:
+- Q4 output 8.035 V RMS; H2–H10 stage-only THD 0.04577%.
+- Instantaneous Vgk range −1.148 to −0.403 V.
+- Maximum cathode current 2.519 mA.
+- Plate-to-cathode voltage range 157.86–180.59 V.
+- Maximum plate dissipation 0.398 W.
+- Maximum 40.2 kΩ cathode-resistor dissipation 0.211 W.
+
+JJ's ECC83S datasheet limiting values are 300 V anode voltage, 1 W anode dissipation, 8 mA cathode current and 2.2 MΩ maximum grid resistance. The nominal model estimates are below these limits. This does not establish tolerance, tube-spread, thermal, startup or grid-current margin. No component rating or topology is approved.
