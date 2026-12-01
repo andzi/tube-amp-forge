@@ -1167,3 +1167,15 @@ This audit does not validate the nonlinear Koren current law, select a circuit v
 
 - [x] Added simulation/models/JJ_ECC99_JJ_TYPICAL_CAPS.lib with separate section-I/II JJ-typical capacitance wrappers; original third-party Koren model remains unchanged.
 - [ ] Exercise the wrapper syntax in LTspice and add the ECC99 candidate netlist only after curve/model evidence is sufficient.
+
+
+## G2 ECC99 cathode-follower Miller-capacitance error correction — 2026-12-01
+
+- [x] Found and corrected a reversed Miller-capacitance assignment in the ECC99 Q4 grid-return calculations. For a cathode follower with plate at AC ground, Cgrid = Cga + Cgk(1−Av), not Cgk + Cga(1−Av).
+- [x] Corrected analysis/phono/ecc99_parallel_phono_follower_screen.py and analysis/phono/ecc99_capacitance_model_audit.py.
+- [x] Corrected docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md and the manufacturer-capacitance audit.
+- [x] Recalculated at Av=0.94: JJ Cgrid=5.448 pF, fc=146.1 kHz, attenuation=−0.08067 dB at 20 kHz; Koren-subcircuit Cgrid=2.338 pF, fc=340.4 kHz, attenuation=−0.01497 dB.
+- [x] Recalculated grid-node resistor noise: 7.982 µV RMS (JJ capacitances) and 8.002 µV RMS (Koren capacitances), 200 Hz–20 kHz at 293.15 K. The detailed follower script's output-referred resistor noise changes only from about 7.488 to 7.494 µV RMS.
+- [x] Independently evaluated the corrected equations in Python; values agree with the corrected report to rounding.
+
+The earlier 6.106 pF / 130.3 kHz / −0.1011 dB result is superseded. The correction affects Q4 grid-return frequency response and resistor-noise propagation only; it does not change the Koren DC point, nonlinear waveform, THD or B+/heater sums. No LTspice simulation or physical measurement was performed. G2 remains OPEN.
