@@ -51,7 +51,7 @@ def cc_noise_to_plate(f, gm, rp, ra, rl, rk, ck, source):
     raise ValueError("source must be 'plate' or 'cathode'")
 
 
-def stage_noise_transfers(f):
+def stage_noise_transfers(f, output_load_ohm=R_OUTPUT_LOAD):
     """Output-voltage transfer per ampere of each resistor Norton source."""
     s = 1j * 2.0 * math.pi * f
     load1 = 1e6 + 1.0 / (s * 22e-6)
@@ -60,9 +60,9 @@ def stage_noise_transfers(f):
     load3 = 1e6 + 1.0 / (s * 22e-6)
     a3 = cc_gain(GM3, RP3, R3_PLATE, load3, R3_CATHODE,
                  C3_CATHODE_BYPASS, f)
-    load4 = 1.0 / (s * C4_OUTPUT) + R_OUTPUT_LOAD
+    load4 = 1.0 / (s * C4_OUTPUT) + output_load_ohm
     a4 = follower_gain(GM4, RP4, R4_CATHODE, load4)
-    output_coupling = R_OUTPUT_LOAD / load4
+    output_coupling = output_load_ohm / load4
 
     down1 = a2 * hr * a3 * a4 * output_coupling
     down2 = hr * a3 * a4 * output_coupling
@@ -96,7 +96,7 @@ def stage_noise_transfers(f):
     a11 = g_k4 + y_c
     a12 = -y_c
     a21 = -y_c
-    a22 = 1.0 / R_OUTPUT_LOAD + y_c
+    a22 = 1.0 / output_load_ohm + y_c
     det = a11 * a22 - a12 * a21
     h_q4_cathode = y_c / det
     h_output_load = a11 / det
@@ -107,18 +107,18 @@ def stage_noise_transfers(f):
     )
 
 
-def calculate():
+def calculate(output_load_ohm=R_OUTPUT_LOAD):
     frequencies = [
         F_MIN * (F_MAX / F_MIN) ** (i / (POINTS - 1))
         for i in range(POINTS)
     ]
     resistances = (
         R1_PLATE, R1_CATHODE, R2_CATHODE,
-        R3_PLATE, R3_CATHODE, R4_CATHODE, R_OUTPUT_LOAD,
+        R3_PLATE, R3_CATHODE, R4_CATHODE, output_load_ohm,
     )
     spectra = [[] for _ in resistances]
     for f in frequencies:
-        transfers = stage_noise_transfers(f)
+        transfers = stage_noise_transfers(f, output_load_ohm)
         for i, (h, resistance) in enumerate(zip(transfers, resistances)):
             spectra[i].append(
                 abs(h)**2 * 4.0 * K_B * TEMPERATURE_K / resistance
@@ -141,11 +141,14 @@ def main():
         "Q4 cathode 40.2 kOhm",
         "Output load 100 kOhm",
     )
-    values, total = calculate()
-    print(f"Thermal noise, {F_MIN:.0f} Hz–{F_MAX:.0f} Hz, {POINTS} log points")
-    for name, value in zip(names, values):
-        print(f"{name}: {value:.6f} uV RMS")
-    print(f"Stage-resistor/output-load RSS: {total:.6f} uV RMS")
+    for output_load in (100e3, 50e3):
+        values, total = calculate(output_load)
+        print(f"\\nOutput load: {output_load/1e3:.1f} kOhm")
+        print(f"Thermal noise, {F_MIN:.0f} Hz–{F_MAX:.0f} Hz, {POINTS} log points")
+        for name, value in zip(names, values):
+            label = name.replace("100 kOhm", f"{output_load/1e3:.1f} kOhm")
+            print(f"{label}: {value:.6f} uV RMS")
+        print(f"Stage-resistor/output-load RSS: {total:.6f} uV RMS")
 
 
 if __name__ == "__main__":
