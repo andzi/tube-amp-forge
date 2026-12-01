@@ -239,3 +239,15 @@ The resulting contribution from the fixed volume pad alone is:
 For PERF-006's 95 dB A-weighted requirement, the total output-noise limit at 2 V RMS is approximately 35.6 µV RMS. If the unweighted pad-noise estimates above are conservatively compared with that limit, the remaining root-sum-square budget for **all other** noise sources is approximately 31.4 µV RCA and 30.8 µV XLR. A-weighting will reduce the pad's integrated contribution relative to this unweighted estimate.
 
 This is only the fixed volume-pad resistor noise. It excludes the source selector, E88CC buffer tube and grid network, passive tone-control resistors, ECC83S line stage, dedicated RCA/XLR output stages, power-supply ripple, heater hum, magnetic coupling, relay leakage and layout effects. It is not a complete S/N prediction or a measurement. It indicates that the fixed 6.02 dB pad is not by itself disqualifying, but the complete noise budget still needs analysis and prototype measurement.
+
+
+## 12. Correction — output-referred maximum-volume noise with D-026 and E88CC buffer
+
+The Section 11 output-referred noise values above use the superseded D-023 line-stage gain (21.995 dB) and omit the candidate E88CC buffer's less-than-unity gain. D-023 was rejected by the current architecture update. The 25 kΩ T-pad output-node thermal-noise result itself remains valid.
+
+A new partial reassessment is recorded in `docs/G3_VOLUME_CONTROL_PARTIAL_NOISE_REASSESSMENT_REV0_1.md` with reproducible calculation `analysis/volume_control/tpad_buffer_partial_noise.py`. It uses the D-026 nominal MNA gain (+22.586 dB), a proposed −6.00 dB tone-flat loss, a proposed −0.62 dB RCA output-stage correction and an estimated E88CC buffer gain of 0.959813:
+- Conditional buffer-grid-to-RCA gain: +15.6097 dB.
+- T-pad resistor noise alone, 20 Hz–20 kHz: 17.064 µV RMS at the RCA connector (unweighted).
+- Over the common 200 Hz–20 kHz band, T-pad noise is 16.985 µV RMS and the Blencowe average-ECC88 buffer-noise estimate is 3.979 µV RMS at the RCA connector; their RSS is 17.445 µV RMS.
+
+The tube-noise term uses average ECC88 constants and a Koren-model candidate operating point; it is not JJ-specific measured noise. The 200 Hz–20 kHz partial result must not be presented as a complete A-weighted PERF-006 result. The tone network and RCA transfer remain candidates. No XLR output-referred number is carried forward because the active XLR feedback/output transfer remains unresolved.
