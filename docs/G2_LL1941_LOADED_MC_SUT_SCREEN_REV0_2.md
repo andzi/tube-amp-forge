@@ -89,7 +89,7 @@ The series-connected secondary resistance is 210 Ω in both configurations. Prim
 | Quintet Red, 1:16 | 186.0 Ω | 15.22 V/V (23.65 dB) | 7.610 mV | 0.895 V RMS | 2.831 V RMS |
 | Quintet Red, 1:32 | 46.5 Ω | 27.45 V/V (28.77 dB) | 13.726 mV | 1.615 V RMS | 5.107 V RMS |
 
-The 1:32 DL-103 case fails its stated minimum 100 Ω loading recommendation and is not an acceptable setting for that reference cartridge. The 1:16 setting meets both cited cartridge loading recommendations.
+The 1:32 DL-103 case with the fixed 47 kΩ secondary load presents only 46.5 Ω and fails its stated minimum 100 Ω loading recommendation. This rejection applies to the fixed-47-kΩ case only; Sections 13–15 calculate selectable 102 kΩ and 511 kΩ secondary loads that present approximately 100 Ω and 500 Ω respectively. The 1:16 setting meets both cited cartridge loading recommendations with the 47 kΩ baseline.
 
 The 1:32 Quintet Red case gives approximately 8.0 dB more signal at the MM input than the 5.5 mV 2M Red reference used in the MM gain design. Its internal-stage overload margin is not established; the fact that volume attenuation occurs downstream does not protect the phono stages ahead of the volume control.
 
@@ -138,7 +138,7 @@ Neither result is a guaranteed production maximum. The Koren capacitance paramet
 ## 8. Engineering disposition
 
 1. Retain LL1941 1:16 as the conservative SUT working configuration for the two cited cartridge examples.
-2. Retain 1:32 only as an optional high-gain configuration for suitably low-impedance cartridges; it is not suitable for the cited DL-103.
+2. Retain 1:32 as an optional high-gain configuration. With a fixed 47 kΩ secondary load it is unsuitable for the cited DL-103; with a switched 102 kΩ or 511 kΩ secondary load it meets the DL-103 minimum loading recommendation, subject to the higher signal and overload consequences in Sections 14–15.
 3. Do not freeze LL1941, 47 kΩ secondary loading or relay ratio switching.
 4. Keep direct active tube MC gain as a live alternative until a defensible input-noise and overload comparison is available.
 5. Prioritize a complete MM input-capacitance budget and nonlinear overload analysis before declaring either MC route adequate.
@@ -264,7 +264,7 @@ The SUT load changes the loaded secondary voltage and therefore the frequency-de
 | Quintet Red / 1:32 | 100.214 Ω | 277.04 Hz | 75.57 Hz | Q3 |
 | Quintet Red / 1:32 | 499.629 Ω | 299.77 Hz | 82.24 Hz | Q3 |
 
-The load-dependent result confirms the trade-off: higher cartridge loading raises the SUT secondary signal and partial S/N, but reduces conditional low-frequency headroom. The 1:32 ratio remains Q3-limited under this envelope; 1:16 is Q4-limited for the listed cases. The DL-103 at 40 Ω has no predicted Q3/Q4 crossing above 20 Hz in this model, but that is not proof of real-record overload margin.
+The load-dependent result confirms the trade-off: higher cartridge loading raises the SUT secondary signal and partial S/N, but reduces conditional low-frequency headroom. Quintet Red at 1:32 is Q3-limited under this envelope; DL-103 at 1:32 is Q4-limited for the listed loads. The DL-103 at 1:16 / 40 Ω has no predicted Q3/Q4 crossing above 20 Hz in this model, but that is not proof of real-record overload margin.
 
 These are not actual record overload limits. The constant-velocity assumption, LL1941 loaded frequency response, groove-displacement constraints and grid-current behavior remain unresolved. The 5× multiplier is not an approved requirement. No load or ratio setting is selected.
 
