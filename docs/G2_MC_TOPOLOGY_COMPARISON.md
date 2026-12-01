@@ -212,9 +212,9 @@ The integrated shared MM/RIAA gain is corrected from approximately 41.35 dB to 4
 
 ## LL1941 1 kHz first-follower overload follow-on — 2026-11-30T23:55:00+02:00
 
-The first-order overload screen in docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md uses the loaded LL1941 secondary signals and the existing Q1/Q2 operating points. At a 5× cartridge-output stress case, the Quintet Red at 1:32 is estimated to drive the Q2 E88CC follower grid to +0.207 V peak relative to its cathode, beyond the approximate Vgk=0 positive-grid boundary. The same cartridge at 1:16 remains at approximately −0.619 V peak, and the DL-103 at 1:16 remains at approximately −1.120 V.
+The original first-follower overload screen in docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md was corrected on 2026-12-01. It had treated the Q2 cathode as fixed and added the full grid signal to quiescent Vgk. The corrected phase-resolved Koren calculation gives Q2 maximum Vgk at 5× of approximately −1.621 V (DL-103 1:16), −1.598 V (Quintet Red 1:16) and −1.558 V (Quintet Red 1:32). The former +0.207 V / −0.619 V / −1.120 V values and the derived 4.44× boundary are withdrawn.
 
-Carry 1:16 as the default LL1941 ratio for both reference cartridges. Do not carry 1:32 as the default for the present shared MM front-end; retain it only as a conditional future option after complete overload analysis or a changed front-end. This is a first-order small-signal boundary screen, not a grid-current model or transient simulation. The 5× stress multiplier is an engineering assumption, not an approved groove-velocity requirement.
+Carry 1:16 as the conservative shared LL1941 ratio candidate for the two reference cartridges because it satisfies both cited cartridge loading recommendations. Do not reject 1:32 on the former Q2 grid-boundary result; retain it as a conditional higher-gain Quintet Red option pending complete Q3/Q4, line-stage, transformer core/response, noise and full-band overload analysis. This remains a 1 kHz Koren-model screen, not a grid-current model or transient simulation. The 5× stress multiplier is an engineering assumption, not an approved groove-velocity requirement.
 
 
 ## Shared MM/RIAA final-follower overload correction — 2026-11-30T23:58:00+02:00
@@ -226,6 +226,6 @@ The previous 1:16 SUT ratio recommendation remains only a loading/first-follower
 
 ## LL1941 ratio disposition after ECC99 Q4 redesign — 2026-11-30T23:59:58+02:00
 
-With the exploratory ECC99 Q4 at Vgk=−7.5 V, the 1 kHz 5× Quintet Red / LL1941 1:16 chain screen gives Q1/Q2/Q3/Q4 peak Vgk values of approximately −2.393/−0.619/−0.953/−0.994 V. Q2 is now the limiting stage but remains below the approximate Vgk=0 boundary. Quintet Red 1:32 at 5× still exceeds the Q2 and Q4 boundaries. See docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
+The ECC99 Q4 full-chain headroom screen was corrected on 2026-12-01 to calculate instantaneous Vgk from grid minus cathode voltage. At 5× Quintet Red / LL1941 1:16, the corrected Q1/Q2/Q3/Q4 maximum Vgk values are approximately −2.410/−1.598/−0.952/−7.129 V. At 1:32 they are approximately −2.380/−1.558/−0.874/−6.838 V. Q3, the bypassed common-cathode post-RIAA stage, is closest to the approximate Vgk=0 marker in both cases. The former Q2/Q4 positive-grid failure conclusions are withdrawn. See docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
 
-Carry LL1941 1:16 as the default MC ratio candidate; do not carry 1:32 as the default. This is still a 1 kHz Koren-based boundary screen with an assumed 5× signal multiplier, not final nonlinear or frequency-dependent overload validation.
+Carry LL1941 1:16 as the conservative shared MC ratio candidate, but retain 1:32 as a conditional Quintet Red high-gain option rather than rejecting it on the invalid follower calculation. This is still a 1 kHz Koren-based screen with an assumed 5× signal multiplier, not final nonlinear or frequency-dependent overload validation.
