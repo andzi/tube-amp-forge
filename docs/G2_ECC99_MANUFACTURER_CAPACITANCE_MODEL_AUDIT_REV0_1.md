@@ -43,13 +43,15 @@ Do not silently edit the third-party model in place: preserve its provenance and
 
 ## 4. Independent calculation of the 200 kΩ grid-return pole
 
-For a cathode follower with voltage gain magnitude Av, the first-order grid capacitance is:
+For a cathode follower with voltage gain magnitude Av, the plate is at AC ground. The grid-to-plate capacitance is therefore directly connected to AC ground, while the grid-to-cathode capacitance is bootstrapped by the cathode voltage:
 
-\(C_{grid}=C_{gk}+C_{ga}(1-A_v)\)
+\(C_{in}=C_{ga}+C_{gk}(1-A_v)\)
 
-The candidate calculation script uses the current JJ typical values Cgk = 5.8 pF and Cga = 5.1 pF. At the rounded Av = 0.94:
-- Cgrid, JJ typical = 5.8 + 5.1(1 − 0.94) = 6.106 pF.
-- Cgrid, unmodified model = 2.3 + 2.2(1 − 0.94) = 2.432 pF.
+The earlier audit used the opposite Miller assignment. That was an error: it treated Cgk as the direct shunt capacitance and attenuated Cga. The corrected calculation and affected project script have now been updated.
+
+Using the current JJ typical values Cgk = 5.8 pF and Cga = 5.1 pF at rounded Av = 0.94:
+- Cgrid, JJ typical = 5.1 + 5.8(1 − 0.94) = 5.448 pF.
+- Cgrid, unmodified model = 2.2 + 2.3(1 − 0.94) = 2.338 pF.
 
 For Rgrid = 200 kΩ:
 
@@ -57,16 +59,16 @@ For Rgrid = 200 kΩ:
 
 | Basis | Cgrid | fc | Attenuation at 20 kHz |
 |---|---:|---:|---:|
-| JJ typical capacitances | 6.106 pF | 130.3 kHz | −0.1011 dB |
-| Unmodified Koren subcircuit | 2.432 pF | 327.2 kHz | −0.0162 dB |
+| JJ typical capacitances | 5.448 pF | 146.1 kHz | −0.08067 dB |
+| Unmodified Koren subcircuit | 2.338 pF | 340.4 kHz | −0.01497 dB |
 
-Thus the candidate screen's approximately 0.10 dB estimate is consistent with JJ typical capacitances, but an LTspice run using the current unmodified ECC99 subcircuit would instead model approximately 0.016 dB from this simplified pole. The difference is approximately 0.085 dB at 20 kHz. This is not a full-stage AC simulation; it is a one-pole consistency calculation.
+The difference between these first-order poles is approximately 0.0657 dB at 20 kHz. This is not a full-stage AC simulation; it is a one-pole consistency calculation.
 
-The corresponding first-order thermal noise of the 200 kΩ grid-return resistor, integrated over 200 Hz–20 kHz through this RC pole at 293.15 K, is 7.98 µV RMS at the grid node for either capacitance basis to the displayed precision. The pole is far above the integration band, so this noise result changes negligibly. This is a resistor-only contribution, not total ECC99 tube noise or full-chain noise.
+The corresponding first-order thermal noise of the 200 kΩ grid-return resistor, integrated over 200 Hz–20 kHz through this RC pole at 293.15 K, is 7.982 µV RMS at the grid node with JJ typical capacitances and 8.002 µV RMS with the unmodified model capacitances. The pole is far above the integration band, so the resistor-noise result changes negligibly. This is a resistor-only contribution, not total ECC99 tube noise or full-chain noise.
 
 ## 5. Reproducible calculation
 
-Inputs: Rgrid = 200 kΩ; Av = 0.94 (rounded candidate gain used only for the Miller estimate); JJ Cgk = 5.8 pF; JJ Cga = 5.1 pF; Koren-library CCG = 2.3 pF; CGP = 2.2 pF; T = 293.15 K; noise integration 200 Hz to 20 kHz.
+Inputs: Rgrid = 200 kΩ; Av = 0.94 (rounded candidate gain used only for the Miller estimate); JJ Cgk = 5.8 pF; JJ Cga = 5.1 pF; Koren-library CCG = 2.3 pF; CGP = 2.2 pF; T = 293.15 K; noise integration 200 Hz to 20 kHz. For this cathode-follower configuration use Cgrid = Cga + Cgk(1 − Av), not Cgk + Cga(1 − Av).
 
 Equations:
 - Cgrid = Cgk + Cga(1 − Av)
@@ -83,7 +85,7 @@ Dimensional check: 4kTR has units V²/Hz; multiplying by bandwidth (Hz) gives V�
 2. Keep the existing ECC99 nonlinear Koren parameters unchanged pending calibrated curve extraction and independent validation.
 3. Do not use the unmodified Koren subcircuit's ECC99 capacitances as JJ manufacturer-typical AC data.
 4. Before any LTspice full-chain Q4 simulation, create and review a provenance-preserving capacitance-adjusted ECC99 model variant or explicit correction network. Keep the nonlinear model's status as unvalidated.
-5. The previous 200 kΩ grid-return noise estimate is not materially changed by this correction; the high-frequency attenuation must be modelled using the JJ capacitances.
+5. Corrected the reversed Miller-capacitance assignment in the original ECC99 screen and audit. The 200 kΩ attenuation is now approximately −0.081 dB at 20 kHz using JJ typical capacitances; the output-referred resistor-noise contribution remains approximately 7.49 µV RMS in the detailed follower calculation.
 6. No operating point, resistor, tube complement, supply or topology is approved by this audit.
 
 ## 7. Evidence limits
@@ -96,3 +98,8 @@ The ECC99 curve-validation protocol remains mandatory before the candidate's DC 
 Added simulation/models/JJ_ECC99_JJ_TYPICAL_CAPS.lib. It defines separate section-I and section-II wrappers using the unchanged third-party nonlinear Koren parameters and current JJ typical capacitances. Load simulation/models/JJ_Triodes_Koren.lib first, then this wrapper file. The original JJ-ECC99 subcircuit is preserved unchanged.
 
 The wrapper is a model-configuration artifact only. Its LTspice syntax and operation have not yet been exercised in LTspice; no simulation result is claimed. It remains a typical-capacitance nominal model, not a tube-spread model or a validated nonlinear model.
+
+
+## 9. Error correction record — 2026-12-01
+
+The first revision of this audit and the earlier ECC99 candidate script used Cgk + Cga(1 − Av). That expression is incorrect for a cathode follower because the plate is AC-grounded: Cga is the direct grid-to-ground capacitance and Cgk is bootstrapped by the cathode. The correct expression is Cga + Cgk(1 − Av). The script analysis/phono/ecc99_capacitance_model_audit.py and the candidate script analysis/phono/ecc99_parallel_phono_follower_screen.py have been corrected. The earlier 6.106 pF / 130.3 kHz / −0.1011 dB result is superseded by 5.448 pF / 146.1 kHz / −0.08067 dB for Av=0.94. The earlier resistor-noise estimate is essentially unchanged. No DC Q-point, nonlinear result or power budget is changed by this small-signal capacitance correction.
