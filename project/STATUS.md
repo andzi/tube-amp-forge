@@ -1971,3 +1971,11 @@ The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumption
 - Updated its Section 4 values and Section 5 DL-103 conclusion to the corrected complete-interface E96 results; appended a 2026-12-02 reconciliation table with 1 kHz reflected real loads and corrected Lm requirements.
 - Explicitly withdrew the old categorical claim that 1:32 DL-103 is below 100 Ω when using corrected 100/500 Ω E96 settings, while retaining the high-frequency complex-load warning and 1:32 low-frequency measurement requirement.
 - Re-fetched the report after commit. The preferred 1:16 candidate recommendation remains unchanged; no ratio or load is approved.
+
+
+## G2 loaded MC SUT report reconciliation — 2026-12-02
+
+- Found that `docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md` still contained the older resistive-only Lm table in Section 17 and old 102 kΩ/511 kΩ selectable-load wording in Section 8.
+- Updated the 1:32 DL-103 selectable-load wording to the corrected 116 kΩ / 1.24 MΩ external networks and appended Section 18 with all 12 corrected complete-interface Lm requirements, the updated 0.363 H / 0.09075 H sensitivity interpretation, broadband complex-load warning and D-026 overload cross-reference.
+- The earlier Sections 13–17 remain historical where explicitly superseded; no manufacturer data or physical transformer parameter was changed.
+- Re-fetched the report after commit. G2 remains OPEN.
