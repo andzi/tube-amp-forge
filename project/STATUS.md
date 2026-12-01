@@ -1657,3 +1657,15 @@ Commits: `c8b3ce45464da88744a8924b03640f81d289ecc7` (initial calculation script)
 - [x] Added an erratum to `docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md`. The previous gain/response values are superseded; no requirements or approved decisions changed.
 
 Correction commit: `8459ee1e391b16bb46fe7e31ffa8cd24d1fb39a1`. The 32-unknown matrix, five tone settings, 301-point flat-response sweeps, return-ratio crossings, determinant identity and output-impedance spot checks were independently evaluated in the analysis runtime. The committed script was inspected but not executed from a project checkout. No SPICE simulation, physical measurement or requirement verification is claimed. G1/G3/G4 remain OPEN.
+
+## G4 independent-cathode ECC99 integrated with G3 + D-026 — 2026-12-01
+
+- [x] Built an integrated 31-unknown small-signal MNA for the G3 passive tone network, D-026 feedback line stage and independent-cathode ECC99 output alternative.
+- [x] Replaced the common cathode resistor with separate 5.6 kΩ cathode resistors and separate 22 Ω / 470 µF output branches; used JJ datasheet ECC99 capacitances.
+- [x] Modeled the corrected proposed grid-return arrangement as 2 x 3.9 MΩ per grid (1.95 MΩ effective); bias reference is ideal AC ground for this screen.
+- [x] Flat response 10 Hz–50 kHz: 0.3940 dB p-p nominal / 0.2074 dB p-p stress; conditional system gain +9.4778 / +9.4420 dB.
+- [x] D-026 feedback stability across tone corners: worst stress phase margin 72.99°, gain margin 22.11 dB; determinant identity residual below 2.3e−11 in flat nominal/stress checks.
+- [x] RCA output impedance with both branches: 60.27 Ω at 20 Hz, 59.68 Ω at 1 kHz and 59.65 Ω at 50 kHz.
+- [x] Added `docs/G3_D026_ECC99_INDEPENDENT_BRANCH_INTEGRATED_MNA_REV0_1.md` and `analysis/line_stage/g3_tone_d026_ecc99_independent_branch_mna.py`; indexed both in README.md.
+
+Commits: `7f4a77c5c03a24bd392b70f2d87360bb0583539d` (initial script), `6610c3b51d6c928d8939dcae8dcaa8ba624b3439` (script correction), `104bb39623e1113498c9ca4f7ef602dbd4bb9900` (report), and `fb428ff6124198f4d577cc73c37385a17b5500f3` (README index). The integrated MNA equations and reported results were evaluated in the analysis runtime; the committed script and report were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. The result assumes an ideal AC-grounded bias reference and 150 Ω E88CC source resistance. It excludes bias-source impedance/noise/ripple, nonlinear THD/headroom, tube spread, startup, faults, SPICE and physical measurements. No requirements or approved decisions are changed; G3/G4 remain OPEN.
