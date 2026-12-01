@@ -33,12 +33,12 @@ def trapz(x, y):
                for i in range(len(x) - 1))
 
 
-def transfer_from_grid_resistor_noise(f):
+def transfer_from_grid_resistor_noise(f, output_load_ohm=R_OUTPUT):
     """Output voltage per open-circuit noise voltage of each 1 MOhm resistor."""
     s = 1j * 2.0 * pi * f
-    z_out = 1.0 / (s * C_OUTPUT) + R_OUTPUT
+    z_out = 1.0 / (s * C_OUTPUT) + output_load_ohm
     a4 = follower_gain(GM4, RP4, R_Q4_CATHODE, z_out)
-    h_output = R_OUTPUT / z_out
+    h_output = output_load_ohm / z_out
 
     load3 = 1e6 + 1.0 / (s * 22e-6)
     a3 = cc_gain(
@@ -57,7 +57,7 @@ def transfer_from_grid_resistor_noise(f):
     return h_q2, h_q4
 
 
-def calculate():
+def calculate(output_load_ohm=R_OUTPUT):
     frequencies = [
         F_MIN * (F_MAX / F_MIN) ** (i / (POINTS - 1))
         for i in range(POINTS)
@@ -65,7 +65,7 @@ def calculate():
     s_v = 4.0 * K_B * TEMPERATURE_K * R_GRID
     spectra = [[], []]
     for f in frequencies:
-        h2, h4 = transfer_from_grid_resistor_noise(f)
+        h2, h4 = transfer_from_grid_resistor_noise(f, output_load_ohm)
         spectra[0].append(abs(h2)**2 * s_v)
         spectra[1].append(abs(h4)**2 * s_v)
     rms = [sqrt(trapz(frequencies, psd)) for psd in spectra]
@@ -74,14 +74,16 @@ def calculate():
 
 
 def main():
-    rms, total = calculate()
-    print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
-    print(f"Temperature: {TEMPERATURE_K:.2f} K")
-    print(f"Each 1 MOhm resistor open-circuit density: "
-          f"{sqrt(4*K_B*TEMPERATURE_K*R_GRID)*1e9:.4f} nV/√Hz")
-    print(f"Q2 E88CC 1 MOhm grid-reference resistor: {rms[0]*1e6:.6f} uV RMS")
-    print(f"Q4 ECC83S 1 MOhm grid-reference resistor: {rms[1]*1e6:.6f} uV RMS")
-    print(f"Q2/Q4 grid-reference resistor RSS: {total*1e6:.6f} uV RMS")
+    for output_load in (100e3, 50e3):
+        rms, total = calculate(output_load)
+        print(f"\\nOutput load: {output_load/1e3:.1f} kOhm")
+        print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
+        print(f"Temperature: {TEMPERATURE_K:.2f} K")
+        print(f"Each 1 MOhm resistor open-circuit density: "
+              f"{sqrt(4*K_B*TEMPERATURE_K*R_GRID)*1e9:.4f} nV/√Hz")
+        print(f"Q2 E88CC 1 MOhm grid-reference resistor: {rms[0]*1e6:.6f} uV RMS")
+        print(f"Q4 ECC83S 1 MOhm grid-reference resistor: {rms[1]*1e6:.6f} uV RMS")
+        print(f"Q2/Q4 grid-reference resistor RSS: {total*1e6:.6f} uV RMS")
 
 
 if __name__ == "__main__":
