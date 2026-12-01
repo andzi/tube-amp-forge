@@ -213,7 +213,7 @@ def main():
         ecc99_res = np.linalg.norm(res_a[20:])
         pad, e88 = upstream_noise(scenario)
         cath = e88_cathode_resistor_noise(scenario)
-        print(f"\\n{name.upper()} — 290 K, 200 Hz–20 kHz, RCA connector")
+        print(f"\n{name.upper()} — 290 K, 200 Hz–20 kHz, RCA connector")
         print(f"  T-pad: {pad[1]*1e6:.5f} uV A")
         print(f"  E88CC intrinsic: {e88[1]*1e6:.5f} uV A")
         print(f"  E88CC cathode resistor: {cath[1]*1e6:.5f} uV A")
