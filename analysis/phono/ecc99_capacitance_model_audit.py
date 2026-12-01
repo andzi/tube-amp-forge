@@ -20,7 +20,8 @@ CAPACITANCE_BASES = {
 
 
 def evaluate(cgk_f, cga_f):
-    c_grid = cgk_f + cga_f * (1.0 - AV)
+    # Cathode follower: plate is AC ground; Cga is direct, Cgk is bootstrapped.
+    c_grid = cga_f + cgk_f * (1.0 - AV)
     fc = 1.0 / (2.0 * pi * R_GRID_OHM * c_grid)
     attenuation_db = -10.0 * log10(1.0 + (F2_HZ / fc) ** 2)
     noise_squared = (
