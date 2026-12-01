@@ -33,20 +33,18 @@ These are model parameters, not JJ manufacturer guarantees.
 
 The reference ECC83S Q3 stage has a Koren-derived small-signal gain of 67.1094 V/V at 1 kHz with the 1 MΩ Q4 grid-return candidate. The first-order Miller estimate is:
 
-[
-C_{in}approx C_{gk}+C_{ga}(1+|A_v|)
-]
+`Cin ≈ Cgk + Cga × (1 + |Av|)`
 
 ### Manufacturer-typical capacitances
 
 [
-C_{in,JJ}=1.6+1.7(1+67.1094)=117.786 pF
+C_{in,JJ}=1.6 + 1.7 × (1 + 67.1094) = 117.386 pF
 ]
 
 ### Third-party Koren model capacitances
 
 [
-C_{in,Koren}=2.3+2.4(1+67.1094)=165.763 pF
+C_{in,Koren}=2.3 + 2.4 × (1 + 67.1094) = 165.763 pF
 ]
 
 The existing 170 pF lumped grid-load assumption is therefore close to the Koren-derived intrinsic Miller estimate. It is not the Miller estimate from JJ typical capacitances alone.
@@ -57,8 +55,8 @@ To retain the existing 170 pF network model while making its provenance explicit
 
 | Quantity | Capacitance |
 |---|---:|
-| JJ-typical first-order Miller estimate | 117.786 pF |
-| Additional parasitic allowance implicit in 170 pF | 52.214 pF |
+| JJ-typical first-order Miller estimate | 117.386 pF |
+| Additional parasitic allowance implicit in 170 pF | 52.614 pF |
 | Existing lumped model value | 170.000 pF |
 | Third-party Koren intrinsic Miller estimate | 165.763 pF |
 
@@ -73,24 +71,24 @@ Using the corrected 86.1377187 Ω E88CC Q2 source resistance, existing RIAA valu
 | Total ECC83S grid capacitance | 1 kHz insertion loss | Maximum normalized error, 10 Hz–50 kHz |
 |---:|---:|---:|
 | 117.786 pF (JJ typical Miller, zero added parasitic) | −20.14611 dB | 0.03217 dB |
-| 137.786 pF | −20.14702 dB | 0.03298 dB |
-| 157.786 pF | −20.14794 dB | 0.03379 dB |
-| 167.786 pF | −20.14839 dB | 0.03419 dB |
+| 137.386 pF | −20.14701 dB | 0.03296 dB |
+| 157.386 pF | −20.14746 dB | 0.03337 dB |
+| 167.386 pF | −20.14837 dB | 0.03417 dB |
 | 170.000 pF (current nominal lumped assumption) | −20.14849 dB | 0.03428 dB |
 | 204.000 pF (upper sensitivity point) | −20.15004 dB | 0.03565 dB |
 
-For this low-impedance RIAA drive, the 117.786-to-170 pF difference changes the maximum normalized response error by approximately 0.00211 dB. The loading assumption is therefore not a dominant nominal RIAA-error term in this candidate, although it remains relevant to exact transfer, phase, gain and interface accounting.
+For this low-impedance RIAA drive, the 117.386-to-170 pF difference changes the maximum normalized response error by approximately 0.002124 dB. The loading assumption is therefore not a dominant nominal RIAA-error term in this candidate, although it remains relevant to exact transfer, phase, gain and interface accounting.
 
 These are linear-network calculations only. They do not prove the actual ECC83S grid capacitance or layout parasitic value.
 
 ## 6. Updated Monte Carlo capacitance envelope
 
-The standalone buffered-N1 Monte Carlo now uses an explicit total grid-capacitance envelope of 117.786–204 pF, uniform by assumption:
+The standalone buffered-N1 Monte Carlo now uses an explicit total grid-capacitance envelope of 117.386–204 pF, uniform by assumption:
 - lower endpoint: JJ-typical intrinsic Miller estimate with zero additional parasitic allowance;
 - nominal design point: 170 pF;
 - upper endpoint: 170 pF plus the former +20% sensitivity bound.
 
-The 0–86.214 pF additional-parasitic interval is an engineering uncertainty envelope, not a measured distribution. The resulting 5,000-trial statistics are recorded in:
+The 0–86.614 pF additional-parasitic interval is an engineering uncertainty envelope, not a measured distribution. The resulting 5,000-trial statistics are recorded in:
 - `analysis/riaa/buffered_n1_ac_monte_carlo.py`;
 - `docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md`;
 - `docs/G2_BUFFERED_N1_RIAA_INDEPENDENT_AUDIT_REV0_1.md`.
@@ -115,3 +113,8 @@ The other Monte Carlo distributions remain as recorded there. The run is a linea
 5. Obtain explicit approval for any numerical RIAA error tolerance before declaring a pass.
 
 No SPICE simulation, physical capacitance measurement, prototype test, requirements change or G2 gate closure is claimed.
+
+
+## Arithmetic and notation correction — 2026-12-01
+
+A review of the Miller arithmetic found that the previously entered 117.786 pF value was 0.400 pF too high. Recalculation gives 1.6 + 1.7 × (1 + 67.1094) = 117.386 pF. The corresponding 170 pF parasitic remainder is 52.614 pF. The lower Monte Carlo endpoint and derived results were corrected. The complete small-signal nodal calculation with the actual Q3 gm/rp, cathode bypass and JJ typical electrode capacitances gives approximately 117.403 pF at 1 kHz, consistent with the first-order estimate to about 0.017 pF. The equation notation in this note was also corrected to avoid malformed rendered math. No circuit or requirement changed.
