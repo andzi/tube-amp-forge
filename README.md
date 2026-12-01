@@ -314,3 +314,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 [Reproducible corrected E96 full-chain calculation](analysis/phono/mm_full_chain_selectable_load_1khz.py)
 
 [LL1941 corrected E96 selectable-load MC partial-noise screen](docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md)
+
+[Reproducible LL1941 frequency-dependent cartridge-load sweep](analysis/phono/ll1941_frequency_dependent_load_sweep.py)
