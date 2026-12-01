@@ -1342,3 +1342,8 @@ These are analytical estimates under a flat-transformer/constant-velocity assump
 ### DL-103 1:32 loading qualification
 
 The previous rejection of LL1941 1:32 for the DL-103 applied only to the fixed 47 kΩ secondary load (approximately 46.5 Ω reflected, below the cartridge's ≥100 Ω recommendation). The PH-003 selectable-load calculation shows 102 kΩ and 511 kΩ secondary loads give approximately 100.2 Ω and 499.6 Ω, respectively. Thus 1:32 is load-feasible for the DL-103, but remains a nonpreferred alternative to 1:16 for the 40 Ω cartridge until source-impedance matching, loaded response, noise and overload are checked. The 40 Ω secondary-load setting remains unsuitable for the DL-103.
+
+
+### Q4 model cross-check note
+
+A subsequent model-identity check confirmed the 17.95047 V RMS Q4 boundary is from the ECC83S Koren model used by the reference full-chain script, with the 50 kΩ AC load and the existing 2.00907 mA / 80.76476 V quiescent point. The initial suspicion that this boundary belonged to the ECC99 candidate was a false alarm. The low-frequency report/script now explicitly marks the Quintet Red 1:32 Q4 crossing as a linear-chain extrapolation because Q3 crosses first.
