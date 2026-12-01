@@ -54,6 +54,7 @@ This does not include Q3/Q4, RIAA frequency-dependent gain, LL1941 magnetizing/l
 ## 5. Cross-checks
 
 - The complete-interface reflected loads agree with the separate load-reconciliation calculation to the displayed precision.
+- The 12 SUT-to-grid signal values were independently recalculated by direct complex-impedance reduction (Thevenin divider through the secondary load and coupling/grid branch); the independent divider and two-node nodal solution agree within 6.94×10⁻¹⁸ V absolute.
 - The Q1/Q2 phase solver was repeated at 4096 and 8192 phases. Across the ten non-duplicated cartridge/load combinations, the displayed Q2 H2–H10 THD changes by less than 1.5×10⁻¹³ percentage points (floating-point summation noise); Vgk results agree to displayed precision.
 - The calculation uses the existing Q1/Q2 Koren equations and phase-resolved cathode tracking, rather than adding the full Q2 grid waveform to a fixed cathode voltage.
 
