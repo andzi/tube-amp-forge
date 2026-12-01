@@ -1372,3 +1372,13 @@ Added analysis/phono/ll1941_magnetizing_inductance_sensitivity.py to reproduce t
 ### LL1941 1:32 primary-inductance scaling scenario
 
 For two identical, perfectly coupled primary halves, the ideal series-to-parallel connection change implies \(L_{m,1:32}=L_{m,1:16}/4\). Applying the 0.363 H 1:16 lower-bound scenario gives a hypothetical 0.0907 H in 1:32; the simple loaded model then gives −6.1 to −10.7 dB at 20 Hz for the DL-103 and −1.14 to −1.49 dB for the Quintet Red across 40–500 Ω. This is explicitly an ideal-winding lower-bound scenario, not a 1:32 response prediction. The datasheet specifies no 1:32 frequency response; measurement or validated equivalent-circuit data is required.
+
+
+## G2 LL1941 loaded magnetizing-inductance requirement envelope — 2026-12-01T15:45:00+02:00
+
+- [x] Generalized the LL1941 low-frequency first-order shunt-Lm calculation to both 1:16 and 1:32 connections and the three PH-003 nominal 40/100/500 Ω cartridge-referred loads.
+- [x] Calculated the primary-referred Lm required for ≤1.0 dB attenuation at 20 Hz: DL-103 0.312–0.600 H (1:16) and 0.313–0.585 H (1:32); Quintet Red 0.110–0.132 H (1:16) and 0.098–0.114 H (1:32).
+- [x] Cross-checked the 1:32 ideal-winding Lm scaling sensitivity using 0.363 H / 4 = 0.09075 H; predicted first-order 20 Hz loss spans −6.11 to −10.70 dB for DL-103 and −1.14 to −1.49 dB for Quintet Red.
+- [x] Added `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md` and `analysis/phono/ll1941_loaded_lm_requirement.py`; indexed both in README.md.
+
+The calculation establishes required Lm, not actual LL1941 Lm or loaded response. The ideal 1:32 scaling is a hypothetical sensitivity only. Leakage inductance, winding capacitance, core loss/nonlinearity, frequency-dependent winding resistance, cartridge reactance and level-dependent core behavior remain excluded. No SPICE simulation, transformer measurement, physical test, circuit approval or G2 gate closure is claimed.
