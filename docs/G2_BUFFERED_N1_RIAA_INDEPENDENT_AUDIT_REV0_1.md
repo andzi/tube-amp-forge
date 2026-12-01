@@ -156,3 +156,20 @@ The reproducible Monte Carlo was widened from 170 pF ±20% to a uniform assumed 
 A separate nominal sensitivity calculation with the corrected 86.1377187 Ω source gives −20.14611 dB insertion loss and 0.03217 dB maximum normalized error at 117.786 pF, compared with −20.14849 dB and 0.03428 dB at 170 pF. The 170 pF lumped value is therefore retained provisionally; the exact parasitic contribution remains unmeasured.
 
 The official JJ datasheet source is https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf. The capacitance budget and uncertainty interpretation are in `docs/G2_ECC83S_POST_RIAA_INPUT_CAPACITANCE_BUDGET_REV0_1.md`. This remains a linear-network model and assumed uncertainty envelope, not a tube-population Monte Carlo, SPICE run, physical measurement or RIAA acceptance test.
+
+ 
+## Correction to JJ-typical Miller-capacitance arithmetic — 2026-12-01
+
+The earlier JJ-typical Miller estimate of 117.786 pF was 0.400 pF too high due to an arithmetic error. Correct calculation:
+1.6 pF + 1.7 pF × (1 + 67.1094) = 117.386 pF.
+The corresponding implicit parasitic allowance to reach the 170 pF lumped network value is 52.614 pF. A separate complete small-signal nodal solution using the JJ typical capacitances and Q3 gm/rp/cathode network gives 117.403 pF at 1 kHz.
+
+The Monte Carlo lower capacitance endpoint is corrected from 117.786 pF to 117.386 pF, with the upper endpoint retained at 204 pF. The updated 5,000-trial results (seed 20261129) are:
+
+| RIAA R/C scenario | P50 | P90 | P95 | P99 | P99.9 | Maximum |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.1% R / 0.1% C | 0.03415 dB | 0.04825 dB | 0.05199 dB | 0.05760 dB | 0.06246 dB | 0.06582 dB |
+| 0.1% R / 1% C | 0.05095 dB | 0.07885 dB | 0.08532 dB | 0.09572 dB | 0.10366 dB | 0.10753 dB |
+| 1% R / 1% C | 0.06640 dB | 0.11411 dB | 0.12737 dB | 0.14977 dB | 0.17458 dB | 0.18617 dB |
+
+The maximum response error and the nominal 170 pF response are unchanged. The earlier 117.786 pF endpoint, 52.214 pF parasitic allowance and Monte Carlo values in the previous addendum are superseded. The correction is numerical only; no topology or requirement changed.
