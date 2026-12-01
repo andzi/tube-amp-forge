@@ -1844,3 +1844,14 @@ Commits: `01508de45ab58ae0b77b89826f4ce1fbac71ec77` (integrated SUT script), `62
 - [x] Added `docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md`, clarified the capacitance-envelope scope in the older LL1941 report and indexed the new report in README.md.
 
 Commits: `d08b4512282bcc54167a81287fe1c7345b0834a1` (frequency sweep report), `41201e072a46a5ce6f7064387d76d5337f9eac1c` (report notation correction), `35d34cf0dff3507d59ff07a3428665b3f4f63b39` (capacitance-envelope clarification), and `932aba0b9a1f15dcb470b712409794a34d50a896` (README index). The impedance sweep was independently calculated in the analysis runtime using the complete complex network. It is not a transformer transfer-function model and excludes LL1941 leakage/magnetizing inductance, distributed winding capacitance, core loss and cartridge complex impedance. No SPICE or physical test is claimed. The frequency-sweep report, LL1941 source report, README index and status entry were re-fetched from GitHub after commit; the 81.24 pF baseline, 150–300 pF stress-envelope interpretation, 20 kHz impedance results and blob SHAs were inspected.
+
+
+## G2 LL1941 complete-interface loaded-Lm recalculation — 2026-12-02
+
+- [x] Corrected the LL1941 loaded-Lm calculation to use the six complete MM-interface E96 networks rather than superseded resistive-only target loads.
+- [x] Included 1 MΩ grid return, 2.2 µF coupling capacitor, 50 pF fixed shunt, 31.24 pF E88CC input capacitance, transformer winding DCR and both 1:16/1:32 primary connections.
+- [x] Recalculated the primary-referred Lm needed for no more than 1.00 dB additional loss at 20 Hz. Corrected DL-103 1:16 requirements are 0.459896 H at the 100 Ω setting and 0.600576 H at 500 Ω; corresponding Quintet Red requirements are 0.123876 H and 0.132218 H. Full 12-case results are in the loaded-Lm report addendum.
+- [x] Replaced the stale calculation implementation in `analysis/phono/ll1941_loaded_lm_requirement.py`; the updated script was executed in the analysis runtime. An independently implemented linear-Lm bisection reproduced the 12 roots to better than 1.1×10⁻¹² relative difference.
+- [x] Appended the corrected method, results, cross-checks and limitations to `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md`.
+
+This is a first-order analytical requirement calculation, not a measurement or prediction of the physical LL1941's Lm/loaded response. The hypothetical 0.363 H reference remains an inference only. No transformer test, SPICE simulation, component selection, requirement change or G2 gate closure is claimed.
