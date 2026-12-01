@@ -134,3 +134,12 @@ The calculation script analysis/phono/ecc99_parallel_phono_follower_screen.py ha
 ## Cathode-follower Miller-capacitance correction — 2026-12-01
 
 The original version reversed the roles of the ECC99 grid-cathode and grid-anode capacitances in the follower input-capacitance estimate. Since the plate is AC-grounded, Cga contributes directly and Cgk is bootstrapped by the cathode: Cgrid = Cga + Cgk(1−Av). The corrected value is 5.455 pF at Av=0.93884, giving 145.9 kHz and −0.0809 dB at 20 kHz with 200 kΩ. The output-referred grid-return resistor noise is 7.494 µV RMS, essentially unchanged. The DC operating point, quasi-static waveform, THD, and power estimates are not affected by this capacitance-only correction.
+
+
+## Nonlinear solver bracket correction — 2026-12-01
+
+A reproducibility check found that the original inner current solver used a fixed 0.1 A upper bracket. During the outer cathode-node root solve, low trial-node voltages can make the ideal Koren equation predict more than 0.1 A because this model has no realistic positive-grid-current limiting. The inner root was therefore not bracketed at those intermediate trial points, and the checked-in script could raise a bracketing exception instead of completing the phase sweep.
+
+The script now sets its upper current bound high enough to force Vpk≤0 at the trial node, where the model current is zero. The full 8192-phase sweep was independently rerun with this corrected bracket and the corrected cathode-follower capacitance equation. At the −7.5 V exploratory point it reproduces Ia=1.25124 mA/section, Rk=34.9543 kΩ, output=4.31913 V RMS, section current range 1.13343–1.36926 mA and H2–H10 THD=0.044239%. The solver bracket is only a numerical device; the unrealistic intermediate positive-grid current is not a physical operating condition and does not constitute a grid-current model.
+
+The earlier reported DC and quasi-static values are numerically reproduced by the corrected implementation, but the prior checked-in script was not executable over its full requested sweep with its fixed bracket. No LTspice simulation, grid-current model, physical measurement or manufacturer-curve validation has been performed.
