@@ -28,7 +28,7 @@ All cases use:
 | Common cathode resistor | 18.310 kΩ | 34.954 kΩ | 71.587 kΩ |
 | Output resistance | 184.2 Ω | 303.1 Ω | 555.3 Ω |
 | Per-section plate dissipation | 0.387 W | 0.203 W | 0.100 W |
-| Peak positive Vgk at 4.6006 V RMS drive | −0.494 V | −0.994 V | −1.494 V |
+| Maximum instantaneous Vgk at 4.6006 V RMS drive | −6.623 V | −7.110 V | −7.586 V |
 
 ## 3. Quasi-static nonlinear results
 
@@ -39,12 +39,13 @@ Each case was evaluated over 4096 equally spaced phases at 4.6006 V RMS input. T
 | Output RMS | 4.3277 V | 4.3191 V | 4.3015 V |
 | H2–H10 THD | 0.03742% | 0.04424% | 0.06116% |
 | Per-section current range | 2.1767–2.5722 mA | 1.1334–1.3693 mA | 0.5417–0.6875 mA |
+| Instantaneous Vgk range | −7.386 to −6.623 V | −7.901 to −7.110 V | −8.429 to −7.586 V |
 
-The −7.0 V case gives the lowest modelled THD and output impedance, but leaves only 0.494 V between the positive input peak and Vgk=0. The −8.0 V case gives more grid margin but its modelled output resistance rises to approximately 555 Ω and the tube operates at very low current. The −7.5 V case is the compromise.
+The earlier Vgk estimates treated the cathode as fixed and are withdrawn. The corrected solver evaluates instantaneous Vgk from the grid voltage minus the section cathode voltage, including its 22 Ω ballast drop. All three bias candidates remain well below Vgk=0 at the 4.6006 V RMS drive. The −7.0 V case gives the lowest modelled THD and output impedance; the −8.0 V case has higher output resistance and lower current; −7.5 V remains an intermediate trade-off, but its selection is not based on a 0.994 V grid margin.
 
 ## 4. Provisional disposition
 
-Carry **Vgk = −7.5 V** as the provisional ECC99 Q4 target for manufacturer-curve validation. It provides approximately 0.994 V of negative-grid margin at the 5× Quintet Red / 1:16 stress case, with a modelled output resistance of 303 Ω into the 100 kΩ load and H2–H10 THD of 0.04424%.
+Carry **Vgk = −7.5 V** as the provisional ECC99 Q4 target for manufacturer-curve validation. At the 4.6006 V RMS drive, the corrected nonlinear Koren solution gives instantaneous Vgk from −7.901 to −7.110 V, modelled output resistance of 303 Ω into the 100 kΩ load and H2–H10 THD of 0.04424%.
 
 This is not an approved operating point. The current model predicts only 1.251 mA per section at Vpk=162.5 V / Vgk=−7.5 V. The exact current, resistor and transconductance must be recalculated from calibrated JJ curves. Do not select the 34.954 kΩ cathode resistor from this model-only sweep.
 
