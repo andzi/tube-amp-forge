@@ -72,7 +72,7 @@ The external 10 kΩ load's own thermal noise is approximately 0.00832 µV RMS A-
 
 Excluded:
 - E88CC grid-stopper/contact noise and bias-reference source noise/impedance (the 6.8 kΩ cathode resistor is included);
-- bias-reference source noise/impedance, ECC99 heater noise and supply coupling;
+- ECC99 heater noise and supply coupling;
 - potentiometer wiper/contact resistance and noise, taper error and stereo gang mismatch;
 - output load noise is reported separately; analyzer/input noise is not modeled;
 - PSU ripple, heater hum, magnetic coupling, microphonics, grid-current noise, relay/contact noise and channel cross-coupling;
