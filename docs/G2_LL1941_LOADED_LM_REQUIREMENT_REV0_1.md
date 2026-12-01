@@ -30,37 +30,25 @@ The reflected cartridge load includes primary DCR and secondary DCR. Resistor to
 
 ## 3. Method
 
-For turns ratio (n=N_s/N_p), cartridge source resistance (R_c), primary DCR (R_p), secondary DCR (R_s), and external secondary load (R_L), the primary-referred resistance loading the magnetizing inductance is:
+For turns ratio n = Ns/Np, cartridge source resistance Rc, primary DCR Rp, secondary DCR Rs, and external secondary load RL, the primary-referred resistance loading the magnetizing inductance is:
 
-[
-R_{eq}=(R_c+R_p)parallelrac{R_L+R_s}{n^2}
-]
+`Req = (Rc + Rp) || ((RL + Rs) / n^2)`
 
-With a shunt magnetizing inductance (L_m), the first-order high-pass corner is:
+With a shunt magnetizing inductance Lm, the first-order high-pass corner is:
 
-[
-f_c=rac{R_{eq}}{2pi L_m}
-]
+`fc = Req / (2 pi Lm)`
 
 The normalized magnitude is:
 
-[
-|H(f)|=rac{f}{sqrt{f^2+f_c^2}}
-]
+`|H(f)| = f / sqrt(f^2 + fc^2)`
 
 For maximum attenuation of 1.0 dB at 20 Hz:
 
-[
-|H(20)|ge 10^{-1/20}
-]
+`Hmin = 10^(-1/20)`
 
-[
-f_{c,max}=20sqrt{10^{1/10}-1}=10.176 	ext{Hz}
-]
+`fc,max = 20 * sqrt(10^(1/10) - 1) = 10.176 Hz`
 
-[
-L_{m,min}=rac{R_{eq}}{2pi f_{c,max}}
-]
+`Lm,min = Req / (2 pi fc,max)`
 
 ## 4. Results
 
