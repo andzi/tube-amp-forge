@@ -39,6 +39,7 @@ Engineering repository for a two-channel high-fidelity vacuum-tube preamplifier.
 29. [Passive RIAA LTspice-compatible netlist](simulation/riaa/passive_riaa_candidate.cir)
 30. [G2 MM interstage-buffer comparison](docs/G2_MM_INTERSTAGE_BUFFER_COMPARISON.md)
 [Independent buffered N1 RIAA calculation audit](docs/G2_BUFFERED_N1_RIAA_INDEPENDENT_AUDIT_REV0_1.md)
+[ECC83S post-RIAA input-capacitance budget](docs/G2_ECC83S_POST_RIAA_INPUT_CAPACITANCE_BUDGET_REV0_1.md)
 31. [Buffered N1 RIAA AC and Monte Carlo analysis](analysis/riaa/buffered_n1_ac_monte_carlo.py)
 32. [Buffered N1 RIAA LTspice-compatible netlist](simulation/riaa/buffered_n1_candidate.cir)
 33. [G2 MM integrated operating-point analysis](docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md)
