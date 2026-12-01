@@ -91,3 +91,8 @@ Dimensional check: 4kTR has units VÂ²/Hz; multiplying by bandwidth (Hz) gives VÂ
 This is a manufacturer-specification comparison and independent analytical calculation. It is not calibrated curve digitization, nonlinear-model validation, an LTspice simulation, a physical measurement, a tube-spread/ageing/temperature analysis or a safety assessment.
 
 The ECC99 curve-validation protocol remains mandatory before the candidate's DC current, gm, rp, distortion or headroom is relied upon.
+## 8. Capacitance-adjusted LTspice wrapper
+
+Added simulation/models/JJ_ECC99_JJ_TYPICAL_CAPS.lib. It defines separate section-I and section-II wrappers using the unchanged third-party nonlinear Koren parameters and current JJ typical capacitances. Load simulation/models/JJ_Triodes_Koren.lib first, then this wrapper file. The original JJ-ECC99 subcircuit is preserved unchanged.
+
+The wrapper is a model-configuration artifact only. Its LTspice syntax and operation have not yet been exercised in LTspice; no simulation result is claimed. It remains a typical-capacitance nominal model, not a tube-spread model or a validated nonlinear model.
