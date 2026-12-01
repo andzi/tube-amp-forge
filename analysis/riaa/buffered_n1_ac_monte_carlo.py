@@ -3,11 +3,11 @@
 
 This is a linear passive-network calculation, not LTspice, a nonlinear tube
 simulation, or a hardware measurement. The E88CC cathode follower is modeled
-as a Thevenin source. Its nominal 90 ohm output resistance is an engineering
+as a Thevenin source. Its nominal 86.14 ohm output resistance is an engineering
 estimate from gm ~= 11 mA/V at a proposed 12 mA operating current.
 
 Nominal interface:
-  source: 90 ohm || 10 pF
+  source: 86.14 ohm || 10 pF
   input coupling: 22 uF
   N1: R1=10.2k, R2=806 ohm, C1=293 nF, C2=100 nF
   output coupling: 2.2 uF
@@ -25,7 +25,7 @@ R1_NOM = 10.2e3
 R2_NOM = 806.0
 C1_NOM = 293e-9
 C2_NOM = 100e-9
-R_SOURCE_NOM = 90.0
+R_SOURCE_NOM = 86.13771872444818
 C_SOURCE_NOM = 10e-12
 C_INPUT_NOM = 22e-6
 C_OUTPUT_NOM = 2.2e-6
@@ -111,7 +111,7 @@ def main():
     print("Buffered N1 passive RIAA candidate")
     print(f"1 kHz insertion loss: {insertion_loss:.4f} dB")
     print(f"Nominal max |RIAA error|, 10 Hz–50 kHz: {abs(error[worst_index]):.4f} dB at {FREQ[worst_index]:.1f} Hz")
-    print("\nMonte Carlo: 5000 trials; 90 ohm source ±25%, source C 5–15 pF,")
+    print("\nMonte Carlo: 5000 trials; 86.14 ohm source ±25%, source C 5–15 pF,")
     print("22 uF/2.2 uF coupling caps ±5%, 1 Megohm grid ±1%, grid C ±20%.")
     print("R/C tolerances are varied as stated; all variations independent/uniform.")
     print("Percentiles of worst absolute normalized RIAA error (dB):")
