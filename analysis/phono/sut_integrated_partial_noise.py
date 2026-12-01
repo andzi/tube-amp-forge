@@ -106,7 +106,7 @@ def equilibrium_input_psd(f, rth):
     return 4.0 * K_B * TEMPERATURE_K * z_th.real
 
 
-def calculate_input_noise(rth, frequencies):
+def calculate_input_noise(rth, frequencies, output_load_ohm):
     spectra = [[], [], []]
     max_error = 0.0
     for f in frequencies:
@@ -114,18 +114,18 @@ def calculate_input_noise(rth, frequencies):
         eq = equilibrium_input_psd(f, rth)
         if eq > 0.0:
             max_error = max(max_error, abs(sum(parts) - eq) / eq)
-        h2 = abs(stage_transfer(f))**2
+        h2 = abs(stage_transfer(f, output_load_ohm))**2
         for i in range(3):
             spectra[i].append(parts[i] * h2)
     return [integrate(frequencies, s) for s in spectra], max_error
 
 
-def calculate_riaa_noise(frequencies):
+def calculate_riaa_noise(frequencies, output_load_ohm):
     spectra = [[], [], []]
     max_error = 0.0
     for f in frequencies:
-        parts = resistor_noise_output_psd(f)
-        eq = equilibrium_crosscheck(f)
+        parts = resistor_noise_output_psd(f, output_load_ohm)
+        eq = equilibrium_crosscheck(f, output_load_ohm)
         if eq > 0.0:
             max_error = max(max_error, abs(sum(parts) - eq) / eq)
         for i in range(3):
@@ -138,47 +138,50 @@ def main():
         F_MIN * (F_MAX / F_MIN) ** (i / (POINTS - 1))
         for i in range(POINTS)
     ]
-    tube_stage_uV, tube_total_uV = calculate_tube_noise()
-    stage_resistor_uV, stage_resistor_total_uV = calculate_stage_resistor_noise()
-    grid_reference_uV, grid_reference_total_uV = calculate_grid_reference_noise()
-    riaa_noise, riaa_error = calculate_riaa_noise(frequencies)
-    riaa_total_uV = sqrt(sum(x*x for x in riaa_noise)) * 1e6
 
-    print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
-    print(f"Temperature: {TEMPERATURE_K:.2f} K")
-    print(f"Blencowe tube-noise RSS: {tube_total_uV:.6f} uV RMS")
-    print("Stage plate/cathode/output-load resistor terms (uV RMS): " +
-          " / ".join(f"{x:.6f}" for x in stage_resistor_uV))
-    print(f"Stage resistor/output-load RSS: {stage_resistor_total_uV:.6f} uV RMS")
-    print("Q2/Q4 1 MOhm grid-reference resistor terms (uV RMS): " +
-          " / ".join(f"{x * 1e6:.6f}" for x in grid_reference_uV))
-    print(f"Q2/Q4 grid-reference resistor RSS: {grid_reference_total_uV * 1e6:.6f} uV RMS")
-    print(f"N1 RIAA resistor RSS: {riaa_total_uV:.6f} uV RMS")
-    print(f"N1 equilibrium cross-check max relative error: {riaa_error:.3e}")
+    for output_load in (100e3, 50e3):
+        tube_stage_uV, tube_total_uV = calculate_tube_noise(output_load)
+        stage_resistor_uV, stage_resistor_total_uV = calculate_stage_resistor_noise(output_load)
+        grid_reference_uV, grid_reference_total_uV = calculate_grid_reference_noise(output_load)
+        riaa_noise, riaa_error = calculate_riaa_noise(frequencies, output_load)
+        riaa_total_uV = sqrt(sum(x*x for x in riaa_noise)) * 1e6
 
-    for cartridge, ratio in CASES:
-        rth, voc, cartridge_load = sut_equivalent(cartridge, ratio)
-        input_parts, input_error = calculate_input_noise(rth, frequencies)
-        input_uV = [x * 1e6 for x in input_parts]
-        input_total_uV = sqrt(sum(x*x for x in input_parts)) * 1e6
-        total_uV = sqrt(
-            tube_total_uV**2 + stage_resistor_total_uV**2
-            + (grid_reference_total_uV * 1e6)**2
-            + riaa_total_uV**2 + input_total_uV**2
-        )
-        hgrid = signal_transfer_to_grid(1000.0, rth)
-        output_signal = abs(voc * hgrid * stage_transfer(1000.0))
-        partial_snr = 20.0 * log10(output_signal / (total_uV * 1e-6))
-        print(f"\n{cartridge}, LL1941 1:{ratio}")
-        print(f"  effective cartridge load: {cartridge_load:.3f} ohm")
-        print(f"  secondary Thevenin resistance: {rth:.3f} ohm")
-        print(f"  output at 1 kHz: {output_signal:.6f} V RMS")
-        print("  source / 47k load / 1M grid noise: " +
-              " / ".join(f"{x:.4f}" for x in input_uV) + " uV RMS")
-        print(f"  input-network RSS: {input_total_uV:.4f} uV RMS")
-        print(f"  partial all-source RSS: {total_uV:.4f} uV RMS")
-        print(f"  partial signal/noise ratio: {partial_snr:.2f} dB (not a compliance result)")
-        print(f"  input equilibrium cross-check max relative error: {input_error:.3e}")
+        print(f"\\nMC partial noise budget; Q4 load={output_load/1e3:.1f} kOhm")
+        print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
+        print(f"Temperature: {TEMPERATURE_K:.2f} K")
+        print(f"Blencowe tube-noise RSS: {tube_total_uV:.6f} uV RMS")
+        print("Stage plate/cathode/output-load resistor terms (uV RMS): " +
+              " / ".join(f"{x:.6f}" for x in stage_resistor_uV))
+        print(f"Stage resistor/output-load RSS: {stage_resistor_total_uV:.6f} uV RMS")
+        print("Q2/Q4 1 MOhm grid-reference resistor terms (uV RMS): " +
+              " / ".join(f"{x * 1e6:.6f}" for x in grid_reference_uV))
+        print(f"Q2/Q4 grid-reference resistor RSS: {grid_reference_total_uV * 1e6:.6f} uV RMS")
+        print(f"N1 RIAA resistor RSS: {riaa_total_uV:.6f} uV RMS")
+        print(f"N1 equilibrium cross-check max relative error: {riaa_error:.3e}")
+
+        for cartridge, ratio in CASES:
+            rth, voc, cartridge_load = sut_equivalent(cartridge, ratio)
+            input_parts, input_error = calculate_input_noise(rth, frequencies, output_load)
+            input_uV = [x * 1e6 for x in input_parts]
+            input_total_uV = sqrt(sum(x*x for x in input_parts)) * 1e6
+            total_uV = sqrt(
+                tube_total_uV**2 + stage_resistor_total_uV**2
+                + (grid_reference_total_uV * 1e6)**2
+                + riaa_total_uV**2 + input_total_uV**2
+            )
+            hgrid = signal_transfer_to_grid(1000.0, rth)
+            output_signal = abs(voc * hgrid * stage_transfer(1000.0, output_load))
+            partial_snr = 20.0 * log10(output_signal / (total_uV * 1e-6))
+            print(f"\\n{cartridge}, LL1941 1:{ratio}")
+            print(f"  effective cartridge load: {cartridge_load:.3f} ohm")
+            print(f"  secondary Thevenin resistance: {rth:.3f} ohm")
+            print(f"  output at 1 kHz: {output_signal:.6f} V RMS")
+            print("  source / 47k load / 1M grid noise: " +
+                  " / ".join(f"{x:.4f}" for x in input_uV) + " uV RMS")
+            print(f"  input-network RSS: {input_total_uV:.4f} uV RMS")
+            print(f"  partial all-source RSS: {total_uV:.4f} uV RMS")
+            print(f"  partial signal/noise ratio: {partial_snr:.2f} dB (not a compliance result)")
+            print(f"  input equilibrium cross-check max relative error: {input_error:.3e}")
 
 
 if __name__ == "__main__":
