@@ -25,7 +25,7 @@ The small-signal chain includes:
 - E88CC cathode follower loaded by the full complex N1 input impedance.
 - N1 network R1 10.2 kΩ, R2 806 Ω, C1 293 nF, C2 100 nF, 22 µF input coupling, 2.2 µF output coupling and 1 MΩ || 170 pF post-RIAA grid load.
 - ECC83S post-RIAA common-cathode stage with 180 kΩ plate resistor, 1.5 kΩ cathode resistor, 470 µF bypass and 1 MΩ following-grid load.
-- ECC83S final cathode follower with 40.2 kΩ cathode resistor, 100 kΩ output load and 22 µF output coupling.
+- ECC83S final cathode follower with 40.2 kΩ cathode resistor, 22 µF output coupling and either 100 kΩ analytical load or 50 kΩ proposed T-pad input termination. The 50 kΩ volume-control interface is not approved.
 
 The RIAA transfer starts at the actual loaded E88CC follower output node. The follower gain already includes loading by the complex RIAA input impedance, so the RIAA transfer does not include a second 90 Ω Thevenin source. This avoids the double-count identified and corrected in the integrated 1 kHz gain budget.
 
@@ -39,24 +39,27 @@ The 2M Red's 5.5 mV output rating is not used to recalculate absolute gain becau
 
 ## 3. Complete phono-stage RIAA response
 
-The corrected small-signal gain from the E88CC input grid to the phono output is **+41.412 dB at 1 kHz**, independently matching the corrected integrated gain budget.
+The corrected small-signal gain from the E88CC input grid to the phono output is **+41.412 dB at 1 kHz into 100 kΩ**. With the proposed 50 kΩ volume-control termination, the calculated gain is **+41.370 dB**, a −0.0422 dB change.
 
 The calculated normalized response error against the ideal 3180/318/75 µs RIAA playback characteristic from 10 Hz to 50 kHz is:
 
-**Nominal model result:** 0.000 to +0.032 dB
+- **100 kΩ load:** approximately 0.000 to +0.032 dB.
+- **50 kΩ load:** approximately 0.000 to +0.03182 dB.
+
+The 50 kΩ load changes the normalized RIAA error by less than 0.0007 dB over 10 Hz–50 kHz in this nominal linear model.
 
 Selected points:
 
-| Frequency | Candidate chain | Ideal RIAA | Error |
+| Frequency | Candidate chain, 100 kΩ | Error, 100 kΩ | Error, 50 kΩ |
 |---:|---:|---:|---:|
-| 10 Hz | +19.773 dB | +19.743 dB | +0.030 dB |
-| 20 Hz | +19.306 dB | +19.274 dB | +0.032 dB |
-| 50 Hz | +16.973 dB | +16.946 dB | +0.027 dB |
-| 100 Hz | +13.111 dB | +13.088 dB | +0.022 dB |
+| 10 Hz | +19.773 dB | +0.030 dB | +0.029 dB |
+| 20 Hz | +19.306 dB | +0.032 dB | +0.032 dB |
+| 50 Hz | +16.973 dB | +0.027 dB | +0.027 dB |
+| 100 Hz | +13.111 dB | +0.022 dB | +0.022 dB |
 | 1 kHz | 0.000 dB | 0.000 dB | 0.000 dB |
-| 10 kHz | −13.712 dB | −13.734 dB | +0.022 dB |
-| 20 kHz | −19.597 dB | −19.620 dB | +0.023 dB |
-| 50 kHz | −27.517 dB | −27.541 dB | +0.024 dB |
+| 10 kHz | −13.712 dB | +0.022 dB | +0.022 dB |
+| 20 kHz | −19.597 dB | +0.023 dB | +0.023 dB |
+| 50 kHz | −27.517 dB | +0.024 dB | +0.024 dB |
 
 This is a nominal linear calculation, not a tolerance result or measurement. It indicates that the candidate's nominal RIAA response is close to ideal with the stated source/load assumptions.
 
@@ -91,7 +94,7 @@ Combining the cartridge loading and phono-stage response, the normalized cartrid
 | 250 pF | −13.617 dB | −27.624 dB |
 | 300 pF | −13.340 dB | −28.900 dB |
 
-The cartridge-source response is not a flat electrical source; these combined values must not be interpreted as the preamplifier's RIAA error. The RIAA stage itself is assessed separately in Section 3.
+The cartridge-source response is not a flat electrical source; these combined values must not be interpreted as the preamplifier's RIAA error. The RIAA stage itself is assessed separately in Section 3. Repeating the normalized cartridge-to-output calculation with the 50 kΩ output load changes the 10 Hz–50 kHz response by less than 0.001 dB relative to the 100 kΩ case; the load change mainly alters the flat 1 kHz gain.
 
 ## 5. Limitations
 
@@ -106,6 +109,7 @@ The cartridge-source response is not a flat electrical source; these combined va
 ## 6. Required follow-on
 
 1. Validate E88CC and ECC83S models against multiple JJ plate/transfer curve points.
+2. Integrate the actual proposed 50 kΩ volume-control termination and source impedance into the complete source-selector/T-pad model; the 50 kΩ load here is only a first-order termination assumption.
 2. Replace the first-stage Miller approximation with explicit interelectrode capacitances in a full small-signal nodal model.
 3. Sweep component tolerances and tube gm/rp variation in the integrated chain, not only the isolated RIAA network.
 4. Include actual cable/arm capacitance and the intended MM cartridge population.
