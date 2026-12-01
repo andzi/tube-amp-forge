@@ -208,3 +208,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 139. [Reproducible conditional low-frequency overload calculation](analysis/phono/mm_constant_velocity_low_frequency_screen.py)
 140. [G2 A-weighted shorted-input phono noise calculation](analysis/phono/mm_phono_noise_vs_perf006.py)
 141. [LL1941 1:16 magnetizing-inductance sensitivity](analysis/phono/ll1941_magnetizing_inductance_sensitivity.py)
+
+142. [G2 LL1941 loaded magnetizing-inductance requirement envelope](docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md)
+143. [Reproducible LL1941 loaded magnetizing-inductance requirement calculation](analysis/phono/ll1941_loaded_lm_requirement.py)
