@@ -255,7 +255,7 @@ def main():
         print(f"  Flat response: {relative.min():+.4f} to {relative.max():+.4f} dB; "
               f"p-p={np.ptp(relative):.4f} dB")
         for f in (20.0, 1e3, 20e3, 50e3):
-            z = output_impedance(f, scenario, 2)
+            z = output_impedance(f, scenario)
             print(f"  Zout {f:g} Hz, both branches: {abs(z):.3f} ohm, "
                   f"phase {np.angle(z, deg=True):+.3f} deg")
         gc, pc = margins(0.5, 0.5, scenario)
