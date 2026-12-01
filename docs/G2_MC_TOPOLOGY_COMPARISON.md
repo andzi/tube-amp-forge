@@ -153,7 +153,7 @@ The project has not yet approved a phono overload or noise acceptance value. Est
 
 Carry **a dual-ratio 1:16 / 1:32 SUT feeding the E88CC-input / buffered N1 / ECC83S-output MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
 - 1:16 → 183.6 Ω cartridge load for the Denon; this also presents a permissible 183.6 Ω load to the cited Ortofon.
-- 1:32 → approximately 46.5 Ω at a fixed 47 kΩ load for the Ortofon; this fixed-load setting is below the Denon's ≥100 Ω recommendation, but 1:32 can meet ≥100 Ω with a switched 102 kΩ secondary load.
+- 1:32 → approximately 46.5 Ω at a fixed 47 kΩ load for the Ortofon; this fixed-load setting is below the Denon's ≥100 Ω recommendation, but 1:32 can meet the nominal 100 Ω target with the corrected 116 kΩ external E96 resistor and 47 kΩ MM load removed.
 
 The 1:32 ratio gives the Ortofon more signal relative to the MM stage's own noise, but it also raises the signal presented to the E88CC input by 6 dB versus 1:16. The actual choice must be checked against groove-velocity overload and SUT low-frequency core limits. For a conservative shared default covering both cited cartridges, 1:16 remains the candidate. 1:32 is an optional high-gain setting for the 7 Ω Quintet Red; it can also meet the DL-103's ≥100 Ω loading minimum with a switched secondary load, but remains a nonpreferred conditional alternative for the 40 Ω cartridge until source-impedance matching, loaded response, noise and overload are checked.
 
@@ -199,7 +199,7 @@ Key corrected results:
 - LL1941 effective cartridge load: approximately 186.0 Ω at 1:16 and 46.5 Ω at 1:32.
 - DL-103 at 1:16: 3.899 mV loaded secondary signal, approximately 0.459 V phono output and 1.451 V system output under the provisional gain assumptions.
 - Quintet Red at 1:32: 13.726 mV loaded secondary signal, approximately 1.615 V phono output and 5.107 V system output under the same assumptions.
-- The 1:32 DL-103 configuration is unsuitable with the fixed 47 kΩ secondary load because 46.5 Ω is below its manufacturer's ≥100 Ω recommendation; a switched 102 kΩ or 511 kΩ secondary load can meet the recommendation.
+- The 1:32 DL-103 configuration is unsuitable with the fixed 47 kΩ secondary load because 46.5 Ω is below its manufacturer's ≥100 Ω recommendation; the corrected 116 kΩ / 1.24 MΩ external E96 networks (with the 47 kΩ MM load removed) meet the nominal 100 Ω / 500 Ω targets at 1 kHz.
 - The follow-on also includes a source-plus-transformer DCR/load thermal-noise screen. It is not a full phono S/N prediction.
 
 The LL1941 loaded calculations remain first-order resistive estimates: no magnetizing/leakage inductance, winding capacitance, core nonlinearity, frequency-dependent cartridge impedance, tube noise, SPICE simulation or physical measurement is included. No transformer, load or MC topology is approved.
@@ -247,6 +247,8 @@ No ratio, load value, relay arrangement or grounding scheme is approved by this 
 
 
 ### Denon DL-103 at 1:32 with selectable secondary load
+
+**Supersession note (2026-12-02):** The 102 kΩ / 511 kΩ values and reflected-load/output figures in this historical subsection use the resistive-only network. Section 12 gives the corrected complete-MM-interface E96 values and supersedes this subsection for selectable-load decisions.
 
 The earlier statement that 1:32 is unsuitable for the DL-103 applies only to the fixed 47 kΩ secondary load (46.50 Ω reflected). With the PH-003 load options, 1:32 can present 100.214 Ω using a 102 kΩ secondary load or 499.629 Ω using 511 kΩ; both meet the DL-103 manufacturer's ≥100 Ω recommendation. The 40.045 Ω setting remains unsuitable for this cartridge.
 
