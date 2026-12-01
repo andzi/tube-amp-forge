@@ -116,7 +116,7 @@ Therefore 1% external load resistors are the minimum candidate tolerance grade i
 
 ### Frequency-dependent complex load at the minimum corner
 
-| Ratio / target | Zcart at 20 kHz, worst-low corner (Ω) | |Zcart| at 20 kHz (Ω) |
+| Ratio / target | Zcart at 20 kHz, worst-low corner (Ω) | Magnitude at 20 kHz (Ω) |
 |---|---:|---:|
 | 1:16 / 40 Ω | 38.530 − j3.518 | 38.690 |
 | 1:16 / 100 Ω | 94.478 − j23.832 | 97.438 |
@@ -142,3 +142,6 @@ A 1 Ω series contact resistance in the selected secondary resistor branch chang
 - Do not label 1:32 / 100 Ω or 1:32 / 500 Ω as broadband resistive loads; their high-frequency complex impedance is substantially lower in magnitude.
 - The assumed ±10% DCR and 0–60 °C range are sensitivity assumptions, not verified LL1941 specifications. Replace them with measured winding DCR at recorded temperature and measurement uncertainty.
 - The 1:16 connection remains the preferred candidate; no load or ratio is approved.
+
+
+**Copper temperature-coefficient source:** NIST, *Copper Wire Tables*, NBS Circular 31, 4th edition, Section b, p. 7, gives α₂₀ = 0.00393 °C⁻¹ for standard annealed copper of 100% IACS conductivity. <https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf>. The actual LL1941 winding material/conductivity is not documented here; applying this coefficient to the transformer windings remains an engineering assumption.
