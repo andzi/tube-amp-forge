@@ -317,3 +317,43 @@ For illustration only, if cartridge inductance were 25 µH, the simple (L C_p) r
 This calculation is only a first-order reflected-capacitance check. It excludes LL1941 primary/secondary winding capacitance, leakage inductance, magnetizing inductance, distributed winding effects, frequency-dependent cartridge impedance, cable placement, and damping by the selected secondary load. It does not predict actual loaded response or peaking. The manufacturer’s open-circuit ±1 dB frequency-response statement with a 10 Ω source is not a loaded response guarantee for the actual cartridge, cable and selectable secondary load.
 
 The 1:32 configuration is more sensitive to secondary capacitance because the reflected value is four times that at 1:16. A loaded frequency-response measurement (or a manufacturer-supplied equivalent circuit validated against measurements) is required before selecting the ratio, load and cable-capacitance allowance. No input-capacitance limit or ratio is approved by this calculation.
+
+
+## 17. First-order magnetizing-inductance sensitivity and the LL1941 frequency-response condition — 2026-12-01
+
+The manufacturer specifies 10 Hz–100 kHz ±1 dB only for **serial 1:16**, with a 10 Ω source and the secondaries open/no load. The datasheet does not state this response condition for the parallel-primary 1:32 connection. The open-circuit 1:16 result is not a loaded response guarantee for either cartridge.
+
+For a deliberately simplified primary shunt-magnetizing-inductance model,
+
+\[
+\left|H(f)\right|=\frac{f}{\sqrt{f^2+f_c^2}},\qquad
+f_c=\frac{R_{eq}}{2\pi L_m}
+\]
+
+and, with the secondary resistive load reflected to the primary,
+
+\[
+R_{eq}=(R_c+R_{p,DCR})\parallel
+\frac{R_{sec,total}+R_{s,DCR}}{n^2}.
+\]
+
+A −1 dB response at 10 Hz corresponds to (f_c=5.09\) Hz. If the datasheet’s 10 Ω source is external to the primary winding, the 1:16 primary DCR adds 1.6 Ω, giving the indicative lower bound (L_m\geq0.363\) H. If the 10 Ω condition already includes winding DCR, the corresponding value is 0.313 H. Neither value is a measured LL1941 inductance.
+
+Using 0.363 H as the simple-model lower-bound scenario, the estimated 20 Hz attenuation for the 1:16 configuration is:
+
+| Cartridge | Secondary load | Reflected primary load | (R_{eq}) | Modelled 20 Hz attenuation |
+|---|---:|---:|---:|---:|
+| DL-103 | fixed 47 kΩ | 184.4 Ω | 33.94 Ω | −1.92 dB |
+| DL-103 | 40.009 Ω cartridge load | 39.96 Ω | 19.97 Ω | −0.76 dB |
+| DL-103 | 100.240 Ω cartridge load | 99.69 Ω | 29.26 Ω | −1.50 dB |
+| DL-103 | 498.514 Ω cartridge load | 497.54 Ω | 38.39 Ω | −2.33 dB |
+| Quintet Red | fixed 47 kΩ | 184.4 Ω | 8.22 Ω | −0.14 dB |
+| Quintet Red | 40.009 Ω cartridge load | 39.96 Ω | 7.03 Ω | −0.10 dB |
+| Quintet Red | 100.240 Ω cartridge load | 99.69 Ω | 7.91 Ω | −0.13 dB |
+| Quintet Red | 498.514 Ω cartridge load | 497.54 Ω | 8.45 Ω | −0.15 dB |
+
+The corresponding (L_m) required to keep this simple model within 1 dB at 20 Hz is 0.312 H / 0.458 H / 0.600 H for the DL-103 at 40 / 100 / 500 Ω, and 0.110 H / 0.124 H / 0.132 H for the Quintet Red at those loads. These are model-derived requirements, not measured transformer parameters.
+
+This result indicates that the DL-103’s 40 Ω source resistance can make the loaded 1:16 low-frequency response materially more sensitive to (L_m) and selected load than the open-circuit 10 Ω test suggests. The Quintet Red’s lower source resistance is less demanding in this simple model. The actual (L_m), core loss, winding topology and loaded response remain unknown.
+
+**Do not apply the 1:16 (L_m) bound to 1:32.** The primary is reconfigured from series to parallel, the effective primary turns/inductance change, and the datasheet gives no 1:32 frequency-response condition. The flat-SUT assumption in Sections 14–15 is therefore a conditional overload/noise comparison, not a loaded-response prediction. Any actual low-frequency attenuation would reduce the signal and improve overload margin while simultaneously causing response error. A loaded sweep with the actual cartridge-source impedance, selected load and cable/input capacitance is required.
