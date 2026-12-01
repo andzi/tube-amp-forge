@@ -1,78 +1,84 @@
-# G2 — MM / SUT Final Cathode-Follower Headroom Failure Screen
+# G2 — MM / SUT Final Cathode-Follower Headroom Reassessment
 
-**Revision:** 0.1  
-**Recorded:** 2026-11-30T23:58:00+02:00 (Europe/Vilnius)  
-**Status:** First-order overload boundary calculation; current Q4 candidate rejected for further design  
+**Revision:** 0.2  
+**Recorded:** 2026-12-01  
+**Status:** Corrected 1 kHz Koren-model reassessment; no topology approved  
 **Gate:** G2 PHONO MM/MC — OPEN
 
 ## 1. Objective
 
-Check whether the existing ECC83S final cathode follower (Q4) can reproduce the calculated nominal phono output levels without driving its grid positive relative to its cathode. The Q4 grid reference is +80 V, cathode resistor 40.2 kΩ, nominal current 2.009 mA and nominal \(V_{gk}=-0.7648\) V.
-
-## 2. Small-signal boundary
-
-The loaded 1 kHz Q4 grid-to-output transfer is 0.97310 V/V (−0.2369 dB). The approximate positive-grid boundary is \(V_{gk}=0\). Therefore the maximum sinusoidal RMS signal at the Q4 grid before its positive peak reaches this boundary is:
+Reassess the original ECC83S final cathode follower (Q4) after finding that the earlier headroom-failure screen treated its cathode as fixed. A cathode follower's grid-to-cathode signal is not the full grid signal. The instantaneous quantity is:
 
 \[
-V_{g,Q4,max}=\frac{0.7648}{\sqrt{2}}=0.5408\ \mathrm{V RMS}
+v_{gk}(t)=V_{gk,Q}+v_g(t)-v_k(t)
 \]
 
-The corresponding phono-output boundary is approximately 0.526 V RMS.
+The existing full-chain calculation script, analysis/phono/mm_full_chain_1khz_screen.py, already solves the Q4 cathode voltage phase by phase and evaluates Vgk from the instantaneous grid and cathode voltages. This report uses the same ECC83S Koren equation and candidate Q-point.
 
-This is a screening boundary, not a measured clipping point. Grid current begins progressively and depends on the actual tube. The existing Koren triode model does not model grid current.
+## 2. Candidate operating point and method
 
-## 3. Calculated Q4 grid levels
+- B+ = 250 V.
+- Grid reference = +80 V.
+- Cathode resistor = 40.2 kΩ.
+- Output load = 100 kΩ, AC-coupled through 22 µF.
+- Koren-model quiescent current = 2.00907 mA.
+- Cathode voltage = 80.76476 V.
+- Quiescent Vgk = −0.76476 V.
+- Loaded 1 kHz small-signal grid-to-output gain = 0.97310 V/V.
 
-The levels below use the existing full-chain 1 kHz small-signal gain and loaded LL1941 signals. The output is divided by the Q4 grid-to-output transfer to recover Q4 grid drive.
+The phase calculation solves the nonlinear triode current and cathode node for each point of the input sine. It calculates Vgk as grid voltage minus the solved cathode voltage. This is a quasi-static model; no grid-current law is present.
 
-| Source case | Phono output at reference signal | Q4 grid RMS | Q4 peak \(V_{gk}\) |
-|---|---:|---:|---:|
-| Ortofon 2M Red MM, 5.5 mV | 0.647 V | 0.665 V | **+0.175 V** |
-| Denon DL-103, LL1941 1:16 | 0.459 V | 0.472 V | −0.098 V |
-| Ortofon Quintet Red, LL1941 1:16 | 0.895 V | 0.920 V | **+0.536 V** |
-| Ortofon Quintet Red, LL1941 1:32 | 1.615 V | 1.659 V | **+1.581 V** |
+## 3. Corrected Q4 results
 
-The 2M Red reference case and Quintet Red 1:16 already exceed the approximate positive-grid boundary at their stated cartridge reference output. The DL-103 1:16 case is only about 0.10 V below the boundary and has negligible margin for groove-velocity peaks or tube variation.
+The previous report divided the quiescent Vgk by √2 to obtain a 0.5408 V RMS grid-input limit. That is invalid because the cathode follows the grid. The corrected Q4 results for the existing 1 MΩ grid-return/full-chain gain basis are:
 
-At the assumed 5× cartridge-output stress case, every listed configuration exceeds the Q4 positive-grid boundary substantially.
+| Source case | Q4 grid drive at reference | Q4 grid drive at 5× | Q4 Vgk range at reference | Q4 Vgk range at 5× |
+|---|---:|---:|---:|---:|
+| Ortofon 2M Red MM | 0.665 V RMS | 3.325 V RMS | −0.790 to −0.739 V | −0.892 to −0.639 V |
+| Denon DL-103, LL1941 1:16 | 0.472 V RMS | 2.360 V RMS | −0.783 to −0.747 V | −0.855 to −0.675 V |
+| Ortofon Quintet Red, LL1941 1:16 | 0.920 V RMS | 4.601 V RMS | −0.800 to −0.730 V | −0.942 to −0.592 V |
+| Ortofon Quintet Red, LL1941 1:32 | 1.659 V RMS | 8.298 V RMS | −0.828 to −0.702 V | −1.087 to −0.455 V |
 
-## 4. Engineering consequence
+At 5×, all four cases remain below Vgk=0 in this 1 kHz Koren calculation. The 1:32 Quintet case has the smallest Q4 negative-grid margin, approximately 0.455 V, but it does not cross the approximate boundary in this model. This is not a production margin and does not include tube spread, grid current, frequency-dependent loading or transient behavior.
 
-The present ECC83S Q4 operating point is not a credible final phono-output follower. It cannot be retained as the baseline even for the nominal 2M Red MM reference case. The failure occurs after the RIAA gain stage; changing the MC SUT ratio alone cannot fix it.
+For an additional cross-check, the existing integrated MM calculation reports the 2M Red 10× case with final-follower Vgk from approximately −1.024 to −0.517 V. This is consistent with the phase-resolved follower calculation: even at this 1 kHz stress point the model remains negative, although the margin is reduced.
 
-Do not attempt to cure this only by reducing the Q4 grid-return resistor or changing the +80 V reference. The required signal swing is several volts peak, whereas the present quiescent grid bias is only −0.765 V. A valid redesign needs a substantially larger symmetrical grid-swing envelope, adequate cathode current and a verified tube operating region.
+## 4. Corrected engineering interpretation
 
-## 5. Redesign direction
+The earlier conclusion that the ECC83S Q4 is overloaded at nominal 2M Red / Quintet Red levels is withdrawn. The former positive-grid values (+0.175 V, +0.536 V and +1.581 V) resulted from adding the full grid signal to the quiescent Vgk while holding the cathode fixed.
 
-Carry a dedicated higher-current tube cathode follower as the leading redesign direction. JJ ECC99 is a candidate for investigation because the manufacturer describes it for preamplifier, driver and output-stage service, with a 3.5 W per-triode dissipation limit and 60 mA cathode-current limit. Its published characteristic curves cover grid voltages through −20 V and anode voltages through 400 V.
+The ECC83S Q4 is not rejected on the basis of the positive-grid boundary. The corrected model indicates that its cathode follows the grid sufficiently to keep Vgk negative at the stated reference and 5× 1 kHz cases. The former 0.541 V RMS Q4 grid-input limit and the resulting ECC99 redesign requirement are invalid.
 
-A preliminary architecture to investigate is one ECC99 per channel with both triode sections paralleled and individual cathode ballast resistors. This is a proposal only. The ECC99 model must first be validated against JJ's actual transfer and plate-characteristic curves around the proposed low-current/high-negative-grid-bias operating region. The existing Koren model's predicted current at Vgk around −7 V is not sufficient evidence for selecting a cathode resistor or operating point.
+This does not prove that the ECC83S stage is the final choice. The stage must still be checked for:
+- actual output impedance and loading by the source selector/volume control;
+- maximum cathode current and plate dissipation over the complete signal envelope;
+- low-frequency RIAA boost and subsonic/warp overload;
+- high-frequency signal and parasitic stability;
+- tube variation, ageing and resistor/B+ tolerances;
+- noise and hum;
+- startup, shutdown and grid-reference fault behavior.
 
-The redesign must demonstrate:
-- sufficient positive-grid and cutoff margin at the approved cartridge/groove-velocity envelope;
-- acceptable THD over the actual signal swing, not just a \(V_{gk}=0\) boundary;
-- plate dissipation, cathode current and heater load within JJ limits with tolerance and thermal margin;
-- adequate output impedance into the volume-control/input load;
-- acceptable output noise, including the ECC99's actual noise at the selected current;
-- heater-to-cathode stress with the +40 V heater-elevation candidate;
-- startup, shutdown, grid-reference fault, B+ fault and single-fault behavior.
+## 5. ECC99 alternative status
+
+The parallel ECC99 Q4 work remains a useful exploratory alternative, but its original justification as a necessary headroom replacement is withdrawn. At the 470 kΩ candidate Q3 grid return, the ECC99 Koren model predicts approximately 303 Ω output resistance versus approximately 500 Ω for the ECC83S candidate, but the ECC99 point is unvalidated in its low-current region and requires substantially more heater power. Its modelled 1 kHz THD at the 5× Quintet 1:16 case is approximately 0.042%, compared with approximately 0.015% for the ECC83S Q4 stage-alone calculation at the corresponding 4.60 V RMS drive. These comparisons are model-only and are not a validated performance ranking.
+
+Do not adopt the ECC99 solely to solve the previously reported positive-grid problem. Compare both candidates against the actual source-selector/volume-control load, full noise budget, output impedance requirement and validated tube data before selecting a topology.
 
 ## 6. Evidence and limitations
 
-- Q4 nominal operating point and loaded transfer are from docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md and analysis/phono/mm_full_chain_ac_response.py.
-- Cartridge/SUT output levels are from docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md and analysis/phono/ll1941_loaded_screen.py.
-- The positive-grid boundary uses the engineering approximation \(V_{gk}=0\); it is not a grid-current model.
-- The current model omits grid current and does not establish clipping, distortion or recovery.
-- No nonlinear transient simulation, SPICE run, physical measurement or safety review was performed.
+- Existing full-chain nonlinear calculation: analysis/phono/mm_full_chain_1khz_screen.py.
+- Candidate operating point and source levels: docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md and docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md.
+- ECC83S Koren parameters are third-party fits, not JJ-supplied models.
+- Grid current, grid conduction and clipping recovery are not modeled.
+- The calculation is quasi-static at 1 kHz; no full-band nonlinear transient simulation, LTspice run, physical measurement or qualified safety review was performed.
 
 ## 7. Engineering disposition
 
-**Reject the existing ECC83S Q4 operating point as the phono final-follower baseline.** Retain it only as a historical comparison. Develop a higher-headroom follower and re-run the integrated MM and SUT noise, gain, overload, power and heater budgets.
-
-No replacement tube, Q-point, resistor, supply or circuit is approved. G2 remains OPEN.
+**Withdraw the previous rejection of the ECC83S Q4.** Retain it as the reference candidate while completing the required loading, full-band overload, noise and tolerance analysis. Keep the parallel ECC99 as an optional exploratory alternative only. No tube, operating point, resistor, supply or topology is approved by this reassessment. G2 remains OPEN.
 
 ## 8. Sources
 
-- JJ Electronic ECC99 official datasheet, including transfer and plate-characteristic curves: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf
-- Existing MM candidate and Q-points: docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md.
-- Existing loaded MC SUT results: docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md.
+- JJ Electronic ECC83S datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+- JJ Electronic ECC99 datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf
+- Project full-chain calculation: analysis/phono/mm_full_chain_1khz_screen.py.
+- Project operating-point record: docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md.
