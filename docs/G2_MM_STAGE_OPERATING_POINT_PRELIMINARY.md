@@ -264,8 +264,8 @@ The corrected 1 kHz node-to-grid transfer is 0.099081 (−20.080 dB), versus 0.0
 At 5.5 mV RMS this gives approximately 0.6471 V RMS at the phono output and 2.046 V RMS after the provisional +10 dB line gain. The earlier +41.34 dB / 0.642 V / 2.03 V integrated values are superseded. No topology, requirement, or circuit value is approved by this correction; no SPICE simulation or physical measurement is implied.
 
 
-## Final ECC83S follower headroom correction — 2026-11-30T23:58:00+02:00
+## Final ECC83S follower headroom reassessment — 2026-12-01
 
-The original Q4 ECC83S final cathode-follower operating point (Vgk = −0.7648 V) is not suitable for the current nominal phono output levels. The follow-on in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md calculates a positive-grid boundary at approximately 0.541 V RMS Q4 grid input / 0.526 V RMS phono output. The 2M Red MM reference case is 0.647 V RMS phono output and the Quintet Red LL1941 1:16 case is 0.895 V RMS; both exceed this approximate boundary. The DL-103 1:16 case is only marginally below it.
+The earlier Q4 rejection used a fixed-cathode approximation and incorrectly treated the full grid signal as the Vgk signal. The ECC83S is a cathode follower; its instantaneous Vgk is the grid voltage minus the moving cathode voltage. The corrected phase-resolved calculation in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md shows the original ECC83S Q4 remains below Vgk=0 for the cited 1 kHz reference and 5× stress cases. The former 0.541 V RMS Q4 grid-input limit is invalid.
 
-**The existing ECC83S Q4 operating point is rejected as the phono final-follower baseline.** It remains documented for historical comparison only. A higher-headroom follower must be developed and the full noise/gain/overload/power/heater budget recalculated. No replacement tube or Q-point is approved.
+**Withdraw the rejection of the ECC83S Q4.** Retain the original ECC83S stage as the reference candidate pending full-band overload, actual source-selector/volume-control loading, noise and tolerance analysis. The parallel ECC99 remains an optional exploratory alternative only; no tube or Q-point is approved.
