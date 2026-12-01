@@ -179,7 +179,7 @@ def report_case(cartridge, ratio, secondary_load_ohm, target_load,
         f"{cartridge}, 1:{ratio}, target={target_load:.0f} ohm, "
         f"actual={cartridge_load:.3f} ohm, secondary={secondary_load_ohm:.1f} ohm"
     )
-    print(f"  loaded secondary signal: {abs(voc*hgrid)*1e3:.4f} mV RMS")
+    print(f"  Q1 grid signal after coupling: {abs(voc*hgrid)*1e3:.4f} mV RMS")
     print(f"  phono output: {output_signal:.6f} V RMS")
     print("  source / secondary-load / 1M grid noise: " +
           " / ".join(f"{x:.4f}" for x in input_uV) + " uV RMS")
