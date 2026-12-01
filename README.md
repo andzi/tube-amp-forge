@@ -244,3 +244,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 164. [G3 James passive tone-network loaded MNA screen](docs/G3_JAMES_TONE_NETWORK_LOADED_MNA_SCREEN_REV0_1.md)
 165. [Reproducible loaded James tone-network MNA calculation](analysis/volume_control/james_tone_network_loaded_mna.py)
+
+166. [G1 D-026 ECC83S series-grid-source tube-noise MNA screen](docs/G1_D026_ECC83_SERIES_GRID_NOISE_MNA_REV0_1.md)
+167. [Reproducible D-026 series-grid-source noise MNA calculation](analysis/line_stage/d026_ecc83_series_grid_noise_mna.py)
