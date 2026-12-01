@@ -235,3 +235,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 158. [G3 volume-control resistor and E88CC buffer partial noise reassessment](docs/G3_VOLUME_CONTROL_PARTIAL_NOISE_REASSESSMENT_REV0_1.md)
 159. [Reproducible T-pad / E88CC buffer partial noise calculation](analysis/volume_control/tpad_buffer_partial_noise.py)
+
+160. [G3 A-weighted maximum-volume partial noise reassessment](docs/G3_VOLUME_CONTROL_A_WEIGHTED_PARTIAL_NOISE_REV0_1.md)
+161. [Reproducible A-weighted T-pad / E88CC partial noise calculation](analysis/volume_control/tpad_buffer_a_weighted_noise.py)
