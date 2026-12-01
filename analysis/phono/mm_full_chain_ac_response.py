@@ -177,7 +177,7 @@ def main():
                   for f in frequencies]
         imax = max(range(len(errors)), key=errors.__getitem__)
         imin = min(range(len(errors)), key=errors.__getitem__)
-        print(f"\\nQ4 output load: {output_load/1e3:.1f} kOhm")
+        print(f"\nQ4 output load: {output_load/1e3:.1f} kOhm")
         print(f"Small-signal phono gain at 1 kHz: {gain_db:.6f} dB")
         print(f"RIAA stage normalized error, 10 Hz-50 kHz: "
               f"{min(errors):.6f} to {max(errors):.6f} dB")
@@ -192,9 +192,8 @@ def main():
             print(f"Stage response {f:6.0f} Hz: {rel:+.5f} dB; "
                   f"ideal RIAA {ideal:+.5f} dB; error {rel-ideal:+.5f} dB")
 
-        print("\\n2M Red cartridge source loading; normalized to 1 kHz")
+        print("\n2M Red cartridge source loading; normalized to 1 kHz")
         for cm, label in ((CM_JJ_PF, "JJ typical"), (CM_KOREN_PF, "Koren")):
-            cable_rows = []
             print(label)
             for ctotal in (150.0, 200.0, 250.0, 300.0):
                 cable = ctotal - 50.0 - cm
