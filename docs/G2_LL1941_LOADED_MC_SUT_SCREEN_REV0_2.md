@@ -266,7 +266,7 @@ The SUT load changes the loaded secondary voltage and therefore the frequency-de
 
 The load-dependent result confirms the trade-off: higher cartridge loading raises the SUT secondary signal and partial S/N, but reduces conditional low-frequency headroom. Quintet Red at 1:32 is Q3-limited under this envelope; DL-103 at 1:32 is Q4-limited for the listed loads. The DL-103 at 1:16 / 40 Ω has no predicted Q3/Q4 crossing above 20 Hz in this model, but that is not proof of real-record overload margin.
 
-These are not actual record overload limits. The constant-velocity assumption, LL1941 loaded frequency response, groove-displacement constraints and grid-current behavior remain unresolved. The 5× multiplier is not an approved requirement. No load or ratio setting is selected.
+For the DL-103, 1:32 with 102 kΩ or 511 kΩ secondary load meets the ≥100 Ω cartridge-loading minimum, but this is only a load-feasibility result. The 40 Ω cartridge still makes 1:16 the preferred ratio for further engineering; 1:32 remains a nonpreferred alternative until source-impedance matching, loaded transformer response, noise and overload are independently assessed.\n\nThese are not actual record overload limits. The constant-velocity assumption, LL1941 loaded frequency response, groove-displacement constraints and grid-current behavior remain unresolved. The 5× multiplier is not an approved requirement. No load or ratio setting is selected.
 
 
 ## 15. SUT secondary-load versus partial noise/SNR sensitivity — 2026-12-01
