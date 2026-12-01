@@ -114,3 +114,8 @@ No circuit, tube, SUT ratio, RIAA modification or overload limit is approved by 
 - JJ ECC83S limiting values: manufacturer datasheet, https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf.
 
 **Evidence classification:** calculated small-signal transfer; quasi-static Koren-model Q4 boundary; assumed constant-velocity input envelope; engineering interpretation. No simulation or measurement is claimed.
+
+
+## LL1941 response limitation — 2026-12-01
+
+The flat-SUT assumption used for the MC cases is not a loaded-response prediction. The LL1941 datasheet specifies 10 Hz–100 kHz ±1 dB only for serial 1:16 with a 10 Ω source and open secondaries; it gives no corresponding 1:32 response condition. The first-order magnetizing-inductance sensitivity in docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md Section 17 shows that a 40 Ω DL-103 source can have materially more low-frequency attenuation than the datasheet test condition under some plausible Lm scenarios. Such attenuation would reduce the MC signal and improve overload margin, but would also alter the phono response. Therefore the MC crossing frequencies in this report are conditional flat-transformer upper-signal estimates only; loaded LL1941 response must be measured or modelled from validated parameters before an overload limit is stated.
