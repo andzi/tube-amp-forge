@@ -155,7 +155,7 @@ def main():
     print(f"ECC99 equivalent branch load per section: {BRANCH_LOAD/1e3:.1f} kOhm")
     for target in (1.0, 5.0):
         r = analyse(target, qp, h_grid)
-        print(f"\\nRCA output target {target:.1f} V RMS into 10 kOhm")
+        print(f"\nRCA output target {target:.1f} V RMS into 10 kOhm")
         print(f"  D-026 grid input: {r['line_in_rms']:.6f} V RMS")
         print(f"  D-026 output / ECC99 grid drive: {r['line_out_rms']:.6f} V RMS")
         print(f"  required preamp source input, max volume / flat tone: {r['source_input_rms']:.6f} V RMS")
@@ -178,7 +178,7 @@ def main():
               f"(screen limit {ECC99_PLATE_DISSIPATION_SCREEN_W:.1f} W)")
         print(f"  ECC99 cathode resistor average/peak power: "
               f"{r['ecc99_rk_power_avg']:.4f}/{r['ecc99_rk_power_max']:.4f} W")
-    print("\\nNo tube spread, grid current, ageing, parasitics, noise, PSU/heater coupling, "
+    print("\nNo tube spread, grid current, ageing, parasitics, noise, PSU/heater coupling, "
           "SPICE simulation, physical measurement or safety review is included.")
 
 
