@@ -316,3 +316,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 [LL1941 corrected E96 selectable-load MC partial-noise screen](docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md)
 
 [Reproducible LL1941 frequency-dependent cartridge-load sweep](analysis/phono/ll1941_frequency_dependent_load_sweep.py)
+
+[Phono-to-line maximum-volume source-level interface screen](docs/G2_G3_PHONO_TO_LINE_SOURCE_LEVEL_INTERFACE_REV0_1.md)
+[Reproducible phono-to-line source-level calculation](analysis/phono/phono_to_line_source_level_interface.py)
