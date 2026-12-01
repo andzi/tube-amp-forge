@@ -139,3 +139,20 @@ The 5,000-trial Monte Carlo was rerun with the corrected 86.1377187 ohm nominal 
 The committed script constant, printed assumptions, passive netlist source resistor and comparison report were updated. The integrated four-triode cascade still uses the loaded follower gain and loaded-node-to-grid transfer; this source-model update applies to the separate standalone N1 Thevenin analysis only. The 90 ohm historical result remains documented above for traceability but is superseded for the current candidate model.
 
 These are still conditional linear-network calculations. The source resistance depends on the third-party Koren model, assumed ideal AC-grounded plate, and candidate operating point. Actual B+ rail impedance, tube spread, temperature, parasitics and measurement are not represented. No SPICE or hardware validation is claimed.
+
+ 
+## ECC83S manufacturer-capacitance lower bound propagated — 2026-12-01
+
+The official JJ ECC83S datasheet lists Cgk = 1.6 pF and Cga = 1.7 pF as typical values for each triode system. At the candidate Q3 gain of 67.1094 V/V, the first-order JJ-typical Miller estimate is 117.786 pF. The third-party Koren model's 2.3 pF / 2.4 pF values give 165.763 pF. The previous 170 pF lumped network value is close to the Koren estimate; relative to JJ typical data it implicitly includes 52.214 pF of unmeasured socket/layout parasitic allowance. Datasheet typical values are not production maximums.
+
+The reproducible Monte Carlo was widened from 170 pF ±20% to a uniform assumed total-capacitance envelope of 117.786–204 pF. The lower endpoint is the JJ-typical intrinsic Miller estimate with zero additional parasitic; the upper endpoint retains the previous 204 pF sensitivity bound. The 170 pF nominal response/netlist value is unchanged. Updated 5,000-trial results (seed 20261129):
+
+| RIAA R/C scenario | P50 | P90 | P95 | P99 | P99.9 | Maximum |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.1% R / 0.1% C | 0.03416 dB | 0.04826 dB | 0.05199 dB | 0.05760 dB | 0.06246 dB | 0.06583 dB |
+| 0.1% R / 1% C | 0.05095 dB | 0.07883 dB | 0.08530 dB | 0.09569 dB | 0.10364 dB | 0.10752 dB |
+| 1% R / 1% C | 0.06639 dB | 0.11411 dB | 0.12736 dB | 0.14978 dB | 0.17459 dB | 0.18619 dB |
+
+A separate nominal sensitivity calculation with the corrected 86.1377187 Ω source gives −20.14611 dB insertion loss and 0.03217 dB maximum normalized error at 117.786 pF, compared with −20.14849 dB and 0.03428 dB at 170 pF. The 170 pF lumped value is therefore retained provisionally; the exact parasitic contribution remains unmeasured.
+
+The official JJ datasheet source is https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf. The capacitance budget and uncertainty interpretation are in `docs/G2_ECC83S_POST_RIAA_INPUT_CAPACITANCE_BUDGET_REV0_1.md`. This remains a linear-network model and assumed uncertainty envelope, not a tube-population Monte Carlo, SPICE run, physical measurement or RIAA acceptance test.
