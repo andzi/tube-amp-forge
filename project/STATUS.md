@@ -1776,3 +1776,13 @@ Protocol commit: `24898d7c9e06e1f23aeb9f4aa16be1225d832333`; README index commit
 - [x] Added `docs/G2_BUFFERED_N1_RIAA_INDEPENDENT_AUDIT_REV0_1.md` and indexed it in README.md.
 
 Audit commit: `2b088ff4ee7794af1743922d013fc7f4706fba7d`; README index commit: `2f9a86549d1e945831f35fe49fe7d620f841d914`. This was an independent analytical/numerical cross-check of the existing passive network model, not an LTspice run, tube simulation or physical measurement. The Monte Carlo uses the same model assumptions and seed; it is not a worst-case guarantee. Actual E88CC source impedance, ECC83S grid capacitance, tube-parameter correlations and layout parasitics remain unbounded. PH-001 has no numerical maximum RIAA error in the current baseline, so no compliance pass is claimed. The audit report, README index and status entry were re-fetched from GitHub after commit; their content and blob SHAs were inspected.
+
+
+## G2 E88CC Q2 follower output-resistance correction — 2026-12-01
+
+- [x] Audited the Q2 E88CC follower source-resistance calculation and found the displayed `Rout=1/gm` omitted finite plate resistance and cathode resistance.
+- [x] Recalculated the candidate point from the committed Koren equations: gm = 11.14289 mS, rp = 3.13119 kΩ, Rk = 6.8 kΩ; unloaded Rout with plate at AC ground = 86.1377 Ω, versus the earlier 89.743 Ω approximation.
+- [x] Corrected `analysis/phono/mm_stage_operating_point.py`, the Q2 operating-point report, the interstage-buffer comparison and the independent RIAA audit.
+- [x] Confirmed integrated follower gain already used gm, rp, Rk and explicit load; no integrated 1 kHz gain or loaded-node RIAA transfer changes. The standalone N1 Monte Carlo's rounded 90 Ω source assumption remains inside its ±25% range; its reported nominal/Monte Carlo values are unchanged.
+
+Correction commits: `5c4fa533d747a63fea0427c22175fc9b07bb8d02` (script), `6859b20c0e177714f8452d5ba8460806d8df5e33` (operating-point report), `0db552093b7047c5b75fc26b115582ff08ea1bb1` (buffer comparison), and `bbd9ba735682c0fc00bd9452bd4d503d27c17c2f` (RIAA audit addendum). Exact Q2 gm/rp and Rout were independently recalculated from the Koren equation. No SPICE run, tube measurement or physical test was performed. Actual B+ AC impedance and layout parasitics remain unmodeled. Post-commit re-fetch and inspection pending.
