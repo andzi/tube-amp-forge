@@ -1647,3 +1647,13 @@ Commits: `61ad04958eb2ada8013291431d967164c0005729` (initial isolated-branch scr
 - [x] Added `docs/G4_ECC99_BIAS_REFERENCE_TOLERANCE_AND_FAULT_SCREEN_REV0_1.md` and `analysis/rca/ecc99_bias_reference_fault_screen.py`; indexed both in README.md.
 
 Commits: `c8b3ce45464da88744a8924b03640f81d289ecc7` (initial calculation script), `a87e142c08f866bf536b67cad81a2a825c4265e2` (script newline correction), `024822939a4d21ef2ba46086f329d794e59ac6b7` (report), `0f13c7f676fed174b426a06d3412f937b3afdfcb` (grid-return erratum), and `f307f235e47679f7ed38d63415063c0b39ea30ad` (README index). The equations and reported numerical results were independently evaluated in the analysis runtime; the committed script and reports were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. The result excludes grid current, tube/section spread, ageing, temperature, reference ripple/noise, PSU source impedance, transient behavior and failure physics. No SPICE simulation, physical measurement, safety review, requirements change or G4 gate closure is claimed. G4 remains OPEN.
+
+## Correction — integrated G3 + D-026 + ECC99 RCA MNA gain/response summary — 2026-12-01
+
+- [x] Audited the Rev 0.2 integrated RCA MNA report against its committed 32-unknown script and found Sections 4/7 had retained gain/response figures from the earlier D-026-only 100 kΩ output-load case, despite the integrated script replacing that placeholder with the proposed 1 MΩ ECC99 grid return.
+- [x] Independently reconstructed and evaluated the committed integrated matrix. Corrected RCA gain: +15.8260 dB nominal / +15.7902 dB stress; conditional system gain: +9.4492 / +9.4134 dB.
+- [x] Corrected flat response 10 Hz–50 kHz: 0.3940 dB p-p nominal / 0.2074 dB p-p stress. The nominal model margin to the −0.5 dB boundary is only approximately 0.106 dB.
+- [x] Reproduced the reported return-ratio margins and output-impedance magnitudes to rounding; no discrepancy was found in those values.
+- [x] Added an erratum to `docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md`. The previous gain/response values are superseded; no requirements or approved decisions changed.
+
+Correction commit: `8459ee1e391b16bb46fe7e31ffa8cd24d1fb39a1`. The 32-unknown matrix, five tone settings, 301-point flat-response sweeps, return-ratio crossings, determinant identity and output-impedance spot checks were independently evaluated in the analysis runtime. The committed script was inspected but not executed from a project checkout. No SPICE simulation, physical measurement or requirement verification is claimed. G1/G3/G4 remain OPEN.
