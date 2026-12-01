@@ -1875,3 +1875,13 @@ The screen shows no Q1/Q2 approximate Vgk=0 crossing at 1 kHz and 5× for the ev
 - [x] Added `analysis/phono/mm_full_chain_selectable_load_1khz.py` and `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`; indexed both in README.md.
 
 The screen identifies Q4 as closer to the approximate Vgk=0 marker than Q3 in all ten cases; no positive-grid crossing is predicted at 1 kHz, but grid current is absent from the model. The 1:32 Quintet Red 500 Ω case reaches 9.27 V RMS at the phono output and 0.404% modeled H2–H10 THD under the 5× assumption, making downstream headroom and distortion review mandatory. No full-band overload validation, SPICE run, physical test, ratio/load approval or G2 gate closure is claimed.
+
+
+## G2 LL1941 corrected E96 selectable-load MC partial noise — 2026-12-02
+
+- [x] Recalculated the SUT source, external secondary-load resistor and 1 MΩ grid-return thermal-noise contributions for all 12 cartridge/ratio/load combinations using the corrected complete-MM-interface E96 networks.
+- [x] Used the 100 kΩ output load as the maximum-volume load for the documented 50 kΩ series + 50 kΩ buffer-input T-pad interface; retained 50 kΩ direct termination only as a separate sensitivity case in the existing calculation.
+- [x] Independently recomputed the fixed-47-kΩ baseline for DL-103 1:16 and Quintet Red 1:16/1:32; reproduced the existing partial-noise totals and S/N figures to displayed precision.
+- [x] Updated `analysis/phono/sut_integrated_partial_noise.py` to print the selectable-load sweep at both 50 kΩ and 100 kΩ output terminations; added `docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md`.
+
+The new figures remain partial, unweighted 200 Hz–20 kHz analytical estimates. They omit transformer core/magnetic pickup, VREF source noise, hum, heater/B+ coupling, remaining parasitic noise and actual tube noise spread. No SPICE noise simulation, physical measurement, load/ratio approval or G2 gate closure is claimed.
