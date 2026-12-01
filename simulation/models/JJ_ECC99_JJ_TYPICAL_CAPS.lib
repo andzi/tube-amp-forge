@@ -1,0 +1,20 @@
+* Tube Amp Forge — JJ ECC99 typical-capacitance wrappers
+* Revision 0.1 — 2026-12-01
+*
+* Load simulation/models/JJ_Triodes_Koren.lib BEFORE this file.
+* These wrappers retain the third-party Koren nonlinear parameters and grid-current
+* implementation, but replace its ECC99 parasitic capacitances with the current
+* JJ manufacturer typical values:
+*   Cgk = 5.8 pF; Cga = 5.1 pF; Ca = 0.91 pF (section I), 0.81 pF (section II).
+*
+* This is NOT a manufacturer-supplied model and does NOT validate the nonlinear
+* current law. Datasheet capacitances are typical values, not production limits.
+* The original JJ-ECC99 subcircuit in JJ_Triodes_Koren.lib is preserved unchanged.
+*
+.SUBCKT JJ-ECC99-JJ-CAPS-I 1 2 3 ; A G C, section I typical capacitances
+X1 1 2 3 TRIODE MU=23.21 EX=1.482 KG1=460.3 KP=178.32 KVB=300.0 VCT=0.0 RGI=2000 CCG=5.8p CGP=5.1p CCP=0.91p
+.ENDS JJ-ECC99-JJ-CAPS-I
+*
+.SUBCKT JJ-ECC99-JJ-CAPS-II 1 2 3 ; A G C, section II typical capacitances
+X1 1 2 3 TRIODE MU=23.21 EX=1.482 KG1=460.3 KP=178.32 KVB=300.0 VCT=0.0 RGI=2000 CCG=5.8p CGP=5.1p CCP=0.81p
+.ENDS JJ-ECC99-JJ-CAPS-II
