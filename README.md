@@ -282,3 +282,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 192. [ECC99 independent-branch output coupling capacitor fault voltage and energy screen](docs/G4_ECC99_OUTPUT_CAPACITOR_FAULT_STRESS_REV0_1.md)
 193. [Reproducible ECC99 output capacitor fault stress calculation](analysis/rca/ecc99_output_capacitor_fault_stress.py)
+
+194. [ECC99 output-coupling capacitor short loaded DC fault screen](docs/G4_ECC99_OUTPUT_CAPACITOR_SHORT_LOADED_FAULT_REV0_1.md)
+195. [Reproducible loaded ECC99 capacitor-short fault calculation](analysis/rca/ecc99_output_capacitor_short_loaded_fault.py)
