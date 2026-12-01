@@ -102,3 +102,20 @@ These are source conclusions, not project design approvals. In particular, the p
 4. Revisit optimum-current selection only after validating gm(Ia) and the model's applicability; do not treat this screen as approval to change Q-points.
 
 No SPICE noise simulation, physical noise measurement, tube characterization, circuit approval or G2 gate closure was performed.
+
+
+## Proposed 50 kΩ T-pad input-load sensitivity — 2026-12-01
+
+The original tube-noise result above uses a 100 kΩ Q4 output load. Repeating the same Blencowe PSD propagation with a 50 kΩ resistive termination gives:
+
+| Tube-noise source | Output contribution |
+|---|---:|
+| E88CC input gain | 36.2742 µV RMS |
+| E88CC RIAA follower | 3.8324 µV RMS |
+| ECC83S post-RIAA gain | 67.0243 µV RMS |
+| ECC83S final follower | 0.9907 µV RMS |
+| **Four-section RSS** | **76.3134 µV RMS** |
+
+The 50 kΩ load changes the four-section RSS from 76.6849 µV to 76.3134 µV. This is a small output-transfer change; it does not reduce the uncertainty of the historical Blencowe constants or the Koren-derived gm/Q-points. The real T-pad resistor network is not represented by a single 50 kΩ termination.
+
+The calculation function and script now accept an explicit output-load argument and the command-line run prints both 100 kΩ and 50 kΩ cases. The script was inspected after editing but has not been executed as a file in this runtime.
