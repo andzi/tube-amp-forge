@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-01T16:04:24+02:00
+**Last updated:** 2026-12-01T16:28:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1411,3 +1411,13 @@ This is an empirical average-triode model sensitivity, not a JJ-specific noise p
 - [x] Added docs/G2_MM_INPUT_NETWORK_LOADING_CROSSCHECK_REV0_1.md and analysis/phono/mm_input_network_loading_crosscheck.py; indexed both in README.md.
 
 The calculation uses fixed |Av|=19.1, the existing lumped cartridge R-L model and an assumed 50 pF fixed parasitic. It does not measure assembled input capacitance or establish PH-002. No LTspice simulation, nonlinear tube simulation, physical measurement or circuit approval is claimed.
+
+
+## G2 MM/MC phono-noise interface-load correction — 2026-12-01T16:28:00+02:00
+
+- [x] Cross-checked the 50 kΩ sensitivity labels in the MM and LL1941 SUT-fed partial-noise reports against the documented G3 relay T-pad source/load arrangement.
+- [x] Corrected both reports: the documented maximum-volume interface presents approximately 100 kΩ to the preceding phono output (fixed 50 kΩ series resistor plus 50 kΩ buffer input); 50 kΩ remains a direct-termination sensitivity case only.
+- [x] Preserved all original numerical calculations and appended dated clarifications to `docs/G2_MM_INTEGRATED_PARTIAL_NOISE_BUDGET_REV0_1.md` and `docs/G2_MC_SUT_INTEGRATED_PARTIAL_NOISE_SCREEN_REV0_1.md`.
+- [x] Re-opened both committed files and confirmed the amendments are present.
+
+Commits: `38d558822145be7b951bb39de4994cd39b9a8d12` (MM report) and `0811d704f9a2596cf45036e0099512b97e74a1e4` (MC/SUT report). These are documentation corrections only. The T-pad, phono loading and circuit values remain proposals; T-pad state-dependent resistor noise, actual source/buffer impedances and parasitics remain open. No SPICE simulation, physical measurement or gate approval is claimed.
