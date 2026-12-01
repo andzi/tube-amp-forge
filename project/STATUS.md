@@ -1468,7 +1468,7 @@ Commits: `9e729880d3c4ae55256e46813083b6a40c5b2060` (report), `0b5a8aefa0eff6fa2
 ## G3 maximum-volume T-pad and E88CC buffer partial noise reassessment — 2026-12-01
 
 - [x] Recomputed the maximum-volume resistor-noise output transfer using the current D-026 MNA line-stage gain (+22.586 dB), candidate 0.959813 E88CC follower gain, proposed −6.00 dB tone-flat loss and proposed −0.62 dB RCA output-stage correction.
-- [x] Corrected the stale D-023-dependent RCA pad-noise estimate of 16.61 µV RMS to 17.064 µV RMS over 20 Hz–20 kHz (unweighted), conditional on the current candidate transfer.
+- [x] Corrected the stale D-023-dependent RCA pad-noise estimate of 16.61 µV RMS to 17.062 µV RMS over 20 Hz–20 kHz (unweighted), conditional on the current candidate transfer.
 - [x] Applied the Blencowe average-ECC88 shot-plus-flicker model at the candidate 12.007 mA / 11.143 mS point: 0.6597 µV RMS grid-referred over 200 Hz–20 kHz; output-referred candidate buffer contribution is 3.979 µV RMS at the RCA connector.
 - [x] RSS-combined only like-bandwidth 200 Hz–20 kHz contributions: 16.985 µV pad noise and 3.979 µV buffer noise, giving 17.445 µV RMS partial unweighted output noise.
 - [x] Added `docs/G3_VOLUME_CONTROL_PARTIAL_NOISE_REASSESSMENT_REV0_1.md` and `analysis/volume_control/tpad_buffer_partial_noise.py`; corrected Section 11's obsolete output-referred values in `docs/G3_VOLUME_CONTROL_COMPARISON.md`; indexed both new files in README.md.
