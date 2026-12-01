@@ -185,3 +185,11 @@ No circuit-level safety review, construction, live test, compliance test or cert
 - IEC 60268-3:2018, official IEC amplifier characteristics and measurement methods: https://webstore.iec.ch/en/publication/32788
 
 **Evidence classification:** Standard scope descriptions are from the IEC official catalog. The architecture and hazard register are preliminary engineering judgment, not a normative interpretation or qualified safety assessment.
+
+## 9. Candidate RCA output DC monitor follow-up — 2026-12-01
+
+The independent-branch ECC99 capacitor-short fault has now been quantified: approximately 98.23–100.22 V DC can appear at the internal RCA bus into 10 kΩ, and the affected section can reach 4.56 W plate dissipation. A candidate ±1 V bus threshold, two buffered 1 Hz low-pass poles and a normally-open, de-energize-to-mute relay chain are screened in `docs/G6_RCA_OUTPUT_DC_MONITOR_FILTER_CANDIDATE_REV0_1.md`.
+
+The candidate filter reaches threshold in approximately 23.62 ms for a 100.215 V DC step; adding an assumed 10 ms relay opening gives 33.62 ms. This is a calculation only, not a proven thermal clearing time. The monitor must sense before the output relay, detect both polarities, latch faults, and use two independent series disconnect elements so one welded contact does not defeat isolation.
+
+Threshold, warm-up qualification, comparator design, relay selection and actual normal-output DC offset remain unresolved. SAFE-004 remains OPEN.
