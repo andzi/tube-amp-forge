@@ -1690,3 +1690,14 @@ Commits: `55f3f813479ac5045398baf40922641cd8b1db9f` (calculation script), `18074
 - [x] Added `docs/G4_ECC99_OUTPUT_CAPACITOR_SHORT_LOADED_FAULT_REV0_1.md` and `analysis/rca/ecc99_output_capacitor_short_loaded_fault.py`; indexed both in README.md.
 
 Commits: `6d93abb12273d1bba1d21516a05c808d934ea8e7` (calculation script), `b598341eda27e6926e7d49497c7585ef1557f876` (report), and `04b6c55c00b26272b540101a4720403398ea5ecb` (README index). The equations and reported results were independently evaluated in the analysis runtime; committed files were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. The result is a quasi-static third-party Koren model screen, not thermal transient or hardware validation. No detector/relay component, threshold or trip time is selected. No requirements or approved decisions are changed; G4 and SAFE-004 remain OPEN.
+
+## G3/D-026 + G4 independent-branch ECC99 nonlinear cascade — 2026-12-01
+
+- [x] Extended the D-026 quasi-static phase solver with a nonlinear independent-cathode ECC99 output model, using 975 kΩ total per-channel grid return and two equal 22 Ω / 470 µF output branches into 10 kΩ.
+- [x] Calculated 1 V RMS RCA output: required preamp source 0.3341 V RMS; cascaded H2–H10 THD 0.003703%; ECC99 peak plate dissipation 2.704 W/section.
+- [x] Calculated 5 V RMS RCA output: required preamp source 1.6705 V RMS; cascaded H2–H10 THD 0.018595%; ECC99 peak plate dissipation 2.785 W/section.
+- [x] ECC99 Vgk remains negative over the calculated 5 V RMS waveform (−4.397 to −3.437 V); section current 16.298–19.533 mA.
+- [x] Repeated both levels at 2,048 phase samples; output RMS and H2–H10 THD agree with the 1,024-point result to the displayed precision.
+- [x] Added `docs/G3_D026_ECC99_INDEPENDENT_BRANCH_NONLINEAR_CASCADE_REV0_1.md` and `analysis/line_stage/g3_d026_ecc99_independent_branch_nonlinear_cascade.py`; indexed both in README.md.
+
+Commits: `a8a215068db99051ace97204ac29e97da8a53017` (initial script), `855e7ad9aefac65e6f13f15a3992daf4c2a81ecc` (script line-break correction), `6dfb4fac69dfb0ac840274e0de0c03e75538b92f` (report), and `a25b479b42d8fe7cb30e1e6fd078dc1077d65e40` (README index). The D-026 and ECC99 equations were independently evaluated in the analysis runtime, including 1,024/2,048-point repeats; committed script and report were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. The result excludes tube spread, grid current, ageing, parasitics, noise, bias-reference impedance/ripple, startup, fault behavior, SPICE and physical measurements. No requirements or approved decisions are changed; G3/G4 remain OPEN.
