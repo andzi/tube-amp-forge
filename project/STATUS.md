@@ -1269,3 +1269,15 @@ Using the proposed 50 kΩ matched T-pad input termination as the Q4 AC load (pro
 - Maximum 40.2 kΩ cathode-resistor dissipation 0.211 W.
 
 JJ's ECC83S datasheet limiting values are 300 V anode voltage, 1 W anode dissipation, 8 mA cathode current and 2.2 MΩ maximum grid resistance. The nominal model estimates are below these limits. This does not establish tolerance, tube-spread, thermal, startup or grid-current margin. No component rating or topology is approved.
+
+
+## G2 MM full-chain AC response at 50 kΩ proposed volume load — 2026-12-01
+
+The proposed 50 kΩ matched T-pad input termination was added as a second output-load case to the MM small-signal AC calculation.
+
+- [x] Parameterized analysis/phono/mm_full_chain_ac_response.py for 100 kΩ and 50 kΩ Q4 output loads.
+- [x] Independently recalculated the complete small-signal transfer from the existing Koren-derived gm/rp values: 1 kHz gain is +41.4124 dB into 100 kΩ and +41.3702 dB into 50 kΩ.
+- [x] The 10 Hz–50 kHz normalized RIAA error changes from approximately 0…+0.03203 dB (100 kΩ) to approximately 0…+0.03182 dB (50 kΩ); load-dependent normalized-response change is <0.0007 dB.
+- [x] Updated docs/G2_MM_FULL_CHAIN_AC_RESPONSE_REV0_1.md with the 50 kΩ case and the source/load caveat.
+
+The 50 kΩ termination is an architecture proposal, not an approved interface. The full source-selector/T-pad impedance and attenuation model remains G3 work. These are analytical calculations; the checked-in Python script has been updated and re-opened, but has not been executed as a file in this runtime. No SPICE or physical measurement is claimed.
