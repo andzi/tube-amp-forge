@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-01T16:28:00+02:00
+**Last updated:** 2026-12-01T16:40:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1421,3 +1421,14 @@ The calculation uses fixed |Av|=19.1, the existing lumped cartridge R-L model an
 - [x] Re-opened both committed files and confirmed the amendments are present.
 
 Commits: `38d558822145be7b951bb39de4994cd39b9a8d12` (MM report) and `0811d704f9a2596cf45036e0099512b97e74a1e4` (MC/SUT report). These are documentation corrections only. The T-pad, phono loading and circuit values remain proposals; T-pad state-dependent resistor noise, actual source/buffer impedances and parasitics remain open. No SPICE simulation, physical measurement or gate approval is claimed.
+
+
+## G3 relay T-pad all-code thermal-noise calculation — 2026-12-01T16:40:00+02:00
+
+- [x] Built an independent nodal model of all 128 states of the proposed seven-section 50 kΩ binary T-pad, contracting bypassed sections exactly.
+- [x] Confirmed output Thevenin resistance remains 25 kΩ for every code with exact matched sections, 50 kΩ source termination and 50 kΩ buffer termination; numerical deviation from 25 kΩ was below 1.7×10⁻¹⁰ Ω.
+- [x] Calculated 20.0097 nV/√Hz at 290 K and 2.8284 µV RMS over 20 Hz–20 kHz at the buffer input.
+- [x] Added `docs/G3_TPAD_ALL_CODE_NOISE_REV0_1.md` and reproducible `analysis/volume_control/tpad_all_code_noise.py`; indexed both in README.md.
+- [x] Re-opened both new files and the README index after commits.
+
+Commits: `23d6cd175b3cad66e49578bffefea1d880f227dc` (calculation script), `7387fad341e9c5ef0518184ae349d55fb257ce46` (report), and `4677b6c343693dbe64f2a03a522b982d854b18d2` (README index). The numerical nodal cross-check was executed in the analysis runtime; the committed Python script was read back but not executed from the repository runtime. Ideal contacts and exact matched resistor values are assumed. Real relay/contact/parasitic effects, unequal terminations, tube/buffer noise and full output-referred PERF-006 budget remain open. No SPICE simulation, physical measurement or design approval is claimed.
