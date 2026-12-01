@@ -57,7 +57,7 @@ Using the current candidate shared MM/RIAA stage's **41.41 dB net phono gain** a
 | Ortofon Quintet Red, 0.5 mV | 1:16 | 8.0 mV | 0.941 V | 2.976 V |
 | Ortofon Quintet Red, 0.5 mV | 1:32 | 16.0 mV | 1.882 V | 5.953 V |
 
-These are ideal-ratio/small-signal estimates and omit transformer insertion loss, winding resistance, loading and overload. The 2.00 V RMS value is an S/N reference, not a mandatory nominal output; the Denon 1:16 result being below 2 V is not itself a requirement failure. The 1:32 Denon case remains disallowed by the stated cartridge loading recommendation. The 1:32 Ortofon case produces a high level and must pass overload/headroom checks; volume attenuation cannot protect stages located before the volume control.
+These are ideal-ratio/small-signal estimates and omit transformer insertion loss, winding resistance, loading and overload. The 2.00 V RMS value is an S/N reference, not a mandatory nominal output; the Denon 1:16 result being below 2 V is not itself a requirement failure. The 1:32 Denon case is unsuitable with the fixed 47 kΩ secondary load because its reflected load is only approximately 46.5 Ω; a selectable secondary load must be evaluated before ruling out the ratio. The 1:32 Ortofon case produces a high level and must pass overload/headroom checks; volume attenuation cannot protect stages located before the volume control.
 
 For comparison, the required **net phono gain** without a SUT is approximately 66.5 dB for the 0.3 mV Denon and 62.0 dB for the 0.5 mV Ortofon, assuming 2 V system output and 10 dB line gain. With the preferred buffered N1 RIAA network, approximately 20.15 dB additional active gain is required to recover its calculated 1 kHz insertion loss. Thus the active tube gain blocks would need roughly 86.7 dB (Denon) or 82.2 dB (Ortofon) aggregate gain at 1 kHz if no SUT is used. A dedicated active MC head amplifier can provide part of this gain before the shared MM/RIAA section, but it must be evaluated for input-referred noise, overload and stability. The SUT provides approximately 24.1 dB at 1:16 or 30.1 dB at 1:32 passively, reducing the active gain burden by the same amount. Including the buffered N1 network's 20.15 dB insertion loss, the active tube stages need approximately 62.6 dB for Denon at 1:16, 58.2 dB for Ortofon at 1:16, or 52.2 dB for Ortofon at 1:32. The 1:32 Denon load is only 45.9 Ω and is below Denon's stated ≥100 Ω recommendation, so it is not a suitable setting for that example.
 
@@ -153,7 +153,7 @@ The project has not yet approved a phono overload or noise acceptance value. Est
 
 Carry **a dual-ratio 1:16 / 1:32 SUT feeding the E88CC-input / buffered N1 / ECC83S-output MM/RIAA stage** as the leading MC architecture candidate. The ratio/load arithmetic is favorable for the cited Denon DL-103 (40 Ω, 0.3 mV) and Ortofon Quintet Red (7 Ω, 0.5 mV) examples using a provisional 47 kΩ secondary load:
 - 1:16 → 183.6 Ω cartridge load for the Denon; this also presents a permissible 183.6 Ω load to the cited Ortofon.
-- 1:32 → 45.9 Ω cartridge load for the Ortofon; do not use this ratio for the cited Denon because it is below the manufacturer's ≥100 Ω recommendation.
+- 1:32 → approximately 46.5 Ω at a fixed 47 kΩ load for the Ortofon; this fixed-load setting is below the Denon's ≥100 Ω recommendation, but 1:32 can meet ≥100 Ω with a switched 102 kΩ secondary load.
 
 The 1:32 ratio gives the Ortofon more signal relative to the MM stage's own noise, but it also raises the signal presented to the E88CC input by 6 dB versus 1:16. The actual choice must be checked against groove-velocity overload and SUT low-frequency core limits. For a conservative shared default covering both cited cartridges, 1:16 is the candidate; 1:32 remains an optional high-gain setting for suitable low-impedance cartridges after overload analysis.
 
@@ -244,3 +244,10 @@ The MC load switch must therefore be able to parallel or replace the MM 47 kΩ t
 The LL1941 manufacturer drawings also prescribe different primary grounding for 1:16 (primary centre tap; unbalanced coaxial cartridge ground through pin 2, not pins 1+4) and 1:32 (primary “cold”). For an unbalanced phono preamp, pins 9 and 8 are connected to input ground in both cases; pin 8 is can/core. Ratio switching must coordinate primary winding topology, primary ground reference and secondary-load selection. The can/core, signal-ground, chassis and PE bonding still require a grounding-plan review. See docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md Sections 12–13.
 
 No ratio, load value, relay arrangement or grounding scheme is approved by this follow-on.
+
+
+### Denon DL-103 at 1:32 with selectable secondary load
+
+The earlier statement that 1:32 is unsuitable for the DL-103 applies only to the fixed 47 kΩ secondary load (46.50 Ω reflected). With the PH-003 load options, 1:32 can present 100.214 Ω using a 102 kΩ secondary load or 499.629 Ω using 511 kΩ; both meet the DL-103 manufacturer's ≥100 Ω recommendation. The 40.045 Ω setting remains unsuitable for this cartridge.
+
+For the 100 Ω and 500 Ω settings, the loaded SUT output at 5 cm/s is approximately 6.820 mV and 8.878 mV respectively. The 50 kΩ-load phono outputs are approximately 0.776 V and 1.001 V RMS. Conditional 5× low-frequency analysis predicts Q4 (V_{gk}=0) crossings at approximately 105.11 Hz and 145.92 Hz. The higher ratio is therefore feasible in loading terms but raises signal and reduces overload margin. These remain model-only results, not an approved ratio selection.
