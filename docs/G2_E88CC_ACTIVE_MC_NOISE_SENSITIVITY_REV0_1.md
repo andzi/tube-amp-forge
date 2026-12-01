@@ -1,7 +1,7 @@
 # G2 — E88CC Active-MC Noise Sensitivity at JJ Datasheet Typical Point
 
 **Revision:** 0.1  
-**Recorded:** 2026-12-01T16:20:00+02:00 (Europe/Vilnius)  
+**Recorded:** 2026-12-01T16:02:33+02:00 (Europe/Vilnius)  
 **Status:** Empirical-model sensitivity calculation; not a JJ noise prediction  
 **Gate:** G2 PHONO MM/MC — OPEN  
 **Calculation:** `analysis/phono/e88cc_active_mc_noise_sensitivity.py`
