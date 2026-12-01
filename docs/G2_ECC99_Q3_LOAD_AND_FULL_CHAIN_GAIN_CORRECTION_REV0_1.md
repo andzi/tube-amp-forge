@@ -170,3 +170,12 @@ These are linear reference-level extrapolations, not overload or maximum-output 
 
 
 **Reference-source assumption:** The +80 V Q4 grid-bias reference is treated as an AC ground for this loading/noise calculation, matching the ideal VREF source in the candidate netlist. The physical reference supply's output impedance, decoupling and noise are not yet designed; these must be included in the final noise, transient and fault analysis.
+
+
+## 11. Sources and linked project records
+
+- JJ Electronic, ECC99 manufacturer datasheet (official PDF): https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf
+- JJ Electronic, E88CC manufacturer datasheet (official PDF): https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/e88cc.pdf
+- Project operating-point and gain basis: docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md.
+- Original ECC99 standalone follower screen: docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md.
+- Corrected 1 kHz headroom screen: docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
