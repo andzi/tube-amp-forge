@@ -1754,3 +1754,14 @@ Commit: `2e93ab5342532fc146984b8802f050ad7e068184` (recommendation), `bd5bf0d17d
 - [x] Appended a dated erratum to `docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md`; no requirement, approved decision, component selection or G2 gate status changed.
 
 Correction commit: `eea2a99e306d54b0fe887cca6aa00c259088f817`. Calculations were independently evaluated in the analysis runtime using the stated reflected-load and shunt-Lm equations. The report and this status entry were re-fetched from GitHub after commit; the erratum text, status entry and resulting blob SHAs were inspected. No transformer measurement, SPICE simulation or physical test was performed. G2 remains OPEN.
+
+
+## G2 LL1941 low-voltage bench characterization protocol proposal — 2026-12-01
+
+- [x] Converted the unresolved LL1941 loaded-response/Lm evidence gap into a reproducible proposed bench-characterization protocol.
+- [x] Defined both manufacturer winding configurations (1:16 series-primary and 1:32 parallel-primary), measured DCR/turns-ratio/polarity, open-secondary Lm, leakage/capacitance checks, and loaded complex response sweeps.
+- [x] Included 7 Ω and 40 Ω cartridge source-resistance proxies and calculated E96 secondary load networks for 40/100/500 Ω cartridge-referred loads. Explicitly marked 40 Ω as an invalid DL-103 operating setting but retained it as a characterization point.
+- [x] Added first-order 20 Hz / 1 dB Lm comparison thresholds and emphasized that measured complex response, not Lm alone, controls characterization.
+- [x] Added `docs/G2_LL1941_BENCH_CHARACTERIZATION_PROTOCOL_PROPOSAL_REV0_1.md` and indexed it in README.md.
+
+Protocol commit: `24898d7c9e06e1f23aeb9f4aa16be1225d832333`; README index commit: `1fbe3b42c4e8d11e4c81cc8bdbdf3cce3f9bc30e`. This is a proposed low-voltage test plan only. No transformer, fixture or measurement instrument was available or tested; no bench measurement, SPICE simulation, PHONO requirement approval, ratio/load selection or G2 gate closure is claimed. Post-commit re-fetch and inspection are pending.
