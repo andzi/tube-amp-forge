@@ -49,15 +49,19 @@ def parallel(a, b):
 
 # E96 total secondary loads from the PH-003 reflected-load calculation.
 LOAD_CASES = {
+    # E96 arrangements corrected for the 1 MOhm grid return, 2.2 uF
+    # coupling capacitor, 50 pF fixed shunt and 31.24 pF E88CC input.
+    # The 47 kOhm MM load is retained only for the 40/100 ohm low-load
+    # settings where it is in parallel with the added resistor.
     16: (
         (40.0, parallel(47e3, 12.1e3)),
-        (100.0, parallel(47e3, 53.6e3)),
-        (500.0, 127e3),
+        (100.0, parallel(47e3, 56.2e3)),
+        (500.0, 147e3),
     ),
     32: (
-        (40.0, parallel(47e3, 287e3)),
-        (100.0, 102e3),
-        (500.0, 511e3),
+        (40.0, parallel(47e3, 402e3)),
+        (100.0, 113e3),
+        (500.0, 1.24e6),
     ),
 }
 
@@ -71,13 +75,24 @@ def integrate(frequencies, psd):
     return sqrt(trapz(frequencies, psd))
 
 
+def secondary_load_impedance(frequency_hz, secondary_load_ohm):
+    """Complex secondary load including the actual MM grid-return branch."""
+    w = 2.0 * 3.141592653589793 * frequency_hz
+    y_fixed = 1j * w * FIXED_CAP_F
+    y_coupling = 1j * w * COUPLING_F
+    z_grid = 1.0 / (1.0 / GRID_OHM + 1j * w * MILLER_CAP_F)
+    z_grid_branch = 1.0 / y_coupling + z_grid
+    return 1.0 / (1.0 / secondary_load_ohm + y_fixed + 1.0 / z_grid_branch)
+
+
 def sut_equivalent(cartridge, ratio, secondary_load_ohm=LOAD_OHM):
     c = CARTRIDGES[cartridge]
     t = RATIOS[ratio]
     rth = ratio**2 * (c["source_ohm"] + t["primary_dcr_ohm"]) + t["secondary_dcr_ohm"]
     voc = ratio * c["output_v"]
+    z_secondary = secondary_load_impedance(1000.0, secondary_load_ohm)
     reflected_load = t["primary_dcr_ohm"] + (
-        secondary_load_ohm + t["secondary_dcr_ohm"]
+        t["secondary_dcr_ohm"] + z_secondary
     ) / ratio**2
     return rth, voc, reflected_load
 
@@ -183,10 +198,11 @@ def report_case(cartridge, ratio, secondary_load_ohm, target_load,
     )
     print(
         f"{cartridge}, 1:{ratio}, target={target_label}, "
-        f"actual={cartridge_load:.3f} ohm, secondary={secondary_label}"
+        f"actual Z={cartridge_load.real:.3f}{cartridge_load.imag:+.3f}j ohm "
+        f"(|Z|={abs(cartridge_load):.3f} ohm), secondary={secondary_label}"
     )
-    if cartridge == "Denon DL-103" and cartridge_load < 100.0:
-        print("  WARNING: reflected load is below the manufacturer's >=100 ohm minimum; sensitivity only")
+    if cartridge == "Denon DL-103" and cartridge_load.real < 100.0:
+        print("  WARNING: reflected load real part is below the manufacturer's >=100 ohm minimum; sensitivity only")
     print(f"  Q1 grid signal after coupling: {abs(voc*hgrid)*1e3:.4f} mV RMS")
     print(f"  phono output: {output_signal:.6f} V RMS")
     print("  source / secondary-load / 1M grid noise: " +
