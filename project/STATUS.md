@@ -1281,3 +1281,15 @@ The proposed 50 kΩ matched T-pad input termination was added as a second output
 - [x] Updated docs/G2_MM_FULL_CHAIN_AC_RESPONSE_REV0_1.md with the 50 kΩ case and the source/load caveat.
 
 The 50 kΩ termination is an architecture proposal, not an approved interface. The full source-selector/T-pad impedance and attenuation model remains G3 work. These are analytical calculations; the checked-in Python script has been updated and re-opened, but has not been executed as a file in this runtime. No SPICE or physical measurement is claimed.
+
+
+## G2 conditional low-frequency constant-velocity overload screen — 2026-12-01
+
+The approved 3180/318/75 µs RIAA response raises gain substantially below 1 kHz. A 1 kHz 5× stress result alone cannot establish full-band overload. A conditional constant-cartridge-voltage / constant-groove-velocity extrapolation was calculated for the original ECC83S Q4 and proposed 50 kΩ load.
+
+- [x] Calculated the Q4 nonlinear (V_{gk}=0) input boundary at approximately 17.950 V RMS for the ECC83S Koren point and 50 kΩ load.
+- [x] Calculated conditional Q4 boundary-crossing frequencies: 2M Red 5× 78.47 Hz; DL-103 / LL1941 1:16 5× 42.35 Hz; Quintet Red / LL1941 1:16 5× 120.75 Hz; Quintet Red / LL1941 1:32 5× 249.62 Hz.
+- [x] Calculated Q3 boundary crossing for Quintet Red / LL1941 1:32 at approximately 66.86 Hz; Q3 does not cross above 20 Hz in the other listed 5× cases under the same idealization.
+- [x] Added analysis/phono/mm_constant_velocity_low_frequency_screen.py and docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md; indexed both in README.md.
+
+These are conditional model results, not evidence that real records contain the assumed constant velocity at these frequencies. Actual groove-velocity/displacement envelope, record-cutting limits, cartridge mechanics and LL1941 frequency response are not defined. Positive-grid behavior is not physically modeled. No low-frequency overload limit, subsonic filter or RIAA change is approved. The checked-in script has been inspected but not executed as a file in this runtime; the reported equations and thresholds were independently evaluated in Python. No SPICE or physical measurement is claimed.
