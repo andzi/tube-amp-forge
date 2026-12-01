@@ -177,6 +177,8 @@ This repository was initialized from the user's Lithuanian source prompt and its
 121. [G2 PHONO +80 V grid-reference supply sensitivity](docs/G2_PHONO_80V_GRID_REFERENCE_SUPPLY_SCREEN_REV0_1.md)
 
 122. [G2 LL1941 MC input overload screen](docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md)
+123. [G2 LL1941 corrected E96 selectable-load Q1/Q2 headroom screen](docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md)
+124. [Reproducible selectable-load Q1/Q2 headroom calculation](analysis/phono/e88cc_mm_selectable_load_headroom.py)
 
 123. [G2 MM/MC final follower headroom reassessment](docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md)
 
