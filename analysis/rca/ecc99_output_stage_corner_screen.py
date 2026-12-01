@@ -154,7 +154,7 @@ def corners(reference_mode, rcommon_tol=K_RCOMMON, vref_tol=K_VREF):
 def summarise(results, mode, rcommon_tol=K_RCOMMON, vref_tol=K_VREF):
     print(f"\nREFERENCE MODE: {mode}; {len(results)} deterministic corners")
     print(f"B+ +/-5%, Rcommon +/-{100*rcommon_tol:g}%, Rballast +/-1%, Rload +/-1%; "
-          + ("Vref tracks B+ divider ratio." if mode=="divider"
+          + ("Vref tracks B+ divider ratio." if mode.startswith("divider")
              else f"Vref = 96.41 V +/-{vref_tol:g} V independent of B+."))
     for target in (1.0,5.0):
         worst_thd=max(results,key=lambda r:r["levels"][target]["thd"])
