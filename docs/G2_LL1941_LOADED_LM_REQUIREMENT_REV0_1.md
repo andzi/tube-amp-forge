@@ -116,3 +116,10 @@ No SPICE simulation, transformer measurement, physical test, circuit approval or
 - Reproducible calculation: `analysis/phono/ll1941_loaded_lm_requirement.py`.
 
 **Classification:** manufacturer specifications (DCR, connection ratios, stated response test condition); analytical calculation (resistive loading and required Lm); assumptions (frequency-independent cartridge resistance and one-pole model); hypothetical sensitivity (ideal Lm ratio scaling); engineering judgment (next evidence required). No topology or value is approved.
+
+
+## Complete MM-interface load-network clarification — 2026-12-01
+
+The required Lm values in Section 4 are calculated for ideal target cartridge-referred resistive loads (40/100/500 Ω). Those target-load requirements remain valid as abstract design points. However, the E96 resistor arrangements cited as their implementation were synthesized using a resistive-only secondary load and winding DCR equation. They omit the 1 MΩ grid-return branch, 2.2 µF coupling capacitor, 50 pF fixed shunt and 31.24 pF E88CC input capacitance in the integrated MM interface.
+
+The corrected 1 kHz complex load network and E96 candidates are recorded in `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md`. The Section 4 Lm requirement values must not be interpreted as measured Lm requirements for the former E96 networks. Recalculate frequency-dependent Req and loaded response at 20 Hz with the corrected interface before using a specific resistor setting to claim the 1 dB criterion. No LL1941 parameter or load setting is approved.
