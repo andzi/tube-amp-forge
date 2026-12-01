@@ -142,3 +142,14 @@ JJ's current ECC99 datasheet does not specify a maximum grid-circuit resistance.
 Calculation script: analysis/phono/ecc99_q3_loading_full_chain_correction.py.
 
 This is a small-signal loading/gain calculation plus a linear thermal-noise integration and reuse of the existing Koren-based Q4 follower model. It is not a full nonlinear four-stage simulation, LTspice run, measurement, validated tube-noise prediction, tube-spread analysis or safety review. No resistor, line gain, operating point or topology is approved. G2 remains OPEN.
+
+
+## 9. Nonlinear Q4 follow-on at the 470 kΩ candidate drive
+
+Using the corrected 8192-phase quasi-static Koren calculation at 4.367345 V RMS Q4 grid drive (the 470 kΩ full-chain case):
+- Q4 output: 4.10014 V RMS.
+- Per-section current range: 1.13940–1.36327 mA.
+- H2–H10 THD: 0.041981%.
+- Output peak: −5.794 V to +5.803 V around the quiescent node.
+
+This was independently recalculated with the corrected node-dependent inner current-root bracket. It remains a quasi-static, unvalidated Koren-model result; grid current, clipping recovery, tube variation and parasitic transient behavior are not represented. No LTspice simulation or physical measurement was performed.
