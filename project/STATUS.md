@@ -1765,3 +1765,14 @@ Correction commit: `eea2a99e306d54b0fe887cca6aa00c259088f817`. Calculations were
 - [x] Added `docs/G2_LL1941_BENCH_CHARACTERIZATION_PROTOCOL_PROPOSAL_REV0_1.md` and indexed it in README.md.
 
 Protocol commit: `24898d7c9e06e1f23aeb9f4aa16be1225d832333`; README index commit: `1fbe3b42c4e8d11e4c81cc8bdbdf3cce3f9bc30e`. This is a proposed low-voltage test plan only. No transformer, fixture or measurement instrument was available or tested; no bench measurement, SPICE simulation, PHONO requirement approval, ratio/load selection or G2 gate closure is claimed. The protocol, README index and status entry were re-fetched from GitHub after commit; their presence and blob SHAs were inspected.
+
+
+## G2 buffered N1 RIAA independent calculation audit — 2026-12-01
+
+- [x] Independently reproduced the buffered N1 nominal transfer with both series/parallel impedance reduction and a separately formulated five-node complex nodal-admittance matrix.
+- [x] Confirmed 1 kHz insertion loss of −20.15154 dB and maximum normalized error of 0.037183 dB over 10 Hz–50 kHz, at 10 Hz. Checked 20/22 Hz and 20/22 kHz values.
+- [x] Independently reimplemented the 5,000-trial Monte Carlo (seed 20261129, stated independent-uniform distributions) and reproduced P50/P90/P95/P99/P99.9/max for all three R/C tolerance scenarios to displayed precision.
+- [x] Reconfirmed the reference-plane correction: the standalone −20.152 dB 90 Ω-source transfer is not multiplied after the integrated follower gain already calculated into the loaded cathode node; integrated cascade uses −20.080 dB loaded-node-to-grid transfer.
+- [x] Added `docs/G2_BUFFERED_N1_RIAA_INDEPENDENT_AUDIT_REV0_1.md` and indexed it in README.md.
+
+Audit commit: `2b088ff4ee7794af1743922d013fc7f4706fba7d`; README index commit: `2f9a86549d1e945831f35fe49fe7d620f841d914`. This was an independent analytical/numerical cross-check of the existing passive network model, not an LTspice run, tube simulation or physical measurement. The Monte Carlo uses the same model assumptions and seed; it is not a worst-case guarantee. Actual E88CC source impedance, ECC83S grid capacitance, tube-parameter correlations and layout parasitics remain unbounded. PH-001 has no numerical maximum RIAA error in the current baseline, so no compliance pass is claimed. Post-commit re-fetch and inspection pending.
