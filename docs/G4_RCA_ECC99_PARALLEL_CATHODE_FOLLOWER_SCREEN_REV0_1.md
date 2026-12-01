@@ -155,3 +155,15 @@ With B+ ±5%, 2.8 kΩ common cathode resistor ±5%, 22 Ω ballast ±1%, 10 kΩ l
 Across the divider-tracking corner set, worst average plate dissipation is 3.0985 W/section and worst common-resistor average/peak power is 4.1435/4.7106 W. Retain the 10 W resistor rating class. A tightened candidate (1% common resistor and ±0.5 V reference) improves the conservative 1 V THD sum to 0.009207% and average plate dissipation to 2.9337 W/section, but is a proposal only.
 
 No ECC99 tube spread, ageing, D-026 tolerance corners, bias-network source impedance/noise or physical measurement is included. G4 remains open.
+
+## 12. Single-fault finding — current topology not accepted as robust — 2026-12-01
+
+See `docs/G4_ECC99_SINGLE_FAULT_AND_ISOLATED_BRANCH_PROPOSAL_REV0_1.md`.
+
+With one ECC99 section or its cathode path open, the remaining section rises to approximately 35.03 mA and 5.295 W plate dissipation. This exceeds the conservative 3.5 W/section working limit. Increasing the 22 Ω ballast sufficiently to protect the remaining section would raise normal output impedance to approximately 620 Ω, violating PERF-007.
+
+A plate-to-cathode short gives a first-order current estimate of 88.59 mA and approximately 21.97 W in the common 2.8 kΩ cathode resistor, before actual PSU source impedance and the healthy section's contribution are included. Per-channel/per-section high-voltage DC fault protection is required.
+
+A proposed alternative uses independent 5.6 kΩ cathode resistors and separate 22 Ω / 470 µF AC-coupled output branches. It preserves modeled normal THD (0.006187% at 1 V, 0.031062% at 5 V) and gives approximately 120.4 Ω output impedance at 20 Hz with one branch unavailable, while preventing the remaining section from taking double current. This is a proposal only; it does not solve plate-short, output-capacitor-short, bias-reference or grid-return faults.
+
+**Disposition:** do not carry the existing common-cathode parallel topology forward as single-fault robust. Evaluate the independent-branch proposal, design per-section B+ protection and output DC protection, and complete the bias-reference fault analysis. G4 remains open; no construction or operation authorization is implied.
