@@ -1986,3 +1986,12 @@ The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumption
 - Found that `docs/G2_MC_TOPOLOGY_COMPARISON.md` still described 102 kΩ/511 kΩ as the selectable 1:32 DL-103 load network and retained pre-complete-interface 1 kHz output/overload figures.
 - Updated the 1:32 load wording and appended Section 12 with the corrected 116 kΩ / 1.24 MΩ networks, 1 kHz reflected real loads, 20 kHz complex-load magnitudes, corrected Lm requirements and current 5× cascade disposition.
 - Re-fetched the document after commit. Its older Sections 11 and 13–17 are historical fixed/resistive-only calculations where explicitly superseded; no requirement or approved decision was changed.
+
+
+## G2 LL1941 bench data-sheet template — 2026-12-02
+
+- [x] Added `docs/G2_LL1941_BENCH_DATA_SHEET_TEMPLATE_REV0_1.md` for traceable recording of transformer identity, fixture grounding, four-wire DCR, turns ratio, Lm/leakage, winding capacitance, insulation data, complete E96 load networks, frequency response and level dependence.
+- [x] Included corrected complete-interface Lm comparison thresholds and marked DL-103 40 Ω cases as characterization-only.
+- [x] Indexed the template in README.md.
+
+The template is unfilled; no transformer measurement or hardware test has occurred. G2 remains OPEN pending measured LL1941 loaded response and explicit review/approval.
