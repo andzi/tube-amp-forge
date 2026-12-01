@@ -12,7 +12,7 @@ Nominal interface:
   input coupling: 22 uF
   N1: R1=10.2k, R2=806 ohm, C1=293 nF, C2=100 nF
   output coupling: 2.2 uF
-  following grid: 1 Megohm || 170 pF
+  following grid: 1 Megohm || 170 pF nominal total; tolerance envelope 117.786–204 pF
 
 Monte Carlo distributions are explicit in monte_carlo(). The study does not
 vary a nonlinear tube model, aging, microphonics, noise, hum, or layout
@@ -77,7 +77,7 @@ def monte_carlo(r_tol, c_tol, trials=5000, seed=20261129):
     cin = vary(C_INPUT_NOM, 0.05)
     cout = vary(C_OUTPUT_NOM, 0.05)
     rg = vary(R_GRID_NOM, 0.01)
-    cg = vary(C_GRID_NOM, 0.20)
+    # Total grid capacitance envelope: JJ-typical Miller estimate 117.786 pF\n    # through 204 pF (170 pF nominal plus the former +20% upper bound).\n    # The lower endpoint assumes zero added socket/layout capacitance.\n    cg = (117.786e-12 + rng.uniform(0.0, (204.0 - 117.786) * 1e-12, trials))[:, None]
 
     # Broadcasting across trials and the frequency vector.
     zc1 = 1.0 / (S[None, :] * c1)
@@ -113,7 +113,7 @@ def main():
     print(f"1 kHz insertion loss: {insertion_loss:.4f} dB")
     print(f"Nominal max |RIAA error|, 10 Hz–50 kHz: {abs(error[worst_index]):.4f} dB at {FREQ[worst_index]:.1f} Hz")
     print("\nMonte Carlo: 5000 trials; 86.14 ohm source ±25%, source C 5–15 pF,")
-    print("22 uF/2.2 uF coupling caps ±5%, 1 Megohm grid ±1%, grid C ±20%.")
+    print("22 uF/2.2 uF coupling caps ±5%, 1 Megohm grid ±1%, grid C 117.786–204 pF (uniform assumed envelope).")
     print("R/C tolerances are varied as stated; all variations independent/uniform.")
     print("Percentiles of worst absolute normalized RIAA error (dB):")
     for label, rtol, ctol in (
