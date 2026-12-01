@@ -206,7 +206,7 @@ All calculations were repeated with a 50 kΩ resistive output termination, repre
 | 250 pF | 32.6359 µV | 68.8311 µV | 15.2680 µV | 77.6913 µV | 126.7883 µV |
 | 300 pF | 32.9095 µV | 69.2421 µV | 15.3594 µV | 78.1883 µV | 127.0935 µV |
 
-The 50 kΩ termination changes the modeled partial all-source RSS from 125.9532–127.7121 µV RMS (100 kΩ case) to 125.3431–127.0935 µV RMS. The 1 kHz signal gain also falls by approximately 0.0422 dB, so the partial signal/noise ratio changes very little.
+The 50 kΩ termination changes the modeled partial all-source RSS from 125.9532–127.7121 µV RMS (100 kΩ case) to 125.3431–127.0935 µV RMS. The 1 kHz signal gain also falls by approximately 0.0422 dB, so the partial signal/noise ratio changes very little. The table uses the JJ-typical Miller estimate; the Koren-model Miller estimate (49.93 pF) changes the 50 kΩ input-network RSS by less than 0.001 µV in these total-capacitance cases.
 
 This remains a partial 200 Hz–20 kHz unweighted estimate. It excludes the real +80 V reference source noise/output impedance, the actual T-pad resistor-network noise versus attenuation setting, component excess noise, B+ ripple, heater hum, magnetic/electric pickup, microphonics, noise outside 200 Hz–20 kHz and actual tube-population spread. The 50 kΩ load is a first-order termination assumption only.
 
