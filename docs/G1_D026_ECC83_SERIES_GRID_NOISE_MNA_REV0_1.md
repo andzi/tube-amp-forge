@@ -17,12 +17,12 @@ This is the physically appropriate series-source representation for the model's 
 ## 2. Source model and inputs
 
 Blencowe's paper gives the average-triode anode-current PSD:
-[
-S_{i_a}(f)=3.5	imes10^{-20}rac{g_m}{sigma}+rac{K I_a^2}{f}
-]
-and grid-referred voltage PSD (S_{e_g}=S_{i_a}/g_m^2). For a single ECC83 triode section, the paper's stated approximately 3 dB correction is applied as a factor of 2 to PSD.
 
-| Triode | (I_a) | (g_m) | (sigma) | (K) | PSD multiplier |
+`S_ia(f) = 3.5e-20 * gm / sigma + K * Ia^2 / f`
+
+Grid-referred voltage PSD is `S_eg = S_ia / gm^2`. For a single ECC83 triode section, the paper's stated approximately 3 dB correction is applied as a factor of 2 to PSD.
+
+| Triode | Ia | gm | sigma | K | PSD multiplier |
 |---|---:|---:|---:|---:|---:|
 | Q1 gain | 0.77408 mA | 1.40449 mS | 1.0 | 3.8e−14 | 2 |
 | Q2 gain | 0.77408 mA | 1.40449 mS | 1.0 | 3.8e−14 | 2 |
@@ -35,7 +35,7 @@ The source model is applied only over 200 Hz–20 kHz, the bandwidth used by the
 ## 3. MNA model and scenarios
 
 The 9-node D-026 circuit from `analysis/line_stage/ecc83_global_feedback_ac_mna.py` is extended with three internal grid nodes and three ideal series-noise-source current unknowns. The model retains:
-- all three triode (g_m), (g_p) linearizations and Cgk/Cga/Cak capacitances;
+- all three triode gm and gp linearizations and Cgk/Cga/Cak capacitances;
 - 68 kΩ plate resistors, 2.26 kΩ gain cathode resistors and 40.2 kΩ follower cathode resistor;
 - 1 MΩ external grid returns, 0.47 µF interstage/input coupling, 220 µF output coupling;
 - 30 kΩ / 22 µF global feedback and 22 pF external stage-2 grid-to-plate compensation;
@@ -54,7 +54,7 @@ The output noise is calculated at the internal D-026 output node. Noise sources 
 
 ## 4. Results
 
-<text>Unweighted and A-weighted output noise, integrated 200 Hz–20 kHz:</text>
+Unweighted and A-weighted output noise, integrated 200 Hz–20 kHz:
 
 | Noise source | Nominal unweighted | Nominal A-weighted | Stress unweighted | Stress A-weighted |
 |---|---:|---:|---:|---:|
@@ -77,10 +77,11 @@ The very low Q3 transfer is not the standalone cathode-follower gain; it is the 
 
 ## 5. Cross-checks
 
-1. **Blencowe integration identity:** analytic integration of the white-plus-(1/f) grid PSD reproduces the paper's Eq. (6) form. The 200 Hz–20 kHz grid-referred EIN is approximately 1.04554 µV RMS for either gain triode and 1.02306 µV RMS for the follower.
+1. **Blencowe integration identity:** analytic integration of the white-plus-1/f grid PSD reproduces the paper's Eq. (6) form. The 200 Hz–20 kHz grid-referred EIN is approximately 1.04554 µV RMS for either gain triode and 1.02306 µV RMS for the follower.
 2. **Signal-transfer reference:** Q1's 1 kHz series-noise transfer is +22.604 dB, within approximately 0.018 dB of the existing D-026 closed-loop +22.586 dB input-to-output MNA gain. The small difference is attributable to the noise-source reference plane being inserted at the grid lead, downstream of the external source resistance and input coupling.
-3. **Integration convergence:** increasing the logarithmic integration grid from 1,001 to 10,001 points changes the reported A-weighted values by less than (3	imes10^{-9}) relative in the tested scenarios.
-4. **MNA formulation:** each noise source is imposed as a voltage constraint between the external and internal grid nodes; all circuit node voltages and source currents are solved simultaneously.
+3. **Feedback-path cross-check:** with the global feedback branch opened, the Q3 1 kHz noise-source transfer is 0.9730 V/V (−0.238 dB); with feedback closed it is 0.04335 V/V (−27.261 dB). The approximately 27.02 dB reduction is consistent with the follower being inside the global feedback loop.
+4. **Integration convergence:** increasing the logarithmic integration grid from 1,001 to 10,001 points changes the reported A-weighted values by less than 3e−9 relative in the tested scenarios.
+5. **MNA formulation:** each noise source is imposed as a voltage constraint between the external and internal grid nodes; all circuit node voltages and source currents are solved simultaneously.
 
 ## 6. PERF-006 interpretation and limitations
 
@@ -93,7 +94,7 @@ Excluded:
 - PSU ripple, heater hum, magnetic coupling, microphonics, grid-current noise, tube spread and ageing;
 - actual frequency-dependent D-026 output-stage loading beyond the stated lumped scenario.
 
-The empirical Blencowe constants describe an average historical triode population and are not a guaranteed prediction for current JJ ECC83S samples. The (g_m) and (I_a) values are third-party Koren-model operating-point estimates. No noise measurement, SPICE noise analysis, physical validation or safety review was performed.
+The empirical Blencowe constants describe an average historical triode population and are not a guaranteed prediction for current JJ ECC83S samples. The gm and Ia values are third-party Koren-model operating-point estimates. No noise measurement, SPICE noise analysis, physical validation or safety review was performed.
 
 ## 7. Engineering disposition
 
