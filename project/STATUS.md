@@ -1931,3 +1931,10 @@ The highest solved case gives 13.27 V RMS RCA output, 0.05085% modeled H2–H10 
 - [x] Added `analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py` and `docs/G2_G3_INTEGRATED_MC_PREOUTPUT_PARTIAL_NOISE_REV0_1.md`.
 
 This uses a 1 kHz scalar transfer with the combined MNA response envelope, not a frequency-by-frequency joint PSD propagation. It is not the input-short PERF-006 noise result and excludes RCA/XLR output-stage noise, magnetic pickup, hum, PSU/heater coupling and actual tube noise spread. No PERF-006 verification or G2/G3 gate closure is claimed.
+
+
+### Integrated MC/pre-output partial-noise script correction — 2026-12-02
+
+- Corrected extraction of the unweighted component from the three SUT input-noise integration result tuples in `analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py`.
+- Expanded the transfer envelope to span the combined nominal/stress MNA bounds (−0.2376 dB to +0.1107 dB).
+- Re-fetched the corrected script and report from GitHub. The integrated noise calculation has not been executed from a repository checkout; the reported table remains an independent analysis-runtime calculation using the stated scalar transfer approximation.
