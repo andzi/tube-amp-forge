@@ -175,6 +175,40 @@ The partial SUT-fed noise totals in Section 5.3 omitted MM stage plate/cathode r
 The previous SUT-fed partial totals omitted Q2/Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 51.6576 µV RMS RSS, updating the partial totals to 133.1926 µV (DL-103 1:16), 110.1270 µV (Quintet Red 1:16) and 126.1286 µV (Quintet Red 1:32). The corresponding 1 kHz signal / 200 Hz–20 kHz unweighted partial-noise ratios are 70.66 dB, 78.18 dB and 82.09 dB. The prior partial totals are superseded. The real +80 V reference source noise/output impedance remain excluded.
 
 
-## Applicability after Q4 headroom rejection — 2026-11-30T23:59:00+02:00
+## Applicability after ECC83S Q4 reassessment — 2026-12-01
 
-All SUT-fed partial noise totals in this report and its follow-ons use the former ECC83S Q4 final follower with a 1 MΩ grid return. That Q4 operating point has since been rejected for headroom in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. The totals remain historical evidence for that candidate only; they are not the current redesign noise budget. Recalculate the complete SUT-fed MC noise budget after the final-follower topology and grid-return value are validated. The exploratory ECC99 candidate currently carries a 200 kΩ grid return and has no ECC99 tube-noise model or measurement.
+The earlier rejection of the original ECC83S Q4 was withdrawn after correcting the cathode-follower Vgk calculation. The ECC83S Q4 with its 1 MΩ grid return remains the reference candidate. The original 100 kΩ output-load noise calculation remains an analytical baseline; the proposed 50 kΩ load sensitivity is added below. Neither load is an approved volume-control interface. The actual T-pad resistor network noise is not included.
+
+
+## Proposed 50 kΩ T-pad input-load sensitivity — 2026-12-01
+
+The complete SUT-fed calculation was repeated with a 50 kΩ resistive output termination, representing the proposed T-pad input load.
+
+### Shared MM/RIAA noise groups
+
+| Noise source | Output contribution |
+|---|---:|
+| Blencowe four-triode empirical noise | 76.3134 µV RMS |
+| N1 RIAA resistor noise | 12.7885 µV RMS |
+| Q1–Q4 stage resistor/output termination noise | 37.5410 µV RMS |
+| Q2/Q4 1 MΩ grid-reference resistor noise | 51.4074 µV RMS |
+
+### SUT secondary/input network
+
+| Case | SUT source + winding DCR | 47 kΩ load | 1 MΩ grid return | Input-network RSS |
+|---|---:|---:|---:|---:|
+| DL-103, 1:16 | 77.8639 µV | 37.4278 µV | 8.1153 µV | 86.7726 µV |
+| Quintet Red, 1:16 | 43.2540 µV | 9.7978 µV | 2.1279 µV | 44.4008 µV |
+| Quintet Red, 1:32 | 69.7883 µV | 28.4076 µV | 6.1601 µV | 75.5999 µV |
+
+### Updated included-source subtotal
+
+| Case | 1 kHz phono signal | Partial output-noise RSS | Partial signal/noise ratio |
+|---|---:|---:|---:|
+| DL-103, 1:16 | 0.4525 V RMS | 132.5474 µV RMS | 70.67 dB |
+| Quintet Red, 1:16 | 0.8889 V RMS | 109.5936 µV RMS | 78.18 dB |
+| Quintet Red, 1:32 | 1.5964 V RMS | 125.5176 µV RMS | 82.09 dB |
+
+The 50 kΩ termination changes the modeled signal and noise by similar small amounts; partial S/N is effectively unchanged from the 100 kΩ case. The real T-pad resistor network noise versus attenuation setting, VREF source noise, transformer frequency response/core behavior, tube spread, heater hum, B+ ripple and other omitted sources remain excluded.
+
+The calculation scripts now accept an explicit output-load argument and the integrated MC script prints both 100 kΩ and 50 kΩ cases. The scripts were inspected after editing but have not been executed as files in this runtime. The reported 50 kΩ values were independently recalculated in Python from the stated complex transfer and noise equations. No SPICE noise simulation or physical measurement is claimed.
