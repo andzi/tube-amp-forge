@@ -40,6 +40,37 @@ def bisect(fn, lo, hi, iterations=100):
     return 0.5 * (lo + hi)
 
 
+def q1_plate_transfer(freq_hz):
+    s = 1j * 2.0 * pi * freq_hz
+    load1 = 1e6 + 1.0 / (s * 22e-6)
+    return ac.cc_gain(ac.GM1, ac.RP1, 100e3, load1, 1.5e3, 0.0, freq_hz)
+
+
+def q1_cathode_gain(freq_hz):
+    s = 1j * 2.0 * pi * freq_hz
+    gm, rp = ac.GM1, ac.RP1
+    ra, rl, rk = 100e3, 1e6 + 1.0 / (s * 22e-6), 1.5e3
+    a11 = 1.0 / ra + 1.0 / rl + 1.0 / rp
+    a12 = -1.0 / rp - gm
+    a21 = -1.0 / rp
+    a22 = 1.0 / rk + 1.0 / rp + gm
+    b1, b2 = -gm, gm
+    det = a11 * a22 - a12 * a21
+    return (a11 * b2 - a21 * b1) / det
+
+
+def q1_vgk_transfer(freq_hz):
+    return 1.0 - q1_cathode_gain(freq_hz)
+
+
+def q2_vgk_transfer(freq_hz):
+    s = 1j * 2.0 * pi * freq_hz
+    grid_coupling = 1e6 / (1e6 + 1.0 / (s * 22e-6))
+    q2_grid = q1_plate_transfer(freq_hz) * grid_coupling
+    av2 = ac.follower_gain(ac.GM2, ac.RP2, 6.8e3, ac.riaa_zin(freq_hz))
+    return q2_grid * (1.0 - av2)
+
+
 def q3_grid_transfer(freq_hz):
     s = 1j * 2.0 * pi * freq_hz
     load1 = 1e6 + 1.0 / (s * 22e-6)
@@ -148,6 +179,9 @@ def main():
         q3_freq = crossing_frequency(q3_ratio, q3_required_ratio)
         q4_freq = crossing_frequency(q4_ratio, q4_required_ratio)
 
+        q1_vgk_max_20 = -nl.VK1Q + sqrt(2.0) * input_rms * abs(q1_vgk_transfer(20.0))
+        q2_vgk_q = nl.VG2 - nl.VK2Q
+        q2_vgk_max_20 = q2_vgk_q + sqrt(2.0) * input_rms * abs(q2_vgk_transfer(20.0))
         q3_grid_20 = input_rms * abs(q3_grid_transfer(20.0))
         q3_vgk_rms_20 = input_rms * abs(q3_vgk_transfer(20.0))
         q3_vgk_max_20 = -q3_boundary_vgk_peak + sqrt(2.0) * q3_vgk_rms_20
@@ -159,6 +193,8 @@ def main():
         print(f"  Q4 grid at 1 kHz: {q4_grid_1k:.3f} V RMS")
         print(f"  Q3 Vgk=0 crossing: {q3_freq if q3_freq is not None else '<20 Hz'}")
         print(f"  Q4 Vgk=0 crossing: {q4_freq if q4_freq is not None else '<20 Hz'}")
+        print(f"  At 20 Hz: Q1 Vgk max={q1_vgk_max_20:+.3f} V; "
+              f"Q2 Vgk max={q2_vgk_max_20:+.3f} V")
         print(f"  At 20 Hz: Q3 grid={q3_grid_20:.3f} V RMS, "
               f"linear Q3 Vgk max={q3_vgk_max_20:+.3f} V")
         print(f"  At 20 Hz: Q4 grid={q4_grid_20:.3f} V RMS, "
