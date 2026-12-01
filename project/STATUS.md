@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-01T14:08:00+02:00
+**Last updated:** 2026-12-01T16:20:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1391,3 +1391,13 @@ The calculation establishes required Lm, not actual LL1941 Lm or loaded response
 - [x] Added `docs/G2_LL1941_LOAD_RESISTOR_TOLERANCE_REV0_1.md` and `analysis/phono/ll1941_load_resistor_tolerance.py`; indexed both in README.md.
 
 Transformer DCR tolerance, relay contact resistance, wiring resistance, cartridge impedance variation and temperature effects remain excluded. This is deterministic corner analysis, not Monte Carlo. No resistor grade, load value, relay topology or circuit is approved.
+
+
+## G2 E88CC direct-active MC noise sensitivity at JJ typical point — 2026-12-01T16:20:00+02:00
+
+- [x] Re-evaluated the existing Blencowe empirical average-triode noise equation at both the preliminary MM candidate point (1.6313 mA, 4.3784 mS) and the JJ E88CC datasheet typical point (15 mA, 12.5 mS).
+- [x] Calculated 200 Hz–20 kHz integrated estimates of 0.55084 µV RMS and 0.70961 µV RMS respectively; the JJ-typical-point estimate is 1.289× the candidate-point estimate.
+- [x] Recomputed cartridge-source added-noise penalties: DL-103 13.921/16.050 dB and Quintet Red 21.343/23.530 dB (candidate/JJ typical).
+- [x] Added `docs/G2_E88CC_ACTIVE_MC_NOISE_SENSITIVITY_REV0_1.md` and `analysis/phono/e88cc_active_mc_noise_sensitivity.py`; indexed both in README.md.
+
+This is an empirical average-triode model sensitivity, not a JJ-specific noise prediction. No tube noise measurement, SPICE noise simulation, active-MC operating-point design or architecture approval is claimed.
