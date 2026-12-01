@@ -291,3 +291,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 198. [Integrated independent-branch ECC99 RCA noise budget and bias-reference transfer](docs/G3_D026_ECC99_INDEPENDENT_BRANCH_NOISE_MNA_REV0_1.md)
 199. [Reproducible independent-branch RCA noise MNA calculation](analysis/line_stage/g3_tone_d026_ecc99_independent_branch_noise_mna.py)
+
+200. [Candidate RCA output DC monitor filter and trip-time screen](docs/G6_RCA_OUTPUT_DC_MONITOR_FILTER_CANDIDATE_REV0_1.md)
+201. [Reproducible RCA output DC monitor filter calculation](analysis/safety/output_dc_monitor_filter_screen.py)
