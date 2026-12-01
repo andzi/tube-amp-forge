@@ -44,7 +44,7 @@ Noise values are unweighted 200 Hz–20 kHz, output-referred to the internal D-0
 
 *The 40 Ω DL-103 rows are sensitivity only and violate the manufacturer's ≥100 Ω recommended load.
 
-For the MNA response envelope and the nominal/stress G3 partial-noise scenarios, the combined D-026 partial-noise bounds span approximately 323–644 µV RMS across the cases. The exact case-specific lower/upper values are printed by the reproduction script.
+For the MNA response envelope and the nominal/stress G3 partial-noise scenarios, the combined D-026 partial-noise bounds span approximately 323–644 µV RMS across the cases. The exact case-specific lower/upper values are printed by the reproduction script; the global combined bound is approximately 323–644 µV RMS.
 
 ## 4. Interpretation
 
