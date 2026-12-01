@@ -179,3 +179,18 @@ Updated SUT-fed levels:
 - Quintet Red 1:32: 1.615 V RMS phono, 5.107 V RMS system.
 
 The loaded secondary voltages and cartridge reflected loads are unchanged. This corrects gain propagation only; transformer selection, loading, topology and overload margins remain unapproved.
+
+
+## 12. Manufacturer connection and grounding topology — 2026-12-01
+
+The current one-page LL1941 manufacturer datasheet provides explicit pin-level connection drawings for both ratios. This is not captured by the resistive gain/noise equivalent circuit and must be carried into the eventual MC input schematic.
+
+- **1:16 serial-series:** the manufacturer identifies the cartridge ground as the primary centre tap. For an unbalanced phono preamp input, connect pins 9 and 8 to input ground. If the cartridge cable is unbalanced/coaxial, the manufacturer specifically says to ground the cartridge through pin 2, not through pins 1+4.
+- **1:32 parallel-series:** the manufacturer identifies cartridge ground through the primary “cold” connection. For an unbalanced phono preamp input, connect pins 9 and 8 to input ground.
+- The pin-layout drawing identifies pin 8 as “Can + core”.
+
+These are manufacturer wiring instructions for the transformer. They do **not** by themselves decide whether input signal ground, transformer can/core, chassis and protective earth are bonded at one point or multiple points in this preamplifier. The project grounding plan must define those bonds without compromising protective earth. No ground-lift or PE-disconnection workaround is permitted.
+
+The 1:16 and 1:32 wiring options therefore require separate schematic representations and a grounding/return-path review before ratio switching is considered. The existing gain/loading/noise calculations do not model electrostatic coupling, interwinding capacitance, common-mode pickup, chassis-current paths, hum or crosstalk. The transformer can's mechanical mounting and its magnetic orientation relative to the PSU, mains transformer and motors also remain open.
+
+**Source:** Lundahl, LL1941 one-page manufacturer datasheet, connection alternatives and notes, especially the 1:16 and 1:32 drawings; https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf. The drawings were inspected directly; no physical transformer wiring or measurement was performed.
