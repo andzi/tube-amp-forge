@@ -1963,3 +1963,11 @@ The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumption
 - Found two conclusions in `docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md` that were scoped to its fixed-47-kΩ baseline but could be misread as applying to the corrected E96 selectable loads: the categorical 1:32 DL-103 below-100 Ω statement and the “1:32 Quintet Red only” recommendation.
 - Corrected the report to distinguish its historical fixed-47-kΩ baseline from the corrected E96 100/500 Ω load cases; linked the new Q1/Q2, four-triode full-chain, complex-load and D-026 feasibility reports.
 - Re-fetched the corrected report. The old Q2 positive-grid claim remains withdrawn; the newer D-026 solver no-solution result is explicitly classified as a numerical model-domain warning, not a physical failure.
+
+
+## G2 LL1941 ratio recommendation reconciliation — 2026-12-02
+
+- Found that `docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md` still contained the older resistive-only Lm table and the pre-correction DL-103 40 Ω discussion.
+- Updated its Section 4 values and Section 5 DL-103 conclusion to the corrected complete-interface E96 results; appended a 2026-12-02 reconciliation table with 1 kHz reflected real loads and corrected Lm requirements.
+- Explicitly withdrew the old categorical claim that 1:32 DL-103 is below 100 Ω when using corrected 100/500 Ω E96 settings, while retaining the high-frequency complex-load warning and 1:32 low-frequency measurement requirement.
+- Re-fetched the report after commit. The preferred 1:16 candidate recommendation remains unchanged; no ratio or load is approved.
