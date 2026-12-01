@@ -71,7 +71,7 @@ The corresponding first-order thermal noise of the 200 kΩ grid-return resistor,
 Inputs: Rgrid = 200 kΩ; Av = 0.94 (rounded candidate gain used only for the Miller estimate); JJ Cgk = 5.8 pF; JJ Cga = 5.1 pF; Koren-library CCG = 2.3 pF; CGP = 2.2 pF; T = 293.15 K; noise integration 200 Hz to 20 kHz. For this cathode-follower configuration use Cgrid = Cga + Cgk(1 − Av), not Cgk + Cga(1 − Av).
 
 Equations:
-- Cgrid = Cgk + Cga(1 − Av)
+- Cgrid = Cga + Cgk(1 − Av) for this cathode-follower topology
 - fc = 1/(2πRC)
 - |H(f)| = 1/sqrt(1 + (f/fc)^2)
 - vn² = integral from f1 to f2 of 4 k T R |H(f)|² df
