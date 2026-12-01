@@ -132,30 +132,30 @@ def screen_case(bplus, rcommon, rballast, rload, vref, samples=N_CORNER):
     return result
 
 
-def corners(reference_mode):
+def corners(reference_mode, rcommon_tol=K_RCOMMON, vref_tol=K_VREF):
     output = []
     signs = product((-1,1), repeat=4 if reference_mode=="divider" else 5)
     for signs_i in signs:
         bsign,ksign,bsign_r,lsign = signs_i[:4]
         B = BPLUS_NOM*(1.0+K_BPLUS*bsign)
-        Rk = RCOMMON_NOM*(1.0+K_RCOMMON*ksign)
+        Rk = RCOMMON_NOM*(1.0+rcommon_tol*ksign)
         Rb = RBALLAST_NOM*(1.0+K_RBALLAST*bsign_r)
         Rl = RLOAD_NOM*(1.0+K_RLOAD*lsign)
         if reference_mode=="divider":
             Vref = VREF_NOM*(B/BPLUS_NOM)
         else:
-            Vref = VREF_NOM+K_VREF*signs_i[4]
+            Vref = VREF_NOM+vref_tol*signs_i[4]
         r = screen_case(B,Rk,Rb,Rl,Vref,N_CORNER)
         r.update(dict(B=B,Rk=Rk,Rb=Rb,Rl=Rl,Vref=Vref))
         output.append(r)
     return output
 
 
-def summarise(results, mode):
+def summarise(results, mode, rcommon_tol=K_RCOMMON, vref_tol=K_VREF):
     print(f"\nREFERENCE MODE: {mode}; {len(results)} deterministic corners")
-    print("B+ +/-5%, Rcommon +/-5%, Rballast +/-1%, Rload +/-1%; "
+    print(f"B+ +/-5%, Rcommon +/-{100*rcommon_tol:g}%, Rballast +/-1%, Rload +/-1%; "
           + ("Vref tracks B+ divider ratio." if mode=="divider"
-             else "Vref = 96.41 V +/-1 V independent of B+."))
+             else f"Vref = 96.41 V +/-{vref_tol:g} V independent of B+."))
     for target in (1.0,5.0):
         worst_thd=max(results,key=lambda r:r["levels"][target]["thd"])
         worst_plate=max(results,key=lambda r:r["levels"][target]["plate_power_avg"])
@@ -167,9 +167,11 @@ def summarise(results, mode):
               f"B+={worst_thd['B']:.1f} V Rk={worst_thd['Rk']:.1f} Ohm "
               f"Rballast={worst_thd['Rb']:.2f} Ohm Rload={worst_thd['Rl']:.0f} Ohm "
               f"Vref={worst_thd['Vref']:.3f} V")
-        print(f"    worst average plate dissipation "
-              f"{worst_plate['levels'][target]['plate_power_avg']:.4f} W/section "
-              f"(peak {worst_plate['levels'][target]['plate_power_peak']:.4f} W)")
+        plate_avg=worst_plate["levels"][target]["plate_power_avg"]
+        print(f"    worst average plate dissipation {plate_avg:.4f} W/section "
+              f"(peak {worst_plate['levels'][target]['plate_power_peak']:.4f} W; "
+              f"margin to {PLATE_LIMIT_PER_SECTION:.1f} W average limit "
+              f"{PLATE_LIMIT_PER_SECTION-plate_avg:.4f} W)")
         print(f"    worst average common-resistor power "
               f"{worst_common['levels'][target]['common_power_avg']:.4f} W "
               f"(peak {worst_common['levels'][target]['common_power_peak']:.4f} W)")
@@ -179,6 +181,9 @@ def summarise(results, mode):
         worst_sum=worst_thd["levels"][target]["thd"]+D026_THD_NOMINAL[target]
         print(f"    conservative D-026 + ECC99 THD magnitude sum "
               f"{worst_sum:.6f} % vs {THD_LIMIT[target]:.3f} % limit")
+    print(f"  quiescent current/section range "
+          f"{min(r['iq_mA'] for r in results):.3f}.."
+          f"{max(r['iq_mA'] for r in results):.3f} mA")
     print(f"  output impedance range "
           f"{min(r['zout_ohm'] for r in results):.2f}.."
           f"{max(r['zout_ohm'] for r in results):.2f} Ohm")
@@ -195,9 +200,11 @@ def summarise(results, mode):
 
 def main():
     divider = corners("divider")
-    fixed = corners("fixed")
-    summarise(divider,"divider-tracking")
-    summarise(fixed,"fixed-reference +/-1 V")
+    fixed = corners("fixed",0.05,1.0)
+    tight = corners("fixed",0.01,0.5)
+    summarise(divider,"divider-tracking",0.05,0.0)
+    summarise(fixed,"fixed-reference +/-1 V",0.05,1.0)
+    summarise(tight,"tightened fixed-reference candidate",0.01,0.5)
     print("\nNo ECC99 tube/section spread, aging, temperature coefficients, "
           "bias-network impedance/noise, D-026 tolerance corners, SPICE or "
           "physical measurements are included.")
