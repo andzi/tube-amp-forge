@@ -44,11 +44,11 @@ The Q2 cathode tracking is strong: at 5× the grid waveform is substantially fol
 
 ## 5. Q1 input-grid check
 
-The Q1 E88CC input triode has nominal \(V_{gk}=-2.447\ \mathrm{V}\). The same phase-resolved Q1 calculation gives maximum Vgk values of approximately −2.410 V for Quintet Red 1:16 at 5× and −2.380 V for 1:32 at 5×. Q1 and Q2 both remain below the approximate Vgk=0 marker in this 1 kHz calculation. The post-RIAA Q3 stage is closer to the boundary in the corrected full-chain screen; see docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
+The Q1 E88CC input triode has nominal \(V_{gk}=-2.447\ \mathrm{V}\). The same phase-resolved Q1 calculation gives maximum Vgk values of approximately −2.410 V for Quintet Red 1:16 at 5× and −2.380 V for 1:32 at 5×. Q1 and Q2 both remain below the approximate Vgk=0 marker in this 1 kHz calculation. The post-RIAA Q3 stage was closer in the earlier ECC99-final-follower candidate screen. In the current ECC83S-Q4 candidate, the corrected E96 full-chain screen finds Q4 closer than Q3; see docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md.
 
 ## 6. Engineering disposition
 
-**Recommendation:** retain LL1941 1:16 as the conservative shared default candidate because it accommodates both cited cartridge loading recommendations, including the DL-103. The corrected 1 kHz Q1/Q2 screen does not show a positive-grid boundary crossing at 5× for Quintet Red 1:32. Therefore, 1:32 should not be rejected on the former Q2 grid-boundary calculation. It remains a conditional higher-gain option for the Quintet Red only; full-chain Q3/Q4, output-level, line-stage, transformer core/response, noise and frequency-dependent overload checks remain required. The 1:32 DL-103 case is independently unsuitable because its reflected load is below the manufacturer's ≥100 Ω recommendation.
+**Recommendation:** retain LL1941 1:16 as the conservative shared default candidate because it accommodates both cited cartridge loading recommendations, including the DL-103. The corrected 1 kHz Q1/Q2 screen does not show a positive-grid boundary crossing at 5× for Quintet Red 1:32. Therefore, 1:32 should not be rejected on the former Q2 grid-boundary calculation. It remains a conditional higher-gain option for the Quintet Red only; full-chain Q3/Q4, output-level, line-stage, transformer core/response, noise and frequency-dependent overload checks remain required. Under the fixed 47 kΩ baseline used in this screen, the 1:32 DL-103 load was below the manufacturer's ≥100 Ω recommendation; this conclusion does not apply to the corrected E96 100 Ω/500 Ω networks and is superseded by the 2026-12-02 addendum below.
 
 This is an engineering recommendation, not an approved transformer ratio, relay scheme, MC loading requirement or final overload limit.
 
@@ -76,3 +76,17 @@ This is an engineering recommendation, not an approved transformer ratio, relay 
 The earlier Section 3–6 Q2 boundary values treated the Q2 cathode as fixed. The corrected phase-resolved calculation evaluates Q2 Vgk from the instantaneous grid and cathode voltages. At the 5× Quintet Red / LL1941 1:16 case, Q2 maximum Vgk is −1.598 V; at 1:32 it is −1.558 V. Both remain negative in this 1 kHz model. The prior 1:32 positive-grid failure and the derived 4.44× boundary multiplier are withdrawn.
 
 The full-chain correction in docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md additionally shows that Q3 is the closest stage to Vgk=0 for these candidate cases, not Q2. No final overload limit or SUT ratio is approved.
+
+
+## Corrected E96 selectable-load supersession — 2026-12-02
+
+Sections 2–5 remain a valid fixed-47-kΩ baseline screen only. They must not be used as the current result for the corrected selectable E96 load networks.
+
+- The complete-interface selectable-load Q1/Q2 results are in `docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md`.
+- The corrected four-triode 1 kHz full-chain results are in `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`.
+- For the corrected 1:32 DL-103 networks, the 1 kHz cartridge-referred real impedance is approximately 101.8 Ω at the 100 Ω setting and 501 Ω at the 500 Ω setting. Therefore, the earlier statement that 1:32 DL-103 is categorically below the manufacturer's ≥100 Ω recommendation solely because of the fixed 47 kΩ baseline is withdrawn.
+- These are not broadband resistive loads: at 20 kHz the nominal cartridge-referred magnitude is approximately 70 Ω for 1:32/100 Ω and 94 Ω for 1:32/500 Ω. See `docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md` and the DCR/temperature tolerance extension.
+- The 1:32 Quintet Red 5× cases are not a maximum-volume overload pass: the current D-026 phase solver fails to find a solution for the corrected E96 inputs. See `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md` and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
+- The 1:16 connection remains the conservative default candidate. The 1:32 connection remains conditional on measured LL1941 loaded response, complex cartridge loading, and a robust D-026/ECC99 full-chain overload result.
+
+The previous 1:32 positive-grid claim for Q2 remains withdrawn. The newer D-026 no-solution result is a separate numerical model-domain warning, not a physical hardware failure. No ratio, load or gate is approved by this addendum.
