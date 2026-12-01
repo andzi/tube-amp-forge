@@ -72,7 +72,7 @@ def extrema(rows, key):
 
 
 def report_set(label, rows):
-    print(f"\\n{label}")
+    print(f"\n{label}")
     for key, unit, scale in (
         ("ia", "mA", 1e3), ("vk", "V", 1.0), ("vpk", "V", 1.0),
         ("vgk", "V", 1.0), ("pa", "W", 1.0), ("prk", "W", 1.0),
@@ -96,7 +96,7 @@ def main():
     ]
     report_set("Ideal divider tracking B+: ratio fixed at nominal Vref/B+", divider)
 
-    print("\\nReference-voltage fault/sensitivity at B+=250 V, Rk=5.6 kohm")
+    print("\nReference-voltage fault/sensitivity at B+=250 V, Rk=5.6 kohm")
     for vref in (0.0, VREF_NOM, 100.0, 105.0, 110.0, 120.0, 250.0):
         q = operating_point(BPLUS_NOM, vref, RK_NOM)
         print(
@@ -115,7 +115,7 @@ def main():
     r_stereo = r_per_channel / 2.0
     r_pulldown = 1.0e6
     total_current = VREF_NOM / r_stereo + VREF_NOM / r_pulldown
-    print("\\nIllustrative redundant grid-return load (proposal, not selected)")
+    print("\nIllustrative redundant grid-return load (proposal, not selected)")
     print(f"  Per grid: 2 x 3.9 Mohm -> {r_per_grid/1e6:.3f} Mohm")
     print(f"  Two grids/channel: {r_per_channel/1e3:.3f} kohm")
     print(f"  Both channels: {r_stereo/1e3:.3f} kohm")
@@ -123,7 +123,7 @@ def main():
     print(f"  Reference droop at 1 kohm source resistance: {total_current*1e3:.4f} V")
     print(f"  Maximum source resistance for 0.5 V droop: {0.5/total_current:.1f} ohm")
 
-    print("\\nNo resistor/zener part is selected; no SPICE, transient, noise, grid-current,")
+    print("\nNo resistor/zener part is selected; no SPICE, transient, noise, grid-current,")
     print("tube-spread, PSU-source-impedance or physical safety validation is performed.")
 
 
