@@ -206,3 +206,4 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 138. [G2 conditional constant-velocity low-frequency overload screen](docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md)
 139. [Reproducible conditional low-frequency overload calculation](analysis/phono/mm_constant_velocity_low_frequency_screen.py)
+140. [G2 A-weighted shorted-input phono noise calculation](analysis/phono/mm_phono_noise_vs_perf006.py)
