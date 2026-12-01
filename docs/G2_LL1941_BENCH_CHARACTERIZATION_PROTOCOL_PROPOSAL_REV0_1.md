@@ -83,21 +83,22 @@ The test level must be low enough to avoid unintended core saturation during the
 
 ## 6. Calculated screening thresholds for comparison
 
-The existing first-order shunt-Lm model gives the following primary-referred Lm required for no more than 1 dB attenuation at 20 Hz. These are comparison thresholds only; measured complex response is the controlling characterization result.
+The existing first-order shunt-Lm model gives the following corrected primary-referred Lm required for no more than 1.00 dB additional attenuation at 20 Hz, using the complete MM interface and corrected E96 networks. These supersede the earlier resistive-only values. They are comparison thresholds only; measured complex response is the controlling characterization result.
 
-| Cartridge source proxy | Ratio | Load | Required Lm |
+| Cartridge source proxy | Ratio | Load | Corrected external network | Required primary Lm |
 |---|---:|---:|---:|
-| DL-103, 40 Ω | 1:16 | 40 Ω* | 0.312 H |
-| DL-103, 40 Ω | 1:16 | 100 Ω | 0.458 H |
-| DL-103, 40 Ω | 1:16 | 500 Ω | 0.600 H |
-| DL-103, 40 Ω | 1:32 | 100 Ω | 0.450 H |
-| DL-103, 40 Ω | 1:32 | 500 Ω | 0.585 H |
-| Quintet Red, 7 Ω | 1:16 | 40 Ω | 0.110 H |
-| Quintet Red, 7 Ω | 1:16 | 100 Ω | 0.124 H |
-| Quintet Red, 7 Ω | 1:16 | 500 Ω | 0.132 H |
-| Quintet Red, 7 Ω | 1:32 | 40 Ω | 0.098 H |
-| Quintet Red, 7 Ω | 1:32 | 100 Ω | 0.108 H |
-| Quintet Red, 7 Ω | 1:32 | 500 Ω | 0.114 H |
+| DL-103, 40 Ω | 1:16 | 40 Ω* | 12.1 kΩ ∥ 47 kΩ | 0.310750 H |
+| DL-103, 40 Ω | 1:16 | 100 Ω | 59 kΩ ∥ 47 kΩ | 0.459896 H |
+| DL-103, 40 Ω | 1:16 | 500 Ω | 147 kΩ; 47 kΩ removed | 0.600576 H |
+| DL-103, 40 Ω | 1:32 | 40 Ω* | 402 kΩ ∥ 47 kΩ | 0.312730 H |
+| DL-103, 40 Ω | 1:32 | 100 Ω | 116 kΩ; 47 kΩ removed | 0.451833 H |
+| DL-103, 40 Ω | 1:32 | 500 Ω | 1.24 MΩ; 47 kΩ removed | 0.587276 H |
+| Quintet Red, 7 Ω | 1:16 | 40 Ω | 12.1 kΩ ∥ 47 kΩ | 0.109695 H |
+| Quintet Red, 7 Ω | 1:16 | 100 Ω | 59 kΩ ∥ 47 kΩ | 0.123876 H |
+| Quintet Red, 7 Ω | 1:16 | 500 Ω | 147 kΩ; 47 kΩ removed | 0.132218 H |
+| Quintet Red, 7 Ω | 1:32 | 40 Ω | 402 kΩ ∥ 47 kΩ | 0.097505 H |
+| Quintet Red, 7 Ω | 1:32 | 100 Ω | 116 kΩ; 47 kΩ removed | 0.107858 H |
+| Quintet Red, 7 Ω | 1:32 | 500 Ω | 1.24 MΩ; 47 kΩ removed | 0.114142 H |
 
 *40 Ω is a characterization point only for DL-103 and is below its manufacturer-recommended minimum load.
 
