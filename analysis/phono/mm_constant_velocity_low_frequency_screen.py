@@ -192,7 +192,10 @@ def main():
         print(f"  Q3 grid at 1 kHz: {q3_grid_1k*1e3:.3f} mV RMS")
         print(f"  Q4 grid at 1 kHz: {q4_grid_1k:.3f} V RMS")
         print(f"  Q3 Vgk=0 crossing: {q3_freq if q3_freq is not None else '<20 Hz'}")
-        print(f"  Q4 Vgk=0 crossing: {q4_freq if q4_freq is not None else '<20 Hz'}")
+        if q4_freq is not None and q3_freq is not None and q3_freq < q4_freq:
+            print(f"  Q4 Vgk=0 crossing: {q4_freq:.2f} Hz (linear-chain extrapolation; Q3 crosses first)")
+        else:
+            print(f"  Q4 Vgk=0 crossing: {q4_freq if q4_freq is not None else '<20 Hz'}")
         print(f"  At 20 Hz: Q1 Vgk max={q1_vgk_max_20:+.3f} V; "
               f"Q2 Vgk max={q2_vgk_max_20:+.3f} V")
         print(f"  At 20 Hz: Q3 grid={q3_grid_20:.3f} V RMS, "
