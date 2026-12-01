@@ -328,3 +328,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [Integrated MC phono + G3 pre-output partial noise estimate](docs/G2_G3_INTEGRATED_MC_PREOUTPUT_PARTIAL_NOISE_REV0_1.md)
 [Reproducible integrated MC phono / G3 noise calculation](analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py)
+
+[LL1941 bench characterization data sheet template](docs/G2_LL1941_BENCH_DATA_SHEET_TEMPLATE_REV0_1.md)
