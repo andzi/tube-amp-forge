@@ -125,7 +125,8 @@ def small_signal_gain(f, gm, rp, r_k):
 
 
 def grid_resistor_noise(gain_1k):
-    c_grid = (C_GK_PF + C_GA_PF * (1.0 - abs(gain_1k))) * 1e-12
+    # Cathode follower: plate is AC ground; Cga is direct, Cgk is bootstrapped by Av.
+    c_grid = (C_GA_PF + C_GK_PF * (1.0 - abs(gain_1k))) * 1e-12
     fs = np.geomspace(F_MIN_HZ, F_MAX_HZ, N_FREQ)
     h_grid = 1.0 / (1.0 + 1j * 2.0 * pi * fs * R_GRID_OHM * c_grid)
     # The output follower transfer is calculated at each frequency.
