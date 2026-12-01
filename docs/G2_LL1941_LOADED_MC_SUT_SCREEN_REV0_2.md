@@ -240,3 +240,24 @@ Using the E96 load arrangements above, the LL1941 DCR model, cartridge nominal o
 The 40–500 Ω cartridge-load selection changes loaded SUT output by several decibels, especially for the 40 Ω DL-103 at 1:16. These levels are nominal 5 cm/s small-signal estimates, not overload results. A 5× stress signal is five times these secondary voltages; the corresponding low-frequency overload boundary must be recalculated for each selected load.
 
 The 1:16/1:32 ratio control, secondary-load selection and manufacturer-prescribed primary grounding must be coordinated. The existing 47 kΩ calculations remain valid for the fixed-load comparison only. No resistor bank, relay topology or cartridge-load setting is approved.
+
+
+## 14. Selected MC load versus conditional low-frequency overload — 2026-12-01
+
+The SUT load changes the loaded secondary voltage and therefore the frequency-dependent overload boundary. The following uses the E96 load arrangements in Section 13, the 50 kΩ proposed phono output load, the existing three-time-constant RIAA response and the same conditional 5× constant-cartridge-voltage assumption as docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md. The ECC83S Q4 (V_{gk}=0) input boundary is 17.950 V RMS; Q3 uses its calculated small-signal cathode-bypass response.
+
+| Cartridge / ratio | Cartridge load | Q4 (V_{gk}=0) crossing | Q3 (V_{gk}=0) crossing | First predicted stage |
+|---|---:|---:|---:|---|
+| DL-103 / 1:16 | 40.009 Ω | Below 20 Hz | Below 20 Hz | No crossing above 20 Hz in this model |
+| DL-103 / 1:16 | 100.240 Ω | 25.41 Hz | Below 20 Hz | Q4 |
+| DL-103 / 1:16 | 498.514 Ω | 55.08 Hz | Below 20 Hz | Q4 |
+| Quintet Red / 1:16 | 40.009 Ω | 96.68 Hz | Below 20 Hz | Q4 |
+| Quintet Red / 1:16 | 100.240 Ω | 114.56 Hz | Below 20 Hz | Q4 |
+| Quintet Red / 1:16 | 498.514 Ω | 125.51 Hz | Below 20 Hz | Q4 |
+| Quintet Red / 1:32 | 40.045 Ω | 242.36 Hz | 64.41 Hz | Q3 |
+| Quintet Red / 1:32 | 100.214 Ω | 277.04 Hz | 75.57 Hz | Q3 |
+| Quintet Red / 1:32 | 499.629 Ω | 299.77 Hz | 82.24 Hz | Q3 |
+
+The load-dependent result confirms the trade-off: higher cartridge loading raises the SUT secondary signal and partial S/N, but reduces conditional low-frequency headroom. The 1:32 ratio remains Q3-limited under this envelope; 1:16 is Q4-limited for the listed cases. The DL-103 at 40 Ω has no predicted Q3/Q4 crossing above 20 Hz in this model, but that is not proof of real-record overload margin.
+
+These are not actual record overload limits. The constant-velocity assumption, LL1941 loaded frequency response, groove-displacement constraints and grid-current behavior remain unresolved. The 5× multiplier is not an approved requirement. No load or ratio setting is selected.
