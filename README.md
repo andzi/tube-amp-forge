@@ -262,3 +262,8 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 176. [G3 maximum-volume T-pad + E88CC + tone + D-026 partial noise budget](docs/G3_PREOUTPUT_PARTIAL_NOISE_BUDGET_MNA_REV0_1.md)
 177. [Reproducible combined pre-output partial noise MNA calculation](analysis/line_stage/g3_preoutput_partial_noise_budget_mna.py)
+
+178. [Integrated G3 + D-026 + ECC99 RCA MNA using JJ datasheet capacitances](docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md)
+179. [Reproducible integrated RCA transfer and stability MNA](analysis/line_stage/g3_tone_d026_ecc99_integrated_mna_rev0_2.py)
+180. [Integrated RCA output noise budget — T-pad, E88CC, tone, D-026 and ECC99](docs/G3_D026_ECC99_INTEGRATED_RCA_NOISE_REV0_2.md)
+181. [Reproducible integrated RCA noise MNA](analysis/line_stage/g3_tone_d026_ecc99_noise_mna_rev0_2.py)
