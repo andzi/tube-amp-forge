@@ -18,7 +18,7 @@ One JJ ECC99 per channel, both triode sections paralleled:
 - Each section cathode connected to the common output node through 22 Ω ballast.
 - Common cathode return resistor calculated from the Koren-model current.
 - 22 µF output coupling into the existing 100 kΩ analysis load.
-- Proposed Q4 grid-return resistor = 200 kΩ, not 1 MΩ, to control the ECC99's larger input capacitance.
+- Leading provisional Q4 grid-return candidate = 470 kΩ. The earlier 200 kΩ rationale based on an isolated input-capacitance pole is withdrawn after including the finite Q3 source impedance and Q3 loading.
 
 This is a candidate for further engineering, not an approved circuit.
 
@@ -64,13 +64,11 @@ The model predicts that the candidate remains below Vgk=0 for this stress case. 
 
 JJ's ECC99 datasheet gives typical Cgk=5.8 pF and Cga=5.1 pF. For a cathode follower the plate is at AC ground, so the correct first-order grid input capacitance is Cga + Cgk(1−Av), not Cgk + Cga(1−Av). The earlier candidate screen used the reversed assignment and is corrected here. With the calculated 1 kHz follower gain Av=0.93884, Cgrid≈5.455 pF.
 
-If treated as an isolated resistor-capacitance pole with an ideal zero-impedance source, a 1 MΩ grid return would give approximately 29.2 kHz and −1.72 dB at 20 kHz; 200 kΩ would give approximately 145.9 kHz and −0.0809 dB. These are not the actual loaded-chain figures.
+With the JJ-typical Cgrid≈5.455 pF and the finite Q3 source resistance of 49.72 kΩ, the 470 kΩ candidate gives an effective grid-node resistance of approximately 44.96 kΩ and a loaded pole of approximately 649 kHz. The added single-pole attenuation at 20 kHz is approximately −0.0041 dB.
 
-The Q3 ECC83S plate source resistance is approximately 180 kΩ || 68.7 kΩ = 49.72 kΩ. With the 200 kΩ Q4 grid return, the effective resistance driving the Q4 input capacitance is approximately 39.82 kΩ, giving a loaded pole of approximately 732.7 kHz and only −0.00323 dB additional attenuation at 20 kHz. However, the 200 kΩ grid return loads the Q3 plate and reduces Q3 gain by approximately 1.507 dB relative to the earlier 1 MΩ load assumption.
+The 470 kΩ grid return loads the Q3 plate and reduces Q3 gain by approximately 0.565 dB relative to the earlier 1 MΩ load assumption. The Q4 grid-return resistor's thermal-noise contribution, including the finite Q3 source impedance and 22 µF coupling capacitor, is approximately 1.102 µV RMS output-referred over 200 Hz–20 kHz at 293.15 K.
 
-The Q4 grid-return resistor's thermal noise must also include the finite Q3 source impedance. With the 22 µF coupling capacitor, the calculated resistor-only contribution is approximately 1.497 µV RMS, output-referred, 200 Hz–20 kHz at 293.15 K. The earlier 7.494 µV estimate assumed an ideal zero-impedance source and is superseded.
-
-The 200 kΩ value remains a proposal. Reference-source noise, Q3 tube/resistor noise, actual tube/socket capacitance and the complete high-frequency response still require calculation.
+The 470 kΩ value remains a proposal. Reference-source noise, Q3 tube/resistor noise, actual tube/socket capacitance and the complete high-frequency response still require calculation.
 
 ## 6. Power and heater impact
 
