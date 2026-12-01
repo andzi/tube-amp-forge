@@ -25,7 +25,7 @@ These are candidate model inputs, not approved circuit values. The 90 Ω source 
 
 The ideal reference is the approved three-time-constant playback response:
 [
-H_{RIAA}(s)=rac{1+s(318\,\mu s)}{(1+s(3180\,\mu s))(1+s(75\,\mu s))}
+H_{RIAA}(s)=\frac{1+s(318\,\mu s)}{(1+s(3180\,\mu s))(1+s(75\,\mu s))}
 ]
 The reported error is normalized to the candidate/reference ratio at 1 kHz.
 
@@ -110,3 +110,32 @@ No requirements or approved decisions are changed. No SPICE simulation, physical
 A follow-on audit of `analysis/phono/mm_stage_operating_point.py` found that its displayed follower output resistance used only \(1/g_m\). That is an approximation which omits finite \(r_p\) and the cathode resistor. At the existing Koren-derived Q2 point, \(g_m=11.14289\,mS\), \(r_p=3.13119\,k\Omega\), and \(R_k=6.8\,k\Omega\), the unloaded output resistance with the plate treated as AC ground is 86.1377 Ω. The script and operating-point report were corrected. The integrated follower gain already used the complete denominator \(g_m+1/r_p+1/R_k+1/Z_{load}\), so the 1 kHz gain and loaded-node RIAA transfer are unchanged. The standalone N1 Monte Carlo's 90 Ω rounded source model remains within its ±25% envelope; the standalone nominal response figures above are unchanged because that separate analysis explicitly assumes 90 Ω.
 
 This is a reporting/source-model correction only. Actual B+ rail impedance and layout parasitics remain outside the model; the E88CC model mismatch against JJ typical data remains material.
+
+ 
+## Corrected nominal Q2 source resistance propagated into RIAA model — 2026-12-01
+
+The Q2 source-resistance correction was propagated into the standalone buffered-N1 model, its LTspice-compatible passive netlist and the Monte Carlo report. The source model is now 86.1377187 ohm, calculated from the candidate Koren point with the plate treated as AC ground, rather than the rounded 90 ohm approximation. The following results supersede the 90 ohm results in Sections 3–4 above:
+
+| Metric | Corrected-source result |
+|---|---:|
+| 1 kHz insertion loss | −20.14849 dB |
+| Maximum normalized error, 10 Hz–50 kHz | 0.034280 dB at 10 Hz |
+| Error at 20 Hz | +0.03296 dB |
+| Error at 22 Hz | +0.03264 dB |
+| Error at 20 kHz | +0.02330 dB |
+| Error at 22 kHz | +0.02337 dB |
+| Error at 50 kHz | +0.02364 dB |
+
+A fresh independent five-node MNA solution agrees with the impedance-reduction calculation within approximately 1.3 × 10⁻⁷ dB at the 10 Hz–50 kHz response extrema and checked points.
+
+The 5,000-trial Monte Carlo was rerun with the corrected 86.1377187 ohm nominal source resistance, retaining the ±25% uniform envelope, 10 pF ±5 pF source capacitance, all previous component tolerances, 501-point frequency grid and seed 20261129:
+
+| RIAA R/C scenario | P50 | P90 | P95 | P99 | P99.9 | Maximum |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.1% R / 0.1% C | 0.03435 dB | 0.04858 dB | 0.05230 dB | 0.05788 dB | 0.06272 dB | 0.06650 dB |
+| 0.1% R / 1% C | 0.05093 dB | 0.07832 dB | 0.08485 dB | 0.09509 dB | 0.10284 dB | 0.10696 dB |
+| 1% R / 1% C | 0.06635 dB | 0.11433 dB | 0.12754 dB | 0.14997 dB | 0.17503 dB | 0.18685 dB |
+
+The committed script constant, printed assumptions, passive netlist source resistor and comparison report were updated. The integrated four-triode cascade still uses the loaded follower gain and loaded-node-to-grid transfer; this source-model update applies to the separate standalone N1 Thevenin analysis only. The 90 ohm historical result remains documented above for traceability but is superseded for the current candidate model.
+
+These are still conditional linear-network calculations. The source resistance depends on the third-party Koren model, assumed ideal AC-grounded plate, and candidate operating point. Actual B+ rail impedance, tube spread, temperature, parasitics and measurement are not represented. No SPICE or hardware validation is claimed.
