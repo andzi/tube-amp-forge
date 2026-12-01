@@ -143,3 +143,5 @@ Retain a 10 W resistor rating class as the minimum candidate starting point for 
 **Plate-dissipation source ambiguity:** accessible JJ-branded datasheet copies disagree: the R-Type copy lists Wa=3.5 W, while another copy lists Wa=5 W without a per-section qualifier. Secondary technical references interpret 3.5 W as the maximum for each section. For this engineering screen, 3.5 W/section is retained as the conservative working limit; this interpretation is not yet confirmed against a directly retrieved current JJ manufacturer PDF. The calculated 2.775 W/section is below that working limit by 0.725 W, but the exact rating provenance remains open.
 
 The direct nonlinear cascade predicts 0.003713% THD at 1 V RMS and 0.018646% at 5 V RMS. This remains a model result only; no SPICE, physical measurement or gate closure is claimed.
+
+Accessible JJ-branded datasheet copies also differ slightly on system II anode-cathode capacitance (0.81 pF versus 0.91 pF). The integrated Rev 0.2 MNA uses 0.81 pF; replacing it with 0.91 pF changes the calculated 50 kHz input-impedance magnitude by less than 0.00005%.
