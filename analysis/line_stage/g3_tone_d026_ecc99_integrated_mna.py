@@ -231,7 +231,7 @@ def ecc99_port_model(frequency):
     s = 1j * 2.0 * np.pi * frequency
     # Nodes: grid bus, external grid 1, internal grid 1, cathode 1,
     # external grid 2, internal grid 2, cathode 2, common cathode, RCA.
-    n = 9
+    n = 11
     y = np.zeros((n, n), dtype=complex)
     rhs = np.zeros(n, dtype=complex)
 
@@ -255,6 +255,12 @@ def ecc99_port_model(frequency):
     resistor(7, None, R_ECC99_K_COMMON)
     capacitor(7, 8, C_ECC99_OUT)
     resistor(8, None, R_RCA_LOAD)
+    # Ideal zero-volt links from each stopper output to its tube grid.
+    for (external, internal, aux) in ((1, 2, 9), (4, 5, 10)):
+        y[external, aux] += 1.0
+        y[internal, aux] -= 1.0
+        y[aux, external] += 1.0
+        y[aux, internal] -= 1.0
 
     # Input impedance: 1 A test current into grid bus.
     rhs_z = rhs.copy()
