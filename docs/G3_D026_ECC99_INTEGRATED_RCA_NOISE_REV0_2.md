@@ -56,7 +56,7 @@ Unweighted 200 Hz–20 kHz total modeled device partial:
 - Nominal: 28.0445 µV RMS.
 - Stress: 31.1198 µV RMS.
 
-The external 10 kΩ load's own thermal noise is 1.4128 µV RMS A-weighted over the same band. If included in a measured output-noise result, RSS totals become approximately 22.633 µV nominal and 25.025 µV stress. It is not counted as device-generated noise.
+The external 10 kΩ load's own thermal noise is approximately 0.00832 µV RMS A-weighted over the same band after accounting for the low output impedance of the amplifier (about 59–69 Ω). If included in a measured output-noise result, RSS totals are approximately 22.5906 µV nominal and 24.9866 µV stress. It is not counted as device-generated noise.
 
 ## 4. Dominant terms and interpretation
 
