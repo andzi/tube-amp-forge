@@ -211,3 +211,22 @@ The 50 kΩ termination changes the modeled partial all-source RSS from 125.9532�
 This remains a partial 200 Hz–20 kHz unweighted estimate. It excludes the real +80 V reference source noise/output impedance, the actual T-pad resistor-network noise versus attenuation setting, component excess noise, B+ ripple, heater hum, magnetic/electric pickup, microphonics, noise outside 200 Hz–20 kHz and actual tube-population spread. The 50 kΩ load is a first-order termination assumption only.
 
 The scripts analysis/phono/mm_integrated_partial_noise_budget.py, mm_stage_resistor_noise.py, mm_grid_reference_noise.py, mm_blencowe_noise_screen.py and mm_riaa_network_noise.py now accept an explicit output-load argument; the integrated script prints both 100 kΩ and 50 kΩ cases. The committed scripts were inspected after editing but have not been executed as files in this runtime. The reported 50 kΩ numbers were independently recalculated in Python from the stated complex transfer and noise equations. No SPICE noise simulation or physical measurement is claimed.
+
+
+## Volume-control interface load clarification — 2026-12-01
+
+A cross-document check against `docs/G3_VOLUME_CONTROL_COMPARISON.md`, Section 9, identifies an interpretation error in the label attached to the 50 kΩ sensitivity case above.
+
+The proposed relay T-pad is a 50 kΩ matched network, but the stated source interface includes a **fixed 50 kΩ series resistor** ahead of the T-pad and a **50 kΩ buffer input termination** after it. With all variable T sections bypassed at maximum volume, the phono/source-selector output therefore sees approximately:
+
+\[
+R_{load}=50\,k\Omega+50\,k\Omega=100\,k\Omega
+\]
+
+before including source resistance and parasitics. Consequently:
+- The 100 kΩ Q4 load calculation is the appropriate first-order candidate for the stated maximum-volume interface.
+- The 50 kΩ calculation remains a useful direct-termination sensitivity case, but it is **not** the load presented by the documented complete T-pad interface at maximum volume.
+- The previous description of the 50 kΩ case as representing the T-pad input termination is withdrawn; no calculated noise values are changed by this clarification.
+- Noise generated within the complete T-pad ladder remains code-dependent and must be propagated through its actual relay state and downstream buffer transfer. The fixed-pad estimate in the G3 document is a separate downstream contribution and must not be conflated with Q4's output load.
+
+This correction is an engineering clarification, not an approved volume-control architecture. The T-pad remains a proposal; source impedance, buffer input impedance, actual relay topology and parasitics still require integrated analysis.
