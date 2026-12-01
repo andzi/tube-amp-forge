@@ -219,4 +219,24 @@ The ideal total secondary loads and practical E96 resistor arrangements are:
 
 The E96 values are nominal calculations only; they do not include transformer winding-resistance tolerance, resistor tolerance/tempco, switch/contact resistance or the actual loaded transformer frequency response. The values above show that a selectable 40–500 Ω MC load cannot be implemented by retaining a fixed 47 kΩ secondary termination in every setting. The MC mode must be able to parallel or replace the MM 47 kΩ load as appropriate.
 
+
+
+### Loaded signal and phono-output sensitivity
+
+Using the E96 load arrangements above, the LL1941 DCR model, cartridge nominal outputs at 5 cm/s, the 50 kΩ proposed phono output load and the calculated 41.370 dB MM/RIAA gain gives:
+
+| Cartridge / ratio | Cartridge load | Loaded SUT secondary | Phono output at 1 kHz | System output with provisional +10 dB line gain |
+|---|---:|---:|---:|---:|
+| DL-103 / 1:16 | 40.009 Ω | 2.255 mV RMS | 0.264 V RMS | 0.835 V RMS |
+| DL-103 / 1:16 | 100.240 Ω | 3.348 mV RMS | 0.392 V RMS | 1.240 V RMS |
+| DL-103 / 1:16 | 498.514 Ω | 4.422 mV RMS | 0.518 V RMS | 1.637 V RMS |
+| Quintet Red / 1:16 | 40.009 Ω | 6.397 mV RMS | 0.749 V RMS | 2.369 V RMS |
+| Quintet Red / 1:16 | 100.240 Ω | 7.297 mV RMS | 0.854 V RMS | 2.702 V RMS |
+| Quintet Red / 1:16 | 498.514 Ω | 7.851 mV RMS | 0.919 V RMS | 2.907 V RMS |
+| Quintet Red / 1:32 | 40.045 Ω | 13.414 mV RMS | 1.571 V RMS | 4.967 V RMS |
+| Quintet Red / 1:32 | 100.214 Ω | 14.865 mV RMS | 1.741 V RMS | 5.504 V RMS |
+| Quintet Red / 1:32 | 499.629 Ω | 15.760 mV RMS | 1.845 V RMS | 5.835 V RMS |
+
+The 40–500 Ω cartridge-load selection changes loaded SUT output by several decibels, especially for the 40 Ω DL-103 at 1:16. These levels are nominal 5 cm/s small-signal estimates, not overload results. A 5× stress signal is five times these secondary voltages; the corresponding low-frequency overload boundary must be recalculated for each selected load.
+
 The 1:16/1:32 ratio control, secondary-load selection and manufacturer-prescribed primary grounding must be coordinated. The existing 47 kΩ calculations remain valid for the fixed-load comparison only. No resistor bank, relay topology or cartridge-load setting is approved.
