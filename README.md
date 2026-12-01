@@ -199,3 +199,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 134. [Reproducible ECC99 capacitance-model audit calculation](analysis/phono/ecc99_capacitance_model_audit.py)
 
 135. [JJ ECC99 typical-capacitance LTspice wrappers](simulation/models/JJ_ECC99_JJ_TYPICAL_CAPS.lib)
+
+136. [G2 ECC99 Q3 loading and full-chain gain correction](docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md)
+137. [Reproducible ECC99 Q3 loading / grid-return sweep](analysis/phono/ecc99_q3_loading_full_chain_correction.py)
