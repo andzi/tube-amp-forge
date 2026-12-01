@@ -256,3 +256,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 172. [G3 passive tone network + D-026 combined loaded MNA screen](docs/G3_D026_COMBINED_TONE_LINE_STAGE_MNA_REV0_1.md)
 173. [Reproducible combined G3 tone / D-026 MNA and stability calculation](analysis/line_stage/g3_tone_d026_combined_mna.py)
+
+174. [G3 tone + D-026 combined tube/resistor noise MNA screen](docs/G3_D026_COMBINED_TONE_LINE_STAGE_NOISE_REV0_1.md)
+175. [Reproducible combined G3 tone / D-026 noise MNA calculation](analysis/line_stage/g3_tone_d026_combined_noise_mna.py)
