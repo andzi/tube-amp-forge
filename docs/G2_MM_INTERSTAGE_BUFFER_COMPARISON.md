@@ -76,12 +76,12 @@ The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 
 - source capacitance 10 pF ±5 pF;
 - 22 µF and 2.2 µF coupling capacitors ±5%;
 - 1 MΩ grid return ±1%;
-- Total post-RIAA grid capacitance uniformly 117.786–204 pF by assumption: JJ-typical Miller estimate at the lower end; 170 pF nominal plus the former +20% upper sensitivity bound. The implied parasitic interval is not measured.
+- Total post-RIAA grid capacitance uniformly 117.386–204 pF by assumption: JJ-typical Miller estimate at the lower end; 170 pF nominal plus the former +20% upper sensitivity bound. The implied parasitic interval is not measured.
 
 | RIAA R/C tolerance | P50 worst error | P90 | P95 | P99 | P99.9 | Maximum |
 |---|---:|---:|---:|---:|---:|---:|
 | 0.1% R / 0.1% C | 0.0342 dB | 0.0483 dB | 0.0520 dB | 0.0576 dB | 0.0625 dB | 0.0658 dB |
-| 0.1% R / 1% C | 0.0509 dB | 0.0788 dB | 0.0853 dB | 0.0957 dB | 0.1036 dB | 0.1075 dB |
+| 0.1% R / 1% C | 0.0509 dB | 0.0788 dB | 0.0853 dB | 0.0957 dB | 0.1037 dB | 0.1075 dB |
 | 1% R / 1% C | 0.0664 dB | 0.1141 dB | 0.1274 dB | 0.1498 dB | 0.1746 dB | 0.1862 dB |
 
 This study indicates that the low-impedance drive substantially reduces sensitivity to source-impedance variation. If a future engineering target of ±0.1 dB is adopted, 0.1% resistors and 0.1% matched/selected capacitors are the safer starting point; 1% capacitors are borderline in this model. No RIAA error limit has yet been approved, so these results do not constitute a requirement pass.
@@ -176,3 +176,8 @@ The standalone N1 network result uses an 86.14 Ω Thevenin source derived from t
 For the integrated cascade, use the loaded follower gain (−0.425 dB) followed by the network transfer from the actual loaded follower-output node to the ECC83S grid (−20.080 dB). The standalone 20.152 dB source-referenced network result and its 5,000-trial source-impedance tolerance study remain valid in their stated reference plane; they are not the correct factor to multiply after the already-loaded follower gain.
 
 Corrected total MM gain is +41.412 dB (41.41 dB rounded), giving approximately 0.647 V RMS from 5.5 mV RMS at 1 kHz. This is a calculation-reference correction only; no circuit values or requirements are approved.
+
+
+## ECC83S Miller-capacitance arithmetic correction — 2026-12-01
+
+The JJ-typical first-order Miller estimate was previously entered as 117.786 pF; the multiplication was 0.400 pF too high. Correct arithmetic is 1.6 + 1.7 × (1 + 67.1094) = 117.386 pF. The standalone N1 Monte Carlo lower endpoint is corrected to 117.386 pF, and the 0–86.614 pF additional-parasitic envelope is the corrected 204 pF upper endpoint. The recalculated Monte Carlo values are in the independent RIAA audit; the rounded table above is updated where the displayed precision changes. No nominal 170 pF response or integrated MM gain changes.
