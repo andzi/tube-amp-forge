@@ -47,7 +47,7 @@ However, this topology is sensitive to the ECC83S plate-source impedance. A 5,00
 Use the first E88CC triode as the MM input common-cathode gain stage and the second E88CC triode as the cathode follower driving the RIAA network. After the RIAA network, use the two ECC83S triodes as the post-RIAA voltage-gain stage and final phono output cathode follower. This retains one E88CC and one ECC83S per channel.
 
 The low-impedance RIAA source model is:
-- E88CC cathode-follower output resistance: approximately 90 Ω at the candidate 12 mA operating point.
+- E88CC cathode-follower unloaded output resistance: approximately 86.14 Ω at the candidate 12 mA Koren-model operating point, using 1/(gm + 1/rp + 1/Rk) with the plate treated as AC ground. The standalone N1 Monte Carlo retains 90 Ω as a rounded nominal source model; its ±25% range includes the corrected estimate.
 - Source-node capacitance: 10 pF first-order assumption for the linear network model.
 - Input coupling: 22 µF.
 - Following grid: 1 MΩ || approximately 170 pF. The 170 pF is an estimate of the post-RIAA ECC83S grid's Miller/interelectrode capacitance, not the MM input capacitance.
