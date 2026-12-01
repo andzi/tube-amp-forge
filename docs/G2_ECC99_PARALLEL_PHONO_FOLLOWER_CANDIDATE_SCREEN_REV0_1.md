@@ -7,7 +7,7 @@
 
 ## 1. Objective
 
-Develop a higher-headroom final cathode follower after the existing ECC83S Q4 candidate was found to exceed its positive-grid boundary at normal MM/MC reference levels. The candidate must support the 4.6 V RMS Q4 grid-drive stress case associated with Quintet Red / LL1941 1:16 at the assumed 5× cartridge-output multiplier.
+Explore a parallel ECC99 final cathode follower as an alternative to the existing ECC83S Q4. The earlier conclusion that ECC83S Q4 exceeded its positive-grid boundary was withdrawn after correcting the cathode-follower Vgk calculation. ECC99 is therefore an optional alternative for output-impedance, current-drive or other demonstrated requirements, not a required headroom replacement.
 
 ## 2. Proposed exploratory topology
 
@@ -94,7 +94,7 @@ ECC99-specific noise at this operating point is also not established by the curr
 
 ## 8. Engineering disposition
 
-Carry this parallel ECC99 follower as the leading **exploratory** Q4 redesign candidate because the Koren calculation indicates materially greater voltage headroom than the rejected ECC83S follower, while maintaining a manageable output impedance and dissipation. Do not freeze the Q-point or resistor values until:
+Retain this parallel ECC99 follower as an **exploratory alternative** only. The original claim of materially greater required voltage headroom over the ECC83S follower is withdrawn: the corrected ECC83S cathode-follower calculation remains below Vgk=0 at the stated 1 kHz 5× cases. ECC99's lower modelled output resistance may still be useful, but its low-current operating region is unvalidated, its heater burden is higher, and its stage-alone modelled THD is not better in the compared case. Do not freeze the Q-point or resistor values until:
 1. JJ ECC99 transfer and plate curves are digitized with axis calibration and extraction uncertainty.
 2. The Koren model is compared against multiple points around Vpk≈160–170 V and Vgk≈−6 to −14 V.
 3. The operating point is recalculated from validated manufacturer-curve data.
