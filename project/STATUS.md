@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-01T16:02:33+02:00
+**Last updated:** 2026-12-01T16:03:15+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1401,3 +1401,13 @@ Transformer DCR tolerance, relay contact resistance, wiring resistance, cartridg
 - [x] Added `docs/G2_E88CC_ACTIVE_MC_NOISE_SENSITIVITY_REV0_1.md` and `analysis/phono/e88cc_active_mc_noise_sensitivity.py`; indexed both in README.md.
 
 This is an empirical average-triode model sensitivity, not a JJ-specific noise prediction. No tube noise measurement, SPICE noise simulation, active-MC operating-point design or architecture approval is claimed.
+
+
+## G2 explicit MM input-network loading model cross-check — 2026-12-01T16:03:15+02:00
+
+- [x] Compared the existing 47 kΩ / single-total-capacitance cartridge model with the explicit candidate input network: 49.3 kΩ, 50 pF fixed shunt, 2.2 µF grid coupling, 1 MΩ grid return and E88CC Miller capacitance.
+- [x] Evaluated both JJ typical (31.24 pF Miller) and Koren (49.93 pF Miller) cases at 150/200/250/300 pF total cartridge capacitance.
+- [x] Found maximum normalized response-shape difference below 0.003 dB over 20 Hz–20 kHz for all eight cases; the simplified model is adequate for this stated linear loading screen.
+- [x] Added docs/G2_MM_INPUT_NETWORK_LOADING_CROSSCHECK_REV0_1.md and analysis/phono/mm_input_network_loading_crosscheck.py; indexed both in README.md.
+
+The calculation uses fixed |Av|=19.1, the existing lumped cartridge R-L model and an assumed 50 pF fixed parasitic. It does not measure assembled input capacitance or establish PH-002. No LTspice simulation, nonlinear tube simulation, physical measurement or circuit approval is claimed.
