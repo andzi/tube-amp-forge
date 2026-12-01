@@ -1938,3 +1938,13 @@ This uses a 1 kHz scalar transfer with the combined MNA response envelope, not a
 - Corrected extraction of the unweighted component from the three SUT input-noise integration result tuples in `analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py`.
 - Expanded the transfer envelope to span the combined nominal/stress MNA bounds (−0.2376 dB to +0.1107 dB).
 - Re-fetched the corrected script and report from GitHub. The integrated noise calculation has not been executed from a repository checkout; the reported table remains an independent analysis-runtime calculation using the stated scalar transfer approximation.
+
+
+## G2 LL1941 DCR/temperature and broadband load tolerance extension — 2026-12-02
+
+- [x] Extended the complete-interface load-tolerance calculation with an explicitly assumed ±10% winding-DCR envelope at 20 °C, copper α20=0.00393 K⁻¹, and assumed 0–60 °C winding temperature range.
+- [x] Calculated the 1 kHz worst-low 100 Ω setting corners: 100.604 Ω (1:16) and 100.821 Ω (1:32) real part with ±1% resistors; ±5% resistors fall below 100 Ω.
+- [x] Calculated the 20 kHz worst-low complex loads and |Z| crossovers. Nominal |Z| falls below 100 Ω from 15.47 kHz for 1:16/100 Ω and 3.89 kHz for 1:32/100 Ω; the 1:32/500 Ω case also falls below 100 Ω near 18.82 kHz.
+- [x] Added 1 Ω switched-secondary-contact sensitivity (<0.003 Ω cartridge-referred at 1 kHz), cited NIST NBS Circular 31 for annealed-copper α20, and updated the calculation/report.
+
+The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumptions, not manufacturer data or measured winding conditions. The high-frequency complex load is not automatically a violation of the manufacturer's resistive-load recommendation, but it precludes describing these settings as broadband resistive loads. No hardware measurements, load/ratio approval or G2 gate closure are claimed.
