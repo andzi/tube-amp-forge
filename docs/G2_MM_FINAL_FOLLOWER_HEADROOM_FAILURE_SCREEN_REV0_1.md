@@ -25,6 +25,7 @@ The existing full-chain calculation script, analysis/phono/mm_full_chain_1khz_sc
 - Koren-model quiescent current = 2.00907 mA.
 - Cathode voltage = 80.76476 V.
 - Quiescent Vgk = −0.76476 V.
+- Q4 grid-return resistor = 1 MΩ in the original candidate; JJ specifies 2.2 MΩ maximum grid resistance for ECC83S, so the nominal value is within the datasheet limit.
 - Loaded 1 kHz small-signal grid-to-output gain = 0.97310 V/V into 100 kΩ and 0.96838 V/V into 50 kΩ.
 - Small-signal output resistance estimate = 489 Ω.
 
