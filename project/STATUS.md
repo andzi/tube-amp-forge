@@ -1786,3 +1786,14 @@ Audit commit: `2b088ff4ee7794af1743922d013fc7f4706fba7d`; README index commit: `
 - [x] Confirmed integrated follower gain already used gm, rp, Rk and explicit load; no integrated 1 kHz gain or loaded-node RIAA transfer changes. The standalone N1 Monte Carlo's rounded 90 Ω source assumption remains inside its ±25% range; its reported nominal/Monte Carlo values are unchanged.
 
 Correction commits: `5c4fa533d747a63fea0427c22175fc9b07bb8d02` (script), `6859b20c0e177714f8452d5ba8460806d8df5e33` (operating-point report), `0db552093b7047c5b75fc26b115582ff08ea1bb1` (buffer comparison), and `bbd9ba735682c0fc00bd9452bd4d503d27c17c2f` (RIAA audit addendum). Exact Q2 gm/rp and Rout were independently recalculated from the Koren equation. No SPICE run, tube measurement or physical test was performed. Actual B+ AC impedance and layout parasitics remain unmodeled. The script, three affected engineering reports and status entry were re-fetched from GitHub after commit; the corrected expression, numerical result, and blob SHAs were inspected.
+
+ 
+## G2 buffered N1 source-model correction propagated — 2026-12-01
+
+- [x] Replaced the rounded 90 Ω standalone RIAA source model with the corrected Koren-derived Q2 unloaded output resistance of 86.1377187 Ω, calculated using gm + 1/rp + 1/Rk with the plate treated as AC ground.
+- [x] Updated the reproducible Monte Carlo script and LTspice-compatible passive-network netlist.
+- [x] Recomputed the nominal standalone response: −20.14849 dB at 1 kHz; maximum normalized error 0.034280 dB at 10 Hz.
+- [x] Re-ran the three 5,000-trial Monte Carlo scenarios with seed 20261129 and the same stated distributions; results are recorded in the revised interstage comparison and RIAA audit.
+- [x] Independently cross-checked the corrected-source response using a five-node complex MNA formulation.
+
+Commits: `651018f06e3d4ce1d1534347b7f93094dca78ee3` (Monte Carlo script), `74cb2871b2499d05033741c16e0f8f501227f71f` (netlist), `8519172bd032ad912c58394c3e78355a46e6d7e0` (interstage comparison), and `cfb2de0793c8cd797edf810580251232387aad21` (independent audit addendum and equation-format correction). The 90 Ω results remain in the audit history but are superseded for the current candidate model. This remains a linear small-signal analytical model; no LTspice run, tube measurement or physical test is claimed. Actual B+ AC impedance and layout parasitics remain unmodeled. Post-commit re-fetch and inspection pending.
