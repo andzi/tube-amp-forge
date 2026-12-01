@@ -1357,3 +1357,8 @@ The 150–300 pF MM/RIAA secondary input-capacitance sweep reflects through the 
 ## G2 LL1941 magnetizing-inductance / frequency-response sensitivity — 2026-12-01
 
 The official LL1941 datasheet specifies 10 Hz–100 kHz ±1 dB only for serial 1:16, with a 10 Ω source and open/unloaded secondaries; no equivalent 1:32 response condition is stated. A first-order shunt-Lm model gives an indicative 1:16 lower bound of 0.313–0.363 H, depending on whether the stated 10 Ω includes primary DCR. Under the 0.363 H scenario, the DL-103 / 1:16 20 Hz attenuation ranges from −0.76 dB at 40 Ω loading to −2.33 dB at 500 Ω; Quintet Red remains within about −0.15 dB. These are model sensitivities, not measured transformer properties. The actual Lm and loaded response remain unknown; the flat-SUT overload screen is therefore conditional and conservative for overload if real low-frequency rolloff exists.
+
+
+### DL-103 1:32 selectable-load noise extension
+
+At 1:32 with 102 kΩ / 511 kΩ secondary loads (approximately 100.2 Ω / 499.6 Ω cartridge load), the 50 kΩ-output-load partial model gives 186.156 / 204.265 µV RMS total output noise and 72.39 / 73.80 dB S/N respectively. The 40.045 Ω setting is included only as a sensitivity case and is below the DL-103 manufacturer's ≥100 Ω minimum. The SUT noise-sweep script now includes DL-103 at both ratios and flags the noncompliant reflected-load cases.
