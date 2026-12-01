@@ -3,8 +3,9 @@
 
 This is a linear passive-network calculation, not LTspice, a nonlinear tube
 simulation, or a hardware measurement. The E88CC cathode follower is modeled
-as a Thevenin source. Its nominal 86.14 ohm output resistance is an engineering
-estimate from gm ~= 11 mA/V at a proposed 12 mA operating current.
+as a Thevenin source. Its nominal 86.1377 ohm output resistance is
+calculated as 1/(gm + 1/rp + 1/Rk) at the candidate Koren Q2 point, with
+its plate treated as AC ground.
 
 Nominal interface:
   source: 86.14 ohm || 10 pF
