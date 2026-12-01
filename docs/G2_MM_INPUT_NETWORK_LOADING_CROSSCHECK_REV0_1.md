@@ -61,7 +61,7 @@ Both responses are normalized to their own 1 kHz magnitude. This isolates respon
 | Koren | 250 | 150.07 | 7.274 kHz | +0.5667 dB | −8.0267 dB | 0.00283 dB |
 | Koren | 300 | 200.07 | 7.538 kHz | +0.9927 dB | −9.3026 dB | 0.00281 dB |
 
-*At 150 pF the response is monotonically decreasing over the 20 Hz–20 kHz interval; the reported 58.4 Hz point is the numerical maximum of a very shallow low-frequency plateau, not a resonance.
+*At 150 pF the explicit-network response has a very shallow maximum near 58.4 Hz (+0.0020 dB relative to 1 kHz). This is a negligible low-frequency plateau, not a resonance.
 
 Across all eight cases, the maximum difference between the normalized explicit-network and simplified-model response is below 0.003 dB over 20 Hz–20 kHz. At 20 kHz the difference is approximately 0.001–0.003 dB.
 
