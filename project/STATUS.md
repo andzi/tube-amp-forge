@@ -1809,3 +1809,14 @@ Commits: `651018f06e3d4ce1d1534347b7f93094dca78ee3` (Monte Carlo script), `74cb2
 - [x] Added `docs/G2_ECC83S_POST_RIAA_INPUT_CAPACITANCE_BUDGET_REV0_1.md` and indexed it in README.md.
 
 Commits: `ef6a7592803cff09b4856461f42f126c1b74a710` (Monte Carlo script), `8f3b5e62e30d87347ae5a17b1a1fdf8c4f04befb` (capacitance budget), `6eea6a8d9eda5e1f264d580014bcd1404a5cd8b1` (interstage comparison), `ef8fdae5279ec583fe7fd2fda3025ed15aaa7096` (RIAA audit), and `a28c1b49d3121291b55ff8bf551703f48cb4b499` (README index). JJ capacitance data are from the official ECC83S datasheet (Cgk 1.6 pF, Cga 1.7 pF, typical). The parasitic allowance remains unmeasured; the uniform capacitance envelope is an engineering assumption, not a production distribution. No SPICE run, physical capacitance measurement, requirement change or G2 gate closure is claimed. The updated calculation script, capacitance budget, interstage comparison, independent audit, README index and status entry were re-fetched from GitHub after commit; the capacitance bounds, Monte Carlo results, source references and blob SHAs were inspected.
+
+ 
+## G2 ECC83S Miller arithmetic correction — 2026-12-01
+
+- [x] Rechecked the JJ-typical Miller calculation and found the previously entered 117.786 pF was 0.400 pF too high.
+- [x] Corrected the calculation: 1.6 pF + 1.7 pF × (1 + 67.1094) = 117.386 pF. Corresponding 170 pF parasitic allowance = 52.614 pF.
+- [x] Independently solved the Q3 small-signal input admittance using JJ typical Cgk/Cga/Ca and the existing gm/rp/cathode network; the 1 kHz equivalent input capacitance is approximately 117.403 pF.
+- [x] Corrected the Monte Carlo lower capacitance endpoint to 117.386 pF and reran all 5,000-trial scenarios with the same seed and other distributions. Updated percentile values are in the RIAA audit.
+- [x] Corrected the capacitance-budget and interstage-comparison reports. The previous 117.786 pF / 52.214 pF values and Monte Carlo table are superseded.
+
+Correction commits: `96e94d6f4979cb72e836d466a9ae946c0e290773` (script), `3ecf3b0424f98f27c94a13549fda58ce9d54edc0` and `4e690169221fa4efe981c124e232596076f11ccb` (capacitance budget), `8ea03ce503226e48d6b21c8d13608dbd6ccf26b1` (interstage comparison), and `7f6cbadbf2c149ddaa74b941794cf42de3a0ead1` (RIAA audit). The arithmetic error changed only the lower capacitance bound by 0.4 pF and shifted the updated Monte Carlo percentiles slightly; the 170 pF nominal response, integrated MM gain and design disposition are unchanged. No SPICE or physical measurement was performed. Post-commit re-fetch and inspection pending.
