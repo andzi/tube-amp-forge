@@ -27,11 +27,12 @@ The integrated matrix includes:
 
 - T-pad: (S_e=4kTR_{th}) at the E88CC input, multiplied by Av² and propagated through the integrated transfer.
 - E88CC: Blencowe average-population grid-noise estimate using gm=11.143 mS, Ia=12.007 mA, sigma=0.6, K=6.2e−14, multiplied by Av².
+- E88CC cathode resistor: the candidate 6.8 kΩ cathode resistor is represented by an independent Norton current source with PSD 4kT/6.8 kΩ at the buffer output node. The assumed 150 Ω output impedance provides the output termination; its active equivalent resistance is not assigned Johnson noise.
 - D-026 ECC83: three ideal series grid-voltage noise sources between external and internal grid nodes, using the project's ECC83 coefficients sigma=1, K=3.8e−14 and factor 2.
 - ECC99: two independent series grid-voltage noise sources. JJ does not specify a Blencowe noise coefficient set for ECC99. Two generic coefficient sensitivities are therefore reported: the project's ECC83 set (sigma=1, K=3.8e−14) and E88CC set (sigma=0.6, K=6.2e−14). These are sensitivity examples, **not an ECC99-specific validated model or guaranteed bounds**.
 - Resistors: independent Norton sources using 4kTR/|Zbranch|² for series-RC branches and 4kT/R for direct resistors. This includes tone-network tracks, D-026 resistors and ECC99 grid-return/grid-stopper/cathode resistors.
 
-Temperature is 290 K. All listed device noise sources are assumed mutually uncorrelated and RSS-combined. The 150 Ω active buffer output impedance is a termination, not a physical Johnson-noise resistor. The external 10 kΩ load's own thermal noise is calculated separately.
+Temperature is 290 K. All listed device noise sources are assumed mutually uncorrelated and RSS-combined. The 150 Ω active buffer output impedance is a termination, not a physical Johnson-noise resistor. The E88CC 6.8 kΩ cathode resistor is included as a separate Norton thermal-noise source. The external 10 kΩ load's own thermal noise is calculated separately.
 
 ## 3. Results
 
@@ -40,7 +41,7 @@ A-weighted RMS contributions at the RCA connector, 200 Hz–20 kHz:
 | Contribution | Nominal | Stress |
 |---|---:|---:|
 | Maximum-volume T-pad | 12.8296 µV | 12.7803 µV |
-| E88CC buffer intrinsic tube noise | 3.2436 µV | 3.2305 µV |
+| E88CC buffer intrinsic tube noise | 3.2436 µV | 3.2305 µV |\n| E88CC 6.8 kΩ cathode resistor | 0.1538 µV | 0.1532 µV |
 | Passive tone-network resistor RSS | 10.9332 µV | 10.8902 µV |
 | D-026 ECC83 tube RSS | 10.5514 µV | 10.5550 µV |
 | D-026 resistor RSS | 10.1966 µV | 14.8384 µV |
@@ -56,7 +57,7 @@ Unweighted 200 Hz–20 kHz total modeled device partial:
 - Nominal: 28.0445 µV RMS.
 - Stress: 31.1198 µV RMS.
 
-The external 10 kΩ load's own thermal noise is approximately 0.00832 µV RMS A-weighted over the same band after accounting for the low output impedance of the amplifier (about 59–69 Ω). If included in a measured output-noise result, RSS totals are approximately 22.5906 µV nominal and 24.9866 µV stress. It is not counted as device-generated noise.
+The external 10 kΩ load's own thermal noise is approximately 0.00832 µV RMS A-weighted over the same band after accounting for the low output impedance of the amplifier (about 59–69 Ω). If included in a measured output-noise result, the RSS totals are effectively unchanged at the precision shown (about 22.5896 µV nominal and 24.9857 µV stress). It is not counted as device-generated noise.
 
 ## 4. Dominant terms and interpretation
 
