@@ -57,7 +57,7 @@ def calculate(output_load_ohm=100e3):
 if __name__ == "__main__":
     for output_load in (100e3, 50e3):
         stage, total = calculate(output_load)
-        print(f"\\nOutput load: {output_load/1e3:.1f} kOhm")
+        print(f"\nOutput load: {output_load/1e3:.1f} kOhm")
         for name, value in zip(NAMES, stage):
             print(f"{name}: {value:.6f} uV RMS")
         print(f"RSS tube-noise total, 200 Hz-20 kHz: {total:.6f} uV RMS")
