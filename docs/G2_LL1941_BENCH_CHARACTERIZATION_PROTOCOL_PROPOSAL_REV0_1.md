@@ -44,13 +44,13 @@ Record the exact terminal-to-terminal wiring, polarity, grounding and measured t
 
 Use the project’s calculated E96 load arrangements, with the 47 kΩ MM input load present where applicable:
 
-| Cartridge-referred target | 1:16 secondary load arrangement | 1:32 secondary load arrangement |
-|---:|---|---|
-| 40 Ω | 12.1 kΩ ∥ 47 kΩ = 9.62 kΩ nominal | 287 kΩ ∥ 47 kΩ = 40.34 kΩ nominal |
-| 100 Ω | 53.6 kΩ ∥ 47 kΩ = 24.98 kΩ nominal | 102 kΩ = 102 kΩ nominal |
-| 500 Ω | 127 kΩ = 127 kΩ nominal | 511 kΩ = 511 kΩ nominal |
+| Cartridge-referred target | 1:16 external resistor arrangement | Calculated 1:16 Zcart at 1 kHz | 1:32 external resistor arrangement | Calculated 1:32 Zcart at 1 kHz |
+|---:|---|---:|---|---:|
+| 40 Ω | 12.1 kΩ ∥ 47 kΩ | 39.650 − j0.181 Ω | 402 kΩ ∥ 47 kΩ | 40.023 − j0.813 Ω |
+| 100 Ω | 56.6 kΩ ∥ 47 kΩ | 100.196 − j1.250 Ω | 115 kΩ (47 kΩ removed) | 101.049 − j5.289 Ω |
+| 500 Ω | 147 kΩ (47 kΩ removed) | 500.915 − j32.616 Ω | 1.24 MΩ (47 kΩ removed) | 501.226 − j141.481 Ω |
 
-The values are nominal calculated loads, not approved component selections. Measure actual resistor values and record tolerances. Include the input capacitance and wiring capacitance of the actual MM/RIAA interface in a separate test configuration; do not silently substitute a resistive-only termination for that configuration.
+The calculated impedances include the current MM-interface assumptions: 1 MΩ grid return behind 2.2 µF coupling, 50 pF fixed secondary shunt and 31.24 pF E88CC input capacitance. They are nominal 1 kHz complex values, not approved component selections. Measure actual resistor values and record tolerances. Replace the assumed interface capacitances with the final measured/estimated layout values when the fixture is defined.
 
 **Cartridge constraint:** The 40 Ω load is not an acceptable DL-103 operating setting because it is below the manufacturer's ≥100 Ω recommendation. It may be tested as a characterization point, but must not be used to claim DL-103 compliance. For DL-103, report at least 100 Ω and 500 Ω. For Quintet Red, the 40/100/500 Ω points are above the stated >20 Ω minimum.
 
