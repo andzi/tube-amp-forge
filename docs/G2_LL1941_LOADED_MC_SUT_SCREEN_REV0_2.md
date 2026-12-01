@@ -138,7 +138,7 @@ Neither result is a guaranteed production maximum. The Koren capacitance paramet
 ## 8. Engineering disposition
 
 1. Retain LL1941 1:16 as the conservative SUT working configuration for the two cited cartridge examples.
-2. Retain 1:32 as an optional high-gain configuration. With a fixed 47 kΩ secondary load it is unsuitable for the cited DL-103; with a switched 102 kΩ or 511 kΩ secondary load it meets the DL-103 minimum loading recommendation, subject to the higher signal and overload consequences in Sections 14–15.
+2. Retain 1:32 only as an optional sensitivity configuration, not the baseline. With the corrected complete-MM-interface E96 settings (116 kΩ for the nominal 100 Ω case and 1.24 MΩ for the nominal 500 Ω case, with the 47 kΩ load removed), it presents approximately 101.8 Ω and 501 Ω real part at 1 kHz to the DL-103. The high-frequency complex impedance is substantially lower in magnitude; see the 2026-12-02 reconciliation below.
 3. Do not freeze LL1941, 47 kΩ secondary loading or relay ratio switching.
 4. Keep direct active tube MC gain as a live alternative until a defensible input-noise and overload comparison is available.
 5. Prioritize a complete MM input-capacitance budget and nonlinear overload analysis before declaring either MC route adequate.
@@ -367,3 +367,49 @@ This result indicates that the DL-103’s 40 Ω source resistance can make the l
 **Do not apply the 1:16 \(L_m\) bound to 1:32.** The primary is reconfigured from series to parallel, the effective primary turns/inductance change, and the datasheet gives no 1:32 frequency-response condition. With two identical, perfectly coupled primary halves, the ideal winding relation is \(L_{m,1:32}=L_{m,1:16}/4\). Applying that relation to the 0.363 H 1:16 lower-bound scenario would give \(L_{m,1:32}\approx0.0907\ \mathrm{H}\). In the same simple loaded model this would imply approximately −6.1 to −10.7 dB at 20 Hz for the DL-103 across the 40–500 Ω load settings, and −1.14 to −1.49 dB for the Quintet Red. **These are deliberately hypothetical lower-bound scenarios, not a 1:32 response prediction**; the actual parallel-connected magnetizing inductance could be substantially higher, and the datasheet supplies no 1:32 validation.
 
 The flat-SUT assumption in Sections 14–15 is therefore a conditional overload/noise comparison, not a loaded-response prediction. Any actual low-frequency attenuation would reduce the signal and improve overload margin while simultaneously causing response error. A loaded sweep with the actual cartridge-source impedance, selected load and cable/input capacitance is required.
+
+
+## 18. Corrected complete-interface E96 and loaded-Lm reconciliation — 2026-12-02
+
+Sections 13–16 already identify the old resistive-only selectable-load values as historical. The Section 17 Lm requirement table and its 1:32 sensitivity discussion also use the superseded resistive-only load model. The corrected complete-MM-interface calculation is now authoritative for selectable E96 networks.
+
+### Corrected primary-referred Lm requirements
+
+| Cartridge | Ratio | Load target | Corrected external network | Required primary Lm for ≤1.00 dB additional loss at 20 Hz |
+|---|---:|---:|---|---:|
+| DL-103 | 1:16 | 40 Ω* | 12.1 kΩ ∥ 47 kΩ | 0.310750 H |
+| DL-103 | 1:16 | 100 Ω | 59 kΩ ∥ 47 kΩ | 0.459896 H |
+| DL-103 | 1:16 | 500 Ω | 147 kΩ; 47 kΩ removed | 0.600576 H |
+| DL-103 | 1:32 | 40 Ω* | 402 kΩ ∥ 47 kΩ | 0.312730 H |
+| DL-103 | 1:32 | 100 Ω | 116 kΩ; 47 kΩ removed | 0.451833 H |
+| DL-103 | 1:32 | 500 Ω | 1.24 MΩ; 47 kΩ removed | 0.587276 H |
+| Quintet Red | 1:16 | 40 Ω | 12.1 kΩ ∥ 47 kΩ | 0.109695 H |
+| Quintet Red | 1:16 | 100 Ω | 59 kΩ ∥ 47 kΩ | 0.123876 H |
+| Quintet Red | 1:16 | 500 Ω | 147 kΩ; 47 kΩ removed | 0.132218 H |
+| Quintet Red | 1:32 | 40 Ω | 402 kΩ ∥ 47 kΩ | 0.097505 H |
+| Quintet Red | 1:32 | 100 Ω | 116 kΩ; 47 kΩ removed | 0.107858 H |
+| Quintet Red | 1:32 | 500 Ω | 1.24 MΩ; 47 kΩ removed | 0.114142 H |
+
+*The 40 Ω DL-103 settings are characterization-only and violate its manufacturer's ≥100 Ω recommended load.
+
+The corrected model includes the 1 MΩ grid return behind 2.2 µF coupling, 50 pF fixed shunt, 31.24 pF E88CC input-capacitance estimate, 210 Ω secondary DCR and the appropriate primary DCR. See `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md` for the equations, 12-case results, numerical cross-check and limitations.
+
+### Corrected interpretation of the inferred 1:16 Lm scenario
+
+The 0.363 H value remains an inference from the manufacturer's 1:16, 10 Hz, 10 Ω-source, open-secondary ±1 dB condition; it is not measured. In the corrected complete-interface model:
+- DL-103 1:16 / 100 Ω requires 0.459896 H and loses approximately 1.5095 dB at 20 Hz if Lm is 0.363 H.
+- DL-103 1:16 / 500 Ω requires 0.600576 H and loses approximately 2.3272 dB at 20 Hz if Lm is 0.363 H.
+- All three Quintet Red 1:16 settings require 0.109695–0.132218 H and remain below the 0.363 H inference in this first-order model.
+- The DL-103 40 Ω row is not a valid operating setting and cannot support the ratio recommendation.
+
+For 1:32, 0.09075 H remains an idealized sensitivity scenario only, not a manufacturer specification. It falls below all valid corrected 1:32 loaded requirements. At 0.09075 H, the corrected model gives approximately −1.136/−1.354/−1.491 dB at 20 Hz for Quintet Red 40/100/500 Ω, and −8.708/−10.742 dB for DL-103 100/500 Ω. Do not treat these as predictions of the physical transformer's 1:32 response.
+
+### Corrected loading interpretation
+
+The corrected 1:32 DL-103 networks present approximately 101.8 Ω real part at 1 kHz for the 100 Ω target and 501 Ω for the 500 Ω target; the old fixed-47-kΩ statement of 46.5 Ω does not apply to these switched settings. However, the nominal cartridge-referred magnitude at 20 kHz falls to approximately 70 Ω for 1:32/100 Ω and 94 Ω for 1:32/500 Ω because of the complete interface capacitance. The manufacturer's ≥100 Ω recommendation is an external resistive-load recommendation; the complex response must be assessed against the actual cartridge and transformer response, not treated as a broadband resistor.
+
+### Downstream overload consequence
+
+The corrected 1 kHz four-triode screen shows that the 1:32 Quintet Red cases at 5× stress produce 7.89–9.27 V RMS phono output and lie outside the current D-026 phase solver's solution domain at maximum volume. This is a numerical model-domain warning, not a physical transformer failure. See `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`, `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md` and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
+
+**Disposition:** retain 1:16 as the conservative LL1941 candidate because it is the only connection with a published manufacturer low-frequency response condition. The 1:32 connection remains an unsubstantiated optional sensitivity case. No ratio or load is approved; G2 remains OPEN.
