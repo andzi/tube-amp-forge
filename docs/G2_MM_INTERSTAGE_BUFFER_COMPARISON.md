@@ -47,7 +47,7 @@ However, this topology is sensitive to the ECC83S plate-source impedance. A 5,00
 Use the first E88CC triode as the MM input common-cathode gain stage and the second E88CC triode as the cathode follower driving the RIAA network. After the RIAA network, use the two ECC83S triodes as the post-RIAA voltage-gain stage and final phono output cathode follower. This retains one E88CC and one ECC83S per channel.
 
 The low-impedance RIAA source model is:
-- E88CC cathode-follower unloaded output resistance: approximately 86.14 Ω at the candidate 12 mA Koren-model operating point, using 1/(gm + 1/rp + 1/Rk) with the plate treated as AC ground. The standalone N1 Monte Carlo retains 90 Ω as a rounded nominal source model; its ±25% range includes the corrected estimate.
+- E88CC cathode-follower unloaded output resistance: approximately 86.14 Ω at the candidate 12 mA Koren-model operating point, using 1/(gm + 1/rp + 1/Rk) with the plate treated as AC ground. The standalone N1 Monte Carlo now uses 86.1377 Ω as its nominal source model, derived from the candidate Koren operating point; ±25% is retained as an explicit engineering uncertainty envelope.
 - Source-node capacitance: 10 pF first-order assumption for the linear network model.
 - Input coupling: 22 µF.
 - Following grid: 1 MΩ || approximately 170 pF. The 170 pF is an estimate of the post-RIAA ECC83S grid's Miller/interelectrode capacitance, not the MM input capacitance.
@@ -63,8 +63,8 @@ Re-synthesized N1 values:
 | C2 | 100 nF |
 
 Analytical nominal result with the estimated 170 pF ECC83S grid capacitance:
-- 1 kHz absolute insertion loss: **20.152 dB**.
-- Maximum normalized error from 10 Hz–50 kHz: **0.0372 dB**.
+- 1 kHz absolute insertion loss: **20.1485 dB**.
+- Maximum normalized error from 10 Hz–50 kHz: **0.0343 dB**.
 
 This is close to the Analog Devices N1 reference network (Figure 6-9) but re-synthesized for the stated source/load and coupling-capacitor model. It is not a direct copy of the reference values.
 
@@ -72,7 +72,7 @@ This is close to the Analog Devices N1 reference network (Figure 6-9) but re-syn
 
 The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 5,000 independent/uniform trials. It varies:
 - RIAA R1/R2 and C1/C2 by the specified tolerance scenario;
-- source resistance 90 Ω ±25%;
+- source resistance 86.1377 Ω ±25%;
 - source capacitance 10 pF ±5 pF;
 - 22 µF and 2.2 µF coupling capacitors ±5%;
 - 1 MΩ grid return ±1%;
@@ -80,9 +80,9 @@ The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 
 
 | RIAA R/C tolerance | P50 worst error | P90 | P95 | P99 | P99.9 | Maximum |
 |---|---:|---:|---:|---:|---:|---:|
-| 0.1% R / 0.1% C | 0.0370 dB | 0.0520 dB | 0.0557 dB | 0.0614 dB | 0.0663 dB | 0.0701 dB |
-| 0.1% R / 1% C | 0.0521 dB | 0.0787 dB | 0.0850 dB | 0.0950 dB | 0.1027 dB | 0.1068 dB |
-| 1% R / 1% C | 0.0670 dB | 0.1162 dB | 0.1303 dB | 0.1528 dB | 0.1783 dB | 0.1904 dB |
+| 0.1% R / 0.1% C | 0.0343 dB | 0.0486 dB | 0.0523 dB | 0.0579 dB | 0.0627 dB | 0.0665 dB |
+| 0.1% R / 1% C | 0.0509 dB | 0.0783 dB | 0.0849 dB | 0.0951 dB | 0.1028 dB | 0.1070 dB |
+| 1% R / 1% C | 0.0664 dB | 0.1143 dB | 0.1275 dB | 0.1500 dB | 0.1750 dB | 0.1868 dB |
 
 This study indicates that the low-impedance drive substantially reduces sensitivity to source-impedance variation. If a future engineering target of ±0.1 dB is adopted, 0.1% resistors and 0.1% matched/selected capacitors are the safer starting point; 1% capacitors are borderline in this model. No RIAA error limit has yet been approved, so these results do not constitute a requirement pass.
 
@@ -90,7 +90,7 @@ This study indicates that the low-impedance drive substantially reduces sensitiv
 
 The integrated candidate operating points are in `docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md`. Key values:
 - E88CC input triode: 250 V B+, 100 kΩ plate resistor, 1.5 kΩ unbypassed cathode; approximately 1.65 mA and 25.6 dB gain.
-- E88CC RIAA follower: 180 V plate, 80 V grid reference, 6.8 kΩ cathode resistor; approximately 12.0 mA, 81.65 V cathode and 90 Ω output resistance.
+- E88CC RIAA follower: 180 V plate, 80 V grid reference, 6.8 kΩ cathode resistor; approximately 12.0 mA, 81.65 V cathode and 86.14 Ω unloaded output resistance (ideal AC-grounded plate).
 - ECC83S post-RIAA gain triode: 250 V B+, 180 kΩ plate resistor, 1.5 kΩ cathode with 470 µF bypass; approximately 36.5 dB gain.
 - ECC83S final follower: 250 V plate, 80 V grid reference, 40.2 kΩ cathode resistor; approximately 2.0 mA and 500 Ω output resistance.
 
@@ -171,7 +171,7 @@ The previous +80 V heater elevation is withdrawn. With E88CC input cathode ≈2.
 
 ## 10. Integrated gain reference-plane correction — 2026-11-30
 
-The standalone N1 network result of 20.152 dB insertion loss uses a 90 Ω Thevenin source. The earlier integrated gain budget also used an E88CC follower gain already calculated into the RIAA input impedance, thereby counting the follower's approximately 90 Ω output resistance twice.
+The standalone N1 network result uses an 86.14 Ω Thevenin source derived from the candidate Q2 Koren point. The earlier integrated gain budget also used an E88CC follower gain already calculated into the RIAA input impedance, thereby counting the follower's output resistance twice.
 
 For the integrated cascade, use the loaded follower gain (−0.425 dB) followed by the network transfer from the actual loaded follower-output node to the ECC83S grid (−20.080 dB). The standalone 20.152 dB source-referenced network result and its 5,000-trial source-impedance tolerance study remain valid in their stated reference plane; they are not the correct factor to multiply after the already-loaded follower gain.
 
