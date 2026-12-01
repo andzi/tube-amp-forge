@@ -371,7 +371,7 @@ The flat-SUT assumption in Sections 14–15 is therefore a conditional overload/
 
 ## 18. Corrected complete-interface E96 and loaded-Lm reconciliation — 2026-12-02
 
-Sections 13–16 already identify the old resistive-only selectable-load values as historical. The Section 17 Lm requirement table and its 1:32 sensitivity discussion also use the superseded resistive-only load model. The corrected complete-MM-interface calculation is now authoritative for selectable E96 networks.
+Sections 13–16 already identify the old resistive-only selectable-load values as historical. Section 11's 102 kΩ/511 kΩ switch examples are also superseded for the complete MM interface. The Section 17 Lm requirement table and its 1:32 sensitivity discussion use the superseded resistive-only load model. The corrected complete-MM-interface calculation is now authoritative for selectable E96 networks.
 
 ### Corrected primary-referred Lm requirements
 
