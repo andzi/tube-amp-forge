@@ -33,7 +33,7 @@ This calculation does not include transformer leakage/magnetizing inductance, di
 
 ## 4. Corrected nominal load at 20 Hz and 20 kHz
 
-<text>Values are cartridge-referred complex impedance; the 1 kHz values are in the load-reconciliation report.</text>
+Values are cartridge-referred complex impedance; the 1 kHz values are in the load-reconciliation report.
 
 | Ratio / nominal target | 20 Hz, 81.24 pF | 20 kHz, 81.24 pF |
 |---|---:|---:|
