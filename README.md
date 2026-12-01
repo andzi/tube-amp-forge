@@ -241,3 +241,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 162. [G3 D-026 input-load / passive tone-network output-resistance interface screen](docs/G3_D026_TONE_NETWORK_RTH_INTERFACE_SCREEN_REV0_1.md)
 163. [Reproducible D-026 / tone-network output-resistance calculation](analysis/volume_control/d026_tone_network_rth_interface.py)
+
+164. [G3 James passive tone-network loaded MNA screen](docs/G3_JAMES_TONE_NETWORK_LOADED_MNA_SCREEN_REV0_1.md)
+165. [Reproducible loaded James tone-network MNA calculation](analysis/volume_control/james_tone_network_loaded_mna.py)
