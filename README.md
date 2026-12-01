@@ -176,7 +176,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 122. [G2 LL1941 MC input overload screen](docs/G2_LL1941_MC_INPUT_OVERLOAD_SCREEN_REV0_1.md)
 
-123. [G2 MM/MC final follower headroom failure screen](docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md)
+123. [G2 MM/MC final follower headroom reassessment](docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md)
 
 124. [G2 exploratory ECC99 parallel phono final-follower screen](docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md)
 125. [Reproducible exploratory ECC99 phono follower calculation](analysis/phono/ecc99_parallel_phono_follower_screen.py)
@@ -202,3 +202,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 136. [G2 ECC99 Q3 loading and full-chain gain correction](docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md)
 137. [Reproducible ECC99 Q3 loading / grid-return sweep](analysis/phono/ecc99_q3_loading_full_chain_correction.py)
+
+
+138. [G2 conditional constant-velocity low-frequency overload screen](docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md)
+139. [Reproducible conditional low-frequency overload calculation](analysis/phono/mm_constant_velocity_low_frequency_screen.py)
