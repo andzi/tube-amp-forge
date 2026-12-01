@@ -55,12 +55,12 @@ LOAD_CASES = {
     # settings where it is in parallel with the added resistor.
     16: (
         (40.0, parallel(47e3, 12.1e3)),
-        (100.0, parallel(47e3, 56.2e3)),
+        (100.0, parallel(47e3, 56.6e3)),
         (500.0, 147e3),
     ),
     32: (
         (40.0, parallel(47e3, 402e3)),
-        (100.0, 113e3),
+        (100.0, 115e3),
         (500.0, 1.24e6),
     ),
 }
