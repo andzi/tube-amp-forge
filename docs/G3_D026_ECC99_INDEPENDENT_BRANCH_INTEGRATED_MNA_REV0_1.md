@@ -128,3 +128,7 @@ Carry this topology for the next integration stage, but do not replace the appro
 - No SPICE simulation, physical measurement or qualified safety review.
 
 No requirements or approved decisions are changed. G3/G4 gates remain open.
+
+## 9. Follow-on nonlinear cascade
+
+The 1 kHz quasi-static nonlinear cascade using the same independent-branch topology and 975 kΩ per-channel grid-return load is recorded in `docs/G3_D026_ECC99_INDEPENDENT_BRANCH_NONLINEAR_CASCADE_REV0_1.md`. It calculates 0.003703% H2–H10 THD at 1 V RMS RCA output and 0.018595% at 5 V RMS, with peak ECC99 plate dissipation of 2.704 W and 2.785 W per section respectively. This is a separate phase-domain Koren calculation, not SPICE or physical verification; the bias reference remains idealized and tube spread/grid current remain omitted.
