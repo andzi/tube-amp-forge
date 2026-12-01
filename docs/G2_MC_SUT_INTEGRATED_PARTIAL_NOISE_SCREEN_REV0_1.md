@@ -212,3 +212,16 @@ The complete SUT-fed calculation was repeated with a 50 kΩ resistive output ter
 The 50 kΩ termination changes the modeled signal and noise by similar small amounts; partial S/N is effectively unchanged from the 100 kΩ case. The real T-pad resistor network noise versus attenuation setting, VREF source noise, transformer frequency response/core behavior, tube spread, heater hum, B+ ripple and other omitted sources remain excluded.
 
 The calculation scripts now accept an explicit output-load argument and the integrated MC script prints both 100 kΩ and 50 kΩ cases. The scripts were inspected after editing but have not been executed as files in this runtime. The reported 50 kΩ values were independently recalculated in Python from the stated complex transfer and noise equations. No SPICE noise simulation or physical measurement is claimed.
+
+
+## Volume-control interface load clarification — 2026-12-01
+
+Cross-check against `docs/G3_VOLUME_CONTROL_COMPARISON.md`, Section 9, identifies the same load-label interpretation error in the 50 kΩ sensitivity case above. The proposed 50 kΩ matched T-pad is preceded by a fixed 50 kΩ series resistor and followed by a 50 kΩ buffer input termination. With all variable T sections bypassed at maximum volume, the SUT/MM phono output therefore sees approximately 100 kΩ (50 kΩ series + 50 kΩ buffer input), before source resistance and parasitics.
+
+Accordingly:
+- The 100 kΩ output-load case is the appropriate first-order maximum-volume candidate for the documented interface.
+- The 50 kΩ case remains a direct-termination sensitivity calculation only; it is not the load presented by the complete documented T-pad interface at maximum volume.
+- The previous description of the 50 kΩ case as representing the T-pad input termination is withdrawn. No tabulated noise values are changed.
+- The T-pad ladder's own resistor noise remains code-dependent and is not included in this SUT-fed partial budget; it requires a separate state-dependent network-noise calculation.
+
+This is a cross-document engineering correction, not approval of the T-pad architecture or any phono load.
