@@ -197,3 +197,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 133. [G2 ECC99 manufacturer-capacitance / Koren-subcircuit audit](docs/G2_ECC99_MANUFACTURER_CAPACITANCE_MODEL_AUDIT_REV0_1.md)
 
 134. [Reproducible ECC99 capacitance-model audit calculation](analysis/phono/ecc99_capacitance_model_audit.py)
+
+135. [JJ ECC99 typical-capacitance LTspice wrappers](simulation/models/JJ_ECC99_JJ_TYPICAL_CAPS.lib)
