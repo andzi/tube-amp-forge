@@ -73,7 +73,12 @@ def current_at_node(vin, vnode):
 
     if residual(0.0) <= 0.0:
         return 0.0
-    return brentq(residual, 0.0, 0.1, xtol=1e-13, rtol=1e-12)
+    # Ensure the upper bracket drives Vpk <= 0, where the model current is zero.
+    # A fixed 0.1 A bound does not bracket the equation at low trial-node
+    # voltages during the outer node solve, because the ideal Koren law allows
+    # unrealistically large positive-grid current at those intermediate points.
+    upper = max(0.1, (BPLUS_V - vnode) / R_BALLAST_OHM + 1e-3)
+    return brentq(residual, 0.0, upper, xtol=1e-13, rtol=1e-12)
 
 
 def solve_phase(vin, r_k, v_common_q):
