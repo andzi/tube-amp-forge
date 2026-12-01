@@ -1199,3 +1199,20 @@ This confirms the numerical model result is reproducible with the corrected impl
 - [ ] The web-rendered pages are not original source files in the repository/runtime. Archive the original PDF bytes, record SHA-256, preserve native-resolution graph images and digitize with calibrated axes before entering curve points.
 
 Source inspection improves confidence in the transcribed specifications but does not count as calibrated curve digitization, model validation or simulation.
+
+
+## G2 ECC99 Q3 loading / Q4 grid-return correction — 2026-12-01
+
+- [x] Found that the ECC99 Q4 200 kΩ grid-return resistor was omitted from the Q3 AC load in the previous full-chain headroom calculation. Q3 source resistance is approximately 49.72 kΩ; changing its return load from 1 MΩ to 200 kΩ reduces Q3 gain from 67.109 to 56.420 V/V (−1.507 dB).
+- [x] Corrected the 5× Quintet Red / LL1941 1:16 Q4 grid drive for 200 kΩ from 4.6006 to 3.8678 V RMS; Q4 peak Vgk becomes −2.030 V. Q2 remains limiting at −0.619 V.
+- [x] Compared 200 kΩ, 330 kΩ, 470 kΩ and 1 MΩ Q4 grid returns, including Q3 loading, gain, headroom, resistor noise and coupling-capacitor time constant.
+- [x] Carried 470 kΩ as the leading provisional analysis candidate: 4.3673 V RMS Q4 drive, peak Vgk=−1.324 V, output-referred grid-return resistor noise 1.102 µV RMS, 11.43 s coupling time constant, and 1.874 V RMS system output at +10 dB line gain.
+- [x] Recalculated the 470 kΩ Q4 nonlinear screen at 8192 phases: 4.10014 V RMS output, 1.13940–1.36327 mA per-section current, H2–H10 THD=0.041981% (Koren model only).
+- [x] Corrected the Q4 grid-return resistor noise calculation to include Q3 source resistance and the 22 µF coupling capacitor; the 200 kΩ option changes from the invalid ideal-source 7.494 µV RMS estimate to 1.497 µV RMS output-referred.
+- [x] Added docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md and analysis/phono/ecc99_q3_loading_full_chain_correction.py.
+- [x] Updated the ECC99 candidate screen script to accept explicit Q4 grid-drive and grid-return values.
+- [ ] Verify the candidate sweep script end-to-end in a local Python runtime; the key equations and 8192-phase nonlinear calculation were independently evaluated, but the committed CLI script itself has not yet been executed as a file.
+- [ ] Confirm JJ ECC99 maximum grid-circuit resistance or obtain a defensible engineering basis; the current JJ datasheet does not state this limit.
+- [ ] Recalculate integrated MM/MC gain/noise/overload using the selected, user-approved grid-return value; revisit the provisional +10 dB line gain against the 2.00 V reference.
+
+The 470 kΩ value is a proposal for continued analysis, not an approved circuit value. No LTspice simulation, physical measurement or safety review was performed. G2 remains OPEN.
