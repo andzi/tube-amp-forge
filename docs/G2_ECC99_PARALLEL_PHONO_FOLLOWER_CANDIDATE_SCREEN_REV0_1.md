@@ -153,3 +153,14 @@ The original full-chain 1 kHz headroom calculation used Q3 gain with a 1 MΩ AC 
 The 4.6006 V RMS input used in the original Q4 nonlinear screen is retained as a standalone, more severe follower stress case; it is not the actual full-chain Q4 drive after this loading is included. The corrected 5× Quintet Red / LL1941 1:16 full-chain Q4 grid drive is 3.8678 V RMS. The 200 kΩ grid-return resistor noise calculation has also been corrected to include the finite Q3 source resistance and 22 µF coupling capacitor; the output-referred contribution is 1.497 µV RMS, not the earlier ideal-source 7.494 µV RMS.
 
 The full-chain gain and headroom correction is recorded separately in docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md and analysis/phono/ecc99_q3_loading_full_chain_correction.py. These remain analytical Koren/small-signal calculations; no LTspice run or physical measurement is claimed.
+
+
+## Reproducible loaded-chain Q4 case — 2026-12-01
+
+The exploratory follower script now accepts --input-rms and --grid-return-ohm. For the leading 470 kΩ full-chain candidate, use:
+
+```bash
+python analysis/phono/ecc99_parallel_phono_follower_screen.py --input-rms 4.367345 --grid-return-ohm 470000
+```
+
+This evaluates the corrected 5× Quintet Red / LL1941 1:16 Q4 drive for the 470 kΩ grid-return option. The 4.6006 V RMS default remains a separate standalone stress case. The finite Q3 source impedance is included in the grid-return resistor-noise calculation.
