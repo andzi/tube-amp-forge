@@ -1534,3 +1534,16 @@ Commits: `165ed64c41863de976c5446f6a9c2abe598cdefd` (script), `b26413c86ca5b9f3d
 - [x] Added `docs/G1_D026_ECC83_RESISTOR_NOISE_MNA_REV0_1.md` and `analysis/line_stage/d026_ecc83_resistor_noise_mna.py`; indexed both in README.md.
 
 Commits: `14382739cb64f23cf0e138f4da938adec85473e8` (script), `ea17bb84ca0e727e6383cb29c1fa9a0789ec17ea` (report), and `3c92a72017c1ebe324ca7387f52c4da6eb4d65b6` (README index). The resistor-noise MNA equations and reported values were independently evaluated in the analysis runtime. The committed script was inspected but not executed from a project checkout. The result is a D-026 internal-output partial only; downstream stage noise, E88CC buffer, tone network, source selector, relay contacts, heater/PSU/layout noise, microphonics, grid current, tube spread and ageing remain excluded. No SPICE noise simulation, physical measurement, PERF-006 verification, design approval or G1 gate closure is claimed.
+
+## G3 low-loss passive bass/treble network candidate — 2026-12-01
+
+- [x] Re-parameterized the traceable James-family passive topology into a new symmetric/restricted-range candidate; explicitly not represented as a reproduction of ESP Figure 3.
+- [x] Candidate values: R1=10 kΩ, R2=R6=20 kΩ linear pots, R3=10 kΩ, R4=680 Ω, R5=1.5 MΩ, C1=C2=51 nF, C3=C4=2.0 nF.
+- [x] Loaded complex MNA with 150 Ω assumed source, D-026 1 MΩ // 18.661 pF stress equivalent: flat at 50%/50%, −6.513 dB at 1 kHz; 0.1331 dB peak-to-peak over 10 Hz–50 kHz.
+- [x] Control sweep: maximum simultaneous boost +5.662 dB and maximum cut −8.070 dB relative to flat over 10 Hz–50 kHz.
+- [x] Output impedance flat: 10.86 kΩ at 20 Hz, 6.13 kΩ at 1 kHz, 2.90 kΩ at 20 kHz and 2.77 kΩ at 50 kHz. Worst D-026 capacitive-load increment across control settings at 50 kHz is 0.0717 dB, below the provisional 0.10 dB allocation.
+- [x] Conditional maximum-volume connector gain allocation is +9.076 dB, within PERF-011's +6 to +12 dB range, using current candidate gain terms only.
+- [x] 2,000-sample Monte Carlo (seed 20261201; fixed resistors ±5%, pot totals ±20%, capacitors ±10%, wiper positions 0.48–0.52, independent uniform distributions) gives 95th-percentile flat-response ripple 0.438 dB and 99th-percentile 0.494 dB; matched capacitor pairs improve these percentiles to 0.369 / 0.432 dB.
+- [x] Added `docs/G3_SYMMETRIC_JAMES_TONE_NETWORK_CANDIDATE_REV0_1.md` and `analysis/volume_control/symmetric_james_tone_network_candidate.py`; indexed both in README.md.
+
+Commits: `0685e93706617fa8abd43382bc37c0f569574845` (script), `3cfb8645f18e3f01d2e7e203e4f42be3ffd8d74f` (report), and `2ca01b0c6053db9f9493051e7f689b5870bbcbfd` (README index). The MNA and Monte Carlo results were independently evaluated in the analysis runtime; the committed script was inspected but not executed from a project checkout. The 150 Ω source and constant 18.661 pF D-026 stress load are assumptions. Exact D-026 input admittance, resistor/wiper noise, component production distributions, direct-bypass matching, full-system response and stability integration remain open. No requirements or approved decisions changed; no SPICE simulation, physical measurement or G3 gate approval is claimed.
