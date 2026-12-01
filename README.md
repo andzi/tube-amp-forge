@@ -193,3 +193,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 131. [G2 1 kHz full-chain headroom with ECC99 Q4](docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md)
 
 132. [G2 E88CC Q2 RIAA-follower bias sensitivity](docs/G2_E88CC_Q2_FOLLOWER_BIAS_SENSITIVITY_REV0_1.md)
+
+133. [G2 ECC99 manufacturer-capacitance / Koren-subcircuit audit](docs/G2_ECC99_MANUFACTURER_CAPACITANCE_MODEL_AUDIT_REV0_1.md)
