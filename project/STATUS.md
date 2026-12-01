@@ -1865,3 +1865,13 @@ This is a first-order analytical requirement calculation, not a measurement or p
 - [x] Added `analysis/phono/e88cc_mm_selectable_load_headroom.py` and `docs/G2_LL1941_E96_SELECTABLE_LOAD_Q1_Q2_HEADROOM_REV0_1.md`; indexed both in README.md.
 
 The screen shows no Q1/Q2 approximate Vgk=0 crossing at 1 kHz and 5× for the evaluated networks. This is only a first-two-stage analytical screen: Q3/Q4, line-stage overload, full-band RIAA response, grid current, transformer Lm/core behavior and physical response remain unassessed. DL-103 40 Ω rows are sensitivity-only and violate its ≥100 Ω recommended load. No SPICE simulation, physical test, ratio/load approval or G2 gate closure is claimed.
+
+
+## G2 corrected E96-load full-chain 1 kHz overload screen — 2026-12-02
+
+- [x] Extended the corrected selectable-load SUT input signals through the four-triode E88CC/ECC83S chain and passive N1 RIAA harmonic transfer for ten cartridge/ratio/load combinations that satisfy the cited cartridge minimum-load recommendations.
+- [x] Calculated Q3/Q4 Vgk trajectories, Q4 current/dissipation/cathode-resistor power, phono output and H2–H10 THD at the 5×, 1 kHz stress point.
+- [x] Repeated all ten cases at 4096 and 8192 phase samples; output/THD and peak-Vgk values converge to floating-point precision.
+- [x] Added `analysis/phono/mm_full_chain_selectable_load_1khz.py` and `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`; indexed both in README.md.
+
+The screen identifies Q4 as closer to the approximate Vgk=0 marker than Q3 in all ten cases; no positive-grid crossing is predicted at 1 kHz, but grid current is absent from the model. The 1:32 Quintet Red 500 Ω case reaches 9.27 V RMS at the phono output and 0.404% modeled H2–H10 THD under the 5× assumption, making downstream headroom and distortion review mandatory. No full-band overload validation, SPICE run, physical test, ratio/load approval or G2 gate closure is claimed.
