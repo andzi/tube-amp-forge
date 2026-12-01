@@ -211,3 +211,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 142. [G2 LL1941 loaded magnetizing-inductance requirement envelope](docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md)
 143. [Reproducible LL1941 loaded magnetizing-inductance requirement calculation](analysis/phono/ll1941_loaded_lm_requirement.py)
+
+144. [G2 LL1941 PH-003 load resistor tolerance screen](docs/G2_LL1941_LOAD_RESISTOR_TOLERANCE_REV0_1.md)
+145. [Reproducible LL1941 load resistor tolerance calculation](analysis/phono/ll1941_load_resistor_tolerance.py)
