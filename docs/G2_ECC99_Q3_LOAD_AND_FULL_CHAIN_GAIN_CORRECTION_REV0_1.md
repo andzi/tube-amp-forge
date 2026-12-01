@@ -153,3 +153,17 @@ Using the corrected 8192-phase quasi-static Koren calculation at 4.367345 V RMS 
 - Output peak: −5.794 V to +5.803 V around the quiescent node.
 
 This was independently recalculated with the corrected node-dependent inner current-root bracket. It remains a quasi-static, unvalidated Koren-model result; grid current, clipping recovery, tube variation and parasitic transient behavior are not represented. No LTspice simulation or physical measurement was performed.
+
+
+## 10. Conditional MM/MC reference output levels at 470 kΩ
+
+Using the conditional 40.6487 dB phono gain for the 470 kΩ grid-return option and the provisional +10 dB line gain:
+
+| Source reference | Cartridge/SUT output | Phono output | System output |
+|---|---:|---:|---:|
+| Ortofon 2M Red MM | 5.500 mV RMS | 0.5927 V RMS | 1.874 V RMS |
+| Denon DL-103 / LL1941 1:16 | 3.899 mV RMS | 0.4201 V RMS | 1.329 V RMS |
+| Ortofon Quintet Red / LL1941 1:16 | 7.610 mV RMS | 0.8200 V RMS | 2.593 V RMS |
+| Ortofon Quintet Red / LL1941 1:32 | 13.726 mV RMS | 1.4790 V RMS | 4.677 V RMS |
+
+These are linear reference-level extrapolations, not overload or maximum-output results. The 5× stress screen is separate. The 1:16 ratio remains the more conservative MC gain option among these two SUT ratios; the 1:32 output may impose greater downstream line-stage headroom demands.
