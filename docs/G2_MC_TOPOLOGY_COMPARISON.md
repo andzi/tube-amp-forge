@@ -219,9 +219,9 @@ Carry 1:16 as the conservative shared LL1941 ratio candidate for the two referen
 
 ## Shared MM/RIAA final-follower overload correction — 2026-11-30T23:58:00+02:00
 
-The existing ECC83S final follower is overloaded even at the 2M Red MM reference level and Quintet Red LL1941 1:16 reference level. The detailed 1 kHz boundary calculation is in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md. Its approximate Q4 grid limit is 0.541 V RMS, corresponding to 0.526 V RMS phono output. The present MM and MC reference levels exceed this boundary, so the shared MM/RIAA chain cannot be carried forward with the existing Q4 operating point.
+The earlier ECC83S final-follower overload conclusion has been withdrawn. It treated the Q4 cathode as fixed and applied the full grid signal to Vgk. The corrected phase-resolved Koren calculation in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md shows the ECC83S cathode follower remains below Vgk=0 at the cited 1 kHz reference and 5× stress cases, including Quintet Red / LL1941 1:16 and 1:32. The former 0.541 V RMS grid limit is invalid.
 
-The previous 1:16 SUT ratio recommendation remains only a loading/first-follower screen; it does not establish full-chain overload capability. Redesign the final follower first, then repeat the ratio and full-chain overload comparison. No replacement tube or operating point is approved.
+The original ECC83S Q4 remains the reference candidate pending complete loading, full-band overload, noise and tolerance analysis. The ECC99 parallel follower is an optional exploratory alternative, not a required redesign. The 1:16 SUT ratio recommendation remains a conservative loading choice; 1:32 remains conditional for the Quintet Red because its higher output still needs line-stage and transformer overload checks. No replacement tube or operating point is approved.
 
 
 ## LL1941 ratio disposition after ECC99 Q4 redesign — 2026-11-30T23:59:58+02:00
