@@ -20,11 +20,13 @@ The existing full-chain calculation script, analysis/phono/mm_full_chain_1khz_sc
 - B+ = 250 V.
 - Grid reference = +80 V.
 - Cathode resistor = 40.2 kΩ.
-- Output load = 100 kΩ, AC-coupled through 22 µF.
+- Existing analytical load = 100 kΩ, AC-coupled through 22 µF.
+- Architecture candidate load = 50 kΩ, representing the proposed 50 kΩ matched T-pad input termination; this volume-control interface is not approved.
 - Koren-model quiescent current = 2.00907 mA.
 - Cathode voltage = 80.76476 V.
 - Quiescent Vgk = −0.76476 V.
-- Loaded 1 kHz small-signal grid-to-output gain = 0.97310 V/V.
+- Loaded 1 kHz small-signal grid-to-output gain = 0.97310 V/V into 100 kΩ and 0.96838 V/V into 50 kΩ.
+- Small-signal output resistance estimate = 489 Ω.
 
 The phase calculation solves the nonlinear triode current and cathode node for each point of the input sine. It calculates Vgk as grid voltage minus the solved cathode voltage. This is a quasi-static model; no grid-current law is present.
 
@@ -41,7 +43,18 @@ The previous report divided the quiescent Vgk by √2 to obtain a 0.5408 V RMS g
 
 At 5×, all four cases remain below Vgk=0 in this 1 kHz Koren calculation. The 1:32 Quintet case has the smallest Q4 negative-grid margin, approximately 0.455 V, but it does not cross the approximate boundary in this model. This is not a production margin and does not include tube spread, grid current, frequency-dependent loading or transient behavior.
 
-For an additional cross-check, the existing integrated MM calculation reports the 2M Red 10× case with final-follower Vgk from approximately −1.024 to −0.517 V. This is consistent with the phase-resolved follower calculation: even at this 1 kHz stress point the model remains negative, although the margin is reduced.
+For the proposed 50 kΩ matched T-pad input termination, the same phase solver gives the following 5× results:
+
+| Source case | Q4 output at 50 kΩ | H2–H10 Q4 stage THD | Q4 instantaneous Vgk range |
+|---|---:|---:|---:|
+| Ortofon 2M Red MM | 3.220 V RMS | 0.01794% | −0.915 to −0.618 V |
+| Denon DL-103, LL1941 1:16 | 2.285 V RMS | 0.01271% | −0.871 to −0.660 V |
+| Ortofon Quintet Red, LL1941 1:16 | 4.455 V RMS | 0.02492% | −0.974 to −0.562 V |
+| Ortofon Quintet Red, LL1941 1:32 | 8.035 V RMS | 0.04577% | −1.148 to −0.403 V |
+
+The 50 kΩ load reduces the 1 kHz small-signal gain from 0.97310 to 0.96838 V/V (approximately 0.042 dB) and increases modelled stage distortion modestly, but all four 5× cases remain below Vgk=0. The output impedance is approximately 489 Ω, small relative to 50 kΩ; actual T-pad termination and switching parasitics still require an integrated load model.
+
+For an additional cross-check, the existing integrated MM calculation reports the 2M Red 10× case with final-follower Vgk from approximately −1.024 to −0.517 V at the 100 kΩ load. This is consistent with the phase-resolved follower calculation: even at this 1 kHz stress point the model remains negative, although the margin is reduced.
 
 ## 4. Corrected engineering interpretation
 
