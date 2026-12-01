@@ -230,6 +230,9 @@ Using the E96 load arrangements above, the LL1941 DCR model, cartridge nominal o
 | DL-103 / 1:16 | 40.009 Ω | 2.255 mV RMS | 0.264 V RMS | 0.835 V RMS |
 | DL-103 / 1:16 | 100.240 Ω | 3.348 mV RMS | 0.392 V RMS | 1.240 V RMS |
 | DL-103 / 1:16 | 498.514 Ω | 4.422 mV RMS | 0.518 V RMS | 1.637 V RMS |
+| DL-103 / 1:32 | 40.045 Ω | 4.730 mV RMS | 0.554 V RMS | 1.751 V RMS |
+| DL-103 / 1:32 | 100.214 Ω | 6.820 mV RMS | 0.799 V RMS | 2.525 V RMS |
+| DL-103 / 1:32 | 499.629 Ω | 8.878 mV RMS | 1.039 V RMS | 3.287 V RMS |
 | Quintet Red / 1:16 | 40.009 Ω | 6.397 mV RMS | 0.749 V RMS | 2.369 V RMS |
 | Quintet Red / 1:16 | 100.240 Ω | 7.297 mV RMS | 0.854 V RMS | 2.702 V RMS |
 | Quintet Red / 1:16 | 498.514 Ω | 7.851 mV RMS | 0.919 V RMS | 2.907 V RMS |
@@ -251,6 +254,9 @@ The SUT load changes the loaded secondary voltage and therefore the frequency-de
 | DL-103 / 1:16 | 40.009 Ω | Below 20 Hz | Below 20 Hz | No crossing above 20 Hz in this model |
 | DL-103 / 1:16 | 100.240 Ω | 25.41 Hz | Below 20 Hz | Q4 |
 | DL-103 / 1:16 | 498.514 Ω | 55.08 Hz | Below 20 Hz | Q4 |
+| DL-103 / 1:32 | 40.045 Ω | 62.05 Hz | Below 20 Hz | Q4 |
+| DL-103 / 1:32 | 100.214 Ω | 105.11 Hz | Below 20 Hz | Q4 |
+| DL-103 / 1:32 | 499.629 Ω | 145.92 Hz | Below 20 Hz | Q4 |
 | Quintet Red / 1:16 | 40.009 Ω | 96.68 Hz | Below 20 Hz | Q4 |
 | Quintet Red / 1:16 | 100.240 Ω | 114.56 Hz | Below 20 Hz | Q4 |
 | Quintet Red / 1:16 | 498.514 Ω | 125.51 Hz | Below 20 Hz | Q4 |
@@ -272,6 +278,9 @@ Using the E96 secondary-load arrangements from Section 13, the 50 kΩ proposed p
 | DL-103 / 1:16 | 40.009 Ω | 66.121 µV | 120.047 µV | 0.263 V | 66.80 dB |
 | DL-103 / 1:16 | 100.240 Ω | 80.462 µV | 128.505 µV | 0.389 V | 69.62 dB |
 | DL-103 / 1:16 | 498.514 Ω | 92.348 µV | 136.262 µV | 0.513 V | 71.51 dB |
+| DL-103 / 1:32 | 40.045 Ω | 131.373 µV | 165.221 µV | 0.543 V | 70.33 dB |
+| DL-103 / 1:32 | 100.214 Ω | 156.891 µV | 186.156 µV | 0.776 V | 72.39 dB |
+| DL-103 / 1:32 | 499.629 Ω | 178.003 µV | 204.265 µV | 1.001 V | 73.80 dB |
 | Quintet Red / 1:16 | 40.009 Ω | 40.717 µV | 108.154 µV | 0.748 V | 76.79 dB |
 | Quintet Red / 1:16 | 100.240 Ω | 43.482 µV | 109.225 µV | 0.853 V | 77.85 dB |
 | Quintet Red / 1:16 | 498.514 Ω | 45.098 µV | 109.878 µV | 0.917 V | 78.43 dB |
