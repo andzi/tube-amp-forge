@@ -62,7 +62,7 @@ e_rms^2 = [3.5e-20/(sigma*gm)]*(f2-f1)
 Using gm = 11.143 mS, Ia = 12.007 mA, sigma = 0.6, K = 6.2e-14 and 200 Hz–20 kHz:
 
 - White contribution: 0.3220 µV RMS.
-- Flicker contribution: 0.5759 µV RMS.
+- Flicker contribution: 0.5758 µV RMS.
 - Combined grid-referred estimate: 0.6597 µV RMS.
 
 The follower gain estimate is 0.959813, so its output noise estimate is approximately 0.6332 µV RMS over 200 Hz–20 kHz. This estimate excludes grid-current noise, microphonics, heater coupling, B+ noise and actual tube-to-tube variation.
@@ -81,7 +81,7 @@ Under that conditional transfer:
 - E88CC buffer intrinsic noise, 200 Hz–20 kHz: 3.979 µV RMS at the RCA connector.
 - RSS of these two uncorrelated contributions: 17.445 µV RMS.
 
-For reference, the T-pad thermal contribution alone over 20 Hz–20 kHz is 17.064 µV RMS at the RCA connector. Do **not** RSS-combine this 20 Hz–20 kHz value with the 200 Hz–20 kHz tube estimate; the bandwidths differ.
+For reference, the T-pad thermal contribution alone over 20 Hz–20 kHz is 17.062 µV RMS at the RCA connector. Do **not** RSS-combine this 20 Hz–20 kHz value with the 200 Hz–20 kHz tube estimate; the bandwidths differ.
 
 The 17.445 µV figure is a partial, unweighted 200 Hz–20 kHz estimate, not total output noise and not an A-weighted PERF-006 result. It excludes the passive tone-network resistor noise, D-026 tube noise, RCA output-stage noise, PSU/heater coupling, relay/layout coupling and all other stages. XLR output-referred noise is not calculated because the active XLR feedback/output transfer is not yet designed.
 
