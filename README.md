@@ -247,3 +247,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 166. [G1 D-026 ECC83S series-grid-source tube-noise MNA screen](docs/G1_D026_ECC83_SERIES_GRID_NOISE_MNA_REV0_1.md)
 167. [Reproducible D-026 series-grid-source noise MNA calculation](analysis/line_stage/d026_ecc83_series_grid_noise_mna.py)
+
+168. [G1 D-026 ECC83S resistor thermal-noise MNA screen](docs/G1_D026_ECC83_RESISTOR_NOISE_MNA_REV0_1.md)
+169. [Reproducible D-026 resistor thermal-noise MNA calculation](analysis/line_stage/d026_ecc83_resistor_noise_mna.py)
