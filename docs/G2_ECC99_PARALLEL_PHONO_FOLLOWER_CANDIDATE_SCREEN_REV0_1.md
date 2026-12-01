@@ -64,12 +64,13 @@ The model predicts that the candidate remains below Vgk=0 for this stress case. 
 
 JJ's ECC99 datasheet gives typical Cgk=5.8 pF and Cga=5.1 pF. For a cathode follower the plate is at AC ground, so the correct first-order grid input capacitance is Cga + Cgk(1−Av), not Cgk + Cga(1−Av). The earlier candidate screen used the reversed assignment and is corrected here. With the calculated 1 kHz follower gain Av=0.93884, Cgrid≈5.455 pF.
 
-A 1 MΩ grid-return resistor would produce an approximate 29.2 kHz RC pole and about −1.72 dB attenuation at 20 kHz. A 200 kΩ candidate gives:
-- RC pole approximately 145.9 kHz.
-- Grid-resistor-only attenuation approximately −0.0809 dB at 20 kHz.
-- Johnson-noise contribution approximately 7.494 µV RMS, output-referred, 200 Hz–20 kHz at 293.15 K.
+If treated as an isolated resistor-capacitance pole with an ideal zero-impedance source, a 1 MΩ grid return would give approximately 29.2 kHz and −1.72 dB at 20 kHz; 200 kΩ would give approximately 145.9 kHz and −0.0809 dB. These are not the actual loaded-chain figures.
 
-The 200 kΩ value remains a proposal. The reference-source noise and output impedance, actual tube/socket capacitance, and the complete high-frequency response still require calculation.
+The Q3 ECC83S plate source resistance is approximately 180 kΩ || 68.7 kΩ = 49.72 kΩ. With the 200 kΩ Q4 grid return, the effective resistance driving the Q4 input capacitance is approximately 39.82 kΩ, giving a loaded pole of approximately 732.7 kHz and only −0.00323 dB additional attenuation at 20 kHz. However, the 200 kΩ grid return loads the Q3 plate and reduces Q3 gain by approximately 1.507 dB relative to the earlier 1 MΩ load assumption.
+
+The Q4 grid-return resistor's thermal noise must also include the finite Q3 source impedance. With the 22 µF coupling capacitor, the calculated resistor-only contribution is approximately 1.497 µV RMS, output-referred, 200 Hz–20 kHz at 293.15 K. The earlier 7.494 µV estimate assumed an ideal zero-impedance source and is superseded.
+
+The 200 kΩ value remains a proposal. Reference-source noise, Q3 tube/resistor noise, actual tube/socket capacitance and the complete high-frequency response still require calculation.
 
 ## 6. Power and heater impact
 
@@ -143,3 +144,12 @@ A reproducibility check found that the original inner current solver used a fixe
 The script now sets its upper current bound high enough to force Vpk≤0 at the trial node, where the model current is zero. The full 8192-phase sweep was independently rerun with this corrected bracket and the corrected cathode-follower capacitance equation. At the −7.5 V exploratory point it reproduces Ia=1.25124 mA/section, Rk=34.9543 kΩ, output=4.31913 V RMS, section current range 1.13343–1.36926 mA and H2–H10 THD=0.044239%. The solver bracket is only a numerical device; the unrealistic intermediate positive-grid current is not a physical operating condition and does not constitute a grid-current model.
 
 The earlier reported DC and quasi-static values are numerically reproduced by the corrected implementation, but the prior checked-in script was not executable over its full requested sweep with its fixed bracket. No LTspice simulation, grid-current model, physical measurement or manufacturer-curve validation has been performed.
+
+
+## Q3 source-loading and grid-return-noise correction — 2026-12-01
+
+The original full-chain 1 kHz headroom calculation used Q3 gain with a 1 MΩ AC load, while the proposed ECC99 Q4 grid return is 200 kΩ. This was inconsistent: the Q4 grid-return resistor is connected to the Q3 plate through the 22 µF coupling capacitor and loads Q3. The Q3 source resistance is approximately 49.72 kΩ; changing its external load from 1 MΩ to 200 kΩ changes the effective plate load from 47.37 kΩ to 39.82 kΩ. The Q3 gain therefore falls from 67.109 to 56.420 V/V (−1.507 dB).
+
+The 4.6006 V RMS input used in the original Q4 nonlinear screen is retained as a standalone, more severe follower stress case; it is not the actual full-chain Q4 drive after this loading is included. The corrected 5× Quintet Red / LL1941 1:16 full-chain Q4 grid drive is 3.8678 V RMS. The 200 kΩ grid-return resistor noise calculation has also been corrected to include the finite Q3 source resistance and 22 µF coupling capacitor; the output-referred contribution is 1.497 µV RMS, not the earlier ideal-source 7.494 µV RMS.
+
+The full-chain gain and headroom correction is recorded separately in docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md and analysis/phono/ecc99_q3_loading_full_chain_correction.py. These remain analytical Koren/small-signal calculations; no LTspice run or physical measurement is claimed.
