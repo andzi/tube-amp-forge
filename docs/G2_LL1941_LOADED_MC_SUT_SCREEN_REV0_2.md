@@ -337,11 +337,11 @@ R_{eq}=(R_c+R_{p,DCR})\parallel
 \frac{R_{sec,total}+R_{s,DCR}}{n^2}.
 \]
 
-A −1 dB response at 10 Hz corresponds to (f_c=5.09\) Hz. If the datasheet’s 10 Ω source is external to the primary winding, the 1:16 primary DCR adds 1.6 Ω, giving the indicative lower bound (L_m\geq0.363\) H. If the 10 Ω condition already includes winding DCR, the corresponding value is 0.313 H. Neither value is a measured LL1941 inductance.
+A −1 dB response at 10 Hz corresponds to \(f_c=5.09\ \mathrm{Hz}\). If the datasheet’s 10 Ω source is external to the primary winding, the 1:16 primary DCR adds 1.6 Ω, giving the indicative lower bound \(L_m\geq0.363\ \mathrm{H}\). If the 10 Ω condition already includes winding DCR, the corresponding value is 0.313 H. Neither value is a measured LL1941 inductance.
 
 Using 0.363 H as the simple-model lower-bound scenario, the estimated 20 Hz attenuation for the 1:16 configuration is:
 
-| Cartridge | Secondary load | Reflected primary load | (R_{eq}) | Modelled 20 Hz attenuation |
+| Cartridge | Secondary load | Reflected primary load | \(R_{eq}\) | Modelled 20 Hz attenuation |
 |---|---:|---:|---:|---:|
 | DL-103 | fixed 47 kΩ | 184.4 Ω | 33.94 Ω | −1.92 dB |
 | DL-103 | 40.009 Ω cartridge load | 38.40 Ω | 19.97 Ω | −0.76 dB |
@@ -352,8 +352,10 @@ Using 0.363 H as the simple-model lower-bound scenario, the estimated 20 Hz atte
 | Quintet Red | 100.240 Ω cartridge load | 98.40 Ω | 7.91 Ω | −0.13 dB |
 | Quintet Red | 498.514 Ω cartridge load | 498.40 Ω | 8.45 Ω | −0.15 dB |
 
-The corresponding (L_m) required to keep this simple model within 1 dB at 20 Hz is 0.312 H / 0.458 H / 0.600 H for the DL-103 at 40 / 100 / 500 Ω, and 0.110 H / 0.124 H / 0.132 H for the Quintet Red at those loads. These are model-derived requirements, not measured transformer parameters.
+The corresponding \(L_m\) required to keep this simple model within 1 dB at 20 Hz is 0.312 H / 0.458 H / 0.600 H for the DL-103 at 40 / 100 / 500 Ω, and 0.110 H / 0.124 H / 0.132 H for the Quintet Red at those loads. These are model-derived requirements, not measured transformer parameters.
 
 This result indicates that the DL-103’s 40 Ω source resistance can make the loaded 1:16 low-frequency response materially more sensitive to (L_m) and selected load than the open-circuit 10 Ω test suggests. The Quintet Red’s lower source resistance is less demanding in this simple model. The actual (L_m), core loss, winding topology and loaded response remain unknown.
 
-**Do not apply the 1:16 (L_m) bound to 1:32.** The primary is reconfigured from series to parallel, the effective primary turns/inductance change, and the datasheet gives no 1:32 frequency-response condition. The flat-SUT assumption in Sections 14–15 is therefore a conditional overload/noise comparison, not a loaded-response prediction. Any actual low-frequency attenuation would reduce the signal and improve overload margin while simultaneously causing response error. A loaded sweep with the actual cartridge-source impedance, selected load and cable/input capacitance is required.
+**Do not apply the 1:16 \(L_m\) bound to 1:32.** The primary is reconfigured from series to parallel, the effective primary turns/inductance change, and the datasheet gives no 1:32 frequency-response condition. With two identical, perfectly coupled primary halves, the ideal winding relation is \(L_{m,1:32}=L_{m,1:16}/4\). Applying that relation to the 0.363 H 1:16 lower-bound scenario would give \(L_{m,1:32}\approx0.0907\ \mathrm{H}\). In the same simple loaded model this would imply approximately −6.1 to −10.7 dB at 20 Hz for the DL-103 across the 40–500 Ω load settings, and −1.14 to −1.49 dB for the Quintet Red. **These are deliberately hypothetical lower-bound scenarios, not a 1:32 response prediction**; the actual parallel-connected magnetizing inductance could be substantially higher, and the datasheet supplies no 1:32 validation.
+
+The flat-SUT assumption in Sections 14–15 is therefore a conditional overload/noise comparison, not a loaded-response prediction. Any actual low-frequency attenuation would reduce the signal and improve overload margin while simultaneously causing response error. A loaded sweep with the actual cartridge-source impedance, selected load and cable/input capacitance is required.
