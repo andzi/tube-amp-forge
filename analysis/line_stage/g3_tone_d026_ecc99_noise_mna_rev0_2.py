@@ -225,7 +225,7 @@ def main():
             print(f"    {label:30s}: {value*1e6:.5f} uV A")
     print(f"\nExternal 10 kOhm load noise alone: {load_a*1e6:.5f} uV A "
           f"(reported separately, not counted as device noise).")
-    print("Excluded: E88CC buffer resistor noise, bias-reference noise, wiper/contact noise, "
+    print("Excluded: E88CC grid-stopper/contact and bias-reference network noise, wiper/contact noise, "
           "PSU/heater/layout noise, noise below 200 Hz and XLR path.")
     print("No SPICE noise simulation, physical measurement or safety review.")
 
