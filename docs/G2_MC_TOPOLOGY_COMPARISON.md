@@ -228,7 +228,7 @@ The original ECC83S Q4 remains the reference candidate pending complete loading,
 
 The ECC99 Q4 full-chain headroom screen was corrected on 2026-12-01 to calculate instantaneous Vgk from grid minus cathode voltage. At 5× Quintet Red / LL1941 1:16, the corrected Q1/Q2/Q3/Q4 maximum Vgk values are approximately −2.410/−1.598/−0.952/−7.129 V. At 1:32 they are approximately −2.380/−1.558/−0.874/−6.838 V. Q3, the bypassed common-cathode post-RIAA stage, is closest to the approximate Vgk=0 marker in both cases. The former Q2/Q4 positive-grid failure conclusions are withdrawn. See docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
 
-Carry LL1941 1:16 as the conservative shared MC ratio candidate, but retain 1:32 as a conditional Quintet Red high-gain option rather than rejecting it on the invalid follower calculation. This is still a 1 kHz Koren-based screen with an assumed 5× signal multiplier, not final nonlinear or frequency-dependent overload validation.
+Carry LL1941 1:16 as the conservative shared MC ratio candidate. Retain 1:32 as a conditional high-gain option for the Quintet Red, and only a nonpreferred DL-103 alternative when a switched secondary load presents at least 100 Ω. The latter still requires source-impedance, loaded-response, noise and overload validation. This is still a 1 kHz Koren-based screen with an assumed 5× signal multiplier, not final nonlinear or frequency-dependent overload validation.
 
 
 ## PH-003 load selection and LL1941 grounding follow-on — 2026-12-01
