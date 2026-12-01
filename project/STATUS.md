@@ -1393,7 +1393,7 @@ The calculation establishes required Lm, not actual LL1941 Lm or loaded response
 Transformer DCR tolerance, relay contact resistance, wiring resistance, cartridge impedance variation and temperature effects remain excluded. This is deterministic corner analysis, not Monte Carlo. No resistor grade, load value, relay topology or circuit is approved.
 
 
-## G2 E88CC direct-active MC noise sensitivity at JJ typical point — 2026-12-01T16:20:00+02:00
+## G2 E88CC direct-active MC noise sensitivity at JJ typical point — 2026-12-01T16:02:33+02:00
 
 - [x] Re-evaluated the existing Blencowe empirical average-triode noise equation at both the preliminary MM candidate point (1.6313 mA, 4.3784 mS) and the JJ E88CC datasheet typical point (15 mA, 12.5 mS).
 - [x] Calculated 200 Hz–20 kHz integrated estimates of 0.55084 µV RMS and 0.70961 µV RMS respectively; the JJ-typical-point estimate is 1.289× the candidate-point estimate.
