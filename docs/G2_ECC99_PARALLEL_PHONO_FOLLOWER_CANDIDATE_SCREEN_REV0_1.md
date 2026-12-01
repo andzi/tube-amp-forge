@@ -55,7 +55,7 @@ The Koren equations were solved over 8192 equally spaced phases for a 4.600 V RM
 | Output | 4.3272 V RMS |
 | Output peak | −6.12 V to +6.12 V |
 | Per-section current range | 2.1768–2.5722 mA |
-| Vgk range | approximately −13.51 V to −0.49 V |
+| Vgk range | superseded; corrected phase solution is −7.901 V to −7.110 V |
 | H2–H10 THD | 0.03741% |
 
 The model predicts that the candidate remains below Vgk=0 for this stress case. It does not model grid current, grid conduction or realistic clipping recovery. The result is not a validated overload or THD prediction.
@@ -127,7 +127,7 @@ This comparison explains why ECC99 is the leading tube-family candidate for furt
 
 ## Bias sweep follow-on — 2026-11-30T23:59:58+02:00
 
-The original −7.0 V case above is retained as the initial exploratory point. The subsequent bias sweep in docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md compares −7.0, −7.5 and −8.0 V. Carry **−7.5 V** as the provisional target for manufacturer-curve validation: modelled output resistance 303 Ω, H2–H10 THD 0.04424%, and approximately 0.994 V negative-grid margin at the 4.6006 V RMS Q4 drive case. The −7.5 V model point is Ia=1.2512 mA per section, Vpk=162.5 V, Rk=34.954 kΩ for the parallel pair.
+The original −7.0 V case above is retained as the initial exploratory point. The subsequent bias sweep in docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md compares −7.0, −7.5 and −8.0 V. Carry **−7.5 V** as the provisional target for manufacturer-curve validation: modelled output resistance 303 Ω, H2–H10 THD 0.04424%, and approximately 0.994 V negative-grid margin at the 4.6006 V RMS Q4 drive case. The −7.5 V model point is Ia=1.2512 mA per section, Vpk=162.5 V, Rk=34.954 kΩ for the parallel pair. Its corrected instantaneous Vgk range at 4.6006 V RMS input is −7.901 to −7.110 V; the former −0.994 V peak estimate is invalid because it ignored cathode tracking.
 
 The calculation script analysis/phono/ecc99_parallel_phono_follower_screen.py has been updated to use the −7.5 V target and the exact 4.6006 V RMS stress input. These values remain exploratory Koren-model outputs and must be replaced/recalculated after JJ curve validation.
 
@@ -164,3 +164,12 @@ python analysis/phono/ecc99_parallel_phono_follower_screen.py --input-rms 4.3673
 ```
 
 This evaluates the corrected 5× Quintet Red / LL1941 1:16 Q4 drive for the 470 kΩ grid-return option. The 4.6006 V RMS default remains a separate standalone stress case. The finite Q3 source impedance is included in the grid-return resistor-noise calculation.
+
+
+## Instantaneous Vgk correction — 2026-12-01
+
+The earlier screen reported Q4 Vgk by adding the full grid-input sine to the quiescent Vgk while treating the cathode as fixed. This is incorrect for a cathode follower. The corrected solver now returns the instantaneous section cathode voltage (common cathode node plus the 22 Ω ballast drop) and calculates Vgk(t)=Vg(t)−Vk(t).
+
+For the 4.600623691 V RMS standalone stress input at the −7.5 V Q-point, the 8192-phase Koren calculation gives Vgk from −7.90097 to −7.10984 V, rather than the previously stated approximately −13.51 to −0.49 V. The DC point, output waveform, current range and H2–H10 THD are unchanged. This corrects only the Vgk interpretation and headroom conclusion.
+
+The solver code is updated in analysis/phono/ecc99_parallel_phono_follower_screen.py. The phase-by-phase equations were independently rerun in Python; the checked-in CLI script itself has not yet been executed as a file in this runtime. No grid-current model, manufacturer-curve validation, LTspice simulation or physical measurement is claimed.
