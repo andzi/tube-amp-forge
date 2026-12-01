@@ -1547,3 +1547,15 @@ Commits: `14382739cb64f23cf0e138f4da938adec85473e8` (script), `ea17bb84ca0e727e6
 - [x] Added `docs/G3_SYMMETRIC_JAMES_TONE_NETWORK_CANDIDATE_REV0_1.md` and `analysis/volume_control/symmetric_james_tone_network_candidate.py`; indexed both in README.md.
 
 Commits: `0685e93706617fa8abd43382bc37c0f569574845` (script), `3cfb8645f18e3f01d2e7e203e4f42be3ffd8d74f` (initial report), `b6328b8c1398c41b13dc7dc976190ffdb233a72c` (corrected exact sweep extrema), and `2ca01b0c6053db9f9493051e7f689b5870bbcbfd` (README index). The MNA and Monte Carlo results were independently evaluated in the analysis runtime; the committed script was inspected but not executed from a project checkout. The 150 Ω source and constant 18.661 pF D-026 stress load are assumptions. Exact D-026 input admittance, resistor/wiper noise, component production distributions, direct-bypass matching, full-system response and stability integration remain open. No requirements or approved decisions changed; no SPICE simulation, physical measurement or G3 gate approval is claimed.
+
+## G3 passive tone network + D-026 combined MNA — 2026-12-01
+
+- [x] Connected the proposed James-family tone network directly to the D-026 external first-grid node through its actual 0.47 µF input coupling capacitor and grid stopper. Removed the previous separate 1 MΩ // 18.661 pF equivalent-C load to avoid double counting.
+- [x] Retained the D-026 three-triode linearization, inter-electrode capacitances, grid returns, coupling networks, 22 pF compensation, 30 kΩ / 22 µF global feedback, 100 kΩ output load and nominal/stress parasitics.
+- [x] Flat-control combined response: nominal 1 kHz gain +16.0834 dB, relative response −0.2376/+0.1055 dB over 10 Hz–50 kHz (0.3430 dB p-p); stress +16.0475 dB, −0.0369/+0.1107 dB (0.1476 dB p-p).
+- [x] Conditional connector gain allocation: +9.0865 dB nominal / +9.0507 dB stress, within PERF-011's +6 to +12 dB range using current candidate gain terms.
+- [x] Recomputed return-ratio stability for flat, both-boost, both-cut and mixed tone settings. Worst stress phase margin 72.59°; worst stress gain margin 21.43 dB. One unity crossover and one descending −180° crossing were found in the 1 Hz–100 MHz scan for each case.
+- [x] Checked the determinant-lemma identity at 1 kHz, unity crossover and phase crossover; maximum residual was below 4.21e−10 in the tested scenarios.
+- [x] Added `docs/G3_D026_COMBINED_TONE_LINE_STAGE_MNA_REV0_1.md` and `analysis/line_stage/g3_tone_d026_combined_mna.py`; indexed both in README.md.
+
+Commits: `36233e6da6af2898df8a59b4bdd853afb7403c05` (script), `37716fa0822d7d21109150e9fb3cffe86b3fe645` (report), and `1028fb2d19c39a95aed3ae11890caf25d2405459` (README index). The combined MNA, stability and determinant-identity calculations were independently evaluated in the analysis runtime; the committed script was inspected but not executed from a project checkout. The 150 Ω source, 10/50 pF output-stage capacitance cases and 5/15 pF internal stray cases remain assumptions. No SPICE simulation, nonlinear transient analysis, physical measurement, PERF-001/PERF-011 verification, design approval or G1/G3 gate closure is claimed.
