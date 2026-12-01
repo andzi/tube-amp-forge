@@ -41,7 +41,8 @@ A-weighted RMS contributions at the RCA connector, 200 Hz–20 kHz:
 | Contribution | Nominal | Stress |
 |---|---:|---:|
 | Maximum-volume T-pad | 12.8296 µV | 12.7803 µV |
-| E88CC buffer intrinsic tube noise | 3.2436 µV | 3.2305 µV |\n| E88CC 6.8 kΩ cathode resistor | 0.1538 µV | 0.1532 µV |
+| E88CC buffer intrinsic tube noise | 3.2436 µV | 3.2305 µV |
+| E88CC 6.8 kΩ cathode resistor | 0.1538 µV | 0.1532 µV |
 | Passive tone-network resistor RSS | 10.9332 µV | 10.8902 µV |
 | D-026 ECC83 tube RSS | 10.5514 µV | 10.5550 µV |
 | D-026 resistor RSS | 10.1966 µV | 14.8384 µV |
@@ -50,12 +51,12 @@ A-weighted RMS contributions at the RCA connector, 200 Hz–20 kHz:
 | ECC99 tube RSS, E88CC coefficient proxy | 0.5984 µV | 0.5984 µV |
 
 Total modeled device partial:
-- Nominal: **22.5891 µV RMS A-weighted** with ECC83-coefficient ECC99 proxy; **22.5921 µV** with E88CC-coefficient proxy.
-- Stress: **24.9852 µV RMS A-weighted** with ECC83-coefficient proxy; **24.9880 µV** with E88CC-coefficient proxy.
+- Nominal: **22.5896 µV RMS A-weighted** with ECC83-coefficient ECC99 proxy; **22.5927 µV** with E88CC-coefficient proxy.
+- Stress: **24.9857 µV RMS A-weighted** with ECC83-coefficient proxy; **24.9885 µV** with E88CC-coefficient proxy.
 
 Unweighted 200 Hz–20 kHz total modeled device partial:
-- Nominal: 28.0445 µV RMS.
-- Stress: 31.1198 µV RMS.
+- Nominal: 28.0452 µV RMS.
+- Stress: 31.1204 µV RMS.
 
 The external 10 kΩ load's own thermal noise is approximately 0.00832 µV RMS A-weighted over the same band after accounting for the low output impedance of the amplifier (about 59–69 Ω). If included in a measured output-noise result, the RSS totals are effectively unchanged at the precision shown (about 22.5896 µV nominal and 24.9857 µV stress). It is not counted as device-generated noise.
 
@@ -70,7 +71,7 @@ The external 10 kΩ load's own thermal noise is approximately 0.00832 µV RMS A-
 ## 5. Exclusions and limitations
 
 Excluded:
-- E88CC cathode-resistor and other buffer resistor noise;
+- E88CC grid-stopper/contact noise and bias-reference source noise/impedance (the 6.8 kΩ cathode resistor is included);
 - bias-reference source noise/impedance, ECC99 heater noise and supply coupling;
 - potentiometer wiper/contact resistance and noise, taper error and stereo gang mismatch;
 - output load noise is reported separately; analyzer/input noise is not modeled;
@@ -85,7 +86,7 @@ No SPICE noise simulation, physical measurement, complete PERF-006 verification 
 
 ## 6. Engineering disposition
 
-Carry **22.59 µV nominal / 24.99 µV stress A-weighted** as the current modeled RCA device-noise partial over 200 Hz–20 kHz, with ECC99 intrinsic noise represented by the stated proxy sensitivity. This is not a PERF-006 result. The remaining major tasks are E88CC buffer resistor/bias noise, bias-reference noise, noise below 200 Hz, XLR-path noise and confirmation of the measurement bandwidth.
+Carry **22.59 µV nominal / 24.99 µV stress A-weighted** as the current modeled RCA device-noise partial over 200 Hz–20 kHz, with ECC99 intrinsic noise represented by the stated proxy sensitivity. This is not a PERF-006 result. The remaining major tasks are E88CC grid-stopper/contact and bias-reference noise, noise below 200 Hz, XLR-path noise and confirmation of the measurement bandwidth.
 
 No requirements or approved decisions are changed; no G1/G3/G4 gate is closed.
 
