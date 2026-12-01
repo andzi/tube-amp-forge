@@ -279,3 +279,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 190. [Integrated G3 + D-026 + independent-branch ECC99 RCA MNA screen](docs/G3_D026_ECC99_INDEPENDENT_BRANCH_INTEGRATED_MNA_REV0_1.md)
 191. [Reproducible independent-branch ECC99 integrated MNA calculation](analysis/line_stage/g3_tone_d026_ecc99_independent_branch_mna.py)
+
+192. [ECC99 independent-branch output coupling capacitor fault voltage and energy screen](docs/G4_ECC99_OUTPUT_CAPACITOR_FAULT_STRESS_REV0_1.md)
+193. [Reproducible ECC99 output capacitor fault stress calculation](analysis/rca/ecc99_output_capacitor_fault_stress.py)
