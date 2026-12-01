@@ -139,7 +139,7 @@ CM_JJ_PF = 3.1 + 1.4*(1.0 + abs(AV1_1K))
 CM_KOREN_PF = 3.7 + 2.3*(1.0 + abs(AV1_1K))
 
 
-def stage_transfer(f):
+def stage_transfer(f, output_load_ohm=100e3):
     s = 1j*2.0*pi*f
     load1 = 1e6 + 1.0/(s*22e-6)
     a1 = cc_gain(GM1, RP1, 100e3, load1, 1.5e3, 0.0, f)
@@ -147,9 +147,9 @@ def stage_transfer(f):
     hr = riaa_node_to_grid(f)
     load3 = 1e6 + 1.0/(s*22e-6)
     a3 = cc_gain(GM3, RP3, 180e3, load3, 1.5e3, 470e-6, f)
-    load4 = 1.0/(s*22e-6) + 100e3
+    load4 = 1.0/(s*22e-6) + output_load_ohm
     a4 = follower_gain(GM4, RP4, 40.2e3, load4)
-    output_coupling = 100e3/load4
+    output_coupling = output_load_ohm/load4
     return a1*a2*hr*a3*a4*output_coupling
 
 
@@ -169,39 +169,44 @@ def db(x):
 
 
 def main():
-    h1k = stage_transfer(1000.0)
-    gain_db = db(h1k)
     frequencies = [10.0*(50000.0/10.0)**(i/30000.0) for i in range(30001)]
-    errors = [db(stage_transfer(f)/h1k/ideal_riaa(f)) for f in frequencies]
-    imax, imin = max(range(len(errors)), key=errors.__getitem__), min(range(len(errors)), key=errors.__getitem__)
-    print(f"Small-signal phono gain at 1 kHz: {gain_db:.6f} dB")
-    print(f"RIAA stage normalized error, 10 Hz-50 kHz: "
-          f"{min(errors):.6f} to {max(errors):.6f} dB")
-    print(f"Maximum at {frequencies[imax]:.3f} Hz; minimum at {frequencies[imin]:.3f} Hz")
-    print(f"Input-stage gain at 1 kHz: {db(AV1_1K):.6f} dB")
-    print(f"First-order Miller estimates: JJ typical {CM_JJ_PF:.3f} pF; "
-          f"Koren model {CM_KOREN_PF:.3f} pF")
+    for output_load in (100e3, 50e3):
+        h1k = stage_transfer(1000.0, output_load)
+        gain_db = db(h1k)
+        errors = [db(stage_transfer(f, output_load)/h1k/ideal_riaa(f))
+                  for f in frequencies]
+        imax = max(range(len(errors)), key=errors.__getitem__)
+        imin = min(range(len(errors)), key=errors.__getitem__)
+        print(f"\\nQ4 output load: {output_load/1e3:.1f} kOhm")
+        print(f"Small-signal phono gain at 1 kHz: {gain_db:.6f} dB")
+        print(f"RIAA stage normalized error, 10 Hz-50 kHz: "
+              f"{min(errors):.6f} to {max(errors):.6f} dB")
+        print(f"Maximum at {frequencies[imax]:.3f} Hz; minimum at {frequencies[imin]:.3f} Hz")
+        print(f"Input-stage gain at 1 kHz: {db(AV1_1K):.6f} dB")
+        print(f"First-order Miller estimates: JJ typical {CM_JJ_PF:.3f} pF; "
+              f"Koren model {CM_KOREN_PF:.3f} pF")
 
-    for f in (10, 20, 50, 100, 1000, 10000, 20000, 50000):
-        rel = db(stage_transfer(f)/h1k)
-        ideal = db(ideal_riaa(f))
-        print(f"Stage response {f:6.0f} Hz: {rel:+.5f} dB; "
-              f"ideal RIAA {ideal:+.5f} dB; error {rel-ideal:+.5f} dB")
+        for f in (10, 20, 50, 100, 1000, 10000, 20000, 50000):
+            rel = db(stage_transfer(f, output_load)/h1k)
+            ideal = db(ideal_riaa(f))
+            print(f"Stage response {f:6.0f} Hz: {rel:+.5f} dB; "
+                  f"ideal RIAA {ideal:+.5f} dB; error {rel-ideal:+.5f} dB")
 
-    print("\n2M Red cartridge source loading; normalized to 1 kHz")
-    for cm, label in ((CM_JJ_PF, "JJ typical"), (CM_KOREN_PF, "Koren")):
-        print(label)
-        for ctotal in (150.0, 200.0, 250.0, 300.0):
-            cable = ctotal - 50.0 - cm
-            h1 = cartridge_to_grid1(1000.0, cm, cable)
-            rows = []
-            for f in (10000.0, 20000.0):
-                hs = cartridge_to_grid1(f, cm, cable)/h1
-                ht = hs*stage_transfer(f)/h1k
-                rows.append((db(hs), db(ht)))
-            print(f"  Ctotal={ctotal:.0f} pF, cable={cable:.2f} pF, "
-                  f"10 kHz cartridge={rows[0][0]:+.3f} dB total={rows[0][1]:+.3f} dB, "
-                  f"20 kHz cartridge={rows[1][0]:+.3f} dB total={rows[1][1]:+.3f} dB")
+        print("\\n2M Red cartridge source loading; normalized to 1 kHz")
+        for cm, label in ((CM_JJ_PF, "JJ typical"), (CM_KOREN_PF, "Koren")):
+            cable_rows = []
+            print(label)
+            for ctotal in (150.0, 200.0, 250.0, 300.0):
+                cable = ctotal - 50.0 - cm
+                h1 = cartridge_to_grid1(1000.0, cm, cable)
+                rows = []
+                for f in (10000.0, 20000.0):
+                    hs = cartridge_to_grid1(f, cm, cable)/h1
+                    ht = hs*stage_transfer(f, output_load)/h1k
+                    rows.append((db(hs), db(ht)))
+                print(f"  Ctotal={ctotal:.0f} pF, cable={cable:.2f} pF, "
+                      f"10 kHz cartridge={rows[0][0]:+.3f} dB total={rows[0][1]:+.3f} dB, "
+                      f"20 kHz cartridge={rows[1][0]:+.3f} dB total={rows[1][1]:+.3f} dB")
 
 
 if __name__ == "__main__":
