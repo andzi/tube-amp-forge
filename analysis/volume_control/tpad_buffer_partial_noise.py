@@ -53,10 +53,15 @@ def main():
         GM_S, IA_A, SIGMA, K_FLICKER,
         F_LOW_BLENCOWE_HZ, F_HIGH_HZ
     )
+    gain_after_buffer_vv = (
+        10.0 ** (TONE_FLAT_LOSS_DB / 20.0)
+        * 10.0 ** (D026_GAIN_DB / 20.0)
+        * 10.0 ** (RCA_OUTPUT_CORRECTION_DB / 20.0)
+    )
     tube_output = tube_grid * BUFFER_AV
 
     pad_out_200 = pad_200_20k * gain_vv
-    tube_out_200 = tube_output * gain_vv
+    tube_out_200 = tube_output * gain_after_buffer_vv
     combined_200 = hypot(pad_out_200, tube_out_200)
     pad_out_20 = pad_20_20k * gain_vv
 
