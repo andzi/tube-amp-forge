@@ -1922,3 +1922,12 @@ The solver transition is not a validated hardware overload limit; it depends on 
 - [x] Added `analysis/phono/phono_to_line_full_cascade_selectable_load.py` and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
 
 The highest solved case gives 13.27 V RMS RCA output, 0.05085% modeled H2–H10 THD and 2.907 W ECC99 plate dissipation per section. This is a 1 kHz quasi-static stress calculation, not a performance pass. The three 1:32 Quintet Red cases remain unresolved because the D-026 solver cannot find a phase solution in its current bounded model domain. No SPICE run, physical measurement, load/ratio approval or gate closure is claimed.
+
+
+## G2/G3 integrated MC phono + pre-output partial noise estimate — 2026-12-02
+
+- [x] Referred the corrected 100 kΩ-loaded MC phono partial-noise totals to the internal D-026 output using the documented maximum-volume T-pad, E88CC buffer and flat-tone/D-026 MNA gain.
+- [x] RSS-combined the propagated phono contribution with the existing nominal/stress G3 pre-output partial-noise results at a common 200 Hz–20 kHz reference plane.
+- [x] Added `analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py` and `docs/G2_G3_INTEGRATED_MC_PREOUTPUT_PARTIAL_NOISE_REV0_1.md`.
+
+This uses a 1 kHz scalar transfer with the combined MNA response envelope, not a frequency-by-frequency joint PSD propagation. It is not the input-short PERF-006 noise result and excludes RCA/XLR output-stage noise, magnetic pickup, hum, PSU/heater coupling and actual tube noise spread. No PERF-006 verification or G2/G3 gate closure is claimed.
