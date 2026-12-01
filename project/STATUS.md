@@ -1488,3 +1488,15 @@ Numerical rounding correction after independent recalculation: `4e31408de10f0436
 Commits: `eddd5f0e06b7e2364e223a557f3389a1f6c1b00e` (script) and `fae9c336e252553d32f96afd4cdf47f56285bf13` (report). Both files were fetched again from the repository and their content inspected. The equations and reported numbers were independently evaluated in the analysis runtime; the committed script itself was not executed from a project checkout. README and this status entry are being added in the present continuation.
 
 Limitations: the 25 kΩ source is an ideal matched T-pad Thevenin model; transfer gain uses candidate D-026, E88CC buffer, tone-flat and RCA corrections. The Blencowe tube estimate is an average-population model and is not extended below 200 Hz. Tone-network resistor noise, D-026 tube noise, RCA stage noise, source/selector, relay, PSU, heater, layout and other contributions remain excluded. No SPICE simulation, physical measurement, requirement verification or gate approval is claimed.
+
+
+## G3 D-026 input-load / tone-network output-resistance interface screen — 2026-12-01
+
+- [x] Used the current D-026 MNA's 50 kHz equivalent input capacitances (8.323 pF nominal, 18.661 pF stress) with the 1 MΩ grid return to calculate a passive tone-network output-resistance screen.
+- [x] Solved the complex divider analytically for 0.10 / 0.25 / 0.50 dB loading allocations at 50 kHz. Stress-case maximum real output resistance is 9.910 / 21.473 / 36.913 kΩ respectively.
+- [x] Independently cross-checked the closed-form limit, C→0 resistive-load limit and illustrative divider losses. Corrected the report's illustrative loss table after a numerical argument-order error was identified; the corrected report was re-opened.
+- [x] Added `docs/G3_D026_TONE_NETWORK_RTH_INTERFACE_SCREEN_REV0_1.md` and `analysis/volume_control/d026_tone_network_rth_interface.py`; both were re-opened from GitHub.
+
+Commits: `a67f377241ca5fb1a776a8cdfd6c0eee77423c1b` (script), `07c9fc6a812d63d34437d367b7c62e9938f2b832` (initial report), and `17f5b8c5456f34c676e01dedf1bc1a3f6a99bd9e` (corrected report). README and STATUS index updates are being added in this continuation.
+
+**Limitations:** pure-resistive tone-network output impedance approximation; D-026 input represented by a parallel 1 MΩ/equivalent-C screening model rather than its full frequency-dependent admittance; 0.10 dB is a proposed allocation, not an approved requirement. No tone topology or component values selected; no SPICE simulation, physical measurement or gate approval claimed.
