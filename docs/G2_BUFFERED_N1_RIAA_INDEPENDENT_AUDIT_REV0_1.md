@@ -103,3 +103,10 @@ Next required analytical work:
 4. compare the resulting error against a separately approved numerical RIAA tolerance, if one is established.
 
 No requirements or approved decisions are changed. No SPICE simulation, physical measurement, safety review or G2 gate closure is claimed.
+
+
+## Q2 source-resistance model correction — 2026-12-01
+
+A follow-on audit of `analysis/phono/mm_stage_operating_point.py` found that its displayed follower output resistance used only \(1/g_m\). That is an approximation which omits finite \(r_p\) and the cathode resistor. At the existing Koren-derived Q2 point, \(g_m=11.14289\,mS\), \(r_p=3.13119\,k\Omega\), and \(R_k=6.8\,k\Omega\), the unloaded output resistance with the plate treated as AC ground is 86.1377 Ω. The script and operating-point report were corrected. The integrated follower gain already used the complete denominator \(g_m+1/r_p+1/R_k+1/Z_{load}\), so the 1 kHz gain and loaded-node RIAA transfer are unchanged. The standalone N1 Monte Carlo's 90 Ω rounded source model remains within its ±25% envelope; the standalone nominal response figures above are unchanged because that separate analysis explicitly assumes 90 Ω.
+
+This is a reporting/source-model correction only. Actual B+ rail impedance and layout parasitics remain outside the model; the E88CC model mismatch against JJ typical data remains material.
