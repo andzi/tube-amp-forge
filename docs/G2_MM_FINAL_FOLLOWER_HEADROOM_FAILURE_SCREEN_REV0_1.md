@@ -45,14 +45,16 @@ At 5×, all four cases remain below Vgk=0 in this 1 kHz Koren calculation. The 1
 
 For the proposed 50 kΩ matched T-pad input termination, the same phase solver gives the following 5× results:
 
-| Source case | Q4 output at 50 kΩ | H2–H10 Q4 stage THD | Q4 instantaneous Vgk range |
-|---|---:|---:|---:|
-| Ortofon 2M Red MM | 3.220 V RMS | 0.01794% | −0.915 to −0.618 V |
-| Denon DL-103, LL1941 1:16 | 2.285 V RMS | 0.01271% | −0.871 to −0.660 V |
-| Ortofon Quintet Red, LL1941 1:16 | 4.455 V RMS | 0.02492% | −0.974 to −0.562 V |
-| Ortofon Quintet Red, LL1941 1:32 | 8.035 V RMS | 0.04577% | −1.148 to −0.403 V |
+| Source case | Q4 output at 50 kΩ | H2–H10 THD | Vgk range | Ia max | Vpk range | Pd max | Rk power max |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ortofon 2M Red MM | 3.220 V RMS | 0.01794% | −0.915 to −0.618 V | 2.213 mA | 164.68–173.79 V | 0.365 W | 0.181 W |
+| Denon DL-103, LL1941 1:16 | 2.285 V RMS | 0.01271% | −0.871 to −0.660 V | 2.154 mA | 166.00–172.47 V | 0.358 W | 0.176 W |
+| Ortofon Quintet Red, LL1941 1:16 | 4.455 V RMS | 0.02492% | −0.974 to −0.562 V | 2.292 mA | 162.93–175.53 V | 0.373 W | 0.189 W |
+| Ortofon Quintet Red, LL1941 1:32 | 8.035 V RMS | 0.04577% | −1.148 to −0.403 V | 2.519 mA | 157.86–180.59 V | 0.398 W | 0.211 W |
 
 The 50 kΩ load reduces the 1 kHz small-signal gain from 0.97310 to 0.96838 V/V (approximately 0.042 dB) and increases modelled stage distortion modestly, but all four 5× cases remain below Vgk=0. The output impedance is approximately 489 Ω, small relative to 50 kΩ; actual T-pad termination and switching parasitics still require an integrated load model.
+
+At the most demanding listed 1:32 / 5× case, the Koren calculation gives maximum cathode current 2.519 mA, plate-to-cathode voltage 180.59 V, plate dissipation 0.398 W and cathode-resistor dissipation 0.211 W. JJ's ECC83S datasheet lists limiting values of 300 V anode voltage, 1 W anode dissipation and 8 mA cathode current; the nominal model point is below these limits. This is not a tolerance, tube-spread, thermal or startup margin assessment.
 
 For an additional cross-check, the existing integrated MM calculation reports the 2M Red 10× case with final-follower Vgk from approximately −1.024 to −0.517 V at the 100 kΩ load. This is consistent with the phase-resolved follower calculation: even at this 1 kHz stress point the model remains negative, although the margin is reduced.
 
@@ -91,7 +93,7 @@ Do not adopt the ECC99 solely to solve the previously reported positive-grid pro
 
 ## 8. Sources
 
-- JJ Electronic ECC83S datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
+- JJ Electronic ECC83S datasheet: 300 V limiting anode voltage, 1 W anode dissipation, 8 mA cathode current and 2.2 MΩ maximum grid resistance: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc83s.pdf
 - JJ Electronic ECC99 datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf
 - Project full-chain calculation: analysis/phono/mm_full_chain_1khz_screen.py.
 - Project operating-point record: docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md.
