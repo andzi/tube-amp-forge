@@ -1216,3 +1216,18 @@ Source inspection improves confidence in the transcribed specifications but does
 - [ ] Recalculate integrated MM/MC gain/noise/overload using the selected, user-approved grid-return value; revisit the provisional +10 dB line gain against the 2.00 V reference.
 
 The 470 kΩ value is a proposal for continued analysis, not an approved circuit value. No LTspice simulation, physical measurement or safety review was performed. G2 remains OPEN.
+
+
+## G2 instantaneous cathode-follower headroom correction — 2026-12-01
+
+A material error was found in the prior 1 kHz headroom screens: Q2 and Q4 cathode followers were assessed by adding the full grid-input sine to quiescent Vgk while treating the cathode as fixed. This is incorrect because the cathode follows the grid. The corrected relation is Vgk(t)=Vg(t)−Vk(t).
+
+- [x] Updated the ECC99 nonlinear phase solver to calculate instantaneous section cathode voltage, including each 22 Ω ballast resistor, and report Vgk minimum/maximum.
+- [x] Independently reran the 8192-phase Koren equations at the 470 kΩ candidate / 5× Quintet Red 1:16 case: Q4 Vgk range −7.880 to −7.129 V; output 4.10014 V RMS; H2–H10 THD 0.041981%.
+- [x] Corrected the Q2 first-order follower Vgk estimate: −1.597 V peak at the 5× 1:16 case, rather than −0.619 V.
+- [x] Corrected Q3 bypassed common-cathode Vgk estimate: approximately −0.952 V peak at the 5× 1:16 case. Q3, not Q2 or Q4, is the closest stage to the approximate Vgk=0 marker in this 1 kHz calculation.
+- [x] Recalculated the 5× Quintet Red 1:32 case: Q2≈−1.558 V, Q3≈−0.874 V, Q4 nonlinear maximum≈−6.838 V. The previous positive-grid failure conclusion for 1:32 is withdrawn.
+- [x] Updated docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md, docs/G2_ECC99_Q3_LOAD_AND_FULL_CHAIN_GAIN_CORRECTION_REV0_1.md, docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md and docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md.
+- [x] Updated analysis/phono/ecc99_parallel_phono_follower_screen.py to expose instantaneous Vgk and use 470 kΩ as the provisional analysis default.
+
+The previous Q2/Q4 fixed-cathode peak-Vgk values and the claim that 1:32 crosses those follower boundaries are invalid and superseded. The corrected results remain analytical Koren/small-signal calculations; ECC99/E88CC model validation, actual grid-current behavior, full-band nonlinear overload, SUT core/response, line-stage maximum level, tube spread and tolerance analysis remain open. No LTspice simulation, physical measurement or safety review was performed.
