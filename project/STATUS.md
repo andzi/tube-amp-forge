@@ -1164,3 +1164,6 @@ This is a Koren/Blencowe sensitivity result only. The E88CC model mismatch and i
 This audit does not validate the nonlinear Koren current law, select a circuit value, run LTspice, measure hardware or close G2. G2 remains OPEN.
 
 - [x] Added standard-library reproducible calculation script analysis/phono/ecc99_capacitance_model_audit.py; independently executed the equations and reproduced the report values.
+
+- [x] Added simulation/models/JJ_ECC99_JJ_TYPICAL_CAPS.lib with separate section-I/II JJ-typical capacitance wrappers; original third-party Koren model remains unchanged.
+- [ ] Exercise the wrapper syntax in LTspice and add the ECC99 candidate netlist only after curve/model evidence is sufficient.
