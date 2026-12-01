@@ -1162,3 +1162,5 @@ This is a Koren/Blencowe sensitivity result only. The E88CC model mismatch and i
 - [ ] Validate nonlinear ECC99/E88CC models on independent manufacturer curves, then recalculate Q2/Q4, full-chain AC/noise/overload and supply budgets.
 
 This audit does not validate the nonlinear Koren current law, select a circuit value, run LTspice, measure hardware or close G2. G2 remains OPEN.
+
+- [x] Added standard-library reproducible calculation script analysis/phono/ecc99_capacitance_model_audit.py; independently executed the equations and reproduced the report values.
