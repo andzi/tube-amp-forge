@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-01T16:40:00+02:00
+**Last updated:** 2026-12-01T16:50:00+02:00
 **Overall phase:** PHONO engineering (G2; G1 PASSED)  
 **Gate:** G0 PASSED — requirements baseline revision 0.4 approved 2026-11-29; G1 PASSED by D-027 on 2026-11-30; G2 OPEN  
 **Hardware status:** Candidate circuit architectures, analytical network calculations and LTspice-compatible netlists are documented. No complete circuit design, LTspice/SPICE simulation, prototype, physical measurement or qualified safety review is claimed.
@@ -1432,3 +1432,14 @@ Commits: `38d558822145be7b951bb39de4994cd39b9a8d12` (MM report) and `0811d704f9a
 - [x] Re-opened both new files and the README index after commits.
 
 Commits: `23d6cd175b3cad66e49578bffefea1d880f227dc` (calculation script), `7387fad341e9c5ef0518184ae349d55fb257ce46` (report), and `4677b6c343693dbe64f2a03a522b982d854b18d2` (README index). The numerical nodal cross-check was executed in the analysis runtime; the committed Python script was read back but not executed from the repository runtime. Ideal contacts and exact matched resistor values are assumed. Real relay/contact/parasitic effects, unequal terminations, tube/buffer noise and full output-referred PERF-006 budget remain open. No SPICE simulation, physical measurement or design approval is claimed.
+
+
+## G3 relay T-pad source-impedance sensitivity — 2026-12-01T16:50:00+02:00
+
+- [x] Evaluated all 128 attenuation codes with external source resistance of 0/100/600/2,200 Ω in series with the fixed 50 kΩ source resistor.
+- [x] Confirmed maximum-volume insertion loss changes from −6.0206 dB to −6.2096 dB at the 2.2 kΩ reference case; normalized 0.5 dB binary code law remains invariant in the ideal matched resistive model.
+- [x] Calculated output Thevenin resistance and integrated resistor noise for every code; at 2.2 kΩ external source resistance, Rth spans 25.000–25.538 kΩ and noise spans 2.8284–2.8587 µV RMS (20 Hz–20 kHz, 290 K).
+- [x] Calculated isolated inter-channel level error of 0.1890 dB for a 0 Ω versus 2.2 kΩ source-resistance mismatch; this consumes part of PERF-009's 0.5 dB budget.
+- [x] Added `docs/G3_TPAD_SOURCE_IMPEDANCE_SENSITIVITY_REV0_1.md` and `analysis/volume_control/tpad_source_impedance_sensitivity.py`; indexed both in README.md.
+
+Commits: `3f36a18851c6cdf6e5a7d1e767e9cc8ea0bdc852` (script), `3c5127c7a67c53434d5933105553084bec38e199` (report), and `042c7fdfe3faf013e8bf582e49eecb2bd46cc94f` (README). Nodal calculations were executed in the analysis runtime; committed script read-back/execution from repository runtime remains outstanding. The 2.2 kΩ source is a sensitivity bound, not an actual selected source specification. Actual source selector output impedance, channel mismatch, relay contacts, parasitics and frequency dependence remain open. No SPICE simulation, physical measurement or design approval is claimed.
