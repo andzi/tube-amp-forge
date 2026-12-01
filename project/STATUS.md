@@ -1337,3 +1337,8 @@ For the E96 load arrangements calculated for PH-003, repeated the SUT loaded-sig
 A 200 Hz–20 kHz unweighted partial S/N sweep with 50 kΩ phono output load gives 66.80–71.51 dB for DL-103 1:16, 76.79–78.43 dB for Quintet Red 1:16 and 81.93–83.05 dB for Quintet Red 1:32 across 40–500 Ω. Higher cartridge load raises signal and modeled S/N but reduces conditional overload margin. The SUT report now includes loaded signal, low-frequency boundary and partial-noise comparisons; analysis/phono/sut_integrated_partial_noise.py now sweeps the E96 secondary loads as well as the 47 kΩ baseline.
 
 These are analytical estimates under a flat-transformer/constant-velocity assumption, not real-record overload limits. Grid current, LL1941 loaded frequency response/core behavior, actual T-pad network noise and tolerances remain unresolved. The updated SUT sweep script has been inspected but not executed as a file in this runtime; the reported results were independently recalculated in Python. No ratio or cartridge load is approved.
+
+
+### DL-103 1:32 loading qualification
+
+The previous rejection of LL1941 1:32 for the DL-103 applied only to the fixed 47 kΩ secondary load (approximately 46.5 Ω reflected, below the cartridge's ≥100 Ω recommendation). The PH-003 selectable-load calculation shows 102 kΩ and 511 kΩ secondary loads give approximately 100.2 Ω and 499.6 Ω, respectively. Thus 1:32 is load-feasible for the DL-103, but remains a nonpreferred alternative to 1:16 for the 40 Ω cartridge until source-impedance matching, loaded response, noise and overload are checked. The 40 Ω secondary-load setting remains unsuitable for the DL-103.
