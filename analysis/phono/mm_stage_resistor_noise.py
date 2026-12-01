@@ -90,7 +90,7 @@ def stage_noise_transfers(f, output_load_ohm=R_OUTPUT_LOAD):
         C3_CATHODE_BYPASS, "cathode"
     ) * down3
 
-    # Final cathode follower and its AC-coupled 100 kOhm output load.
+    # Final cathode follower and its AC-coupled output load.
     y_c = s * C4_OUTPUT
     g_k4 = GM4 + 1.0 / RP4 + 1.0 / R4_CATHODE
     a11 = g_k4 + y_c
