@@ -1231,3 +1231,16 @@ A material error was found in the prior 1 kHz headroom screens: Q2 and Q4 cathod
 - [x] Updated analysis/phono/ecc99_parallel_phono_follower_screen.py to expose instantaneous Vgk and use 470 kΩ as the provisional analysis default.
 
 The previous Q2/Q4 fixed-cathode peak-Vgk values and the claim that 1:32 crosses those follower boundaries are invalid and superseded. The corrected results remain analytical Koren/small-signal calculations; ECC99/E88CC model validation, actual grid-current behavior, full-band nonlinear overload, SUT core/response, line-stage maximum level, tube spread and tolerance analysis remain open. No LTspice simulation, physical measurement or safety review was performed.
+
+
+## G2 ECC83S original final-follower rejection withdrawn — 2026-12-01
+
+The earlier rejection of the original ECC83S phono Q4 was based on the same fixed-cathode error identified in the E88CC/ECC99 follower screens. The ECC83S Q4 cathode follows its grid; the former 0.541 V RMS grid-input boundary and claims of positive Vgk at nominal MM/MC reference levels were invalid.
+
+- [x] Recalculated the ECC83S Q4 phase response using the existing JJ-ECC83S Koren equation and actual cathode-node solution. At 5×, the Q4 maximum Vgk is approximately −0.639 V (2M Red), −0.675 V (DL-103 1:16), −0.592 V (Quintet Red 1:16) and −0.455 V (Quintet Red 1:32), on the original 1 MΩ Q3/Q4 load basis.
+- [x] Cross-checked the 2M Red 10× case against the existing full-chain script/report: Q4 maximum Vgk≈−0.517 V, consistent with the phase-resolved follower calculation.
+- [x] Replaced docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md with a corrected reassessment; updated docs/G2_MM_STAGE_OPERATING_POINT_PRELIMINARY.md and docs/G2_MC_TOPOLOGY_COMPARISON.md.
+- [x] Reclassified the parallel ECC99 phono follower as an optional exploratory alternative; its original justification as a necessary headroom replacement is withdrawn.
+- [x] Retained the original ECC83S Q4 as the reference candidate pending actual source-selector/volume-control loading, full-band overload, noise and tolerance analysis.
+
+The prior ECC83S Q4 rejection, ECC99 headroom-replacement rationale, and fixed-cathode Q2/Q4 positive-grid failure conclusions are superseded. The ECC99 option may still be compared for output impedance/current drive, but its low-current model is unvalidated and its heater/power burden is materially higher. No tube, operating point, resistor, SUT ratio or topology is approved. G2 remains OPEN.
