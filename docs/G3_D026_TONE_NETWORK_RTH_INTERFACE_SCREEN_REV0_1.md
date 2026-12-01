@@ -58,11 +58,11 @@ Illustrative stress-case losses at 50 kHz:
 
 | Assumed (R_{th}) | Additional loading loss |
 |---:|---:|
-| 1 kΩ | 0.010 dB |
-| 5 kΩ | 0.050 dB |
-| 10 kΩ | 0.100 dB |
-| 15 kΩ | 0.150 dB |
-| 24 kΩ | 0.240 dB |
+| 1 kΩ | 0.00883 dB |
+| 5 kΩ | 0.04701 dB |
+| 10 kΩ | 0.10104 dB |
+| 15 kΩ | 0.16180 dB |
+| 24 kΩ | 0.28723 dB |
 
 Values are calculated by the script; displayed values are rounded.
 
