@@ -139,7 +139,7 @@ def calculate(output_load_ohm=R_OUTPUT):
     noises = [sqrt(trapz(frequencies, values)) for values in spectra]
     total_noise = sqrt(sum(x*x for x in noises))
     check_noise = sqrt(trapz(frequencies, check_spectrum))
-    gain_1k = abs(stage_transfer(1_000.0))
+    gain_1k = abs(stage_transfer(1_000.0, output_load_ohm))
     return {
         "R1_10k2_output_noise_uV": noises[0]*1e6,
         "R2_806_output_noise_uV": noises[1]*1e6,
