@@ -29,10 +29,10 @@ The calculation applies the same tolerance factor simultaneously to all external
 | Ratio / target | External resistor arrangement | Nominal cartridge-referred impedance at 1 kHz |
 |---|---|---:|
 | 1:16 / 40 Ω | 12.1 kΩ ∥ 47 kΩ | 39.650 − j0.181 Ω |
-| 1:16 / 100 Ω | 56.6 kΩ ∥ 47 kΩ | 100.196 − j1.250 Ω |
+| 1:16 / 100 Ω | 59 kΩ ∥ 47 kΩ | 101.987 − j1.296 Ω |
 | 1:16 / 500 Ω | 147 kΩ; 47 kΩ removed | 500.915 − j32.616 Ω |
 | 1:32 / 40 Ω | 402 kΩ ∥ 47 kΩ | 40.023 − j0.813 Ω |
-| 1:32 / 100 Ω | 115 kΩ; 47 kΩ removed | 101.049 − j5.289 Ω |
+| 1:32 / 100 Ω | 116 kΩ; 47 kΩ removed | 101.827 − j5.371 Ω |
 | 1:32 / 500 Ω | 1.24 MΩ; 47 kΩ removed | 501.226 − j141.481 Ω |
 
 The 1:32 / 500 Ω case has significant capacitive reactance at 1 kHz and must not be represented as a purely resistive 500 Ω load.
@@ -42,10 +42,10 @@ The 1:32 / 500 Ω case has significant capacitive reactance at 1 kHz and must no
 | Ratio / target | Nominal real(Z) | Real(Z), ±1% resistors | Real(Z), ±5% resistors |
 |---|---:|---:|---:|
 | 1:16 / 40 Ω | 39.650 Ω | 39.281–40.018 Ω | 37.805–41.493 Ω |
-| 1:16 / 100 Ω | 100.196 Ω | 99.243–101.149 Ω | 95.426–104.955 Ω |
+| 1:16 / 100 Ω | 101.987 Ω | 101.017–102.957 Ω | 97.131–106.831 Ω |
 | 1:16 / 500 Ω | 500.915 Ω | 496.600–505.218 Ω | 479.219–522.311 Ω |
 | 1:32 / 40 Ω | 40.023 Ω | 39.645–40.401 Ω | 38.129–41.909 Ω |
-| 1:32 / 100 Ω | 101.049 Ω | 100.152–101.943 Ω | 96.544–105.503 Ω |
+| 1:32 / 100 Ω | 101.827 Ω | 100.924–102.728 Ω | 97.292–106.311 Ω |
 | 1:32 / 500 Ω | 501.226 Ω | 499.310–503.118 Ω | 491.381–510.444 Ω |
 
 These are deterministic common-corner results for external load resistors only. The table reports the real part of the cartridge-referred impedance; the imaginary component is frequency-dependent and is not included in the percentage tolerance figure.
@@ -75,7 +75,7 @@ This is not a statistical yield estimate, transformer response simulation, noise
 
 ## 7. Engineering disposition
 
-- The corrected 56.6 kΩ / 47 kΩ (1:16) and 115 kΩ (1:32) 100 Ω settings produce nominal real loads just above the DL-103's ≥100 Ω minimum, but the ±1% corner shows the 1:16 arrangement can fall below 100 Ω. Therefore, the nominal 100 Ω setting is not yet a robust DL-103 compliance setting.
+- The corrected 59 kΩ / 47 kΩ (1:16) and 116 kΩ (1:32) 100 Ω settings produce nominal real loads above the DL-103's ≥100 Ω minimum; the resistor-only ±1% corners remain above 100 Ω. Winding DCR, relay-contact and layout tolerances remain unassessed.
 - The 1:32 / 100 Ω network's ±1% real-load range remains above 100 Ω in this model, but its capacitive component and omitted winding/contact tolerances still require review.
 - The 40 Ω settings remain invalid for DL-103 but are above the Quintet Red >20 Ω minimum.
 - The 500 Ω settings are nominally close in real part, but especially the 1:32 configuration is significantly complex at 1 kHz.
