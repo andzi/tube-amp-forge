@@ -259,3 +259,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 174. [G3 tone + D-026 combined tube/resistor noise MNA screen](docs/G3_D026_COMBINED_TONE_LINE_STAGE_NOISE_REV0_1.md)
 175. [Reproducible combined G3 tone / D-026 noise MNA calculation](analysis/line_stage/g3_tone_d026_combined_noise_mna.py)
+
+176. [G3 maximum-volume T-pad + E88CC + tone + D-026 partial noise budget](docs/G3_PREOUTPUT_PARTIAL_NOISE_BUDGET_MNA_REV0_1.md)
+177. [Reproducible combined pre-output partial noise MNA calculation](analysis/line_stage/g3_preoutput_partial_noise_budget_mna.py)
