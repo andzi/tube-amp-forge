@@ -1979,3 +1979,10 @@ The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumption
 - Updated the 1:32 DL-103 selectable-load wording to the corrected 116 kΩ / 1.24 MΩ external networks and appended Section 18 with all 12 corrected complete-interface Lm requirements, the updated 0.363 H / 0.09075 H sensitivity interpretation, broadband complex-load warning and D-026 overload cross-reference.
 - The earlier Sections 13–17 remain historical where explicitly superseded; no manufacturer data or physical transformer parameter was changed.
 - Re-fetched the report after commit. G2 remains OPEN.
+
+
+## G2 MC topology comparison selectable-load reconciliation — 2026-12-02
+
+- Found that `docs/G2_MC_TOPOLOGY_COMPARISON.md` still described 102 kΩ/511 kΩ as the selectable 1:32 DL-103 load network and retained pre-complete-interface 1 kHz output/overload figures.
+- Updated the 1:32 load wording and appended Section 12 with the corrected 116 kΩ / 1.24 MΩ networks, 1 kHz reflected real loads, 20 kHz complex-load magnitudes, corrected Lm requirements and current 5× cascade disposition.
+- Re-fetched the document after commit. Its older Sections 11 and 13–17 are historical fixed/resistive-only calculations where explicitly superseded; no requirement or approved decision was changed.
