@@ -22,7 +22,7 @@ def trapz(x, y):
                for i in range(len(x)-1))
 
 
-def transfers(f):
+def transfers(f, output_load_ohm=100e3):
     s = 1j*2*pi*f
     l1 = 1e6 + 1/(s*22e-6)
     a1 = cc_gain(GM1, RP1, 100e3, l1, 1.5e3, 0.0, f)
@@ -30,18 +30,18 @@ def transfers(f):
     hr = riaa_node_to_grid(f)
     l3 = 1e6 + 1/(s*22e-6)
     a3 = cc_gain(GM3, RP3, 180e3, l3, 1.5e3, 470e-6, f)
-    l4 = 1/(s*22e-6) + 100e3
+    l4 = 1/(s*22e-6) + output_load_ohm
     a4 = follower_gain(GM4, RP4, 40.2e3, l4)
-    oc = 100e3/l4
+    oc = output_load_ohm/l4
     down = a2*hr*a3*a4*oc
     return (a1*down, down, a3*a4*oc, a4*oc)
 
 
-def calculate():
+def calculate(output_load_ohm=100e3):
     fs = [F1*(F2/F1)**(i/(N-1)) for i in range(N)]
     psds = [[] for _ in GM]
     for f in fs:
-        hs = transfers(f)
+        hs = transfers(f, output_load_ohm)
         for i in range(4):
             # Eq. (6) differentiated: shot white PSD + 1/f flicker PSD.
             si = 3.5e-20*GM[i]/SIGMA[i] + K[i]*IA[i]**2/f
@@ -55,8 +55,10 @@ def calculate():
 
 
 if __name__ == "__main__":
-    stage, total = calculate()
-    for name, value in zip(NAMES, stage):
-        print(f"{name}: {value:.6f} uV RMS")
-    print(f"RSS tube-noise total, 200 Hz-20 kHz: {total:.6f} uV RMS")
-    print(f"Integration points: {N}")
+    for output_load in (100e3, 50e3):
+        stage, total = calculate(output_load)
+        print(f"\\nOutput load: {output_load/1e3:.1f} kOhm")
+        for name, value in zip(NAMES, stage):
+            print(f"{name}: {value:.6f} uV RMS")
+        print(f"RSS tube-noise total, 200 Hz-20 kHz: {total:.6f} uV RMS")
+        print(f"Integration points: {N}")
