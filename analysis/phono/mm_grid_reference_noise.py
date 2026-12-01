@@ -76,7 +76,7 @@ def calculate(output_load_ohm=R_OUTPUT):
 def main():
     for output_load in (100e3, 50e3):
         rms, total = calculate(output_load)
-        print(f"\\nOutput load: {output_load/1e3:.1f} kOhm")
+        print(f"\nOutput load: {output_load/1e3:.1f} kOhm")
         print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; {POINTS} log points")
         print(f"Temperature: {TEMPERATURE_K:.2f} K")
         print(f"Each 1 MOhm resistor open-circuit density: "
