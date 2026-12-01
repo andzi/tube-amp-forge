@@ -1742,3 +1742,15 @@ Commits: `78b6716b4f404ae6763afb3975bfdd6f9363c29e` (calculation script), `f4bd5
 - [x] Added `docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md` and indexed it in README.md.
 
 Commit: `2e93ab5342532fc146984b8802f050ad7e068184` (recommendation), `bd5bf0d17d6ce0b1b0ac6dc3ae8f43345eb54a96` (README index). Manufacturer source is the Lundahl LL1941 datasheet, R101123, linked in the report. The 1:16 Lm value is inferred from its published test condition; 1:32 scaling is ideal sensitivity only. No transformer was measured, no circuit ratio/load was approved, no requirements changed, and G2 remains OPEN.
+
+
+## G2 LL1941 DL-103 loading recommendation correction — 2026-12-01
+
+- [x] Audited the LL1941 1:16 ratio recommendation against the DL-103 manufacturer's ≥100 Ω minimum recommended cartridge load.
+- [x] Found that the earlier text treated 40 Ω as the only setting supported by the inferred 0.363 H Lm scenario, despite 40 Ω being below the cartridge minimum. This was an engineering inconsistency; the 40 Ω setting is not an acceptable DL-103 candidate.
+- [x] Independently recalculated 1:16 loaded response: at 100 Ω cartridge load, required Lm is 0.4576 H and the 0.363 H scenario gives −1.4966 dB at 20 Hz; at 500 Ω, required Lm is 0.6003 H and loss is −2.3252 dB.
+- [x] Corrected the disposition: no tested DL-103 setting is presently substantiated against both the ≥100 Ω load recommendation and ≤1 dB / 20 Hz model criterion. The physical LL1941 is not declared failed; loaded Lm/complex response measurement is required.
+- [x] Confirmed Quintet Red 1:16 first-order results remain 0.1099–0.1322 H required and −0.1018 to −0.1467 dB at the 0.363 H scenario.
+- [x] Appended a dated erratum to `docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md`; no requirement, approved decision, component selection or G2 gate status changed.
+
+Correction commit: `eea2a99e306d54b0fe887cca6aa00c259088f817`. Calculations were independently evaluated in the analysis runtime using the stated reflected-load and shunt-Lm equations. The report was committed; post-commit re-fetch and inspection are still required. No transformer measurement, SPICE simulation or physical test was performed. G2 remains OPEN.
