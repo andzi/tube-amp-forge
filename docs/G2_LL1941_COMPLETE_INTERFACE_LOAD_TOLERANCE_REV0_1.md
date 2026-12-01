@@ -89,3 +89,56 @@ This is not a statistical yield estimate, transformer response simulation, noise
 4. Include measured LL1941 loaded response and actual winding DCR when available.
 
 No SPICE simulation, physical transformer measurement, hardware test, requirements change or G2 gate closure is claimed.
+
+
+## 9. Winding-DCR temperature/tolerance and broadband complex-load extension — 2026-12-02
+
+### Assumptions added
+
+The LL1941 winding-DCR tolerance is not established by the available manufacturer data. To bound sensitivity without promoting an unknown tolerance to a specification, this extension assumes:
+- ±10% DCR tolerance at a 20 °C reference temperature (engineering stress assumption only);
+- copper temperature coefficient 0.00393 K⁻¹;
+- winding copper temperature range 0–60 °C (assumed envelope, not measured);
+- external load resistor common-corner tolerance ±1% or ±5%;
+- 0 Ω contact resistance for the minimum-load corner. A 1 Ω series contact on the selected secondary resistor branch is evaluated separately.
+
+### 1 kHz minimum-load corner
+
+With external resistors at −1%, DCR at −10% of its 20 °C nominal, and winding temperature at 0 °C:
+- 1:16 / 100 Ω: real(Zcart) = **100.604 Ω** at 1 kHz.
+- 1:32 / 100 Ω: real(Zcart) = **100.821 Ω** at 1 kHz.
+
+Under the same DCR/temperature assumptions but with −5% external resistors:
+- 1:16 / 100 Ω falls to **96.718 Ω**.
+- 1:32 / 100 Ω falls to **97.189 Ω**.
+
+Therefore 1% external load resistors are the minimum candidate tolerance grade if the 100 Ω setting is to remain above 100 Ω real part at 1 kHz under this assumed corner. This is not a component release; actual winding DCR must be measured and relay/layout resistance confirmed.
+
+### Frequency-dependent complex load at the minimum corner
+
+| Ratio / target | Zcart at 20 kHz, worst-low corner (Ω) | |Zcart| at 20 kHz (Ω) |
+|---|---:|---:|
+| 1:16 / 40 Ω | 38.530 − j3.518 | 38.690 |
+| 1:16 / 100 Ω | 94.478 − j23.832 | 97.438 |
+| 1:16 / 500 Ω | 187.033 − j239.971 | 304.249 |
+| 1:32 / 40 Ω | 33.977 − j13.668 | 36.623 |
+| 1:32 / 100 Ω | 48.270 − j50.234 | 69.667 |
+| 1:32 / 500 Ω | 16.984 − j92.729 | 94.271 |
+
+For the nominal 81.24 pF interface, |Zcart| first falls below 100 Ω at approximately:
+- 1:16 / 100 Ω: 15.47 kHz;
+- 1:32 / 100 Ω: 3.89 kHz;
+- 1:32 / 500 Ω: 18.82 kHz.
+
+At the worst-low corner, the 1:16 / 100 Ω crossing moves down to approximately 8.66 kHz and the 1:32 / 100 Ω crossing to 2.83 kHz. This demonstrates that a 100 Ω or 500 Ω label is a nominal 1 kHz resistive target, not a broadband real or magnitude impedance guarantee. The manufacturer's cartridge load recommendation is normally specified as an external resistive load; these complex loads must be assessed against the actual cartridge/transformer frequency response rather than automatically classified as a literal datasheet violation.
+
+### Relay-contact sensitivity
+
+A 1 Ω series contact resistance in the selected secondary resistor branch changes the 1 kHz cartridge-referred real impedance by less than **0.003 Ω** in all six networks. A primary-side series contact resistance adds directly to the cartridge-referred impedance and therefore does not reduce the minimum load. Contact resistance is not the dominant uncertainty in this first-order model; actual relay parts, wiring and measurement remain to be verified.
+
+### Disposition
+
+- Keep 1% external load resistors as the candidate minimum for the 100 Ω settings.
+- Do not label 1:32 / 100 Ω or 1:32 / 500 Ω as broadband resistive loads; their high-frequency complex impedance is substantially lower in magnitude.
+- The assumed ±10% DCR and 0–60 °C range are sensitivity assumptions, not verified LL1941 specifications. Replace them with measured winding DCR at recorded temperature and measurement uncertainty.
+- The 1:16 connection remains the preferred candidate; no load or ratio is approved.
