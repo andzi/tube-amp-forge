@@ -35,16 +35,17 @@ The following +10 dB line gain is a provisional gain-budget assumption, not an a
 | Four-triode Blencowe empirical noise | 61.5184 µV RMS |
 | Q1/Q2/Q3/Q4 plate/cathode resistors and 100 kΩ output load | 34.0878 µV RMS |
 | N1 RIAA resistors | 12.4425 µV RMS |
+| Q2/Q4 1 MΩ grid-reference resistors | 46.1424 µV RMS |
 | 1 MΩ input grid-return resistor, input shorted | 0.0652 µV RMS |
-| **RSS total** | **71.4235 µV RMS** |
+| **Corrected included-source RSS** | **85.0320 µV RMS** |
 
 The 1 kHz A-weighting gain check is 0.00014 dB, confirming the weighting normalization at 1 kHz.
 
 With the provisional +10 dB line gain, the phono-stage noise alone becomes:
 
 \[
-V_{n,system}=71.4235\ \mu\mathrm{V}\times10^{10/20}
-=225.86\ \mu\mathrm{V RMS}
+V_{n,system}=85.0320\ \mu\mathrm{V}\times10^{10/20}
+=268.9\ \mu\mathrm{V RMS}
 \]
 
 The PERF-006 maximum noise at 2 V RMS for 95 dB S/N is:
@@ -54,7 +55,7 @@ V_{n,max}=\frac{2.00}{10^{95/20}}
 =35.57\ \mu\mathrm{V RMS}
 \]
 
-Under the provisional +10 dB line-gain assumption, the phono-stage contribution alone would correspond to approximately 78.94 dB S/N at 2 V system output. This is a sensitivity illustration only. It must not be reported as a PERF-006 failure or compliance result because the approved D-017 scope excludes automatic application of line-stage targets to PHONO.
+Under the provisional +10 dB line-gain assumption, the corrected phono-stage contribution alone would correspond to approximately 77.43 dB S/N at 2 V system output. This is a sensitivity illustration only. It must not be reported as a PERF-006 failure or compliance result because the approved D-017 scope excludes automatic application of line-stage targets to PHONO.
 
 ## 4. Interpretation
 
@@ -95,7 +96,7 @@ The frequency-weighting curve used is the standard A-weighting transfer associat
 
 ## Follower grid-reference resistor correction — 2026-11-30T23:35:00+02:00
 
-The earlier 71.4235 µV RMS A-weighted shorted-input subtotal omitted Q2 and Q4 1 MΩ follower grid-reference resistor thermal noise. The follow-on calculation in docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md adds 46.1424 µV RMS A-weighted RSS, giving a revised included-source subtotal of 85.0320 µV RMS A-weighted over 200 Hz–20 kHz. This remains a partial model result, not a PERF-006 failure or compliance result; D-017 continues to scope PERF-006 to the line preamplifier.
+The earlier 71.4235 µV RMS subtotal omitted Q2/Q4 grid-reference resistor noise. The 46.1424 µV contribution is now included in Section 3, giving 85.0320 µV RMS for the 100 kΩ case. This remains a partial model result, not a PERF-006 failure or compliance result; D-017 continues to scope PERF-006 to the line preamplifier.
 
 
 ## Applicability after ECC83S Q4 reassessment — 2026-12-01
