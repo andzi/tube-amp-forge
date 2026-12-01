@@ -111,3 +111,18 @@ No SPICE simulation, physical noise measurement, tube characterization, qualifie
 A source inspection found that the new grid-reference module returns volts RMS, while the existing integrated MM/SUT scripts store their other noise groups in microvolts RMS. The first integration edit added these unlike units directly in the RSS expression. This was an implementation error in the integrated scripts, not in the independently evaluated transfer calculation or the tabulated results above. Both integrated scripts were corrected to convert the grid-reference result from volts to microvolts before RSS combination. The exact corrected source was read back from GitHub.
 
 A clean-checkout execution remains blocked because this environment could not resolve github.com during clone. The table values above were independently recalculated in Python from the stated complex transfer equations; the committed integrated scripts have not yet been executed as a checkout. Do not treat script-execution verification as complete.
+
+
+## Proposed 50 kΩ T-pad input-load sensitivity — 2026-12-01
+
+Repeating the 200 Hz–20 kHz calculation with the proposed 50 kΩ phono output termination gives:
+
+| Noise source | Output-referred contribution |
+|---|---:|
+| Q2 E88CC 1 MΩ grid-reference resistor | 48.4367 µV RMS |
+| Q4 ECC83S 1 MΩ grid-reference resistor | 17.2223 µV RMS |
+| **RSS** | **51.4074 µV RMS** |
+
+The 50 kΩ termination changes the two-resistor RSS from 51.6576 µV to 51.4074 µV. The 80 V reference itself remains ideal/noiseless in this isolated calculation. Actual T-pad resistor-network noise and real VREF source noise/output impedance remain excluded.
+
+The calculation function and script now accept an explicit output-load argument and the command-line run prints both 100 kΩ and 50 kΩ cases. The script was inspected after editing but has not been executed as a file in this runtime.
