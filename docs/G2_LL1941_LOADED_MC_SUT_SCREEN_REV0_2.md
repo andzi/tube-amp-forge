@@ -204,7 +204,7 @@ For the existing LL1941 resistive model, the cartridge-referred load is
 R_{MC}=R_{p} + \frac{R_{sec,total}+R_s}{n^2}
 \]
 
-with (R_p=1.6\ \Omega), (R_s=210\ \Omega), and (n=16) or (32). A fixed 47 kΩ secondary load gives approximately 186.1 Ω at 1:16 and 46.5 Ω at 1:32. Both are within the proposed 40–500 Ω range, but neither gives the proposed approximately 100 Ω nominal target.
+with \(R_p=1.6\ \Omega\), \(R_s=210\ \Omega\), and \(n=16\) or \(32\). A fixed 47 kΩ secondary load gives approximately 186.1 Ω at 1:16 and 46.5 Ω at 1:32. Both are within the proposed 40–500 Ω range, but neither gives the proposed approximately 100 Ω nominal target.
 
 The ideal total secondary loads and practical E96 resistor arrangements are:
 
