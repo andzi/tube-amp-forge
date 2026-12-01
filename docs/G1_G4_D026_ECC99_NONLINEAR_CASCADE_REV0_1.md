@@ -69,10 +69,10 @@ Both conservative sums also remain below the limits. The direct cascade result i
 | Q2 plate range | 195.786–198.938 V | 189.471–205.234 V |
 | Q3 follower cathode range | 79.247–82.282 V | 73.175–88.350 V |
 | Q3 current range | 1.923–2.095 mA | 1.578–2.440 mA |
-| Maximum Q1 plate dissipation | 0.1515 W | 0.1519 W |
-| Maximum Q2 plate dissipation | 0.1547 W | 0.1669 W |
-| Maximum Q3 plate dissipation | 0.3514 W | 0.3944 W |
-| Maximum Q3 40.2 kΩ cathode-resistor power | 0.1684 W | 0.1942 W |
+| Q1 plate dissipation, average / peak | 0.1514 / 0.1515 W | 0.1514 / 0.1519 W |
+| Q2 plate dissipation, average / peak | 0.1514 / 0.1547 W | 0.1510 / 0.1669 W |
+| Q3 plate dissipation, average / peak | 0.3399 / 0.3514 W | 0.3384 / 0.3944 W |
+| Q3 40.2 kΩ cathode-resistor power, average / peak | 0.1623 / 0.1684 W | 0.1630 / 0.1942 W |
 
 The gain-stage plate voltages and follower current remain within the model's valid positive-current trajectory. No grid current is represented.
 
@@ -83,18 +83,18 @@ The gain-stage plate voltages and follower current remain within the model's val
 | Grid-to-cathode voltage range | −4.016 to −3.823 V | −4.405 to −3.443 V |
 | Plate-to-cathode voltage range | 148.249–151.092 V | 142.561–156.774 V |
 | Current per triode | 17.523–18.169 mA | 16.230–19.463 mA |
-| Maximum plate dissipation per triode | 2.694 W | 2.775 W |
+| Plate dissipation per triode, average / peak | 2.671 / 2.694 W | 2.665 / 2.775 W |
 | Common cathode-node range | 98.523–101.351 V | 92.869–107.011 V |
-| Peak 2.8 kΩ common cathode-resistor power | 3.669 W | 4.090 W |
-| Peak 22 Ω ballast power per triode | 7.26 mW | 8.33 mW |
+| 2.8 kΩ common cathode-resistor power, average / peak | 3.567 / 3.669 W | 3.576 / 4.090 W |
+| 22 Ω ballast power per triode, average / peak | 7.01 / 7.26 mW | 7.04 / 8.33 mW |
 
-The grid-to-cathode voltage remains at least 3.44 V negative at the 5 V output condition, so the model does not approach positive-grid operation. The ECC99 plate dissipation is below the conservative 3.5 W/triode rating used in the G4 screen, with 0.725 W margin at the 5 V condition.
+The grid-to-cathode voltage remains at least 3.44 V negative at the 5 V output condition, so the model does not approach positive-grid operation. The ECC99 average plate dissipation is 2.665 W/section at 5 V output, below the conservative 3.5 W/section working limit by 0.835 W. Peak instantaneous dissipation is 2.775 W/section.
 
-**Thermal consequence:** the 2.8 kΩ common cathode resistor reaches approximately 4.09 W peak in the 5 V output waveform. Retain a 10 W resistor rating class as the minimum candidate starting point, with actual chassis temperature, ventilation, mounting and manufacturer derating reviewed before component release. The nominal 3.57 W quiescent dissipation alone understates the peak waveform power.
+**Thermal consequence:** the 2.8 kΩ common cathode resistor dissipates 3.576 W average and reaches 4.090 W instantaneous peak in the 5 V output waveform. Resistor thermal rating is governed by average power; the peak is an instantaneous electrical/thermal-stress indicator. Retain a 10 W resistor rating class as the minimum candidate starting point, with actual chassis temperature, ventilation, mounting and manufacturer derating reviewed before component release.
 
 ## 6. ECC99 plate-dissipation source note
 
-JJ datasheet copies are inconsistent in the accessible sources: several JJ-branded copies/specification transcriptions state Wa=3.5 W, while one JJ-branded PDF mirror states Wa=5 W without a per-section qualifier. The conservative 3.5 W per-triode value is retained for this screen until the exact current manufacturer datasheet revision and interpretation are confirmed. The 5 V waveform result (2.775 W/section) is below either figure.
+JJ datasheet copies are inconsistent in the accessible sources: several JJ-branded copies/specification transcriptions state Wa=3.5 W, while one JJ-branded PDF mirror states Wa=5 W without a per-section qualifier. The conservative 3.5 W per-triode value is retained for this screen until the exact current manufacturer datasheet revision and interpretation are confirmed. The 5 V waveform average is 2.665 W/section (2.775 W instantaneous peak), below the conservative 3.5 W/section working interpretation.
 
 This rating ambiguity does not change the calculated capacitance values used in the Rev 0.2 integrated AC MNA.
 
@@ -104,7 +104,7 @@ This rating ambiguity does not change the calculated capacitance values used in 
 2. The complete modeled source requirement is approximately 1.747 V RMS at maximum volume and flat tone for 5 V RCA output. A 2 V RMS source therefore has a modest nominal input-level margin in this model.
 3. Direct nonlinear cascade THD is below the 1 V and 5 V limits; the conservative separate-stage magnitude sums are also below the limits.
 4. The ECC99 grid remains negative throughout the modeled output waveform; the output stage does not enter positive-grid operation in the quasi-static model.
-5. The common 2.8 kΩ cathode resistor is the dominant thermal component and reaches 4.09 W peak; 10 W rating class and thermal derating are required starting assumptions.
+5. The common 2.8 kΩ cathode resistor is the dominant thermal component (3.576 W average, 4.090 W instantaneous peak at 5 V); 10 W rating class and thermal derating are required starting assumptions.
 6. The 1 V THD limit retains less margin under the conservative stage-sum method than the direct cascade result suggests. Keep tube spread, section mismatch, aging and physical measurement as open verification items.
 
 Next: perform nonlinear corner analysis for ECC83/ECC99 parameter spread and resistor tolerances, then verify the exact bias-reference impedance and output-stage thermal design. No requirements or approved decisions are changed; no G1/G4 gate is closed.
