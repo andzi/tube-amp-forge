@@ -17,6 +17,9 @@ R_BALLAST_OHM = 22.0
 R_LOAD_OHM = 100e3
 C_OUT_F = 22e-6
 R_GRID_OHM = 200e3
+R_Q3_PLATE_OHM = 180e3
+R_Q3_RP_OHM = 68.7e3
+C_Q3_COUPLING_F = 22e-6
 C_GK_PF = 5.8
 C_GA_PF = 5.1
 INPUT_RMS_V = 4.600623691
@@ -133,11 +136,18 @@ def grid_resistor_noise(gain_1k):
     # Cathode follower: plate is AC ground; Cga is direct, Cgk is bootstrapped by Av.
     c_grid = (C_GA_PF + C_GK_PF * (1.0 - abs(gain_1k))) * 1e-12
     fs = np.geomspace(F_MIN_HZ, F_MAX_HZ, N_FREQ)
-    h_grid = 1.0 / (1.0 + 1j * 2.0 * pi * fs * R_GRID_OHM * c_grid)
+    # Q3 plate is not an ideal source: include Ra3 || rp3 and the 22 uF
+    # coupling capacitor. The grid-return resistor's Norton noise current is
+    # shunted by this finite source impedance.
+    r_source = 1.0 / (1.0 / R_Q3_PLATE_OHM + 1.0 / R_Q3_RP_OHM)
+    z_source = r_source + 1.0 / (1j * 2.0 * pi * fs * C_Q3_COUPLING_F)
+    y_node = 1.0 / R_GRID_OHM + 1.0 / z_source + 1j * 2.0 * pi * fs * c_grid
+    z_node = 1.0 / y_node
     # The output follower transfer is calculated at each frequency.
     ia_q, vk, vq, vpk, r_k, gm, rp, zout = dc_candidate()
     gains = np.array([small_signal_gain(f, gm, rp, r_k) for f in fs])
-    psd = abs(h_grid * gains)**2 * (4.0 * K_B * TEMP_K * R_GRID_OHM)
+    current_noise_psd = 4.0 * K_B * TEMP_K / R_GRID_OHM
+    psd = current_noise_psd * abs(z_node * gains)**2
     noise = sqrt(float(np.trapezoid(psd, fs)))
     return c_grid, noise
 
