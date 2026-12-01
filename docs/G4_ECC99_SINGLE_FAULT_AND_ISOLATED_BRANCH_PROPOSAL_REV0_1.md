@@ -122,3 +122,11 @@ No fuse value is selected. Fuse coordination must use actual PSU source impedanc
 - No safety review is performed. This report identifies hazards; it does not certify the circuit safe.
 
 No requirement or approved decision is changed.
+
+## 8. Erratum — grid-return redundancy wording — 2026-12-01
+
+Section 2 defines one 2 MΩ grid-return resistor per triode grid. Section 5 incorrectly describes this as “two 2 MΩ returns per grid” and therefore implies open-resistor redundancy that the documented circuit does not have. The circuit as originally described has **no redundancy against an open grid-return resistor on an individual grid**. That single-open fault can leave the affected grid without a defined DC reference and must not be treated as covered.
+
+A candidate correction is two independent 3.9 MΩ resistors in parallel from each grid to the bias-reference node (1.95 MΩ nominal per grid). This preserves approximately the original two-grid-per-channel 1 MΩ total DC loading while retaining a DC return if one resistor opens. It is not approved or integrated; see `docs/G4_ECC99_BIAS_REFERENCE_TOLERANCE_AND_FAULT_SCREEN_REV0_1.md`.
+
+No requirements or approved decisions are changed.
