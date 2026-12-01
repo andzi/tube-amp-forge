@@ -194,3 +194,29 @@ These are manufacturer wiring instructions for the transformer. They do **not** 
 The 1:16 and 1:32 wiring options therefore require separate schematic representations and a grounding/return-path review before ratio switching is considered. The existing gain/loading/noise calculations do not model electrostatic coupling, interwinding capacitance, common-mode pickup, chassis-current paths, hum or crosstalk. The transformer can's mechanical mounting and its magnetic orientation relative to the PSU, mains transformer and motors also remain open. A ratio-switching relay arrangement must change the primary series/parallel topology and its prescribed primary ground path together; switching only one winding connection while retaining the other ratio's ground scheme is not equivalent to the manufacturer's wiring. The transition must also avoid winding shorts or momentary floating/incorrectly referenced primary states. No switching circuit is defined or approved.
 
 **Source:** Lundahl, LL1941 one-page manufacturer datasheet, connection alternatives and notes, especially the 1:16 and 1:32 drawings; https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf. The drawings were inspected directly; no physical transformer wiring or measurement was performed.
+
+
+## 13. Secondary-load values for PH-003 selectable cartridge loading — 2026-12-01
+
+For the existing LL1941 resistive model, the cartridge-referred load is
+
+\[
+R_{MC}=R_{p} + \frac{R_{sec,total}+R_s}{n^2}
+\]
+
+with (R_p=1.6\ \Omega), (R_s=210\ \Omega), and (n=16) or (32). A fixed 47 kΩ secondary load gives approximately 186.1 Ω at 1:16 and 46.5 Ω at 1:32. Both are within the proposed 40–500 Ω range, but neither gives the proposed approximately 100 Ω nominal target.
+
+The ideal total secondary loads and practical E96 resistor arrangements are:
+
+| Target cartridge load | LL1941 ratio | Ideal total secondary load | E96 arrangement with standard 47 kΩ MM load present | Calculated cartridge load |
+|---:|---:|---:|---|---:|
+| 40 Ω | 1:16 | 9.620 kΩ | 12.1 kΩ in parallel with 47 kΩ | 40.009 Ω |
+| 100 Ω | 1:16 | 24.980 kΩ | 53.6 kΩ in parallel with 47 kΩ | 100.240 Ω |
+| 500 Ω | 1:16 | 127.380 kΩ | Replace 47 kΩ with 127 kΩ | 498.514 Ω |
+| 40 Ω | 1:32 | 40.340 kΩ | 287 kΩ in parallel with 47 kΩ | 40.045 Ω |
+| 100 Ω | 1:32 | 101.780 kΩ | Replace 47 kΩ with 102 kΩ | 100.214 Ω |
+| 500 Ω | 1:32 | 511.380 kΩ | Replace 47 kΩ with 511 kΩ | 499.629 Ω |
+
+The E96 values are nominal calculations only; they do not include transformer winding-resistance tolerance, resistor tolerance/tempco, switch/contact resistance or the actual loaded transformer frequency response. The values above show that a selectable 40–500 Ω MC load cannot be implemented by retaining a fixed 47 kΩ secondary termination in every setting. The MC mode must be able to parallel or replace the MM 47 kΩ load as appropriate.
+
+The 1:16/1:32 ratio control, secondary-load selection and manufacturer-prescribed primary grounding must be coordinated. The existing 47 kΩ calculations remain valid for the fixed-load comparison only. No resistor bank, relay topology or cartridge-load setting is approved.
