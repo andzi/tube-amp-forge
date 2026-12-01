@@ -198,6 +198,8 @@ The 1:16 and 1:32 wiring options therefore require separate schematic representa
 
 ## 13. Secondary-load values for PH-003 selectable cartridge loading — 2026-12-01
 
+**Supersession note (2026-12-01):** The resistive-only E96 arrangements and cartridge-load figures in this section are superseded for the complete MM interface by `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md`. The integrated interface includes 1 MΩ grid return, 2.2 µF coupling, 50 pF fixed shunt and 31.24 pF E88CC input capacitance. The original values remain here as historical resistive-only calculations, not current selectable-load settings.
+
 For the existing LL1941 resistive model, the cartridge-referred load is
 
 \[
@@ -247,6 +249,8 @@ The 1:16/1:32 ratio control, secondary-load selection and manufacturer-prescribe
 
 ## 14. Selected MC load versus conditional low-frequency overload — 2026-12-01
 
+**Supersession note (2026-12-01):** The load-dependent overload crossings below use the historical resistive-only E96 load networks from Section 13. They are not valid for the corrected complete-MM-interface E96 settings. Recalculate overload after the corrected signal/noise model has been rerun with the new resistor networks.
+
 The SUT load changes the loaded secondary voltage and therefore the frequency-dependent overload boundary. The following uses the E96 load arrangements in Section 13, the 50 kΩ proposed phono output load, the existing three-time-constant RIAA response and the same conditional 5× constant-cartridge-voltage assumption as docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md. The ECC83S Q4 (V_{gk}=0) input boundary is 17.950 V RMS; Q3 uses its calculated small-signal cathode-bypass response.
 
 | Cartridge / ratio | Cartridge load | Q4 (V_{gk}=0) crossing | Q3 (V_{gk}=0) crossing | First predicted stage |
@@ -272,6 +276,8 @@ These are not actual record overload limits. The constant-velocity assumption, L
 
 
 ## 15. SUT secondary-load versus partial noise/SNR sensitivity — 2026-12-01
+
+**Supersession note (2026-12-01):** The selectable-load noise/SNR table below uses the historical resistive-only E96 networks and is superseded for the complete MM interface. The fixed 47 kΩ integrated-noise baseline remains separately documented in `docs/G2_MC_SUT_INTEGRATED_PARTIAL_NOISE_SCREEN_REV0_1.md`; selectable-load noise values must be recalculated with the corrected E96 arrangements before use.
 
 Using the E96 secondary-load arrangements from Section 13, the 50 kΩ proposed phono output load, the same Blencowe/tube/resistor noise groups as the MM/MC partial budget and a flat LL1941 frequency-response assumption gives:
 
