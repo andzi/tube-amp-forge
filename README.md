@@ -223,3 +223,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 150. [G3 50 kΩ binary T-pad all-code thermal-noise analysis](docs/G3_TPAD_ALL_CODE_NOISE_REV0_1.md)
 151. [Reproducible all-code T-pad thermal-noise calculation](analysis/volume_control/tpad_all_code_noise.py)
+
+152. [G3 50 kΩ binary T-pad source-impedance sensitivity](docs/G3_TPAD_SOURCE_IMPEDANCE_SENSITIVITY_REV0_1.md)
+153. [Reproducible T-pad source-impedance sensitivity calculation](analysis/volume_control/tpad_source_impedance_sensitivity.py)
