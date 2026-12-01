@@ -267,3 +267,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 179. [Reproducible integrated RCA transfer and stability MNA](analysis/line_stage/g3_tone_d026_ecc99_integrated_mna_rev0_2.py)
 180. [Integrated RCA output noise budget — T-pad, E88CC, tone, D-026 and ECC99](docs/G3_D026_ECC99_INTEGRATED_RCA_NOISE_REV0_2.md)
 181. [Reproducible integrated RCA noise MNA](analysis/line_stage/g3_tone_d026_ecc99_noise_mna_rev0_2.py)
+182. [D-026 ECC83 to parallel ECC99 RCA nonlinear cascade and headroom](docs/G1_G4_D026_ECC99_NONLINEAR_CASCADE_REV0_1.md)
+183. [Reproducible D-026/ECC99 nonlinear cascade screen](analysis/line_stage/g3_d026_ecc99_nonlinear_cascade.py)
