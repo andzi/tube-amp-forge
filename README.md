@@ -273,3 +273,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 185. [Reproducible ECC99 output-stage corner analysis](analysis/rca/ecc99_output_stage_corner_screen.py)
 186. [G4 ECC99 single-fault finding and isolated-branch proposal](docs/G4_ECC99_SINGLE_FAULT_AND_ISOLATED_BRANCH_PROPOSAL_REV0_1.md)
 187. [Reproducible isolated-cathode ECC99 branch analysis](analysis/rca/ecc99_independent_cathode_branch_proposal.py)
+
+188. [G4 ECC99 independent-cathode bias-reference tolerance and single-fault screen](docs/G4_ECC99_BIAS_REFERENCE_TOLERANCE_AND_FAULT_SCREEN_REV0_1.md)
+189. [Reproducible ECC99 bias-reference fault calculation](analysis/rca/ecc99_bias_reference_fault_screen.py)
