@@ -84,7 +84,7 @@ def main():
         grid_reference_uV, grid_reference_total_uV = calculate_grid_reference_noise(output_load)
         riaa_rms, riaa_error = calculate_riaa_resistor_noise(frequencies, output_load)
 
-        print(f"\\nPartial MM phono noise budget; Q4 load={output_load/1e3:.1f} kOhm")
+        print(f"\nPartial MM phono noise budget; Q4 load={output_load/1e3:.1f} kOhm")
         print(f"Bandwidth: {F_MIN:.0f} Hz–{F_MAX:.0f} Hz; points: {POINTS}")
         print(f"Temperature for resistor noise: {TEMPERATURE_K:.2f} K")
         print("Blencowe tube terms (uV RMS): " +
@@ -102,7 +102,7 @@ def main():
         print(f"RIAA resistor equilibrium cross-check max relative error: {riaa_error:.3e}")
 
         for label, cmiller_pf in MILLER_CASES:
-            print(f"\\nInput capacitance case: {label}; Miller={cmiller_pf:.2f} pF")
+            print(f"\nInput capacitance case: {label}; Miller={cmiller_pf:.2f} pF")
             for total_cap_pf in TOTAL_CAP_PF:
                 cable_pf, input_rms, input_error = calculate_input_noise(
                     cmiller_pf, total_cap_pf, frequencies, output_load
