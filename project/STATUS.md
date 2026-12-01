@@ -1352,3 +1352,8 @@ A subsequent model-identity check confirmed the 17.95047 V RMS Q4 boundary is fr
 ## G2 LL1941 reflected-capacitance sensitivity — 2026-12-01
 
 The 150–300 pF MM/RIAA secondary input-capacitance sweep reflects through the ideal LL1941 ratio as 38.4–76.8 nF at 1:16 and 153.6–307.2 nF at 1:32. The corresponding cartridge-inductance values for a simple 20 kHz LC resonance are 0.825–1.649 mH (1:16) and 0.206–0.412 mH (1:32). A 25 µH illustrative cartridge-inductance assumption gives resonances of 115–162 kHz and 57–81 kHz respectively; this inductance is not verified for either cartridge. The SUT report records the calculation and its limitations. LL1941 winding parasitics and actual loaded response remain unmodelled; no capacitance limit or ratio is approved.
+
+
+## G2 LL1941 magnetizing-inductance / frequency-response sensitivity — 2026-12-01
+
+The official LL1941 datasheet specifies 10 Hz–100 kHz ±1 dB only for serial 1:16, with a 10 Ω source and open/unloaded secondaries; no equivalent 1:32 response condition is stated. A first-order shunt-Lm model gives an indicative 1:16 lower bound of 0.313–0.363 H, depending on whether the stated 10 Ω includes primary DCR. Under the 0.363 H scenario, the DL-103 / 1:16 20 Hz attenuation ranges from −0.76 dB at 40 Ω loading to −2.33 dB at 500 Ω; Quintet Red remains within about −0.15 dB. These are model sensitivities, not measured transformer properties. The actual Lm and loaded response remain unknown; the flat-SUT overload screen is therefore conditional and conservative for overload if real low-frequency rolloff exists.
