@@ -110,6 +110,12 @@ Next: use this exact integrated MNA for the RCA noise budget, then run nonlinear
 2. docs/G3_SYMMETRIC_JAMES_TONE_NETWORK_CANDIDATE_REV0_1.md, passive tone candidate.
 3. docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md and analysis/rca/ecc99_parallel_cathode_follower_screen.py, ECC99 operating point and cathode-follower topology.
 4. simulation/models/JJ_Triodes_Koren.lib, third-party ECC99 capacitances and model parameters.
-5. JJ Electronic ECC99 datasheet: https://www.jj-electronic.com/images/stories/product/preamplifying_tubes/pdf/ecc99.pdf.
+5. Third-party JJ ECC99 Koren capacitance model: simulation/models/JJ_Triodes_Koren.lib. The JJ manufacturer datasheet capacitances were not used in this revision.
 
 No SPICE simulation, physical measurement, requirement verification, design approval or G1/G3/G4 gate closure is claimed.
+
+## Erratum — manufacturer capacitance cross-check, 2026-12-01
+
+Rev 0.1 used the third-party Koren-library ECC99 capacitances (Cgk=2.3 pF, Cga=2.2 pF, Cak=1.0 pF). A later check against the JJ ECC99 datasheet found Cg/k=5.8 pF, Cg/a=5.1 pF, and Ca=0.91/0.81 pF for systems I/II. The Rev 0.1 numerical results remain valid only for the third-party Koren-capacitance scenario and are superseded for the primary design basis by `docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md` and `analysis/line_stage/g3_tone_d026_ecc99_integrated_mna_rev0_2.py`.
+
+The manufacturer datasheet copy used for the correction is an undated JJ document hosted at https://www.thetubestore.com/lib/thetubestore/JJ-ECC99.pdf; JJ's official ECC99 product page is https://www.jj-electronic.com/en/ecc99. This source correction is not an arithmetic error in the Rev 0.1 model.
