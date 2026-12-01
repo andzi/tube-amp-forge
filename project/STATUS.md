@@ -1797,3 +1797,15 @@ Correction commits: `5c4fa533d747a63fea0427c22175fc9b07bb8d02` (script), `6859b2
 - [x] Independently cross-checked the corrected-source response using a five-node complex MNA formulation.
 
 Commits: `651018f06e3d4ce1d1534347b7f93094dca78ee3` (Monte Carlo script), `74cb2871b2499d05033741c16e0f8f501227f71f` (netlist), `8519172bd032ad912c58394c3e78355a46e6d7e0` (interstage comparison), and `cfb2de0793c8cd797edf810580251232387aad21` (independent audit addendum and equation-format correction). The 90 Ω results remain in the audit history but are superseded for the current candidate model. This remains a linear small-signal analytical model; no LTspice run, tube measurement or physical test is claimed. Actual B+ AC impedance and layout parasitics remain unmodeled. The updated script, netlist, interstage comparison, independent audit and status entry were re-fetched from GitHub after commit; the corrected source value, response figures, Monte Carlo results, equation formatting and blob SHAs were inspected.
+
+ 
+## G2 ECC83S post-RIAA input-capacitance budget — 2026-12-01
+
+- [x] Audited the 170 pF lumped capacitance used at the post-RIAA ECC83S grid against the official JJ ECC83S datasheet.
+- [x] Calculated first-order Miller capacitance at Q3 gain 67.1094 V/V: JJ typical Cgk/Cga (1.6/1.7 pF) gives 117.786 pF; third-party Koren model Cgk/Cga (2.3/2.4 pF) gives 165.763 pF.
+- [x] Identified that the 170 pF network value is close to the Koren estimate; relative to JJ typical data it includes an unverified 52.214 pF socket/layout allowance. Neither manufacturer typical nor model values are guaranteed maxima.
+- [x] Recomputed the buffered N1 nominal response at 117.786–204 pF; the maximum normalized error changes from 0.03217 dB at 117.786 pF to 0.03565 dB at 204 pF, with 0.03428 dB at the retained 170 pF nominal.
+- [x] Expanded the 5,000-trial Monte Carlo grid-capacitance envelope to 117.786–204 pF and updated the calculation script, interstage comparison and independent RIAA audit.
+- [x] Added `docs/G2_ECC83S_POST_RIAA_INPUT_CAPACITANCE_BUDGET_REV0_1.md` and indexed it in README.md.
+
+Commits: `ef6a7592803cff09b4856461f42f126c1b74a710` (Monte Carlo script), `8f3b5e62e30d87347ae5a17b1a1fdf8c4f04befb` (capacitance budget), `6eea6a8d9eda5e1f264d580014bcd1404a5cd8b1` (interstage comparison), `ef8fdae5279ec583fe7fd2fda3025ed15aaa7096` (RIAA audit), and `a28c1b49d3121291b55ff8bf551703f48cb4b499` (README index). JJ capacitance data are from the official ECC83S datasheet (Cgk 1.6 pF, Cga 1.7 pF, typical). The parasitic allowance remains unmeasured; the uniform capacitance envelope is an engineering assumption, not a production distribution. No SPICE run, physical capacitance measurement, requirement change or G2 gate closure is claimed. Post-commit re-fetch and inspection pending.
