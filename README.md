@@ -232,3 +232,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 156. [G3 T-pad and E88CC volume-buffer input-capacitance screen](docs/G3_TPAD_BUFFER_INPUT_CAPACITANCE_SCREEN_REV0_1.md)
 157. [Reproducible T-pad / E88CC buffer capacitance calculation](analysis/volume_control/tpad_buffer_input_capacitance_screen.py)
+
+158. [G3 volume-control resistor and E88CC buffer partial noise reassessment](docs/G3_VOLUME_CONTROL_PARTIAL_NOISE_REASSESSMENT_REV0_1.md)
+159. [Reproducible T-pad / E88CC buffer partial noise calculation](analysis/volume_control/tpad_buffer_partial_noise.py)
