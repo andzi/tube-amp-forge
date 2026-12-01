@@ -297,3 +297,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 202. [ECC99 cathode-resistor short single-fault protection screen](docs/G4_ECC99_CATHODE_RESISTOR_SHORT_FAULT_SCREEN_REV0_1.md)
 203. [Reproducible ECC99 cathode-resistor short sensitivity calculation](analysis/rca/ecc99_cathode_resistor_short_fault_screen.py)
+
+204. [G2 LL1941 1:16 versus 1:32 ratio engineering recommendation](docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md)
