@@ -72,7 +72,7 @@ def harmonic_rms(signal,maximum=10):
 
 
 def screen_mode(branch_count,qp,samples=N_SAMPLES):
-    branch_load=RLOAD_TOTAL/branch_count
+    branch_load=RLOAD_TOTAL*branch_count
     results=[]
     for target in (1.0,5.0):
         estimate=target/0.94*sqrt(2.0)
