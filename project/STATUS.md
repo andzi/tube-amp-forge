@@ -1367,3 +1367,8 @@ At 1:32 with 102 kΩ / 511 kΩ secondary loads (approximately 100.2 Ω / 499.6 �
 ## G2 LL1941 1:16 magnetizing-inductance sensitivity script — 2026-12-01
 
 Added analysis/phono/ll1941_magnetizing_inductance_sensitivity.py to reproduce the first-order 1:16 Lm lower-bound and loaded-load sensitivity. The script explicitly refuses to extrapolate the 1:16 datasheet response condition to 1:32. It reports the simple-model Lm needed for ≤1 dB at 20 Hz and attenuation at 20/50/100 Hz for DL-103 and Quintet Red across the fixed47k and selectable40/100/500Ω cartridge loads. The script has been inspected but not executed as a file in this runtime; its core equations and numerical values were independently evaluated in Python. No transformer Lm measurement or loaded frequency-response measurement exists.
+
+
+### LL1941 1:32 primary-inductance scaling scenario
+
+For two identical, perfectly coupled primary halves, the ideal series-to-parallel connection change implies (L_{m,1:32}=L_{m,1:16}/4). Applying the 0.363 H 1:16 lower-bound scenario gives a hypothetical 0.0907 H in 1:32; the simple loaded model then gives −6.1 to −10.7 dB at 20 Hz for the DL-103 and −1.14 to −1.49 dB for the Quintet Red across 40–500 Ω. This is explicitly an ideal-winding lower-bound scenario, not a 1:32 response prediction. The datasheet specifies no 1:32 frequency response; measurement or validated equivalent-circuit data is required.
