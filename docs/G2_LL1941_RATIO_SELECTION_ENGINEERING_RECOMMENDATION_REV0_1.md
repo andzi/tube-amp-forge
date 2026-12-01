@@ -81,3 +81,28 @@ The 1:16 manufacturer's open-secondary 10 Hz specification is not a substitute f
 The Lm inference uses a one-pole model. It excludes leakage inductance, winding capacitance, core loss, nonlinear permeability, frequency-dependent winding resistance, cartridge inductance, cable capacitance, source impedance variation, level-dependent core behavior and transformer-to-transformer spread. Ideal Lm scaling from 1:16 to 1:32 is not validated for the physical LL1941.
 
 No transformer measurement, SPICE simulation, physical listening test, circuit approval or G2 gate closure is claimed. No requirements or approved decisions are changed.
+
+
+## Erratum — DL-103 minimum loading versus inferred 1:16 Lm scenario — 2026-12-01
+
+The original Section 5, item 4, incorrectly described 1:16 at 40 Ω as the only DL-103 setting supported by the inferred 0.363 H magnetizing-inductance scenario without reconciling the cartridge manufacturer's minimum recommended load. The DL-103 minimum load is 100 Ω; the 40 Ω setting is therefore not an acceptable DL-103 operating candidate and must not be used to support the recommendation.
+
+The 1:16 loaded-Lm calculation was independently re-evaluated using the E96 secondary-load arrangements, 210 Ω secondary DCR, 1.6 Ω primary DCR, 40 Ω cartridge source resistance, 20 Hz and the first-order shunt-Lm model. Results:
+
+| DL-103 cartridge load target | Calculated cartridge load | Required primary Lm for ≤1 dB loss at 20 Hz | Calculated loss at Lm = 0.363 H |
+|---:|---:|---:|---:|
+| 40 Ω | 40.009 Ω | 0.3123 H | −0.7615 dB |
+| 100 Ω | 100.240 Ω | 0.4576 H | −1.4966 dB |
+| 500 Ω | 498.514 Ω | 0.6003 H | −2.3252 dB |
+
+Accordingly, **none of the tested DL-103 load settings is presently substantiated as meeting both the ≥100 Ω cartridge loading recommendation and the ≤1 dB / 20 Hz first-order response criterion using the 0.363 H inferred scenario**. At the minimum acceptable 100 Ω load, actual primary-referred Lm would need to be at least 0.458 H in this model; engineering margin and physical loaded-response evidence are still required. The 500 Ω setting requires at least 0.600 H in the same model.
+
+The 0.363 H value remains an inference from the manufacturer's 1:16, 10 Hz, 10 Ω-source, open-secondary response condition. It is not a measured Lm value, does not establish a lower or upper bound for every physical transformer under loaded conditions, and does not prove that the LL1941 fails. The actual loaded complex response and Lm must be measured with the intended cartridge-source model and load network.
+
+For Quintet Red (7 Ω source), the same 1:16 calculation gives required Lm of 0.1099 / 0.1237 / 0.1322 H at 40 / 100 / 500 Ω respectively, with corresponding losses of −0.1018 / −0.1287 / −0.1467 dB at 0.363 H. This is a first-order analytical screen only.
+
+**Corrected engineering disposition:** retain 1:16 as the more traceable LL1941 connection for further investigation because it is the only connection with a published manufacturer low-frequency response condition. Do not claim that a DL-103 load has been substantiated. For DL-103, proceed only with ≥100 Ω loading and require measured Lm / loaded response to demonstrate the 20 Hz target with margin. Keep 1:32 as an unsubstantiated alternative pending its own measurements. No ratio or cartridge load is selected or approved.
+
+**Cross-check:** the cartridge-load calculation was independently checked from the reflected secondary load and winding DCR; the attenuation was independently evaluated from |H| = f / sqrt(f² + fc²), fc = Req/(2πLm). No transformer measurement, SPICE simulation or physical test was performed. The committed calculation scripts were inspected but not executed from a project checkout.
+
+This erratum supersedes Section 5, item 4, and any implication elsewhere in this recommendation that the DL-103 40 Ω setting is acceptable. No requirements or approved decisions are changed; G2 remains OPEN.
