@@ -62,14 +62,14 @@ The model predicts that the candidate remains below Vgk=0 for this stress case. 
 
 ## 5. Grid-return resistor and capacitance
 
-JJ's ECC99 datasheet gives typical Cgk=5.8 pF and Cga=5.1 pF. With the modelled follower gain close to unity, the first-order input-capacitance estimate is approximately 6.10 pF.
+JJ's ECC99 datasheet gives typical Cgk=5.8 pF and Cga=5.1 pF. For a cathode follower the plate is at AC ground, so the correct first-order grid input capacitance is Cga + Cgk(1−Av), not Cgk + Cga(1−Av). The earlier candidate screen used the reversed assignment and is corrected here. With the calculated 1 kHz follower gain Av=0.93884, Cgrid≈5.455 pF.
 
-A 1 MΩ grid-return resistor would produce an approximate 26 kHz RC pole and about −1.8 dB attenuation at 20 kHz. A 200 kΩ candidate gives:
-- RC pole approximately 130.4 kHz.
-- Grid-resistor-only attenuation approximately −0.101 dB at 20 kHz.
-- Johnson-noise contribution approximately 7.50 µV RMS, output-referred, 200 Hz–20 kHz at 293.15 K.
+A 1 MΩ grid-return resistor would produce an approximate 29.2 kHz RC pole and about −1.72 dB attenuation at 20 kHz. A 200 kΩ candidate gives:
+- RC pole approximately 145.9 kHz.
+- Grid-resistor-only attenuation approximately −0.0809 dB at 20 kHz.
+- Johnson-noise contribution approximately 7.494 µV RMS, output-referred, 200 Hz–20 kHz at 293.15 K.
 
-The 200 kΩ value is a proposal. The reference-source noise and output impedance, actual tube/socket capacitance, and the complete high-frequency response still require calculation.
+The 200 kΩ value remains a proposal. The reference-source noise and output impedance, actual tube/socket capacitance, and the complete high-frequency response still require calculation.
 
 ## 6. Power and heater impact
 
@@ -129,3 +129,8 @@ This comparison explains why ECC99 is the leading tube-family candidate for furt
 The original −7.0 V case above is retained as the initial exploratory point. The subsequent bias sweep in docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_BIAS_SWEEP_REV0_1.md compares −7.0, −7.5 and −8.0 V. Carry **−7.5 V** as the provisional target for manufacturer-curve validation: modelled output resistance 303 Ω, H2–H10 THD 0.04424%, and approximately 0.994 V negative-grid margin at the 4.6006 V RMS Q4 drive case. The −7.5 V model point is Ia=1.2512 mA per section, Vpk=162.5 V, Rk=34.954 kΩ for the parallel pair.
 
 The calculation script analysis/phono/ecc99_parallel_phono_follower_screen.py has been updated to use the −7.5 V target and the exact 4.6006 V RMS stress input. These values remain exploratory Koren-model outputs and must be replaced/recalculated after JJ curve validation.
+
+
+## Cathode-follower Miller-capacitance correction — 2026-12-01
+
+The original version reversed the roles of the ECC99 grid-cathode and grid-anode capacitances in the follower input-capacitance estimate. Since the plate is AC-grounded, Cga contributes directly and Cgk is bootstrapped by the cathode: Cgrid = Cga + Cgk(1−Av). The corrected value is 5.455 pF at Av=0.93884, giving 145.9 kHz and −0.0809 dB at 20 kHz with 200 kΩ. The output-referred grid-return resistor noise is 7.494 µV RMS, essentially unchanged. The DC operating point, quasi-static waveform, THD, and power estimates are not affected by this capacitance-only correction.
