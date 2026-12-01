@@ -145,3 +145,13 @@ Retain a 10 W resistor rating class as the minimum candidate starting point for 
 The direct nonlinear cascade predicts 0.003713% THD at 1 V RMS and 0.018646% at 5 V RMS. This remains a model result only; no SPICE, physical measurement or gate closure is claimed.
 
 Accessible JJ-branded datasheet copies also differ slightly on system II anode-cathode capacitance (0.81 pF versus 0.91 pF). The integrated Rev 0.2 MNA uses 0.81 pF; replacing it with 0.91 pF changes the calculated 50 kHz input-impedance magnitude by less than 0.00005%.
+
+## 11. Deterministic output-stage corner screen — 2026-12-01
+
+Refer to `docs/G4_ECC99_OUTPUT_STAGE_CORNER_SCREEN_REV0_1.md` and `analysis/rca/ecc99_output_stage_corner_screen.py`.
+
+With B+ ±5%, 2.8 kΩ common cathode resistor ±5%, 22 Ω ballast ±1%, 10 kΩ load ±1% and a fixed grid-reference assumption of 96.41 V ±1 V, the worst ECC99 THD is 0.006914% at 1 V and 0.034710% at 5 V. Adding nominal D-026 THD magnitudes without cancellation gives 0.009408% and 0.047341%, respectively. The 1 V total-system margin is only 5.9% of the limit before tube spread or D-026 corners.
+
+Across the divider-tracking corner set, worst average plate dissipation is 3.0985 W/section and worst common-resistor average/peak power is 4.1435/4.7106 W. Retain the 10 W resistor rating class. A tightened candidate (1% common resistor and ±0.5 V reference) improves the conservative 1 V THD sum to 0.009207% and average plate dissipation to 2.9337 W/section, but is a proposal only.
+
+No ECC99 tube spread, ageing, D-026 tolerance corners, bias-network source impedance/noise or physical measurement is included. G4 remains open.
