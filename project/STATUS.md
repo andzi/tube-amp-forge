@@ -1362,3 +1362,8 @@ The official LL1941 datasheet specifies 10 Hz–100 kHz ±1 dB only for serial 1
 ### DL-103 1:32 selectable-load noise extension
 
 At 1:32 with 102 kΩ / 511 kΩ secondary loads (approximately 100.2 Ω / 499.6 Ω cartridge load), the 50 kΩ-output-load partial model gives 186.156 / 204.265 µV RMS total output noise and 72.39 / 73.80 dB S/N respectively. The 40.045 Ω setting is included only as a sensitivity case and is below the DL-103 manufacturer's ≥100 Ω minimum. The SUT noise-sweep script now includes DL-103 at both ratios and flags the noncompliant reflected-load cases.
+
+
+## G2 LL1941 1:16 magnetizing-inductance sensitivity script — 2026-12-01
+
+Added analysis/phono/ll1941_magnetizing_inductance_sensitivity.py to reproduce the first-order 1:16 Lm lower-bound and loaded-load sensitivity. The script explicitly refuses to extrapolate the 1:16 datasheet response condition to 1:32. It reports the simple-model Lm needed for ≤1 dB at 20 Hz and attenuation at 20/50/100 Hz for DL-103 and Quintet Red across the fixed47k and selectable40/100/500Ω cartridge loads. The script has been inspected but not executed as a file in this runtime; its core equations and numerical values were independently evaluated in Python. No transformer Lm measurement or loaded frequency-response measurement exists.
