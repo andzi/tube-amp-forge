@@ -305,6 +305,8 @@ The analysis/phono/sut_integrated_partial_noise.py now parameterizes the seconda
 
 ## 16. Secondary capacitance reflected to the MC cartridge — 2026-12-01
 
+**Capacitance-envelope clarification (2026-12-01):** The 150–300 pF values below are stress/sensitivity cases, not a measured SUT-secondary capacitance or an approved MC input-capacitance requirement. The current integrated SUT noise/load model uses 50 pF fixed shunt plus 31.24 pF E88CC input Miller capacitance (81.24 pF total before any additional wiring/fixture capacitance). The 150–300 pF cases therefore represent additional secondary-side capacitance beyond that baseline. See `docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md` for the resulting frequency-dependent load sensitivity.
+
 The MM/RIAA input-capacitance sweep used elsewhere in G2 is 150–300 pF total at the SUT secondary. For an ideal transformer with turns ratio (n=N_s/N_p), this capacitance reflects to the primary as:
 
 \[
