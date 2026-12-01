@@ -303,3 +303,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 204. [G2 LL1941 1:16 versus 1:32 ratio engineering recommendation](docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md)
 
 [LL1941 low-voltage bench characterization protocol proposal](docs/G2_LL1941_BENCH_CHARACTERIZATION_PROTOCOL_PROPOSAL_REV0_1.md)
+[LL1941 complete MM-interface load reconciliation](docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md)
+[LL1941 complete-interface load tolerance screen](docs/G2_LL1941_COMPLETE_INTERFACE_LOAD_TOLERANCE_REV0_1.md)
