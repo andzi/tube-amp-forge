@@ -1293,3 +1293,12 @@ The approved 3180/318/75 µs RIAA response raises gain substantially below 1 kHz
 - [x] Added analysis/phono/mm_constant_velocity_low_frequency_screen.py and docs/G2_MM_CONSTANT_VELOCITY_LOW_FREQUENCY_OVERLOAD_SCREEN_REV0_1.md; indexed both in README.md.
 
 These are conditional model results, not evidence that real records contain the assumed constant velocity at these frequencies. Actual groove-velocity/displacement envelope, record-cutting limits, cartridge mechanics and LL1941 frequency response are not defined. Positive-grid behavior is not physically modeled. No low-frequency overload limit, subsonic filter or RIAA change is approved. The checked-in script has been inspected but not executed as a file in this runtime; the reported equations and thresholds were independently evaluated in Python. No SPICE or physical measurement is claimed.
+
+
+### Low-frequency stage ranking refinement
+
+The conditional 20 Hz screen now includes Q1/Q2:
+- Q1 maximum Vgk ranges from −2.428 to −2.380 V across the four 5× cases.
+- Q2 maximum Vgk ranges from −1.624 to −1.569 V using the loaded follower small-signal model.
+- Q3 is the first predicted boundary stage for Quintet Red / LL1941 1:32 (approximately 66.86 Hz); Q4 is first for the other listed source cases.
+These are conditional analytical estimates under the same constant-velocity idealization; they do not define real-record overload limits.
