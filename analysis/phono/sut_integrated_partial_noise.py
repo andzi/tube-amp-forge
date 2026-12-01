@@ -37,6 +37,7 @@ RATIOS = {
 }
 CASES = (
     ("Denon DL-103", 16),
+    ("Denon DL-103", 32),
     ("Ortofon MC Quintet Red", 16),
     ("Ortofon MC Quintet Red", 32),
 )
