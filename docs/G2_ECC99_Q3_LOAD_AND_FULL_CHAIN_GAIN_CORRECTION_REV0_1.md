@@ -167,3 +167,6 @@ Using the conditional 40.6487 dB phono gain for the 470 kΩ grid-return option a
 | Ortofon Quintet Red / LL1941 1:32 | 13.726 mV RMS | 1.4790 V RMS | 4.677 V RMS |
 
 These are linear reference-level extrapolations, not overload or maximum-output results. The 5× stress screen is separate. The 1:16 ratio remains the more conservative MC gain option among these two SUT ratios; the 1:32 output may impose greater downstream line-stage headroom demands.
+
+
+**Reference-source assumption:** The +80 V Q4 grid-bias reference is treated as an AC ground for this loading/noise calculation, matching the ideal VREF source in the candidate netlist. The physical reference supply's output impedance, decoupling and noise are not yet designed; these must be included in the final noise, transient and fault analysis.
