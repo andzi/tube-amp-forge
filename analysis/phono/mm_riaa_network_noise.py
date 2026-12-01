@@ -66,25 +66,25 @@ def nodal_matrix(f):
     ]
 
 
-def post_riaa_transfer(f):
+def post_riaa_transfer(f, output_load_ohm=R_OUTPUT):
     s = 1j*2.0*pi*f
     load_grid = R_GRID+1.0/(s*22e-6)
     a3 = cc_gain(GM3, RP3, R_POST_PLATE, load_grid,
                  R_POST_CATHODE, C_POST_BYPASS, f)
-    load_output = 1.0/(s*22e-6)+R_OUTPUT
+    load_output = 1.0/(s*22e-6)+output_load_ohm
     a4 = follower_gain(GM4, RP4, R_FINAL_CATHODE, load_output)
-    output_coupling = R_OUTPUT/load_output
+    output_coupling = output_load_ohm/load_output
     return a3*a4*output_coupling
 
 
-def resistor_noise_output_psd(f):
+def resistor_noise_output_psd(f, output_load_ohm=R_OUTPUT):
     y = nodal_matrix(f)
     sources = (
         ([1.0, -1.0, 0.0, 0.0], 4.0*K_B*TEMPERATURE_K/R1),
         ([0.0, 0.0, 1.0, 0.0], 4.0*K_B*TEMPERATURE_K/R2),
         ([0.0, 0.0, 0.0, 1.0], 4.0*K_B*TEMPERATURE_K/R_GRID),
     )
-    downstream = abs(post_riaa_transfer(f))**2
+    downstream = abs(post_riaa_transfer(f, output_load_ohm))**2
     result = []
     for vector, current_psd in sources:
         voltage = solve_linear(y, vector)[3]
@@ -92,7 +92,7 @@ def resistor_noise_output_psd(f):
     return result
 
 
-def equilibrium_crosscheck(f):
+def equilibrium_crosscheck(f, output_load_ohm=R_OUTPUT):
     """4kT Re{Zth} minus the modeled 90 ohm source resistor's own noise."""
     y = nodal_matrix(f)
     z_th = solve_linear(y, [0.0, 0.0, 0.0, 1.0])[3]
@@ -108,7 +108,7 @@ def equilibrium_crosscheck(f):
         y, [1.0, 0.0, 0.0, 0.0]
     )[3]
     source_psd = abs(h_source_to_output_grid)**2*source_norton_psd
-    return (total_psd-source_psd)*abs(post_riaa_transfer(f))**2
+    return (total_psd-source_psd)*abs(post_riaa_transfer(f, output_load_ohm))**2
 
 
 def trapz(x, y):
@@ -116,7 +116,7 @@ def trapz(x, y):
                for i in range(len(x)-1))
 
 
-def calculate():
+def calculate(output_load_ohm=R_OUTPUT):
     frequencies = [
         F_MIN*(F_MAX/F_MIN)**(i/(POINTS-1))
         for i in range(POINTS)
@@ -125,10 +125,10 @@ def calculate():
     check_spectrum = []
     max_crosscheck_error = 0.0
     for f in frequencies:
-        parts = resistor_noise_output_psd(f)
+        parts = resistor_noise_output_psd(f, output_load_ohm)
         for i in range(3):
             spectra[i].append(parts[i])
-        check = equilibrium_crosscheck(f)
+        check = equilibrium_crosscheck(f, output_load_ohm)
         check_spectrum.append(check)
         total = sum(parts)
         if check > 0.0:
