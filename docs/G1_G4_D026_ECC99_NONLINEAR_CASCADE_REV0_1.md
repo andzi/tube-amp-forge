@@ -123,6 +123,6 @@ Next: perform nonlinear corner analysis for ECC83/ECC99 parameter spread and res
 1. docs/G1_ECC83S_GLOBAL_FEEDBACK_LINE_STAGE_CANDIDATE_REV0_4.md and analysis/line_stage/ecc83_global_feedback_line_stage_screen.py.
 2. docs/G4_RCA_ECC99_PARALLEL_CATHODE_FOLLOWER_SCREEN_REV0_1.md and analysis/rca/ecc99_parallel_cathode_follower_screen.py.
 3. docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md and analysis/line_stage/g3_tone_d026_ecc99_integrated_mna_rev0_2.py.
-4. JJ ECC99 datasheet copies: r-type.org (Wa=3.5 W) and thetubestore.com (Wa=5 W); use the lower 3.5 W/triode value pending exact manufacturer revision confirmation.
+4. JJ ECC99 datasheet copies: R-Type, https://www.r-type.org/pdfs/ecc99-jj.pdf (Wa=3.5 W; Ca=0.91/0.81 pF); The Tube Store, https://www.thetubestore.com/lib/thetubestore/JJ-ECC99.pdf (Wa=5 W; Ca=0.91/0.81 pF); JJtubes.eu, https://www.jjtubes.eu/image/data/preamplifying/ECC99.pdf (Wa=5 W; Ca=0.91/0.91 pF); JJ official product page, https://www.jj-electronic.com/en/ecc99. Secondary interpretations of the 3.5 W value as per-section include https://tubemaze.biz/tube-reference/ecc99/ and https://valvelibrary.net/types/ecc99. Use 3.5 W/section as the conservative working limit pending exact current manufacturer revision confirmation.
 
 No SPICE simulation, physical measurement, requirement verification, design approval or G1/G4 gate closure is claimed.
