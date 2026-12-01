@@ -176,9 +176,14 @@ def report_case(cartridge, ratio, secondary_load_ohm, target_load,
     hgrid = signal_transfer_to_grid(1000.0, rth, secondary_load_ohm)
     output_signal = abs(voc * hgrid * stage_transfer(1000.0, output_load_ohm))
     partial_snr = 20.0 * log10(output_signal / (total_uV * 1e-6))
+    target_label = "fixed 47 kOhm baseline" if target_load is None else f"{target_load:.0f} ohm"
+    secondary_label = (
+        f"{secondary_load_ohm/1e3:.3f} kOhm"
+        if secondary_load_ohm >= 1e3 else f"{secondary_load_ohm:.1f} ohm"
+    )
     print(
-        f"{cartridge}, 1:{ratio}, target={target_load:.0f} ohm, "
-        f"actual={cartridge_load:.3f} ohm, secondary={secondary_load_ohm:.1f} ohm"
+        f"{cartridge}, 1:{ratio}, target={target_label}, "
+        f"actual={cartridge_load:.3f} ohm, secondary={secondary_label}"
     )
     if cartridge == "Denon DL-103" and cartridge_load < 100.0:
         print("  WARNING: reflected load is below the manufacturer's >=100 ohm minimum; sensitivity only")
@@ -205,7 +210,7 @@ def main():
         print(f"Common noise RSS terms: tube={common[0]:.4f}, stage={common[1]:.4f}, "
               f"gridref={common[2]:.4f}, N1={common[3]:.4f} uV RMS")
         for cartridge, ratio in CASES:
-            report_case(cartridge, ratio, LOAD_OHM, 47.0, frequencies, output_load, common)
+            report_case(cartridge, ratio, LOAD_OHM, None, frequencies, output_load, common)
 
     output_load = 50e3
     common = common_noise_groups(frequencies, output_load)
