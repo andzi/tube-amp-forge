@@ -253,3 +253,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 170. [G3 low-loss symmetric James-family passive tone candidate](docs/G3_SYMMETRIC_JAMES_TONE_NETWORK_CANDIDATE_REV0_1.md)
 171. [Reproducible loaded passive tone-network MNA and tolerance screen](analysis/volume_control/symmetric_james_tone_network_candidate.py)
+
+172. [G3 passive tone network + D-026 combined loaded MNA screen](docs/G3_D026_COMBINED_TONE_LINE_STAGE_MNA_REV0_1.md)
+173. [Reproducible combined G3 tone / D-026 MNA and stability calculation](analysis/line_stage/g3_tone_d026_combined_mna.py)
