@@ -1302,3 +1302,17 @@ The conditional 20 Hz screen now includes Q1/Q2:
 - Q2 maximum Vgk ranges from −1.624 to −1.569 V using the loaded follower small-signal model.
 - Q3 is the first predicted boundary stage for Quintet Red / LL1941 1:32 (approximately 66.86 Hz); Q4 is first for the other listed source cases.
 These are conditional analytical estimates under the same constant-velocity idealization; they do not define real-record overload limits.
+
+
+## G2 phono partial-noise recalculation at 50 kΩ proposed output load — 2026-12-01
+
+The earlier partial MM/MC noise budgets assumed a 100 kΩ phono output load. The proposed 50 kΩ T-pad input termination was added as a second analytical load case. The ECC83S Q4 rejection has been withdrawn; the original ECC83S Q4 and its 1 MΩ grid return remain the reference candidate.
+
+- [x] Parameterized the stage-resistor, grid-reference, Blencowe tube-noise, N1 RIAA-resistor, MM input-network and MC SUT-integrated scripts for 100 kΩ / 50 kΩ output loads.
+- [x] Recalculated the MM 200 Hz–20 kHz unweighted partial all-source RSS: 125.343–127.094 µV RMS for the 50 kΩ load versus 125.953–127.712 µV RMS for 100 kΩ, across 150–300 pF total MM input capacitance.
+- [x] Recalculated the MC SUT-fed partial totals at 50 kΩ: DL-103 1:16 132.547 µV / 70.67 dB; Quintet Red 1:16 109.594 µV / 78.18 dB; Quintet Red 1:32 125.518 µV / 82.09 dB (all unweighted, 200 Hz–20 kHz).
+- [x] Added the A-weighted shorted-input script analysis/phono/mm_phono_noise_vs_perf006.py and 50 kΩ report sensitivity: 84.629 µV RMS A-weighted versus 85.032 µV at 100 kΩ (200 Hz–20 kHz).
+- [x] Updated docs/G2_MM_INTEGRATED_PARTIAL_NOISE_BUDGET_REV0_1.md, docs/G2_MC_SUT_INTEGRATED_PARTIAL_NOISE_SCREEN_REV0_1.md, docs/G2_MM_STAGE_RESISTOR_NOISE_FOLLOWON_REV0_1.md, docs/G2_MM_GRID_REFERENCE_NOISE_FOLLOWON_REV0_1.md, docs/G2_MM_BLENCOWE_NOISE_SCREEN_REV0_1.md and docs/G2_PHONO_NOISE_VS_PERF006_SCREEN_REV0_1.md.
+- [x] Indexed the new A-weighted calculation script in README.md.
+
+The 50 kΩ load is a resistive equivalent termination only. The actual T-pad ladder resistor-network noise versus attenuation setting is not included. The real +80 V reference source noise, B+ ripple, heater hum, microphonics, excess noise, tube spread and noise below 200 Hz remain excluded. D-017 continues to scope PERF-006 to the line preamplifier; no PHONO noise limit is created. The scripts were inspected after editing but not executed as files in this runtime; the reported 50 kΩ numbers were independently recalculated in Python from the stated noise PSD and transfer equations. No SPICE noise simulation or physical measurement is claimed.
