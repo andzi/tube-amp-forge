@@ -22,8 +22,8 @@ The comparison applies the same Blencowe empirical average-triode noise equation
 | Status | Model-dependent candidate | Manufacturer typical specification |
 
 Common empirical model inputs from the existing Blencowe screen:
-- (sigma=0.6)
-- (K=6.2	imes10^{-14})
+- `sigma = 0.6`
+- `K = 6.2e-14`
 - Cathode temperature model: 1000 K as specified in the existing project calculation.
 - Noise integration: 200 Hz–20 kHz, rectangular bandwidth.
 - Cartridge source resistance proxies: 40 Ω (DL-103) and 7 Ω (Quintet Red), at 293.15 K.
@@ -36,13 +36,13 @@ The same empirical input-referred voltage-noise PSD is used:
 
 `S_e(f) = [3.5×10⁻²⁰ gm/σ + K Ia²/f] / gm²`
 
-The 1 kHz amplitude spectral density is (sqrt{S_e(1000)}).
+The 1 kHz amplitude spectral density is `sqrt(S_e(1000 Hz))`.
 
-For a rectangular band (f_1) to (f_2), integrate the white and 1/f terms separately:
+For a rectangular band from `f1` to `f2`, integrate the white and 1/f terms separately:
 
 `EIN² = [3.5×10⁻²⁰/(σ gm)](f₂−f₁) + [K Ia²/gm²] ln(f₂/f₁)`
 
-The cartridge's resistor-only thermal noise is:
+The cartridge's resistor-only thermal noise over the same bandwidth is:
 
 `Esource = sqrt[4 k T Rc (f₂−f₁)]`
 
@@ -71,7 +71,7 @@ Both operating-point cases remain far above a low-added-noise direct-MC target. 
 ## 5. Cross-checks
 
 1. The integrated noise is evaluated analytically from the closed-form integral of the white and 1/f terms; it is not numerically sampled.
-2. The 40 Ω and 7 Ω source-noise values are independently calculated from (4kTRB) at 293.15 K and 19.8 kHz bandwidth.
+2. The 40 Ω and 7 Ω source-noise values are independently calculated from `sqrt(4*k*T*Rc*B)` at 293.15 K and 19.8 kHz bandwidth.
 3. The added-noise penalty is calculated from the ratio of amplifier-noise power to cartridge-source-noise power, not by adding RMS voltages arithmetically.
 4. The existing candidate-point results reproduce the values in `docs/G2_ACTIVE_MC_E88CC_INPUT_NOISE_FEASIBILITY_REV0_1.md` within rounding.
 
