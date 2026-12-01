@@ -1452,3 +1452,14 @@ Commits: `3f36a18851c6cdf6e5a7d1e767e9cc8ea0bdc852` (script), `3c5127c7a67c53434
 - [x] Added `docs/G3_TPAD_OUTPUT_CAPACITANCE_BUDGET_REV0_1.md` and `analysis/volume_control/tpad_output_capacitance_budget.py`; indexed both in README.md.
 
 Commits: `301a976aa4c588caf93504fc107135c38a284aae` (script), `74089a3400340daf65e467011a9ab9c4d21d2f39` (report), and `6b4b08c992af80bb905a0608ba191a2e8bbee5c9` (README). This is a lumped single-pole interface constraint, not a complete AC simulation. Actual E88CC buffer input capacitance, relay/layout parasitics and downstream response remain unknown. The 0.10 dB value is a proposed allocation, not an approved requirement. No SPICE simulation, physical measurement or design approval is claimed.
+
+
+## G3 T-pad / E88CC volume-buffer input-capacitance screen — 2026-12-01
+
+- [x] Extended the matched 50 kΩ T-pad output-node shunt-capacitance limit from 20 kHz to the full PERF-001 upper frequency of 50 kHz.
+- [x] Calculated 50 kHz total-capacitance limits at 25.000 kΩ Rth: 19.43 pF for 0.10 dB, 30.99 pF for 0.25 dB and 44.48 pF for 0.50 dB. At the 25.538 kΩ source-impedance sensitivity bound, the corresponding limits are 19.02 / 30.34 / 43.54 pF.
+- [x] Estimated candidate E88CC cathode-follower input capacitance at 3.156 pF using JJ datasheet Cgk/Cga and the existing model-derived gm/rp operating-point values. The conservative interelectrode-only bound is 3.1–4.5 pF.
+- [x] Calculated 0.00267 dB nominal 50 kHz loss from the 3.156 pF input estimate; other nominal parasitic allowance is approximately 16.28 pF for the proposed 0.10 dB allocation.
+- [x] Added `docs/G3_TPAD_BUFFER_INPUT_CAPACITANCE_SCREEN_REV0_1.md` and `analysis/volume_control/tpad_buffer_input_capacitance_screen.py`; indexed both in README.md.
+
+Commits: `9e729880d3c4ae55256e46813083b6a40c5b2060` (report), `0b5a8aefa0eff6fa26e44fcb702262191b49b51d` (script), and `e2210c34e79078fd8a24b086c4c03d84557a42ee` (README). The report and script were re-opened from the repository after creation. The closed-form equations were independently evaluated in the analysis runtime; the repository script itself was not executed in this session. The input-capacitance estimate uses a reused, model-derived E88CC cathode-follower point and excludes the actual tone-network load, socket/PCB/wiring and relay parasitics. No SPICE simulation, physical measurement or design approval is claimed.
