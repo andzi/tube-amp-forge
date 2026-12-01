@@ -1244,3 +1244,15 @@ The earlier rejection of the original ECC83S phono Q4 was based on the same fixe
 - [x] Retained the original ECC83S Q4 as the reference candidate pending actual source-selector/volume-control loading, full-band overload, noise and tolerance analysis.
 
 The prior ECC83S Q4 rejection, ECC99 headroom-replacement rationale, and fixed-cathode Q2/Q4 positive-grid failure conclusions are superseded. The ECC99 option may still be compared for output impedance/current drive, but its low-current model is unvalidated and its heater/power burden is materially higher. No tube, operating point, resistor, SUT ratio or topology is approved. G2 remains OPEN.
+
+
+## G2 final-follower interface-load follow-on — 2026-12-01
+
+The G1 architecture carries a proposed 50 kΩ matched T-pad volume control after source selection. This is not yet an approved load, but it is a more relevant phono-follower load case than assuming only 100 kΩ.
+
+- [x] Recalculated the original ECC83S Q4 at 50 kΩ: small-signal gain 0.96838 V/V, output resistance approximately 489 Ω.
+- [x] Re-ran the 5× 1 kHz ECC83S Q4 stage-alone Koren screen at 50 kΩ for 2M Red, DL-103 1:16, Quintet Red 1:16 and 1:32. All remain below Vgk=0; the smallest calculated negative margin is approximately 0.403 V for Quintet Red 1:32.
+- [x] Compared the exploratory ECC99 Q4 at 50 kΩ: modelled gain approximately 0.9360 V/V and output resistance approximately 303 Ω. Its source-impedance advantage over ECC83S into 50 kΩ is only about 0.03 dB; the ECC99 low-current model remains unvalidated and its heater burden is higher.
+- [x] Added the 50 kΩ load comparison to docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md.
+
+The 50 kΩ termination is still a proposed interface, not an approved requirement. Final source-selector/volume-control impedance, switching parasitics, full-band overload, noise and tolerance analysis remain open. The original ECC83S remains the reference Q4 candidate; ECC99 remains optional.
