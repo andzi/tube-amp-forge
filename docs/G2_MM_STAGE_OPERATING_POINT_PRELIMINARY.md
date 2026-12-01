@@ -118,7 +118,7 @@ All points below are Koren-model analytical solutions, not measured tube points.
 | rp | 3.13 kΩ |
 | Plate dissipation | 1.181 W |
 | Cathode resistor dissipation | 0.980 W |
-| Output resistance estimate | 89.7 Ω |
+| Output resistance estimate (unloaded, ideal AC-grounded plate) | 86.14 Ω |
 
 The 1.181 W plate dissipation is below the JJ E88CC 1.5 W per-triode limit by approximately 0.32 W. A 3 W cathode resistor is only a preliminary rating class; thermal derating and startup must be checked.
 
@@ -269,3 +269,16 @@ At 5.5 mV RMS this gives approximately 0.6471 V RMS at the phono output and 2.04
 The earlier Q4 rejection used a fixed-cathode approximation and incorrectly treated the full grid signal as the Vgk signal. The ECC83S is a cathode follower; its instantaneous Vgk is the grid voltage minus the moving cathode voltage. The corrected phase-resolved calculation in docs/G2_MM_FINAL_FOLLOWER_HEADROOM_FAILURE_SCREEN_REV0_1.md shows the original ECC83S Q4 remains below Vgk=0 for the cited 1 kHz reference and 5× stress cases. The former 0.541 V RMS Q4 grid-input limit is invalid.
 
 **Withdraw the rejection of the ECC83S Q4.** Retain the original ECC83S stage as the reference candidate pending full-band overload, actual source-selector/volume-control loading, noise and tolerance analysis. The parallel ECC99 remains an optional exploratory alternative only; no tube or Q-point is approved.
+
+
+## E88CC Q2 follower output-resistance correction — 2026-12-01
+
+The earlier reported 89.7 Ω used the approximation \(R_{out}\approx1/g_m\), omitting the finite plate resistance and cathode resistor. For the existing Koren-derived Q2 point (\(g_m=11.14289\,mS\), \(r_p=3.13119\,k\Omega\), \(R_k=6.8\,k\Omega\)), with the plate treated as AC ground, the unloaded small-signal output resistance is:
+
+\[
+R_{out}=\frac{1}{g_m+1/r_p+1/R_k}=86.1377\,\Omega
+\]
+
+This corrects the operating-point table and the `solve_cf()` reporting calculation. It does not change the Q-point, follower gain equation, integrated loaded-node RIAA transfer or the previously calculated +41.412 dB cascade, because those use the full \(g_m,r_p,R_k\) expression and explicit load. The 90 Ω source resistance retained in the standalone buffered-N1 tolerance study remains a rounded approximation (4.49% above the corrected 86.14 Ω nominal); its stated ±25% sweep includes the corrected value. The actual B+ rail impedance and layout parasitics remain unmodeled.
+
+This is an analytical Koren-model correction, not a tube measurement or SPICE result. The third-party E88CC model mismatch against JJ typical data remains material.
