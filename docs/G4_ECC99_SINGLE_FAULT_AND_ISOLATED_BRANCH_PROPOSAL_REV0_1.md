@@ -130,3 +130,9 @@ Section 2 defines one 2 MΩ grid-return resistor per triode grid. Section 5 inco
 A candidate correction is two independent 3.9 MΩ resistors in parallel from each grid to the bias-reference node (1.95 MΩ nominal per grid). This preserves approximately the original two-grid-per-channel 1 MΩ total DC loading while retaining a DC return if one resistor opens. It is not approved or integrated; see `docs/G4_ECC99_BIAS_REFERENCE_TOLERANCE_AND_FAULT_SCREEN_REV0_1.md`.
 
 No requirements or approved decisions are changed.
+
+## 9. Erratum — 250 V output-coupling capacitor rating proposal — 2026-12-01
+
+The 250 V rating class mentioned in Section 2 is withdrawn. A plate-to-cathode short in the associated ECC99 section can raise that cathode node toward B+, placing approximately the full B+ across its intact 470 µF output-coupling capacitor. Even the provisional B+ +5% case is 262.5 V, above 250 V, before high-line/no-load/startup overshoot is known.
+
+The first-order stress calculation gives 47.35 mA and 12.43 W in the 5.544 kΩ cathode resistor at B+=262.5 V, and 16.19 J stored in a 470 µF capacitor charged to 262.5 V. See `docs/G4_ECC99_OUTPUT_CAPACITOR_FAULT_STRESS_REV0_1.md`. These values do not select a capacitor or resistor rating. The actual maximum B+ and fault-clearing time must be established from the completed PSU and protection design.
