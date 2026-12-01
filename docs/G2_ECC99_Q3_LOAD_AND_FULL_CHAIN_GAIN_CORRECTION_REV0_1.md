@@ -70,26 +70,24 @@ V_{g4}=4.600624\frac{56.4196}{67.1094}
 =3.86780\;V_{RMS}
 \]
 
-The positive peak relative to the −7.5 V quiescent Vgk is:
+The earlier estimate added the full grid signal to the quiescent Vgk while holding the cathode fixed. That is invalid for a cathode follower. The corrected phase solver evaluates the instantaneous section cathode voltage, including the 22 Ω ballast drop, and calculates Vgk(t)=Vg(t)−Vk(t).
 
-\[
-V_{gk,max}=-7.5+\sqrt{2}(3.86780)=-2.0301\;V
-\]
+For the 200 kΩ case at 3.86780 V RMS grid drive, the 8192-phase nonlinear Koren solution gives instantaneous Vgk from −7.836 to −7.171 V. At the leading 470 kΩ candidate, 4.367345 V RMS drive gives −7.880 to −7.129 V. The Q4 cathode tracks the grid, so the actual Vgk excursion is a small fraction of the full grid signal.
 
-Thus Q4 remains below the approximate Vgk=0 boundary by 2.03 V in this Koren screen. Q2 remains the limiting stage in the 1:16 case, with its previously calculated 0.619 V margin. The old 4.6006 V RMS input remains a useful standalone, more severe Q4 stress test, but it is not the actual full-chain grid drive with a 200 kΩ return.
+Q2 is also a cathode follower: using Av=0.952305 and 0.72655 V RMS grid drive, its first-order Vgk peak is −1.597 V, not −0.619 V. Q3, the bypassed common-cathode stage, is closer to the Vgk=0 marker at approximately −0.952 V peak for the 5× 1:16 case.
 
-For 1:32 at the same 5× assumption, the 200 kΩ case gives Q4 peak Vgk approximately +2.366 V; the 1:32 case still fails the first-order Q2/Q4 boundary screen.
+For 1:32 at the 470 kΩ candidate, the corrected Q4 grid drive is 7.8773 V RMS and the nonlinear Koren solution gives instantaneous Vgk from −8.194 to −6.838 V. The corrected Q2 estimate is −1.558 V and Q3 estimate −0.874 V. The previous claim that 1:32 crosses the Q2/Q4 positive-grid boundary is withdrawn. This does not establish full-band overload capability or approve 1:32.
 
 ## 5. Grid-return resistor trade-off
 
 The following values are calculated for alternative grid-return resistors. The Q3 load and gain are recalculated for each value. Q4 peak Vgk uses the same 5× Quintet Red / LL1941 1:16 source case. System output assumes the resulting MM phono gain and provisional +10 dB line gain.
 
-| Q4 grid return | Q3 gain | Q4 grid drive | Q4 peak Vgk | System output | Line gain for 2.00 V | Q4 grid-return resistor noise, output-referred | Coupling time constant |
+| Q4 grid return | Q3 gain | Q4 grid drive | Q4 maximum instantaneous Vgk | System output | Line gain for 2.00 V | Q4 grid-return resistor noise, output-referred | Coupling time constant |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 200 kΩ | 56.420 V/V | 3.868 V RMS | −2.030 V | 1.660 V RMS | 11.620 dB | 1.497 µV RMS | 5.49 s |
-| 330 kΩ | 61.222 V/V | 4.197 V RMS | −1.565 V | 1.801 V RMS | 10.910 dB | 1.264 µV RMS | 8.35 s |
-| 470 kΩ | 63.707 V/V | 4.367 V RMS | −1.324 V | 1.874 V RMS | 10.565 dB | 1.102 µV RMS | 11.43 s |
-| 1 MΩ | 67.109 V/V | 4.601 V RMS | −0.994 V | 1.974 V RMS | 10.113 dB | 0.796 µV RMS | 23.09 s |
+| 200 kΩ | 56.420 V/V | 3.868 V RMS | −7.171 V | 1.660 V RMS | 11.620 dB | 1.497 µV RMS | 5.49 s |
+| 330 kΩ | 61.222 V/V | 4.197 V RMS | −7.144 V | 1.801 V RMS | 10.910 dB | 1.264 µV RMS | 8.35 s |
+| 470 kΩ | 63.707 V/V | 4.367 V RMS | −7.129 V | 1.874 V RMS | 10.565 dB | 1.102 µV RMS | 11.43 s |
+| 1 MΩ | 67.109 V/V | 4.601 V RMS | −7.110 V | 1.974 V RMS | 10.113 dB | 0.796 µV RMS | 23.09 s |
 
 Noise method:
 - Q3 source resistance = 49.723 kΩ, in series with the 22 µF coupling capacitor.
@@ -128,7 +126,7 @@ The +10 dB line-stage gain is provisional, not a confirmed final gain. The 2.00 
 **The original 200 kΩ rationale is withdrawn.** It was based on an isolated grid-return RC calculation and did not account for Q3 loading. It costs approximately 1.51 dB of Q3 gain compared with 1 MΩ, while its loaded input-capacitance pole is not materially better in the complete source network.
 
 Carry **470 kΩ as the leading provisional analysis candidate**, not an approved value:
-- Q4 retains approximately 1.324 V negative-grid margin in the 5× 1:16 case, still greater than Q2's 0.619 V margin.
+- Corrected 8192-phase Q4 result at 470 kΩ: instantaneous Vgk maximum −7.129 V; Q2 first-order maximum −1.597 V; Q3 first-order maximum approximately −0.952 V. The bypassed Q3 gain stage is the closest to the approximate Vgk=0 marker.
 - It recovers approximately 0.565 dB versus the 200 kΩ option.
 - Its grid-return resistor contribution is approximately 1.10 µV RMS, output-referred.
 - Its coupling-capacitor time constant is shorter than the 1 MΩ option.
