@@ -344,13 +344,13 @@ Using 0.363 H as the simple-model lower-bound scenario, the estimated 20 Hz atte
 | Cartridge | Secondary load | Reflected primary load | (R_{eq}) | Modelled 20 Hz attenuation |
 |---|---:|---:|---:|---:|
 | DL-103 | fixed 47 kΩ | 184.4 Ω | 33.94 Ω | −1.92 dB |
-| DL-103 | 40.009 Ω cartridge load | 39.96 Ω | 19.97 Ω | −0.76 dB |
-| DL-103 | 100.240 Ω cartridge load | 99.69 Ω | 29.26 Ω | −1.50 dB |
-| DL-103 | 498.514 Ω cartridge load | 497.54 Ω | 38.39 Ω | −2.33 dB |
+| DL-103 | 40.009 Ω cartridge load | 38.40 Ω | 19.97 Ω | −0.76 dB |
+| DL-103 | 100.240 Ω cartridge load | 98.40 Ω | 29.26 Ω | −1.50 dB |
+| DL-103 | 498.514 Ω cartridge load | 498.40 Ω | 38.39 Ω | −2.33 dB |
 | Quintet Red | fixed 47 kΩ | 184.4 Ω | 8.22 Ω | −0.14 dB |
-| Quintet Red | 40.009 Ω cartridge load | 39.96 Ω | 7.03 Ω | −0.10 dB |
-| Quintet Red | 100.240 Ω cartridge load | 99.69 Ω | 7.91 Ω | −0.13 dB |
-| Quintet Red | 498.514 Ω cartridge load | 497.54 Ω | 8.45 Ω | −0.15 dB |
+| Quintet Red | 40.009 Ω cartridge load | 38.40 Ω | 7.03 Ω | −0.10 dB |
+| Quintet Red | 100.240 Ω cartridge load | 98.40 Ω | 7.91 Ω | −0.13 dB |
+| Quintet Red | 498.514 Ω cartridge load | 498.40 Ω | 8.45 Ω | −0.15 dB |
 
 The corresponding (L_m) required to keep this simple model within 1 dB at 20 Hz is 0.312 H / 0.458 H / 0.600 H for the DL-103 at 40 / 100 / 500 Ω, and 0.110 H / 0.124 H / 0.132 H for the Quintet Red at those loads. These are model-derived requirements, not measured transformer parameters.
 
