@@ -1476,3 +1476,15 @@ Commits: `9e729880d3c4ae55256e46813083b6a40c5b2060` (report), `0b5a8aefa0eff6fa2
 Commits: `374545c9f78764783abfd83b6857dc0674dbdad3` (report), `a7181dde83a96500dbce7b78f814f808eb44aaa4` (initial script), `b880b553a24081662f33e765f3b768247b034c56` (corrected script transfer reference plane), `00f0dab460d7e939082fa11d076d9302b54f759a` (volume-control comparison correction), and `ba400fe6451d5633c38338e8583b476fc6075dcd` (README). The script was re-opened after correction. The equations were independently evaluated in the analysis runtime. The empirical tube-noise model is not JJ-specific and covers only 200 Hz–20 kHz; the result is not A-weighted and is not a complete PERF-006 budget. Tone-network, D-026 and RCA transfer assumptions remain candidates. XLR output-referred noise remains unresolved. No SPICE noise simulation, physical measurement or design approval is claimed.
 
 Numerical rounding correction after independent recalculation: `4e31408de10f043631ffb811b746baf24076393f` (partial-noise report) and `03b80d597a1764874db9fa220c4a0287c5c4f7d2` (volume-control comparison). Values are rounded from the full-precision calculation; the independent result is 17.0618 µV RMS, reported as 17.062 µV RMS.
+
+
+## G3 A-weighted maximum-volume partial noise reassessment — 2026-12-01
+
+- [x] Independently evaluated the A-weighted T-pad resistor-noise integral over 20 Hz–20 kHz and the Blencowe average-ECC88 estimate over its restricted 200 Hz–20 kHz model band.
+- [x] Cross-checked the 1 kHz A-weighting normalization (+0.00014 dB), expected reduction relative to unweighted noise, common output reference plane and RSS combination.
+- [x] Calculated a conditional two-source RCA output partial of 13.90395 µV RMS A-weighted, equivalent to 103.16 dB relative to 2 V RMS. This is not a complete PERF-006 result; it leaves a conditional 32.735 µV RMS RSS allocation only if the stated assumptions hold.
+- [x] Added `docs/G3_VOLUME_CONTROL_A_WEIGHTED_PARTIAL_NOISE_REV0_1.md` and `analysis/volume_control/tpad_buffer_a_weighted_noise.py`.
+
+Commits: `eddd5f0e06b7e2364e223a557f3389a1f6c1b00e` (script) and `fae9c336e252553d32f96afd4cdf47f56285bf13` (report). Both files were fetched again from the repository and their content inspected. The equations and reported numbers were independently evaluated in the analysis runtime; the committed script itself was not executed from a project checkout. README and this status entry are being added in the present continuation.
+
+Limitations: the 25 kΩ source is an ideal matched T-pad Thevenin model; transfer gain uses candidate D-026, E88CC buffer, tone-flat and RCA corrections. The Blencowe tube estimate is an average-population model and is not extended below 200 Hz. Tone-network resistor noise, D-026 tube noise, RCA stage noise, source/selector, relay, PSU, heater, layout and other contributions remain excluded. No SPICE simulation, physical measurement, requirement verification or gate approval is claimed.
