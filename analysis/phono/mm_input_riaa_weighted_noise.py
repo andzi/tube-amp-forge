@@ -66,7 +66,7 @@ def equilibrium_noise_psd(f, cmiller_pf, cable_pf):
     return 4.0*K_B*TEMPERATURE_K*z_th.real
 
 
-def calculate(cmiller_pf, total_cap_pf):
+def calculate(cmiller_pf, total_cap_pf, output_load_ohm=100e3):
     cable_pf = total_cap_pf - C_FIXED_PF - cmiller_pf
     frequencies = [
         F_MIN*(F_MAX/F_MIN)**(i/(POINTS-1))
@@ -87,7 +87,7 @@ def calculate(cmiller_pf, total_cap_pf):
                 max_relative_crosscheck_error,
                 abs(total-equilibrium)/equilibrium
             )
-        h2 = abs(stage_transfer(f))**2
+        h2 = abs(stage_transfer(f, output_load_ohm))**2
         spectra["cartridge"].append(parts[0]*h2)
         spectra["49k_load"].append(parts[1]*h2)
         spectra["1M_grid"].append(parts[2]*h2)
@@ -98,7 +98,7 @@ def calculate(cmiller_pf, total_cap_pf):
         key: sqrt(trapz(frequencies, values))
         for key, values in spectra.items()
     }
-    gain_1k = abs(stage_transfer(1_000.0))
+    gain_1k = abs(stage_transfer(1_000.0, output_load_ohm))
     return {
         "Miller_pF": cmiller_pf,
         "total_capacitance_pF": total_cap_pf,
@@ -116,13 +116,15 @@ def calculate(cmiller_pf, total_cap_pf):
 def main():
     print("RIAA-weighted MM input passive-network noise")
     print("T=293.15 K; bandwidth=20 Hz-20 kHz; 300001 log points")
-    print(f"Small-signal phono gain at 1 kHz: "
-          f"{20.0*log10(abs(stage_transfer(1000.0))):.6f} dB")
-    for cm, label in ((CM_JJ_PF, "JJ typical Miller"),
-                      (CM_KOREN_PF, "Koren Miller")):
-        print(label)
-        for total in (150.0, 200.0, 250.0, 300.0):
-            print(calculate(cm, total))
+    for output_load in (100e3, 50e3):
+        print(f"\\nQ4 output load: {output_load/1e3:.1f} kOhm")
+        print(f"Small-signal phono gain at 1 kHz: "
+              f"{20.0*log10(abs(stage_transfer(1000.0, output_load))):.6f} dB")
+        for cm, label in ((CM_JJ_PF, "JJ typical Miller"),
+                          (CM_KOREN_PF, "Koren Miller")):
+            print(label)
+            for total in (150.0, 200.0, 250.0, 300.0):
+                print(calculate(cm, total, output_load))
 
 
 if __name__ == "__main__":
