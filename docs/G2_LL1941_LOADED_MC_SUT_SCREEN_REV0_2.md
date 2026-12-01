@@ -295,3 +295,25 @@ The DL-103 / 1:32 / 40.045 Ω row is a mathematical sensitivity point only; it i
 **Noise limitations:** 200 Hz–20 kHz unweighted; source and winding DCR treated as resistive; ideal flat transformer response; equivalent secondary-load resistor at 293.15 K; empirical Blencowe tube noise; no core loss/noise, magnetization, leakage, winding capacitance, magnetic pickup, excess resistor noise, VREF source noise, heater hum, B+ ripple, tube spread or physical measurement. The T-pad output-network noise is outside this SUT input-load calculation. These are partial analytical S/N estimates, not a compliance result.
 
 The analysis/phono/sut_integrated_partial_noise.py now parameterizes the secondary SUT load and prints the 47 kΩ baseline plus all nine E96 load cases. The script was inspected after editing but has not been executed as a file in this runtime. The nine load-case results above were independently calculated in Python from the stated Thevenin and noise equations. No cartridge load or SUT ratio is approved.
+
+
+## 16. Secondary capacitance reflected to the MC cartridge — 2026-12-01
+
+The MM/RIAA input-capacitance sweep used elsewhere in G2 is 150–300 pF total at the SUT secondary. For an ideal transformer with turns ratio (n=N_s/N_p), this capacitance reflects to the primary as:
+
+\[
+C_{p}=n^2 C_s
+\]
+
+| Secondary capacitance | Reflected at 1:16 | Reflected at 1:32 | Primary inductance giving a simple LC resonance at 20 kHz, 1:16 | Same, 1:32 |
+|---:|---:|---:|---:|---:|
+| 150 pF | 38.4 nF | 153.6 nF | 1.649 mH | 0.412 mH |
+| 200 pF | 51.2 nF | 204.8 nF | 1.237 mH | 0.309 mH |
+| 250 pF | 64.0 nF | 256.0 nF | 0.989 mH | 0.247 mH |
+| 300 pF | 76.8 nF | 307.2 nF | 0.825 mH | 0.206 mH |
+
+For illustration only, if cartridge inductance were 25 µH, the simple (L C_p) resonance would be approximately 115–162 kHz at 1:16 and 57–81 kHz at 1:32 over the 150–300 pF range. **25 µH is an assumed example, not a verified DL-103 or Quintet Red specification.** The cited cartridge data used for this project do not establish the actual coil inductance.
+
+This calculation is only a first-order reflected-capacitance check. It excludes LL1941 primary/secondary winding capacitance, leakage inductance, magnetizing inductance, distributed winding effects, frequency-dependent cartridge impedance, cable placement, and damping by the selected secondary load. It does not predict actual loaded response or peaking. The manufacturer’s open-circuit ±1 dB frequency-response statement with a 10 Ω source is not a loaded response guarantee for the actual cartridge, cable and selectable secondary load.
+
+The 1:32 configuration is more sensitive to secondary capacitance because the reflected value is four times that at 1:16. A loaded frequency-response measurement (or a manufacturer-supplied equivalent circuit validated against measurements) is required before selecting the ratio, load and cable-capacitance allowance. No input-capacitance limit or ratio is approved by this calculation.
