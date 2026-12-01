@@ -1325,3 +1325,15 @@ Using the LL1941 DCR model (1.6 Ω primary, 210 Ω secondary), calculated second
 - 1:32: 287 kΩ || 47 kΩ -> 40.045 Ω; replace 47 kΩ with 102 kΩ -> 100.214 Ω; replace 47 kΩ with 511 kΩ -> 499.629 Ω.
 
 This shows that a fixed 47 kΩ termination alone does not provide the proposed approximately 100 Ω target or the full 40–500 Ω selection range. MC mode must be able to alter the secondary termination relative to the MM 47 kΩ load. Values are nominal calculations; no load bank, switch topology or setting is approved. Loaded transformer frequency response and winding/resistor/contact tolerances remain unmodelled.
+
+
+## G2 LL1941 selectable-load signal, overload and partial-SNR sweep — 2026-12-01
+
+For the E96 load arrangements calculated for PH-003, repeated the SUT loaded-signal and conditional low-frequency overload calculations. The 5× constant-velocity boundary changes materially with selected load:
+- DL-103 / 1:16: Q4 boundary below 20 Hz at 40 Ω, 25.41 Hz at 100 Ω and 55.08 Hz at 500 Ω.
+- Quintet Red / 1:16: Q4 boundary 96.68 / 114.56 / 125.51 Hz at 40 / 100 / 500 Ω.
+- Quintet Red / 1:32: Q3 boundary 64.41 / 75.57 / 82.24 Hz at 40 / 100 / 500 Ω; Q4 is later at 242.36 / 277.04 / 299.77 Hz.
+
+A 200 Hz–20 kHz unweighted partial S/N sweep with 50 kΩ phono output load gives 66.80–71.51 dB for DL-103 1:16, 76.79–78.43 dB for Quintet Red 1:16 and 81.93–83.05 dB for Quintet Red 1:32 across 40–500 Ω. Higher cartridge load raises signal and modeled S/N but reduces conditional overload margin. The SUT report now includes loaded signal, low-frequency boundary and partial-noise comparisons; analysis/phono/sut_integrated_partial_noise.py now sweeps the E96 secondary loads as well as the 47 kΩ baseline.
+
+These are analytical estimates under a flat-transformer/constant-velocity assumption, not real-record overload limits. Grid current, LL1941 loaded frequency response/core behavior, actual T-pad network noise and tolerances remain unresolved. The updated SUT sweep script has been inspected but not executed as a file in this runtime; the reported results were independently recalculated in Python. No ratio or cartridge load is approved.
