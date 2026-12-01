@@ -149,13 +149,15 @@ def grid_resistor_noise(gain_1k):
     current_noise_psd = 4.0 * K_B * TEMP_K / R_GRID_OHM
     psd = current_noise_psd * abs(z_node * gains)**2
     noise = sqrt(float(np.trapezoid(psd, fs)))
-    return c_grid, noise
+    r_parallel = 1.0 / (1.0 / R_GRID_OHM + 1.0 / r_source)
+    f_loaded = 1.0 / (2.0 * pi * r_parallel * c_grid)
+    return c_grid, noise, r_source, f_loaded
 
 
 def main():
     r = nonlinear_screen()
     gain_1k = small_signal_gain(1000.0, r["gm"], r["rp"], r["r_k"])
-    c_grid, grid_noise = grid_resistor_noise(gain_1k)
+    c_grid, grid_noise, q3_source_r, loaded_pole = grid_resistor_noise(gain_1k)
     print("Exploratory ECC99 parallel phono follower — Koren model only")
     print(f"Q-point per section: Ia={r['ia_q']*1e3:.4f} mA, "
           f"Vpk={r['vpk']:.3f} V, Vgk={VGK_Q_V:.3f} V")
@@ -167,8 +169,13 @@ def main():
     print(f"Per-section current swing: {r['ia_min']*1e3:.4f} to {r['ia_max']*1e3:.4f} mA")
     print(f"Quasi-static H2-H10 THD: {r['thd']*100:.5f} %")
     print(f"JJ typical-capacitance grid estimate: {c_grid*1e12:.3f} pF")
-    print(f"Grid return: {R_GRID_OHM/1e3:.1f} kOhm; 20 kHz RC attenuation: "
-          f"{20*np.log10(abs(1/(1+1j*2*pi*20_000*R_GRID_OHM*c_grid))):.4f} dB")
+    isolated_att = 20*np.log10(abs(1/(1+1j*2*pi*20_000*R_GRID_OHM*c_grid)))
+    loaded_att = 20*np.log10(abs(1/(1+1j*2*pi*20_000/loaded_pole)))
+    print(f"Grid return: {R_GRID_OHM/1e3:.1f} kOhm; Q3 source resistance: "
+          f"{q3_source_r/1e3:.2f} kOhm")
+    print(f"Isolated grid-return pole attenuation at 20 kHz: {isolated_att:.4f} dB")
+    print(f"Loaded Q3/Q4 grid-node pole: {loaded_pole/1e3:.1f} kHz; "
+          f"attenuation at 20 kHz: {loaded_att:.5f} dB")
     print(f"Grid-return resistor noise: {grid_noise*1e6:.4f} uV RMS, "
           f"{F_MIN_HZ:.0f} Hz–{F_MAX_HZ:.0f} Hz")
     print("WARNING: ECC99 model is not validated at this low-current operating region; "
