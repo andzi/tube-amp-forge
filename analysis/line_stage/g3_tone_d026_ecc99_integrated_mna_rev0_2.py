@@ -3,8 +3,8 @@
 
 The D-026 output drives the proposed ECC99 grid bus through the existing
 220 uF coupling capacitor. The ECC99 input is modeled as a proposed 1 MOhm
-common grid return, one 1 kOhm stopper per triode, and two Koren-model
-triode capacitance sets. Analytical linearized MNA, not SPICE.
+common grid return, one 1 kOhm stopper per triode, and the JJ datasheet
+triode capacitance values (systems I and II). Analytical linearized MNA, not SPICE.
 Requires Python 3 and NumPy.
 """
 import numpy as np
