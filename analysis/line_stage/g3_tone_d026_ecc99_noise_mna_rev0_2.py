@@ -159,10 +159,13 @@ def resistor_noise(scenario):
     return labels, unweighted, weighted
 
 
-def external_load_noise():
+def external_load_noise(scenario):
     frequencies = np.geomspace(F_LOW, F_HIGH, N_FREQ)
-    psd = 4.0 * K_B * TEMPERATURE_K * ac.R_RCA_LOAD
-    return integrate_psd(frequencies, np.full_like(frequencies, psd))
+    z_out = np.array([ac.output_impedance(f, scenario) for f in frequencies])
+    z_loaded = 1.0 / (1.0 / z_out + 1.0 / ac.R_RCA_LOAD)
+    current_psd = 4.0 * K_B * TEMPERATURE_K / ac.R_RCA_LOAD
+    voltage_psd = current_psd * np.abs(z_loaded)**2
+    return integrate_psd(frequencies, voltage_psd)
 
 
 def main():
@@ -172,8 +175,8 @@ def main():
         "stress": dict(grid_stopper=4.7e3, node_stray=15e-12,
                        output_stage_stray=15e-12),
     }
-    load_u, load_a = external_load_noise()
     for name, scenario in scenarios.items():
+        load_u, load_a = external_load_noise(scenario)
         pad, e88 = upstream_noise(scenario)
         labels, res_u, res_a = resistor_noise(scenario)
         tone_res = np.linalg.norm(res_a[:8])
