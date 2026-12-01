@@ -30,13 +30,13 @@ The previous headroom calculation incorrectly added the full cathode-follower gr
 v_{gk}(t)=V_{gk,Q}+v_g(t)-v_k(t)
 \]
 
-For Q2, the first-order AC Vgk signal is (1−Av) times the grid signal. For Q4, the phase-by-phase nonlinear solver now calculates each section's cathode as the common output node plus its individual 22 Ω ballast drop, and evaluates instantaneous Vgk directly.
+For Q1, Q2 and Q4, the phase-resolved Koren equations evaluate the instantaneous cathode voltage; Q2 uses the loaded follower solution and Q4 includes each section's individual 22 Ω ballast drop. Q3's 470 µF cathode bypass is treated as an AC short at 1 kHz.
 
 For the 5× Quintet Red / LL1941 1:16 case with 470 kΩ Q4 grid return:
 
 | Stage | Q-point Vgk | AC grid signal RMS | Corrected peak Vgk | Method |
 |---|---:|---:|---:|---|
-| Q1 E88CC input gain | −2.447 V | 38.050 mV | −2.446 V | Two-node small-signal cathode tracking |
+| Q1 E88CC input gain | −2.447 V | 38.050 mV | −2.410 V | Phase-resolved Koren Q1 solution |
 | Q2 E88CC RIAA follower | −1.646 V | 726.55 mV | −1.597 V | (1−0.952305) cathode-follower tracking |
 | Q3 ECC83S post-RIAA gain | −1.049 V | 68.554 mV | −0.952 V | 470 µF cathode bypass; 1 kHz |
 | Q4 ECC99 parallel follower | −7.500 V | 4.3673 V | −7.129 V | 8192-phase nonlinear Koren solution |
@@ -51,10 +51,10 @@ The table compares the 5× reference cases using the same candidate Q-points. Q2
 
 | Cartridge / ratio | Q1 peak Vgk | Q2 peak Vgk | Q3 peak Vgk | Q4 peak Vgk | First-order result |
 |---|---:|---:|---:|---:|---|
-| 2M Red MM | −2.446 V | −1.611 V | −0.979 V | −7.231 V | All remain below Vgk=0 |
-| DL-103, LL1941 1:16 | −2.446 V | −1.622 V | −0.999 V | −7.309 V | All remain below Vgk=0 |
-| Quintet Red, LL1941 1:16 | −2.446 V | −1.597 V | −0.952 V | −7.129 V | All remain below Vgk=0 |
-| Quintet Red, LL1941 1:32 | −2.444 V | −1.558 V | −0.874 V | −6.838 V | All remain below Vgk=0 in this 1 kHz model |
+| 2M Red MM | −2.420 V | −1.611 V | −0.979 V | −7.231 V | All remain below Vgk=0 |
+| DL-103, LL1941 1:16 | −2.428 V | −1.622 V | −0.999 V | −7.309 V | All remain below Vgk=0 |
+| Quintet Red, LL1941 1:16 | −2.410 V | −1.597 V | −0.952 V | −7.129 V | All remain below Vgk=0 |
+| Quintet Red, LL1941 1:32 | −2.380 V | −1.558 V | −0.874 V | −6.838 V | All remain below Vgk=0 in this 1 kHz model |
 
 For the 1:32 Quintet case, Q4 grid drive is 7.8773 V RMS and the nonlinear Koren screen gives 7.3949 V RMS output, 0.07626% H2–H10 THD, and instantaneous Vgk from −8.194 to −6.838 V. This is not a complete overload approval: line-stage maximum level, transformer response/core flux, low-frequency RIAA boost, high-frequency groove velocity, tube spread and actual grid-current behavior remain to be checked.
 
