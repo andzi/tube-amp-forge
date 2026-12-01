@@ -40,15 +40,15 @@ The existing loaded-Lm calculation gives the following primary-referred inductan
 
 | Cartridge | Ratio | 40 Ω load | 100 Ω load | 500 Ω load |
 |---|---:|---:|---:|---:|
-| DL-103 | 1:16 | 0.312 H | 0.458 H | 0.600 H |
-| DL-103 | 1:32 | 0.313 H | 0.450 H | 0.585 H |
-| Quintet Red | 1:16 | 0.110 H | 0.124 H | 0.132 H |
-| Quintet Red | 1:32 | 0.098 H | 0.108 H | 0.114 H |
+| DL-103 | 1:16 | 0.310750 H | 0.459896 H | 0.600576 H |
+| DL-103 | 1:32 | 0.312730 H | 0.451833 H | 0.587276 H |
+| Quintet Red | 1:16 | 0.109695 H | 0.123876 H | 0.132218 H |
+| Quintet Red | 1:32 | 0.097505 H | 0.107858 H | 0.114142 H |
 
 Comparing these requirements with the inferred 1:16 test lower bound of 0.363 H:
-- 1:16 is conditionally adequate for DL-103 at 40 Ω in this first-order model, but 100 Ω and 500 Ω need more than the inferred lower bound.
+- The DL-103 40 Ω setting is not an acceptable operating load. Its corrected 1:16 100 Ω and 500 Ω settings require 0.459896 H and 0.600576 H respectively, both above the inferred 0.363 H scenario.
 - 1:16 has substantial modeled margin for Quintet Red across all three loads.
-- The ideal 1:32 Lm sensitivity of 0.09075 H falls below all four 1:32 loaded requirements. The smallest shortfall is Quintet Red at 40 Ω (0.0975 H required versus 0.09075 H inferred), corresponding to approximately 1.14 dB predicted loss at 20 Hz. DL-103 1:32 is substantially worse.
+- The ideal 1:32 Lm sensitivity of 0.09075 H falls below all valid 1:32 loaded requirements. The smallest shortfall is Quintet Red at 40 Ω (0.097505 H required versus 0.09075 H inferred), corresponding to approximately 1.14 dB predicted loss at 20 Hz. Quintet Red 100/500 Ω require 0.107858/0.114142 H; DL-103 100/500 Ω require 0.451833/0.587276 H.
 
 The 1:32 result is not a rejection based on measured hardware. It is a warning that the 1:16 manufacturer test does not substantiate the 1:32 low-frequency performance.
 
@@ -60,7 +60,7 @@ Reasons:
 1. It is the only LL1941 connection for which the manufacturer publishes a defined low-frequency response test.
 2. It avoids the ideal 4:1 primary-Lm reduction associated with parallel primaries.
 3. For Quintet Red, the 1:16 candidate has ample first-order loaded-Lm margin at 40–500 Ω.
-4. For DL-103, 1:16 at 40 Ω is the only one of the tested load settings supported by the inferred 0.363 H lower bound; 100 Ω and 500 Ω remain conditional on actual Lm.
+4. For DL-103, 40 Ω is not an acceptable operating load. The corrected 1:16 100 Ω and 500 Ω networks require 0.459896 H and 0.600576 H respectively, both above the inferred 0.363 H scenario; no valid DL-103 setting is presently substantiated by that inference.
 5. The 1:32 ratio increases output level and improves the modeled partial S/N, but it also increases phono-stage drive and leaves the low-frequency response unsubstantiated. The Quintet Red 1:32 case also requires separate overload/headroom review at the resulting higher level.
 
 The 1:32 connection should remain an optional sensitivity case, not the baseline, unless actual connected-primary Lm and loaded complex response demonstrate the 20 Hz requirement with margin. If measured Lm is unavailable, the 1:16 choice is the more traceable engineering path.
@@ -106,3 +106,27 @@ For Quintet Red (7 Ω source), the same 1:16 calculation gives required Lm of 0.
 **Cross-check:** the cartridge-load calculation was independently checked from the reflected secondary load and winding DCR; the attenuation was independently evaluated from |H| = f / sqrt(f² + fc²), fc = Req/(2πLm). No transformer measurement, SPICE simulation or physical test was performed. The committed calculation scripts were inspected but not executed from a project checkout.
 
 This erratum supersedes Section 5, item 4, and any implication elsewhere in this recommendation that the DL-103 40 Ω setting is acceptable. No requirements or approved decisions are changed; G2 remains OPEN.
+
+
+## Corrected complete-interface E96 reconciliation — 2026-12-02
+
+The Section 4 table and comparisons above now use the corrected complete-MM-interface E96 networks. They supersede the 2026-12-01 erratum's earlier resistive-only thresholds and its older 1:16 calculated cartridge-load values.
+
+| Cartridge | Ratio | Load target | Corrected external network | Cartridge-referred real impedance at 1 kHz | Required primary Lm at 20 Hz |
+|---|---:|---:|---|---:|---:|
+| DL-103 | 1:16 | 100 Ω | 59 kΩ ∥ 47 kΩ | 101.987 Ω | 0.459896 H |
+| DL-103 | 1:16 | 500 Ω | 147 kΩ; 47 kΩ removed | 500.915 Ω | 0.600576 H |
+| DL-103 | 1:32 | 100 Ω | 116 kΩ; 47 kΩ removed | 101.827 Ω | 0.451833 H |
+| DL-103 | 1:32 | 500 Ω | 1.24 MΩ; 47 kΩ removed | 501.226 Ω | 0.587276 H |
+| Quintet Red | 1:16 | 40 Ω | 12.1 kΩ ∥ 47 kΩ | 39.650 Ω | 0.109695 H |
+| Quintet Red | 1:16 | 100 Ω | 59 kΩ ∥ 47 kΩ | 101.987 Ω | 0.123876 H |
+| Quintet Red | 1:16 | 500 Ω | 147 kΩ; 47 kΩ removed | 500.915 Ω | 0.132218 H |
+| Quintet Red | 1:32 | 40 Ω | 402 kΩ ∥ 47 kΩ | 40.023 Ω | 0.097505 H |
+| Quintet Red | 1:32 | 100 Ω | 116 kΩ; 47 kΩ removed | 101.827 Ω | 0.107858 H |
+| Quintet Red | 1:32 | 500 Ω | 1.24 MΩ; 47 kΩ removed | 501.226 Ω | 0.114142 H |
+
+The corrected 1:32 DL-103 100 Ω/500 Ω settings are above 100 Ω real part at 1 kHz; therefore the older fixed-47-kΩ conclusion that 1:32 DL-103 is categorically below 100 Ω is withdrawn. This does not establish broadband resistive loading: the nominal 20 kHz cartridge-referred magnitude is approximately 70 Ω for 1:32/100 Ω and 94 Ω for 1:32/500 Ω due to the complete interface capacitance. The complex-load sweep and tolerance extension remain controlling for frequency-dependent interpretation.
+
+The 1:16 connection remains the preferred candidate because it is the only LL1941 connection with a published manufacturer low-frequency response condition. The corrected 5× four-triode screen additionally finds the 1:32 Quintet Red cases outside the current D-026 phase solver's solution domain at maximum volume; this is a model-domain warning, not a physical transformer failure. See `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md` and `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md`.
+
+**Disposition unchanged:** 1:16 remains the conservative default candidate; no ratio or cartridge load is approved. The 0.363 H and 0.09075 H values remain inferred/sensitivity scenarios, not measurements. G2 remains OPEN.
