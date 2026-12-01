@@ -109,3 +109,23 @@ It normally blocks the +100 V output-node DC, but is not connector fault protect
 6. Complete output DC fault, capacitor voltage rating, mute, heater-cathode, thermal and single-fault safety reviews.
 
 The equations were evaluated with Python/NumPy/SciPy. The committed script is a reproducibility artifact and has not been separately executed from a clean checkout. No LTspice/SPICE run, physical measurement, safety review or hardware work is claimed.
+
+## 9. G3 line-stage input-interface proposal — 2026-12-01
+
+The original G4 screen did not define the ECC99 grid-return/grid-stopper network. For integrated G3/D-026/RCA analysis, the following **proposal assumptions** are now used:
+- one common 1 MΩ grid-return resistor from the tied grid bus to the +96.41 V bias reference;
+- one 1 kΩ grid stopper at each ECC99 grid, placed at the socket;
+- the +96.41 V reference is treated as AC ground for this screen;
+- additional grid-bus stray capacitance is 5 pF nominal / 15 pF stress.
+
+These values are not approved requirements or decisions. The existing D-026 220 µF output coupling capacitor drives the ECC99 grid bus directly.
+
+### ECC99 capacitance source correction
+
+The primary integrated model uses the JJ ECC99 datasheet capacitances: Cg/k=5.8 pF and Cg/a=5.1 pF per section; Ca=0.91 pF for system I and 0.81 pF for system II. The third-party Koren library's Cgk=2.3 pF, Cga=2.2 pF and Cak=1.0 pF are retained only as model-sensitivity values; they are not substituted for the manufacturer data.
+
+The calculated Q point (Ia=17.8458 mA, Vpk=149.671 V, Vgk=−3.919 V, gm=9.667 mS, rp=2.345 kΩ) is close to JJ's typical 150 V, −4 V, 18 mA, 9.5 mA/V and 2.3 kΩ point. This is a one-point comparison, not full curve validation.
+
+Using the datasheet capacitances and proposed grid network, the standalone input impedance is approximately 997.6 kΩ at 1 kHz and 279.4 kΩ at 50 kHz. The integrated RCA model gives 69.42 Ω output impedance at 20 Hz and 59.25–59.26 Ω from 1 kHz to 20 kHz. Refer to `docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md` for the combined gain, response and feedback-stability screen.
+
+No approval gate is closed by this interface proposal.
