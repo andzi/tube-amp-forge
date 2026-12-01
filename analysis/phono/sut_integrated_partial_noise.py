@@ -236,6 +236,14 @@ def main():
             report_case(cartridge, ratio, secondary_load, target_load,
                         frequencies, output_load, common)
 
+    output_load = 100e3
+    common = common_noise_groups(frequencies, output_load)
+    print(f"\nSelectable secondary-load sweep; Q4 output load={output_load/1e3:.1f} kOhm")
+    for cartridge, ratio in CASES:
+        for target_load, secondary_load in LOAD_CASES[ratio]:
+            report_case(cartridge, ratio, secondary_load, target_load,
+                        frequencies, output_load, common)
+
 
 if __name__ == "__main__":
     main()
