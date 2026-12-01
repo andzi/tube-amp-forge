@@ -50,7 +50,7 @@ The low-impedance RIAA source model is:
 - E88CC cathode-follower unloaded output resistance: approximately 86.14 Ω at the candidate 12 mA Koren-model operating point, using 1/(gm + 1/rp + 1/Rk) with the plate treated as AC ground. The standalone N1 Monte Carlo now uses 86.1377 Ω as its nominal source model, derived from the candidate Koren operating point; ±25% is retained as an explicit engineering uncertainty envelope.
 - Source-node capacitance: 10 pF first-order assumption for the linear network model.
 - Input coupling: 22 µF.
-- Following grid: 1 MΩ || approximately 170 pF. The 170 pF is an estimate of the post-RIAA ECC83S grid's Miller/interelectrode capacitance, not the MM input capacitance.
+- Following grid: 1 MΩ || 170 pF nominal lumped total. This is close to the 165.763 pF third-party Koren Miller estimate; JJ typical capacitances give 117.786 pF intrinsic Miller capacitance at the same gain, leaving 52.214 pF as an unverified socket/layout allowance. See `docs/G2_ECC83S_POST_RIAA_INPUT_CAPACITANCE_BUDGET_REV0_1.md`. This is not the MM input capacitance.
 - Output coupling: 2.2 µF.
 
 Re-synthesized N1 values:
@@ -76,13 +76,13 @@ The reproducible analysis in `analysis/riaa/buffered_n1_ac_monte_carlo.py` runs 
 - source capacitance 10 pF ±5 pF;
 - 22 µF and 2.2 µF coupling capacitors ±5%;
 - 1 MΩ grid return ±1%;
-- 170 pF post-RIAA grid capacitance ±20%.
+- Total post-RIAA grid capacitance uniformly 117.786–204 pF by assumption: JJ-typical Miller estimate at the lower end; 170 pF nominal plus the former +20% upper sensitivity bound. The implied parasitic interval is not measured.
 
 | RIAA R/C tolerance | P50 worst error | P90 | P95 | P99 | P99.9 | Maximum |
 |---|---:|---:|---:|---:|---:|---:|
-| 0.1% R / 0.1% C | 0.0343 dB | 0.0486 dB | 0.0523 dB | 0.0579 dB | 0.0627 dB | 0.0665 dB |
-| 0.1% R / 1% C | 0.0509 dB | 0.0783 dB | 0.0849 dB | 0.0951 dB | 0.1028 dB | 0.1070 dB |
-| 1% R / 1% C | 0.0664 dB | 0.1143 dB | 0.1275 dB | 0.1500 dB | 0.1750 dB | 0.1868 dB |
+| 0.1% R / 0.1% C | 0.0342 dB | 0.0483 dB | 0.0520 dB | 0.0576 dB | 0.0625 dB | 0.0658 dB |
+| 0.1% R / 1% C | 0.0509 dB | 0.0788 dB | 0.0853 dB | 0.0957 dB | 0.1036 dB | 0.1075 dB |
+| 1% R / 1% C | 0.0664 dB | 0.1141 dB | 0.1274 dB | 0.1498 dB | 0.1746 dB | 0.1862 dB |
 
 This study indicates that the low-impedance drive substantially reduces sensitivity to source-impedance variation. If a future engineering target of ±0.1 dB is adopted, 0.1% resistors and 0.1% matched/selected capacitors are the safer starting point; 1% capacitors are borderline in this model. No RIAA error limit has yet been approved, so these results do not constitute a requirement pass.
 
