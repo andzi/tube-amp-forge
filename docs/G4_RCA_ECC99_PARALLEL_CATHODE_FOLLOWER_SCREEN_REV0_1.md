@@ -129,3 +129,17 @@ The calculated Q point (Ia=17.8458 mA, Vpk=149.671 V, Vgk=−3.919 V, gm=9.667 m
 Using the datasheet capacitances and proposed grid network, the standalone input impedance is approximately 997.6 kΩ at 1 kHz and 279.4 kΩ at 50 kHz. The integrated RCA model gives 69.42 Ω output impedance at 20 Hz and 59.25–59.26 Ω from 1 kHz to 20 kHz. Refer to `docs/G3_D026_ECC99_INTEGRATED_RCA_MNA_REV0_2.md` for the combined gain, response and feedback-stability screen.
 
 No approval gate is closed by this interface proposal.
+
+## 10. Nonlinear cascade and plate-dissipation source clarification — 2026-12-01
+
+The integrated D-026/ECC99 quasi-static nonlinear cascade is recorded in `docs/G1_G4_D026_ECC99_NONLINEAR_CASCADE_REV0_1.md`. At 5 V RMS RCA output into 10 kΩ, it predicts:
+- ECC99 grid-to-cathode range −4.405 to −3.443 V (no positive-grid interval in the model);
+- current 16.230–19.463 mA per section;
+- maximum plate dissipation 2.775 W per section;
+- peak dissipation in the common 2.8 kΩ cathode resistor 4.090 W.
+
+Retain a 10 W resistor rating class as the minimum candidate starting point for the common cathode resistor, with actual thermal derating and chassis-temperature review before component release.
+
+**Plate-dissipation source ambiguity:** accessible JJ-branded datasheet copies disagree: the R-Type copy lists Wa=3.5 W, while another copy lists Wa=5 W without a per-section qualifier. Secondary technical references interpret 3.5 W as the maximum for each section. For this engineering screen, 3.5 W/section is retained as the conservative working limit; this interpretation is not yet confirmed against a directly retrieved current JJ manufacturer PDF. The calculated 2.775 W/section is below that working limit by 0.725 W, but the exact rating provenance remains open.
+
+The direct nonlinear cascade predicts 0.003713% THD at 1 V RMS and 0.018646% at 5 V RMS. This remains a model result only; no SPICE, physical measurement or gate closure is claimed.
