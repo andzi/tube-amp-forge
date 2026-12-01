@@ -1559,3 +1559,15 @@ Commits: `0685e93706617fa8abd43382bc37c0f569574845` (script), `3cfb8645f18e3f01d
 - [x] Added `docs/G3_D026_COMBINED_TONE_LINE_STAGE_MNA_REV0_1.md` and `analysis/line_stage/g3_tone_d026_combined_mna.py`; indexed both in README.md.
 
 Commits: `36233e6da6af2898df8a59b4bdd853afb7403c05` (script), `37716fa0822d7d21109150e9fb3cffe86b3fe645` (report), and `1028fb2d19c39a95aed3ae11890caf25d2405459` (README index). The combined MNA, stability and determinant-identity calculations were independently evaluated in the analysis runtime; the committed script was inspected but not executed from a project checkout. The 150 Ω source, 10/50 pF output-stage capacitance cases and 5/15 pF internal stray cases remain assumptions. No SPICE simulation, nonlinear transient analysis, physical measurement, PERF-001/PERF-011 verification, design approval or G1/G3 gate closure is claimed.
+
+## G3 tone + D-026 combined tube/resistor noise MNA — 2026-12-01
+
+- [x] Propagated D-026 ECC83 tube noise through the combined passive-tone + actual D-026 input network using three ideal series grid-noise sources and augmented MNA.
+- [x] Propagated all explicit tone-network and D-026 resistor thermal noise through the same combined MNA using independent Norton current sources; correctly treated series-RC branch resistor noise as 4kTR/|Zbranch|².
+- [x] Used shorted-input termination through the assumed 150 Ω active-buffer output impedance, but did not count that active equivalent impedance as a Johnson-noise resistor. Temperature 290 K; integration 200 Hz–20 kHz.
+- [x] Nominal tube-only A-weighted partial 11.3194 µV; resistor-only 16.0381 µV; combined 19.6304 µV RMS at the internal D-026 output.
+- [x] Stress tube-only A-weighted partial 11.3237 µV; resistor-only 19.7462 µV; combined 22.7627 µV RMS at the internal D-026 output.
+- [x] Identified tone-network R1/R3, treble-pot track, D-026 K1 cathode resistor and D-026 input grid stopper as dominant resistor-noise contributors.
+- [x] Added `docs/G3_D026_COMBINED_TONE_LINE_STAGE_NOISE_REV0_1.md` and `analysis/line_stage/g3_tone_d026_combined_noise_mna.py`; indexed both in README.md.
+
+Commits: `7a786a50168619ea336cdbcbb48250f759ffc035` (script), `a4ca6d2566db51b78fe88f5cccd7752e0822ff03` (report), and `8974eb927b6dfa06d6515f490c6e8dc9a321777a` (README index). The combined MNA and noise integrations were independently evaluated in the analysis runtime; the committed script was inspected but not executed from a project checkout. The result excludes E88CC buffer and T-pad noise, wiper/contact noise, RCA/XLR output-stage noise, PSU/heater/layout noise, noise below 200 Hz, tube spread and ageing. No SPICE noise simulation, physical measurement, PERF-006 verification, design approval or G1/G3 gate closure is claimed.
