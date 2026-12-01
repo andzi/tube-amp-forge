@@ -1179,3 +1179,14 @@ This audit does not validate the nonlinear Koren current law, select a circuit v
 - [x] Independently evaluated the corrected equations in Python; values agree with the corrected report to rounding.
 
 The earlier 6.106 pF / 130.3 kHz / −0.1011 dB result is superseded. The correction affects Q4 grid-return frequency response and resistor-noise propagation only; it does not change the Koren DC point, nonlinear waveform, THD or B+/heater sums. No LTspice simulation or physical measurement was performed. G2 remains OPEN.
+
+
+## G2 ECC99 nonlinear-screen solver correction — 2026-12-01
+
+- [x] Reproducibility check found the original fixed 0.1 A inner current-root bracket did not bracket the Koren equation at low intermediate cathode-node trial voltages; the checked-in phase-sweep script could fail before completing.
+- [x] Replaced the fixed bound with a node-dependent upper bound that forces Vpk≤0 and hence zero model current at the bracket endpoint.
+- [x] Re-ran the complete 8192-phase quasi-static screen with the corrected root bracket and corrected Miller equation.
+- [x] Reproduced: Ia=1.25124 mA/section, Rk=34.9543 kΩ, output=4.31913 V RMS, current range 1.13343–1.36926 mA/section, H2–H10 THD=0.044239%.
+- [x] Recorded the solver correction in docs/G2_ECC99_PARALLEL_PHONO_FOLLOWER_CANDIDATE_SCREEN_REV0_1.md.
+
+This confirms the numerical model result is reproducible with the corrected implementation; it does not validate the Koren model against JJ curves or model physical grid current. No SPICE simulation or measurement was performed.
