@@ -1903,3 +1903,12 @@ Actual transformer loaded response, full-band nonlinear overload and physical me
 - [x] Added `analysis/phono/phono_to_line_source_level_interface.py` and `docs/G2_G3_PHONO_TO_LINE_SOURCE_LEVEL_INTERFACE_REV0_1.md`.
 
 This is a level-budget comparison, not a line-stage overload limit. No D-026 nonlinear cascade was run at the higher phono levels; the volume attenuation calculation only returns the source to the previously characterized point. Full cross-stage overload analysis remains open. No ratio/load approval or G2/G3 gate closure is claimed.
+
+
+## G2/G3 D-026 feasibility warning under corrected MC phono stress levels — 2026-12-02
+
+- [x] Reproduced the D-026 source-to-grid gain reference from the existing 5 V RCA cascade and compared corrected 5× MC phono outputs against it.
+- [x] Reimplemented the existing D-026 quasi-static Koren phase solver in the analysis runtime at 512 phases. It converged at 5.286 V RMS external source input and failed at 5.287 V RMS in the stated solver domain; the highest Quintet Red 1:32 / 500 Ω phono stress source is 9.2737 V RMS.
+- [x] Added a repository calculation that imports the existing D-026 and phono solvers, plus `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md`.
+
+The solver transition is not a validated hardware overload limit; it depends on bounded cathode-node variables and numerical convergence. Full nonlinear D-026 + ECC99 cascade at actual phono-source levels and exact volume codes remains required. No physical test, SPICE run, performance verification or gate closure is claimed.
