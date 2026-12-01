@@ -136,3 +136,11 @@ No requirements or approved decisions are changed.
 The 250 V rating class mentioned in Section 2 is withdrawn. A plate-to-cathode short in the associated ECC99 section can raise that cathode node toward B+, placing approximately the full B+ across its intact 470 µF output-coupling capacitor. Even the provisional B+ +5% case is 262.5 V, above 250 V, before high-line/no-load/startup overshoot is known.
 
 The first-order stress calculation gives 47.35 mA and 12.43 W in the 5.544 kΩ cathode resistor at B+=262.5 V, and 16.19 J stored in a 470 µF capacitor charged to 262.5 V. See `docs/G4_ECC99_OUTPUT_CAPACITOR_FAULT_STRESS_REV0_1.md`. These values do not select a capacitor or resistor rating. The actual maximum B+ and fault-clearing time must be established from the completed PSU and protection design.
+
+## 10. Added single-fault case — cathode resistor short — 2026-12-01
+
+A shorted 5.6 kΩ cathode resistor leaves the grid near +96.41 V while the cathode approaches ground. The ECC99 Koren model omits grid current and becomes invalid in this positive-grid region; its 1 kΩ and 100 Ω partial-short results must not be used to size protection. The fault may not create RCA DC if the output coupling capacitor remains intact.
+
+A per-section B+ overcurrent disconnect or independently justified current limiter is required for further design investigation. Fuse/limiter selection is blocked pending maximum B+, PSU source impedance/reservoir energy, tube grid-current data, thermal transient limits and time-current/interrupt-rating evidence. See `docs/G4_ECC99_CATHODE_RESISTOR_SHORT_FAULT_SCREEN_REV0_1.md`.
+
+No fuse, limiter or component is selected.
