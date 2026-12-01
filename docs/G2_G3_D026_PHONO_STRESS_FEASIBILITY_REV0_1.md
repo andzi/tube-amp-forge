@@ -1,0 +1,48 @@
+# G2/G3 — D-026 Feasibility Screen with Corrected MC Phono Stress Levels
+
+**Revision:** 0.1  
+**Recorded:** 2026-12-02  
+**Status:** Preliminary nonlinear-model feasibility finding; not a validated overload limit  
+**Affected requirements:** PH-003, PERF-003, PERF-011; G2/G3 interface  
+**Calculation:** `analysis/phono/phono_to_line_d026_feasibility_screen.py`
+
+## 1. Objective
+
+Check whether the existing D-026 quasi-static nonlinear phase solver can find an operating solution when driven at maximum volume by the corrected 5× MC phono stress outputs. This follows the source-level comparison in `docs/G2_G3_PHONO_TO_LINE_SOURCE_LEVEL_INTERFACE_REV0_1.md`.
+
+## 2. Model and reference
+
+- D-026 source-to-grid gain at 1 kHz, maximum volume / flat tone: 0.226539772 V/V, derived from the existing combined tone/D-026 MNA and the 1.746541 V source / 0.395661 V D-026-grid reference in `docs/G1_G4_D026_ECC99_NONLINEAR_CASCADE_REV0_1.md`.
+- D-026 output-stage input load set to 975 kΩ, matching the two 1.95 MΩ ECC99 grid returns in the existing nonlinear cascade.
+- D-026 phase solver: existing third-party ECC83S Koren model, global-feedback two-stage gain section plus follower.
+- 512 phase samples at 1 kHz.
+- Phono source levels: corrected four-triode phono outputs at the 5× cartridge-output stress point.
+
+The solver uses bounded cathode-node variables and does not model physical grid current, tube spread, parasitic capacitances or clipping recovery.
+
+## 3. Result
+
+The D-026 solver remains able to find a phase solution for the DL-103 1:16 / 100 Ω case (1.980 V RMS phono source; 0.4486 V RMS at the D-026 grid). At the highest evaluated Quintet Red / 1:32 / 500 Ω case, the phono source is 9.2737 V RMS and the D-026 grid drive is approximately 2.1009 V RMS. The phase solver fails to find a solution at one or more phases; the first gain-stage cathode variable reaches its 0.1 V lower bound and the residual remains above the solver acceptance threshold.
+
+A separate amplitude sweep of the same D-026 model found:
+- 5.286 V RMS external source input: solver still converges at 512 phases, with approximately 16.234 V RMS D-026 output and 0.04274% H2–H10 THD.
+- 5.287 V RMS external source input: solver fails at one or more phases, with the first gain-stage cathode variable pinned at its 0.1 V lower bound.
+
+This narrow numerical transition is a solver/model-domain boundary for the stated implementation. It is **not** a validated maximum input level, clipping threshold, safe operating limit or hardware failure point. It is also well above the source level (1.746541 V RMS) used for the existing 5 V RCA characterization, which itself is the more conservative reproducible system reference.
+
+## 4. Engineering interpretation
+
+1. The 1:32 Quintet Red 40/100/500 Ω 5× cases (7.89–9.27 V RMS phono source) lie beyond the demonstrated D-026 solver-feasibility range at maximum volume. They cannot be treated as acceptable maximum-volume overload cases on the present evidence.
+2. The 1:16 Quintet Red 5× cases (3.76–4.62 V RMS) are below the observed solver-feasibility boundary but exceed the source level used for the 5 V RCA characterization. The D-026 and ECC99 cascade must be evaluated at the actual level or the volume must be attenuated.
+3. The DL-103 1:32 / 500 Ω case (5.25 V RMS) lies close to the observed solver transition; component/tube/model margin is unknown.
+4. The volume control can attenuate the source, but this does not remove the need to establish the maximum-volume overload envelope for the phono and line stages separately.
+
+## 5. Limitations and required work
+
+- The solver transition depends on its current 0.1 V lower bound and 1e−8 residual criterion. A different solver, initial guess or model parameter set may move the numerical boundary.
+- The result is a quasi-static 1 kHz Koren calculation, not SPICE or a transient simulation.
+- The ECC99 RCA output stage is not included in this feasibility run. D-026 output levels above the existing 5.365 V RMS reference are not evidence that the ECC99 output stage can reproduce them.
+- No grid-current law, tube spread, ageing, coupling-capacitor dynamics, parasitic capacitance, power-supply impedance or recovery behavior is modeled.
+- No physical measurement, transformer test, safety review or performance verification was performed.
+
+**Disposition:** retain as a model-domain warning. Run a full nonlinear D-026 + ECC99 cascade at the actual phono-source levels, with the exact source impedance, volume code and tube/output-load candidate. Do not infer a maximum-volume overload rating from this screen.
