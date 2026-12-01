@@ -229,3 +229,18 @@ The original ECC83S Q4 remains the reference candidate pending complete loading,
 The ECC99 Q4 full-chain headroom screen was corrected on 2026-12-01 to calculate instantaneous Vgk from grid minus cathode voltage. At 5× Quintet Red / LL1941 1:16, the corrected Q1/Q2/Q3/Q4 maximum Vgk values are approximately −2.410/−1.598/−0.952/−7.129 V. At 1:32 they are approximately −2.380/−1.558/−0.874/−6.838 V. Q3, the bypassed common-cathode post-RIAA stage, is closest to the approximate Vgk=0 marker in both cases. The former Q2/Q4 positive-grid failure conclusions are withdrawn. See docs/G2_ECC99_PHONO_FULL_CHAIN_1KHZ_HEADROOM_SCREEN_REV0_1.md.
 
 Carry LL1941 1:16 as the conservative shared MC ratio candidate, but retain 1:32 as a conditional Quintet Red high-gain option rather than rejecting it on the invalid follower calculation. This is still a 1 kHz Koren-based screen with an assumed 5× signal multiplier, not final nonlinear or frequency-dependent overload validation.
+
+
+## PH-003 load selection and LL1941 grounding follow-on — 2026-12-01
+
+The fixed 47 kΩ secondary load used in the existing LL1941 comparison reflects approximately 186.1 Ω to the cartridge at 1:16 and 46.5 Ω at 1:32. Both are within the proposed 40–500 Ω range, but neither equals the proposed approximately 100 Ω nominal target. A selectable load network is therefore needed if PH-003 is to provide more than the two ratio-dependent fixed values.
+
+Nominal E96 examples, including the standard 47 kΩ MM input load where it remains connected:
+- 1:16: 12.1 kΩ || 47 kΩ gives 40.009 Ω; 53.6 kΩ || 47 kΩ gives 100.240 Ω; 127 kΩ replacing 47 kΩ gives 498.514 Ω.
+- 1:32: 287 kΩ || 47 kΩ gives 40.045 Ω; 102 kΩ replacing 47 kΩ gives 100.214 Ω; 511 kΩ replacing 47 kΩ gives 499.629 Ω.
+
+The MC load switch must therefore be able to parallel or replace the MM 47 kΩ termination. These nominal values are not an approved resistor bank; transformer/resistor/contact tolerances and loaded frequency response remain unmodelled.
+
+The LL1941 manufacturer drawings also prescribe different primary grounding for 1:16 (primary centre tap; unbalanced coaxial cartridge ground through pin 2, not pins 1+4) and 1:32 (primary “cold”). For an unbalanced phono preamp, pins 9 and 8 are connected to input ground in both cases; pin 8 is can/core. Ratio switching must coordinate primary winding topology, primary ground reference and secondary-load selection. The can/core, signal-ground, chassis and PE bonding still require a grounding-plan review. See docs/G2_LL1941_LOADED_MC_SUT_SCREEN_REV0_2.md Sections 12–13.
+
+No ratio, load value, relay arrangement or grounding scheme is approved by this follow-on.
