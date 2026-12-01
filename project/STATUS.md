@@ -1912,3 +1912,13 @@ This is a level-budget comparison, not a line-stage overload limit. No D-026 non
 - [x] Added a repository calculation that imports the existing D-026 and phono solvers, plus `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md`.
 
 The solver transition is not a validated hardware overload limit; it depends on bounded cathode-node variables and numerical convergence. Full nonlinear D-026 + ECC99 cascade at actual phono-source levels and exact volume codes remains required. No physical test, SPICE run, performance verification or gate closure is claimed.
+
+
+## G2/G3/G4 corrected MC phono-to-RCA nonlinear cascade — 2026-12-02
+
+- [x] Propagated seven corrected E96 cartridge/ratio/load cases through the existing D-026 ECC83 and independent-cathode ECC99 RCA quasi-static cascade at 1 kHz and 5× cartridge reference.
+- [x] Recorded three Quintet Red 1:32 cases as D-026 solver no-solution results rather than inventing RCA outputs.
+- [x] Repeated the highest successfully solved 1:16 Quintet Red / 500 Ω case at 512 and 1024 phase samples; RCA output and THD converge to floating-point precision.
+- [x] Added `analysis/phono/phono_to_line_full_cascade_selectable_load.py` and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
+
+The highest solved case gives 13.27 V RMS RCA output, 0.05085% modeled H2–H10 THD and 2.907 W ECC99 plate dissipation per section. This is a 1 kHz quasi-static stress calculation, not a performance pass. The three 1:32 Quintet Red cases remain unresolved because the D-026 solver cannot find a phase solution in its current bounded model domain. No SPICE run, physical measurement, load/ratio approval or gate closure is claimed.
