@@ -5,6 +5,7 @@ This uses the repository's third-party Koren ECC99 model parameters. The
 candidate low-current, high-negative-grid-bias region is NOT validated against
 JJ curves. It is an exploratory calculation only, not a released design.
 """
+import argparse
 from math import exp, log1p, pi, sqrt
 import numpy as np
 from scipy.optimize import brentq
@@ -155,6 +156,17 @@ def grid_resistor_noise(gain_1k):
 
 
 def main():
+    global INPUT_RMS_V, R_GRID_OHM
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-rms", type=float, default=INPUT_RMS_V,
+                        help="Q4 grid-drive sine RMS voltage")
+    parser.add_argument("--grid-return-ohm", type=float, default=R_GRID_OHM,
+                        help="Q4 grid-return resistance in ohms")
+    args = parser.parse_args()
+    if args.input_rms <= 0.0 or args.grid_return_ohm <= 0.0:
+        parser.error("input RMS voltage and grid-return resistance must be positive")
+    INPUT_RMS_V = args.input_rms
+    R_GRID_OHM = args.grid_return_ohm
     r = nonlinear_screen()
     gain_1k = small_signal_gain(1000.0, r["gm"], r["rp"], r["r_k"])
     c_grid, grid_noise, q3_source_r, loaded_pole = grid_resistor_noise(gain_1k)
