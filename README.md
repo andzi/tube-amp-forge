@@ -195,3 +195,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 132. [G2 E88CC Q2 RIAA-follower bias sensitivity](docs/G2_E88CC_Q2_FOLLOWER_BIAS_SENSITIVITY_REV0_1.md)
 
 133. [G2 ECC99 manufacturer-capacitance / Koren-subcircuit audit](docs/G2_ECC99_MANUFACTURER_CAPACITANCE_MODEL_AUDIT_REV0_1.md)
+
+134. [Reproducible ECC99 capacitance-model audit calculation](analysis/phono/ecc99_capacitance_model_audit.py)
