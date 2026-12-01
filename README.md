@@ -276,3 +276,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 188. [G4 ECC99 independent-cathode bias-reference tolerance and single-fault screen](docs/G4_ECC99_BIAS_REFERENCE_TOLERANCE_AND_FAULT_SCREEN_REV0_1.md)
 189. [Reproducible ECC99 bias-reference fault calculation](analysis/rca/ecc99_bias_reference_fault_screen.py)
+
+190. [Integrated G3 + D-026 + independent-branch ECC99 RCA MNA screen](docs/G3_D026_ECC99_INDEPENDENT_BRANCH_INTEGRATED_MNA_REV0_1.md)
+191. [Reproducible independent-branch ECC99 integrated MNA calculation](analysis/line_stage/g3_tone_d026_ecc99_independent_branch_mna.py)
