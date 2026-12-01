@@ -1316,3 +1316,12 @@ The earlier partial MM/MC noise budgets assumed a 100 kΩ phono output load. The
 - [x] Indexed the new A-weighted calculation script in README.md.
 
 The 50 kΩ load is a resistive equivalent termination only. The actual T-pad ladder resistor-network noise versus attenuation setting is not included. The real +80 V reference source noise, B+ ripple, heater hum, microphonics, excess noise, tube spread and noise below 200 Hz remain excluded. D-017 continues to scope PERF-006 to the line preamplifier; no PHONO noise limit is created. The scripts were inspected after editing but not executed as files in this runtime; the reported 50 kΩ numbers were independently recalculated in Python from the stated noise PSD and transfer equations. No SPICE noise simulation or physical measurement is claimed.
+
+
+## G2 LL1941 PH-003 selectable secondary-load calculation — 2026-12-01
+
+Using the LL1941 DCR model (1.6 Ω primary, 210 Ω secondary), calculated secondary-load values to present 40 Ω, 100 Ω and 500 Ω cartridge-referred loads for both 1:16 and 1:32 ratios. The existing fixed 47 kΩ secondary load presents approximately 186.1 Ω at 1:16 and 46.5 Ω at 1:32. E96 examples:
+- 1:16: 12.1 kΩ || 47 kΩ -> 40.009 Ω; 53.6 kΩ || 47 kΩ -> 100.240 Ω; replace 47 kΩ with 127 kΩ -> 498.514 Ω.
+- 1:32: 287 kΩ || 47 kΩ -> 40.045 Ω; replace 47 kΩ with 102 kΩ -> 100.214 Ω; replace 47 kΩ with 511 kΩ -> 499.629 Ω.
+
+This shows that a fixed 47 kΩ termination alone does not provide the proposed approximately 100 Ω target or the full 40–500 Ω selection range. MC mode must be able to alter the secondary termination relative to the MM 47 kΩ load. Values are nominal calculations; no load bank, switch topology or setting is approved. Loaded transformer frequency response and winding/resistor/contact tolerances remain unmodelled.
