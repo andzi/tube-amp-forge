@@ -68,8 +68,8 @@ With both controls at 50% and the 150 Ω source, 1 MΩ // 18.661 pF D-026 load, 
 | 50 kHz | −6.3912 dB |
 
 A 301-point logarithmic sweep gives:
-- minimum: −6.5234 dB at approximately 1.46 kHz;
-- maximum: −6.3903 dB at approximately 24.5 kHz;
+- minimum: −6.5234 dB at approximately 1.479 kHz;
+- maximum: −6.3903 dB at approximately 24.588 kHz;
 - peak-to-peak variation: **0.1331 dB** across 10 Hz–50 kHz.
 
 This is within PERF-001's ±0.5 dB response-shape allocation for the tone network by itself. It is not a complete-system response result.
