@@ -1679,3 +1679,14 @@ Commits: `7f4a77c5c03a24bd392b70f2d87360bb0583539d` (initial script), `6610c3b51
 - [x] Added `docs/G4_ECC99_OUTPUT_CAPACITOR_FAULT_STRESS_REV0_1.md` and `analysis/rca/ecc99_output_capacitor_fault_stress.py`; added an erratum to the isolated-branch proposal and indexed both files in README.md.
 
 Commits: `55f3f813479ac5045398baf40922641cd8b1db9f` (calculation script), `18074fd43e23dc66c199bb82e75c34633b23b5ec` (report), `22a2bdc1c8528d55f2a082cc14d555151313739a` (withdraw 250 V proposal), and `5e5ccf12c7f4790888c70a640486862b406a6bef` (README index). The equations and reported numbers were independently evaluated in the analysis runtime; committed files were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. Actual PSU maximum voltage, capacitor transient rating, thermal time constants, fuse coordination and DC output disconnect behavior remain unresolved. No SPICE simulation, physical measurement, safety review, component selection, requirement change or G4/G5/G6 gate closure is claimed.
+
+## G4 ECC99 output-coupling capacitor short under 10 kΩ load — 2026-12-01
+
+- [x] Re-solved the affected ECC99 section DC operating point with the 470 µF output capacitor shorted, its 22 Ω branch resistor intact and the 10 kΩ RCA load connected.
+- [x] Across B+ 237.5–262.5 V, VREF 95.9099–96.9099 V and Rk 5.544–5.656 kΩ, fault current is 27.237–28.129 mA and plate dissipation is 3.787–4.560 W.
+- [x] Calculated approximately 98.23–100.21 V DC at the RCA bus, 9.82–10.02 mA into 10 kΩ and up to 1.004 W load dissipation.
+- [x] Identified that the capacitor-short fault can exceed the conservative 3.5 W/section continuous working limit, in addition to exposing the connected output to approximately 100 V DC.
+- [x] Recorded protection implication: sense the internal output bus before a normally-open, de-energize-to-mute relay; investigate welded-contact fault and DC detector timing. Detector threshold and trip time remain unresolved pending normal DC-offset/warm-up and amplifier-input limits.
+- [x] Added `docs/G4_ECC99_OUTPUT_CAPACITOR_SHORT_LOADED_FAULT_REV0_1.md` and `analysis/rca/ecc99_output_capacitor_short_loaded_fault.py`; indexed both in README.md.
+
+Commits: `6d93abb12273d1bba1d21516a05c808d934ea8e7` (calculation script), `b598341eda27e6926e7d49497c7585ef1557f876` (report), and `04b6c55c00b26272b540101a4720403398ea5ecb` (README index). The equations and reported results were independently evaluated in the analysis runtime; committed files were re-opened from GitHub and inspected, but the committed script was not executed from a project checkout. The result is a quasi-static third-party Koren model screen, not thermal transient or hardware validation. No detector/relay component, threshold or trip time is selected. No requirements or approved decisions are changed; G4 and SAFE-004 remain OPEN.
