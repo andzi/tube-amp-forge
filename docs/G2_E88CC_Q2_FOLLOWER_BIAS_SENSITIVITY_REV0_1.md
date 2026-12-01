@@ -20,21 +20,23 @@ Revisit the Q2 E88CC RIAA follower because it is the limiting triode for positiv
 
 ## 3. Cathode-resistor sweep
 
-| Rk | Ia | Vgk | gm | Output resistance | Q2 tube-noise contribution | Peak Vgk at 5× |
+| Rk | Ia | Vgk,Q | gm | Output resistance | Q2 tube-noise contribution | Corrected maximum instantaneous Vgk at 5× |
 |---:|---:|---:|---:|---:|---:|---:|
-| 6.8 kΩ | 12.007 mA | −1.647 V | 11.143 mS | 86 Ω | 3.851 µV RMS | −0.619 V |
-| 10 kΩ | 8.199 mA | −1.995 V | 10.011 mS | 96 Ω | 3.002 µV RMS | −0.967 V |
-| 15 kΩ | 5.485 mA | −2.278 V | 8.532 mS | 113 Ω | 2.456 µV RMS | −1.250 V |
-| 22 kΩ | 3.750 mA | −2.494 V | 7.001 mS | 138 Ω | 2.167 µV RMS | −1.466 V |
-| 33 kΩ | 2.506 mA | −2.687 V | 5.431 mS | 177 Ω | 2.031 µV RMS | −1.660 V |
-| 39 kΩ | 2.122 mA | −2.760 V | 4.835 mS | 199 Ω | 2.015 µV RMS | −1.732 V |
-| 47 kΩ | 1.762 mA | −2.837 V | 4.216 mS | 228 Ω | 2.019 µV RMS | −1.809 V |
+| 6.8 kΩ | 12.007 mA | −1.647 V | 11.143 mS | 86 Ω | 3.851 µV RMS | −1.611 V |
+| 10 kΩ | 8.199 mA | −1.995 V | 10.011 mS | 96 Ω | 3.002 µV RMS | −1.961 V |
+| 15 kΩ | 5.485 mA | −2.278 V | 8.532 mS | 113 Ω | 2.456 µV RMS | −2.243 V |
+| 22 kΩ | 3.750 mA | −2.494 V | 7.001 mS | 138 Ω | 2.167 µV RMS | −2.458 V |
+| 33 kΩ | 2.506 mA | −2.687 V | 5.431 mS | 177 Ω | 2.031 µV RMS | −2.649 V |
+| 39 kΩ | 2.122 mA | −2.760 V | 4.835 mS | 199 Ω | 2.015 µV RMS | −2.720 V |
+| 47 kΩ | 1.762 mA | −2.837 V | 4.216 mS | 228 Ω | 2.019 µV RMS | −2.795 V |
 
-The model predicts that increasing Rk from 6.8 kΩ to approximately 33–39 kΩ:
-- improves positive-grid margin by approximately 1.04–1.11 V;
+The corrected phase-by-phase follower calculation includes cathode tracking and shows that increasing Rk from 6.8 kΩ to approximately 33–39 kΩ:
+- changes the maximum instantaneous Vgk from −1.611 V to −2.649/−2.720 V at the 5× case;
 - reduces Q2's output-referred empirical tube-noise contribution from 3.85 µV to about 2.02 µV RMS;
 - increases output resistance from 86 Ω to 177–199 Ω;
 - reduces Q2 stereo B+ current from 24.014 mA to approximately 5.011 mA (33 kΩ) or 4.244 mA (39 kΩ).
+
+The earlier peak-Vgk values (−0.619 V through −1.809 V) added the full grid signal while holding the cathode fixed; they are invalid for this cathode-follower stage and are superseded.
 
 The RIAA network input impedance is approximately 29.85 kΩ at 20 Hz, 10.88 kΩ at 1 kHz and 10.21 kΩ at 20 kHz. The modelled 177–199 Ω output resistance is small relative to this load, but the complete complex loaded response must be recalculated before adopting a higher Rk.
 
@@ -56,3 +58,10 @@ However, the current JJ E88CC Koren model already shows material mismatch agains
 6. Reconcile the 180 V rail current and B+ filter ripple after the final Q2 point is chosen.
 
 No circuit value is selected or approved. No SPICE simulation, physical measurement or gate closure is claimed.
+
+
+## Cathode-tracking correction — 2026-12-01
+
+The earlier Q2 peak-Vgk estimates treated the cathode as fixed and added the full 0.72655 V RMS grid signal. The Q2 cathode follower's instantaneous Vgk must instead be calculated as grid voltage minus the moving cathode voltage. The corrected 8192-phase Koren calculation re-evaluated the Q1 common-cathode stage and Q2 follower for each cathode-resistor option. The corrected maxima are shown in the table in Section 3.
+
+For the existing 6.8 kΩ candidate at the 5× Quintet Red / LL1941 1:16 case, Q2 maximum Vgk is −1.611 V, not −0.619 V. At 33 kΩ and 39 kΩ it is −2.649 V and −2.720 V respectively. These are model-based results, not manufacturer-validated tube predictions or a grid-current model. The relative headroom benefit of larger Rk remains, but the previous absolute margins are withdrawn. No resistor value is selected or approved.
