@@ -72,7 +72,7 @@ The manufacturer's datasheet identifies the LL1941 as an MC input transformer fo
 - Turns ratio options: 1:16 (series/series) and 1:32 (parallel/series).
 - Primary winding DC resistance: 0.8 Ω per winding.
 - Secondary winding DC resistance: 105 Ω per winding.
-- Published response: 10 Hz–100 kHz ±1.0 dB, measured at 10 Ω source and no load.
+- Published response: 10 Hz–100 kHz ±1.0 dB for serial 1:16 only, measured with a 10 Ω source and open/unloaded secondaries; the datasheet gives no corresponding 1:32 response condition.
 - Isolation between windings / windings and core: 3 kV / 1.5 kV.
 
 The two ratios align with the initial Ortofon 7 Ω and Denon 40 Ω comparison cases when used with a 47 kΩ secondary load. The manufacturer's frequency-response condition is not the final circuit condition; the actual cartridge, selected ratio, MM input load, wiring capacitance and RIAA stage must be included. ±1 dB published response does not itself demonstrate a phono RIAA accuracy target.
