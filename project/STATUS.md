@@ -1921,7 +1921,7 @@ The solver transition is not a validated hardware overload limit; it depends on 
 - [x] Repeated the highest successfully solved 1:16 Quintet Red / 500 Ω case at 512 and 1024 phase samples; RCA output and THD converge to floating-point precision.
 - [x] Added `analysis/phono/phono_to_line_full_cascade_selectable_load.py` and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
 
-The highest solved case gives 13.27 V RMS RCA output, 0.05085% modeled H2–H10 THD and 2.907 W ECC99 plate dissipation per section. This is a 1 kHz quasi-static stress calculation, not a performance pass. The three 1:32 Quintet Red cases remain unresolved because the D-026 solver cannot find a phase solution in its current bounded model domain. No SPICE run, physical measurement, load/ratio approval or gate closure is claimed.
+The highest solved 1:16 case (Quintet Red / 500 Ω) gives 13.27 V RMS RCA output, 0.05085% modeled H2–H10 THD and 2.907 W ECC99 plate dissipation per section. The highest solved case overall is DL-103 / 1:32 / 500 Ω at 15.08 V RMS, 0.05850% THD and 2.925 W/section. The three 1:32 Quintet Red cases have no D-026 solution in the current model domain. These are 1 kHz quasi-static stress calculations, not a performance pass. The three 1:32 Quintet Red cases remain unresolved because the D-026 solver cannot find a phase solution in its current bounded model domain. No SPICE run, physical measurement, load/ratio approval or gate closure is claimed.
 
 
 ## G2/G3 integrated MC phono + pre-output partial noise estimate — 2026-12-02
