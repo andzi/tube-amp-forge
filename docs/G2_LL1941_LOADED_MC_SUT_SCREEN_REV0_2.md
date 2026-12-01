@@ -237,7 +237,7 @@ Using the E96 load arrangements above, the LL1941 DCR model, cartridge nominal o
 | Quintet Red / 1:32 | 100.214 Ω | 14.865 mV RMS | 1.741 V RMS | 5.504 V RMS |
 | Quintet Red / 1:32 | 499.629 Ω | 15.760 mV RMS | 1.845 V RMS | 5.835 V RMS |
 
-The 40–500 Ω cartridge-load selection changes loaded SUT output by several decibels, especially for the 40 Ω DL-103 at 1:16. These levels are nominal 5 cm/s small-signal estimates, not overload results. A 5× stress signal is five times these secondary voltages; the corresponding low-frequency overload boundary must be recalculated for each selected load.
+The 40–500 Ω cartridge-load selection changes loaded SUT output by several decibels, especially for the 40 Ω DL-103 at 1:16. These levels are nominal 5 cm/s small-signal estimates, not overload results. A 5× stress signal is five times these secondary voltages; the corresponding low-frequency overload boundary must be recalculated for each selected load. The Section 13 secondary-voltage divider uses the resistive DCR model and selected load resistor. The Section 15 integrated noise calculation additionally includes the 2.2 µF input coupling capacitor, 50 pF fixed plus 31.24 pF Miller capacitance and 1 MΩ grid return, so its Q1-grid signal and resulting phono output are slightly lower.
 
 The 1:16/1:32 ratio control, secondary-load selection and manufacturer-prescribed primary grounding must be coordinated. The existing 47 kΩ calculations remain valid for the fixed-load comparison only. No resistor bank, relay topology or cartridge-load setting is approved.
 
