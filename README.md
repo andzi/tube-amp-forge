@@ -214,3 +214,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 144. [G2 LL1941 PH-003 load resistor tolerance screen](docs/G2_LL1941_LOAD_RESISTOR_TOLERANCE_REV0_1.md)
 145. [Reproducible LL1941 load resistor tolerance calculation](analysis/phono/ll1941_load_resistor_tolerance.py)
+
+146. [G2 E88CC direct-active MC noise sensitivity at JJ typical point](docs/G2_E88CC_ACTIVE_MC_NOISE_SENSITIVITY_REV0_1.md)
+147. [Reproducible E88CC active-MC noise sensitivity calculation](analysis/phono/e88cc_active_mc_noise_sensitivity.py)
