@@ -7,10 +7,14 @@ A solver failure is reported as a model-domain/solution failure, not as a
 measured or validated hardware clipping threshold.
 """
 from math import sqrt
+from pathlib import Path
+import sys
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "line_stage"))
 import g3_d026_ecc99_independent_branch_nonlinear_cascade as cascade
 import mm_full_chain_selectable_load_1khz_screen as phono
+from mm_full_chain_1khz_screen import evaluate, PHASE_COUNTS
 
 SAMPLES = 512
 line = cascade.line
@@ -29,12 +33,7 @@ def main():
                     continue
                 rext = phono.external_load(added, mm)
                 grid_v, _ = phono.sut_grid_signal(cartridge, ratio, rext)
-                q = line_input = None
-                phono_result = cascade.line  # keep imported line module explicit
-                full = __import__("mm_full_chain_1khz_screen").evaluate(
-                    phono.STRESS * grid_v,
-                    __import__("mm_full_chain_1khz_screen").PHASE_COUNTS[1]
-                )
+                full = evaluate(phono.STRESS * grid_v, PHASE_COUNTS[1])
                 source_rms = full["phono_output_V_RMS"]
                 d026_grid_rms = source_rms * H_SOURCE_TO_D026_GRID
                 try:
