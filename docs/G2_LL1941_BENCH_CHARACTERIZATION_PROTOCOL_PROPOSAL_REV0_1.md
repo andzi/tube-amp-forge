@@ -47,7 +47,7 @@ Use the project’s calculated E96 load arrangements, with the 47 kΩ MM input l
 | Cartridge-referred target | 1:16 external resistor arrangement | Calculated 1:16 Zcart at 1 kHz | 1:32 external resistor arrangement | Calculated 1:32 Zcart at 1 kHz |
 |---:|---|---:|---|---:|
 | 40 Ω | 12.1 kΩ ∥ 47 kΩ | 39.650 − j0.181 Ω | 402 kΩ ∥ 47 kΩ | 40.023 − j0.813 Ω |
-| 100 Ω | 56.6 kΩ ∥ 47 kΩ | 100.196 − j1.250 Ω | 115 kΩ (47 kΩ removed) | 101.049 − j5.289 Ω |
+| 100 Ω | 59 kΩ ∥ 47 kΩ | 101.987 − j1.296 Ω | 116 kΩ (47 kΩ removed) | 101.827 − j5.371 Ω |
 | 500 Ω | 147 kΩ (47 kΩ removed) | 500.915 − j32.616 Ω | 1.24 MΩ (47 kΩ removed) | 501.226 − j141.481 Ω |
 
 The calculated impedances include the current MM-interface assumptions: 1 MΩ grid return behind 2.2 µF coupling, 50 pF fixed secondary shunt and 31.24 pF E88CC input capacitance. They are nominal 1 kHz complex values, not approved component selections. Measure actual resistor values and record tolerances. Replace the assumed interface capacitances with the final measured/estimated layout values when the fixture is defined.
