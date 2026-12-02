@@ -2,8 +2,8 @@
 """LL1941 complete-MM-interface frequency-dependent cartridge-load sweep.
 
 Reproduces 20 Hz and 20 kHz complex cartridge-referred loads for the six
-corrected E96 networks, plus 150 pF and 300 pF total-secondary-capacitance
-stress cases at 20 kHz. Transformer model is ideal ratio + nominal winding DCR.
+corrected E96 networks, plus 100 pF proposed nominal and 150 pF / 300 pF total-secondary-capacitance
+cases at 20 kHz. Transformer model is ideal ratio + nominal winding DCR.
 """
 from math import pi
 
@@ -45,17 +45,18 @@ def z_cartridge(f, ratio, rext, total_cap_pf=BASE_TOTAL_C_PF):
 
 
 def main():
-    print("ratio,target,external_ohm,Zcart_20Hz_ohm,Zcart_20kHz_ohm,"
-          "Zcart_20kHz_150pF_ohm,Zcart_20kHz_300pF_ohm")
+    print("ratio,target,external_ohm,Zcart_20Hz_ohm,Zcart_20kHz_81p24pF_ohm,"
+          "Zcart_20kHz_100pF_ohm,Zcart_20kHz_150pF_ohm,Zcart_20kHz_300pF_ohm")
     for ratio, rows in LOADS.items():
         for target, added, mm in rows:
             rext = external_load(added, mm)
             vals = [z_cartridge(f, ratio, rext) for f in (20.0, 20_000.0)]
+            nominal100 = z_cartridge(20_000.0, ratio, rext, 100.0)
             stress150 = z_cartridge(20_000.0, ratio, rext, 150.0)
             stress300 = z_cartridge(20_000.0, ratio, rext, 300.0)
             fmt = lambda z: f"{z.real:.3f}{z.imag:+.3f}j"
             print(f"1:{ratio},{target},{rext:.6f},{fmt(vals[0])},"
-                  f"{fmt(vals[1])},{fmt(stress150)},{fmt(stress300)}")
+                  f"{fmt(vals[1])},{fmt(nominal100)},{fmt(stress150)},{fmt(stress300)}")
 
 
 if __name__ == "__main__":
