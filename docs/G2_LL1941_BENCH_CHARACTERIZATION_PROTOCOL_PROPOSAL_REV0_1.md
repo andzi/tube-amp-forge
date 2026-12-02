@@ -144,3 +144,18 @@ The test does not establish full phono-stage performance, RIAA accuracy, noise, 
 6. Revisit the MC ratio/load recommendation only after the measurements and cartridge-loading constraints are reconciled.
 
 No transformer was measured, no SPICE simulation was run, and no MC ratio/load or PHONO requirement is approved by this protocol.
+
+
+## 11. Critical-review execution clarifications — 2026-12-02
+
+These clarifications refine measurement execution and data interpretation; they do not create or approve new product requirements or acceptance limits.
+
+1. **Primary voltage reference:** Record generator open-circuit voltage, measured source resistance, fixture series resistance, and the actual voltage directly across the transformer primary terminals. Use the primary-terminal voltage for V/f and core-flux comparisons.
+2. **Absolute and normalized transfer:** Retain absolute complex secondary-to-primary transfer (including absolute 1 kHz gain) as well as each configuration's response normalized to 1 kHz. The normalized curve is for response shape; absolute gain is needed to update the SUT gain, noise and overload budgets.
+3. **Low-frequency flux control:** For sinusoidal excitation in the linear region, core flux is proportional to primary winding voltage divided by frequency. Do not reuse the same primary voltage at 1 kHz and 20 Hz. At equal voltage, 20 Hz produces approximately 50 times the flux of 1 kHz, and 10 Hz approximately 100 times. Start at a conservative V/f, increase in controlled steps, and record primary-terminal voltage, frequency, secondary voltage, distortion and any gain compression. Stop if abnormal current, waveform distortion or compression appears. The test engineer must establish a conservative level envelope before the sweep; no universal safe voltage is specified here.
+4. **Parallel-primary verification:** Before connecting the 1:32 parallel-primary configuration, measure each primary winding's DCR separately, confirm winding polarity/phase against the manufacturer terminal drawing, and record the DCR mismatch. Only then make the prescribed parallel connection and measure combined DCR. Do not infer winding identity or polarity from lead colour.
+5. **Uncertainty budget:** Quantify analyzer magnitude/phase accuracy, source and fixture resistance, load-resistor tolerance, capacitance uncertainty, calibration, repeatability and temperature. State standard and expanded uncertainty, coverage factor, and how uncertainty affects comparison with the analytical threshold. A borderline nominal result is not a robust pass.
+6. **Single-specimen scope:** State clearly that one measured transformer characterizes that specimen only. Production spread requires manufacturer tolerance data or measurements of multiple specimens.
+7. **Interpretation boundary:** The 1.00 dB/20 Hz Lm table is a first-order analytical comparison threshold for incremental shunt-Lm loss, not an approved PHONO response requirement. The optional 0.5 dB calculations in `docs/G2_LL1941_CRITICAL_BENCH_EVIDENCE_REVIEW_REV0_1.md` are sensitivity only. Neither substitutes for the measured complete loaded response.
+
+The low-voltage isolation and grounding restrictions in Section 9 remain in force. These clarifications do not authorize mains/HV work, live preamplifier probing, or unapproved insulation/hipot testing.
