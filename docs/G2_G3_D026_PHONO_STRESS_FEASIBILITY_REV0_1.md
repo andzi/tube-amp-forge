@@ -46,3 +46,11 @@ This narrow numerical transition is a solver/model-domain boundary for the state
 - No physical measurement, transformer test, safety review or performance verification was performed.
 
 **Disposition:** retain as a model-domain warning. Run a full nonlinear D-026 + ECC99 cascade at the actual phono-source levels, with the exact source impedance, volume code and tube/output-load candidate. Do not infer a maximum-volume overload rating from this screen.
+
+## 6. Upstream input-network correction — 2026-12-02
+
+The LL1941 1:16 / 100 Ω DL-103 phono source used in Section 3 (1.9801 V RMS) is superseded by the corrected 49.3 kΩ connector-resistor model: the recalculated 5× phono source is 1.9951 V RMS, corresponding to 0.4520 V RMS at the D-026 grid using the same 0.226539772 V/V small-signal interface gain. The former 1:16/100 Ω source-level solver result must not be quoted as a rerun at the corrected level. The corrected level remains below the previously observed 5.286 V RMS external-source solver-feasibility boundary, but a fresh phase-solver run at 1.9951 V RMS has not been performed in this correction.
+
+The 1:16 Quintet Red / 40 Ω and 100 Ω and 1:32 Quintet Red / 40 Ω phono source levels also changed slightly. Their previous D-026 solver findings are superseded for those exact cases until rerun. The 1:32 Quintet Red / 100 Ω and 500 Ω and the 1:16 / 500 Ω cases retain their prior upstream source levels.
+
+This is an upstream model correction, not evidence of physical overload or safety. No D-026 re-simulation, SPICE run or hardware test is claimed.
