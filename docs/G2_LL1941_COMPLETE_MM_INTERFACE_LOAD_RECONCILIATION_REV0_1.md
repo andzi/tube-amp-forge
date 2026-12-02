@@ -106,3 +106,35 @@ The two methods agree within 2.5 × 10⁻⁷ Ω for the listed cases (floating-p
 5. Include actual MM input capacitance and cable/source impedance variation in the LL1941 bench-characterization fixture.
 
 No SPICE simulation, transformer measurement, hardware noise/overload test, component selection, requirement change or G2 gate closure is claimed.
+
+## 9. Correction — actual 49.3 kΩ connector resistor and compensated 47 kΩ MM load (2026-12-02)
+
+**Supersession:** The Section 5 1:16 and 1:32 low-load E96 networks and their associated cartridge-referred values are superseded by this section. The earlier calculation used a 47 kΩ external shunt resistor while also including the 1 MΩ grid-return branch behind 2.2 µF. That did not match the actual MM candidate netlist.
+
+The actual MM candidate (simulation/phono/mm_phono_candidate.cir) and its noise/loading models use a 49.3 kΩ resistor at the common phono input node. This is intentional compensation: with the 1 MΩ grid return behind 2.2 µF, the effective resistive termination at 1 kHz is approximately 46.957 kΩ (magnitude 46.970 kΩ), i.e. approximately the PH-002 47 kΩ load. The 49.3 kΩ resistor must not be replaced by 47 kΩ or paralleled with an additional 47 kΩ resistor.
+
+The corrected E96 arrangements for the complete MM interface are:
+
+| Target label | Ratio | External resistor arrangement at common input node | 49.3 kΩ resistor | Calculated Zcart at 1 kHz |
+|---:|---:|---|---|---:|
+| 40 Ω | 1:16 | 12.1 kΩ ∥ 49.3 kΩ | Present | 40.005 − j0.185 Ω |
+| 100 Ω | 1:16 | 59.0 kΩ ∥ 49.3 kΩ | Present | 104.571 − j1.364 Ω |
+| 500 Ω | 1:16 | 147 kΩ | Removed | 500.915 − j32.616 Ω |
+| 40 Ω | 1:32 | 287 kΩ ∥ 49.3 kΩ | Present | 40.016 − j0.812 Ω |
+| 100 Ω | 1:32 | 116 kΩ | Removed | 101.827 − j5.371 Ω |
+| 500 Ω | 1:32 | 1.24 MΩ | Removed | 501.226 − j141.481 Ω |
+
+The 1:16 / 100 Ω state is a nominal ≥100 Ω loading candidate, not an exact 100 Ω setting: its calculated real part is 104.571 Ω at 1 kHz. This gives margin over the DL-103's ≥100 Ω recommendation under the current resistor/DCR assumptions. The 1:32 / 40 Ω added resistor changes from 402 kΩ to 287 kΩ because the actual 49.3 kΩ connector termination is retained in parallel.
+
+Corrected frequency endpoints for the two 1:16 operating candidates:
+
+| State | 20 Hz | 1 kHz | 20 kHz |
+|---|---:|---:|---:|
+| 1:16 / 100 Ω label | 100.222 − j0.034 Ω | 104.571 − j1.364 Ω | 97.790 − j25.465 Ω |
+| 1:16 / 500 Ω label | 503.048 − j0.887 Ω | 500.915 − j32.616 Ω | 187.028 − j241.536 Ω |
+
+The 100 Ω label is a nominal 1 kHz loading designation; the complex load becomes capacitive at high frequency. The 500 Ω label is also not a broadband resistive impedance.
+
+**Affected calculations:** analysis/phono/ll1941_complete_interface_load_tolerance.py, analysis/phono/ll1941_frequency_dependent_load_sweep.py, analysis/phono/ll1941_loaded_lm_requirement.py, analysis/phono/sut_integrated_partial_noise.py, analysis/phono/e88cc_mm_selectable_load_headroom.py, and analysis/phono/mm_full_chain_selectable_load_1khz.py have been corrected to use the 49.3 kΩ physical resistor and the matching E96 branches.
+
+**No physical measurement, SPICE simulation, or G2 gate closure is implied.**
