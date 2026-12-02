@@ -2041,3 +2041,15 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Updated D-009 to show that the comparison task is complete while formal user approval remains pending; added proposed D-028 with the technical rationale, limitations and residual evidence.
 - Re-fetched `project/DECISIONS.md` and verified D-009 and D-028; the decision-register change is recorded in commit `b700a693b73293336fee3c3b6f36ea2c7e2a4ae6`.
 - No transformer measurement, SPICE simulation, physical test, requirement change or G2 gate closure is claimed. PH-003 loading remains proposed; actual LL1941 loaded response remains unverified.
+
+
+## G2 LL1941 complete-MM-interface termination correction — 2026-12-02
+
+- **Error identified:** several LL1941 MC calculations treated 47 kΩ as the external shunt resistor while also including the 1 MΩ grid-return branch through 2.2 µF. This did not match the actual MM candidate circuit.
+- **Root cause resolved:** the MM candidate's physical 49.3 kΩ input resistor is intentional compensation; in parallel with the coupled 1 MΩ grid return it produces approximately 46.957 kΩ real termination at 1 kHz, meeting the nominal 47 kΩ MM load. The 49.3 kΩ resistor must be retained in the 40 Ω and 100 Ω SUT load states.
+- **Corrected E96 networks:** 1:16 = 12.1 kΩ ∥ 49.3 kΩ / 59 kΩ ∥ 49.3 kΩ / 147 kΩ with 49.3 kΩ removed; 1:32 = 287 kΩ ∥ 49.3 kΩ / 116 kΩ / 1.24 MΩ, with 49.3 kΩ removed for the final two.
+- **Corrected decisive DL-103 result:** 1:16 / 100 Ω label is 104.571 − j1.364 Ω at 1 kHz; required primary-referred Lm for ≤1 dB additional loss at 20 Hz is 0.463302 H. The hypothetical 0.363 H case gives −1.528 dB in the corrected model.
+- Corrected the reproducible load, Lm, tolerance, frequency-sweep, partial-noise, Q1/Q2 and four-triode full-chain scripts; added explicit correction sections to their engineering reports. Updated D-028 accordingly.
+- Recomputed the changed 1:16/40 Ω, 1:16/100 Ω and 1:32/40 Ω input cases independently in the analysis runtime. Full-chain 1 kHz outputs and noise values were recalculated; 4096/8192 phase convergence was checked for the affected four-triode full-chain cases.
+- **Still pending:** rerun the D-026/ECC99 downstream nonlinear cascade at the four corrected source levels identified in its report; the previous affected cascade rows are explicitly superseded and must not be used as current results.
+- New common-input/load-bank proposal is indexed in README. It remains a proposal; no exact relay part, schematic/PCB release, physical transformer measurement, SPICE simulation, physical test or safety review is claimed. PH-003 and G2 remain open.
