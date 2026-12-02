@@ -12,7 +12,7 @@
 | D-006 | Tone controls | Confirmed: passive bass/treble with physical DIRECT bypass | Calculate insertion loss and gain compensation |
 | D-007 | Remote controls | Confirmed: remote adjusts volume only | Do not add remote input/tone/gain functions without approval |
 | D-008 | Volume implementation | Open | Compare motorized potentiometer and relay attenuator |
-| D-009 | MC topology | Open | Compare SUT and active low-noise stage |
+| D-009 | MC topology | Engineering comparison complete; LL1941 1:16 SUT recommended as the working candidate; formal user approval remains pending | See proposed D-028 and `docs/G2_MC_TOPOLOGY_COMPARISON.md`; do not treat the recommendation as an approved topology or G2 gate closure |
 | D-010 | Heater supply | Open | Compare AC/DC and reference/elevation |
 | D-011 | PHONO supply | Open | Compare shared rectifier with dedicated filtering vs separate supply |
 | D-012 | Bluetooth module/codec | Open | Select module and codec after interface/noise requirements |
@@ -381,3 +381,30 @@ A 512-phase quasi-static calculation gives line-stage H2–H10 THD of 0.002390% 
 **Evidence:** The approved package revision 0.1 and its six explicit review statements in Section 8. The user's approval was unambiguous in direct response to the request to approve that package.
 
 **Affected files:** `docs/G1_ARCHITECTURE_DECISION_PACKAGE.md`, `project/DECISIONS.md`, `project/STATUS.md`.
+
+
+## D-028 — LL1941 1:16 MC step-up transformer working-candidate recommendation
+
+**Recorded:** 2026-12-02  
+**Status:** Proposed engineering selection; user approval pending  
+**Decision owner:** Engineering assistant under the user's delegated instruction to make engineering choices; this record is not user approval.
+
+**Recommendation:** Carry the Lundahl LL1941 in its 1:16 series-primary / series-secondary connection as the MC step-up-transformer working candidate. Carry the corrected 100 Ω E96 secondary network as the common nominal-load candidate for the Denon DL-103 and Ortofon Quintet Red. Retain 500 Ω only as an optional loading case for further review; do not use the 40 Ω setting with the DL-103. Do not carry 1:32 as the default implementation.
+
+**Context and affected requirements:** IN-003, PH-003, PH-004 and the G2 PHONO gate. PH-003's selectable-load range remains proposed; this recommendation does not approve the load range or resistor values.
+
+**Technical rationale and evidence:**
+- The LL1941 manufacturer datasheet (R101123) documents 1:16 and 1:32 connections, winding resistances and a 1:16 response condition of 10 Hz–100 kHz ±1 dB with a 10 Ω source and open secondaries. This is the more traceable low-frequency basis; it is not proof of loaded response in this preamplifier.
+- The SUT-versus-active comparison is recorded in `docs/G2_MC_TOPOLOGY_COMPARISON.md`. The LL1941 SUT path has been carried through the candidate MM/RIAA chain, corrected E96 load model, partial-noise estimate and 1 kHz overload/cascade screens.
+- The corrected complete-interface model gives approximately 101.987 Ω real cartridge-referred load at 1 kHz for 1:16 with the 59 kΩ ∥ 47 kΩ secondary network. This is nominal calculation, not measured loading.
+- The 1:16 / 100 Ω DL-103 case requires 0.459896 H primary-referred magnetizing inductance in the current 20 Hz / 1 dB incremental-loss model. The 0.363 H scenario is an inference from a different manufacturer test condition, not a measured LL1941 value; therefore DL-103 loaded low-frequency performance remains unverified.
+- The 1:32 connection adds approximately 6.02 dB ideal voltage gain and materially increases downstream stress. The current 1:32 Quintet Red 5× cases exceed the demonstrated D-026 solver range. These are analytical warnings, not physical failure findings.
+- The corrected partial-noise screen shows a modest S/N improvement at 500 Ω over 100 Ω, while the 500 Ω setting raises signal and overload demand. The 100 Ω setting is therefore the preferred common compromise, not a proven global optimum.
+
+**Assumptions and limitations:** Cartridge impedances are resistive proxies; the 5× cartridge-output stress factor is not an approved groove-velocity limit. Tube models are third-party Koren fits with material E88CC mismatch. Noise estimates cover only the stated partial 200 Hz–20 kHz band. No physical LL1941 measurement, SPICE simulation, hardware overload/noise test or safety review has been performed.
+
+**Required follow-on:** Complete the final MC input/grounding and selectable-load implementation against the manufacturer's connection drawing; close the PH-003 load definition; obtain loaded-response evidence for the actual LL1941 specimen; complete full-band phono/line overload and noise analyses. G2 remains OPEN until its required evidence and explicit approval are present.
+
+**Affected evidence:** `docs/G2_MC_TOPOLOGY_COMPARISON.md`, `docs/G2_LL1941_RATIO_SELECTION_ENGINEERING_RECOMMENDATION_REV0_1.md`, `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md`, `docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md`, `docs/G2_LL1941_E96_SELECTABLE_LOAD_PARTIAL_NOISE_REV0_1.md`, `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`, and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
+
+**Supersedes:** No prior approved decision. D-009's original comparison task is complete; its approval state remains open.
