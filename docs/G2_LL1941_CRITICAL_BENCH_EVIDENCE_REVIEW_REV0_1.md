@@ -36,18 +36,20 @@ The 0.363 H scenario is an inference from the manufacturer's 1:16, 10 Hz–100 k
 
 ## 3. Additional Lm margin sensitivity
 
-For the same one-pole shunt-Lm model, the Lm needed to limit incremental loss to 0.5 dB is:
+A useful initial scale estimate comes from the one-pole resistive approximation:
 
-`Lm(0.5 dB) / Lm(1.0 dB) = sqrt(10^(1/10)-1) / sqrt(10^(0.5/10)-1) = 1.456714953`
+`Lm(0.5 dB) / Lm(1.0 dB) ≈ sqrt(10^(1/10)-1) / sqrt(10^(0.5/10)-1) = 1.456714953`
 
-| Cartridge | 1:16 load | 1 dB threshold | 0.5 dB sensitivity |
+However, the controlling complete-interface network is complex-valued, so this multiplier is not exact for the actual model. The reproducible sensitivity script numerically solves the complete complex-network transfer for the 0.5 dB target. Its 1:16 results are:
+
+| Cartridge | 1:16 load | 1 dB threshold | Exact 0.5 dB sensitivity root |
 |---|---:|---:|---:|
-| DL-103 | 100 Ω | 0.459896 H | 0.669937 H |
-| DL-103 | 500 Ω | 0.600576 H | 0.874868 H |
-| Quintet Red | 100 Ω | 0.123876 H | 0.180452 H |
-| Quintet Red | 500 Ω | 0.132218 H | 0.192604 H |
+| DL-103 | 100 Ω | 0.459896 H | 0.669876 H |
+| DL-103 | 500 Ω | 0.600576 H | 0.874762 H |
+| Quintet Red | 100 Ω | 0.123876 H | 0.180447 H |
+| Quintet Red | 500 Ω | 0.132218 H | 0.192598 H |
 
-The 0.5 dB values are a sensitivity study only. They are not approved acceptance limits and do not replace measured loaded response. The 1 dB values also remain comparison thresholds, not approved PHONO requirements.
+The small difference from multiplying each 1 dB result by 1.456714953 is due to the complex secondary-interface impedance; the script's numerical roots are the controlling values for this model. The 0.5 dB values are a sensitivity study only. They are not approved acceptance limits and do not replace measured loaded response. The 1 dB values also remain comparison thresholds, not approved PHONO requirements.
 
 Reproducible calculation: `analysis/phono/ll1941_lm_margin_sensitivity.py`. It reuses the current complete-interface model, independently solves the threshold roots, and regression-checks its 1 dB results against the existing function.
 
