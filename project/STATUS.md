@@ -2074,3 +2074,11 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Inspected Lundahl LL1941 manufacturer drawing R101123 and transcribed the exact 1:16 pin links: pins 1–4 and 10–7; cartridge input pins 5/2; secondary output pins 6/9; pin 8 can/core. For unbalanced coax, pin 2 is the cartridge return and pins 1+4 are not additionally grounded; pins 9 and 8 connect to input ground.
 - Added the revision 0.2 pin-level input/grounding schedule. The local IGND_IN return topology is specified, but the system-wide signal-ground/chassis bond point remains unresolved in G1/G6 and is deliberately not invented. CAD capture, footprint orientation, netlist/ERC and final chassis isolation review remain pending.
 - No physical LL1941 measurement, SPICE simulation, PCB implementation, relay test, hum test or safety validation is claimed. No ratio/load approval or gate closure. G2 remains OPEN.
+
+
+### C4 grid-current model follow-on identified — 2026-12-03
+
+- Inspected the repository's existing curated `simulation/models/JJ_Triodes_Koren.lib`. Its generic TRIODE subcircuit already includes a grid-current branch: diode D3, series resistance RGI, and `DX D(IS=1N RS=1 CJO=10PF TT=1N)`; the JJ-ECC83S instance sets RGI=2 kΩ.
+- This is the traceable project model candidate for replacing the plate-only C4 extrapolation. It is a third-party Koren implementation, not a JJ-endorsed model and not independently validated for this large-signal trajectory.
+- A coupled phase-domain solver including the external D-026 follower grid stopper, 1 MΩ grid-return branch, grid-current branch, stage-2 plate loading and follower cathode KCL is still required. A partial exploratory implementation was not converged across the full waveform and is not reported as a result.
+- C4 remains unresolved; no model-based C4 output/THD is accepted.
