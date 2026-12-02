@@ -163,3 +163,55 @@ The current first-order complete-interface model requires the following primary-
 | Recommended follow-on | |
 
 **Do not mark G2 passed from this sheet alone.** The gate requires the actual measured transformer response, the complete phono-chain calculations, safety review where applicable, and explicit user approval of the evidence package.
+
+
+## K. Critical-review supplemental records — 2026-12-02
+
+### Individual primary winding checks before 1:32 paralleling
+
+| Measurement | Primary winding A | Primary winding B | Combined 1:32 |
+|---|---:|---:|---:|
+| DCR at measured temperature (Ω) | | | |
+| DCR corrected to 20 °C (Ω) | | | |
+| Measurement uncertainty (Ω) | | | |
+| Terminal pair / pin mapping | | | |
+| Phase/polarity verified against drawing | | | |
+
+Record the manufacturer's terminal drawing reference and an independent continuity/phase check. Do not parallel the windings until polarity is confirmed. Record the measured DCR mismatch and investigate unexpected asymmetry before proceeding.
+
+### Absolute transfer and primary-terminal voltage
+
+| Ratio | Source proxy | Load | Frequency | Generator open-circuit voltage | Source + fixture resistance | Primary-terminal voltage | Secondary voltage | Absolute gain (dB) | Relative gain to 1 kHz (dB) | Phase (°) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| | | | | | | | | | | |
+| | | | | | | | | | | |
+
+Use primary-terminal voltage, not generator open-circuit voltage, for V/f and core-flux comparisons. Retain both absolute transfer and normalized response.
+
+### Low-frequency level and V/f record
+
+| Ratio | Load | Frequency (Hz) | Primary-terminal voltage (mV RMS) | V/f (mV/Hz) | Secondary voltage | THD (%) | Gain compression (dB) | Notes / stop condition |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| | | | | | | | | |
+| | | | | | | | | |
+
+Do not copy the same voltage level from 1 kHz to 20 Hz or 10 Hz. Establish a conservative V/f envelope before increasing low-frequency level. The suggested 1 kHz levels in Section H are not low-frequency voltage prescriptions.
+
+### Measurement uncertainty budget
+
+| Contributor | Distribution / basis | Standard uncertainty | Sensitivity coefficient | Contribution | Notes |
+|---|---|---:|---:|---:|---|
+| Analyzer magnitude / phase | | | | | |
+| Generator/source resistance | | | | | |
+| Fixture residuals | | | | | |
+| Load resistors | | | | | |
+| Fixture / input capacitance | | | | | |
+| Temperature | | | | | |
+| Repeatability / reconnection | | | | | |
+| Other | | | | | |
+| Combined standard uncertainty | | | | | |
+| Expanded uncertainty and coverage factor | | | | | |
+
+State the uncertainty of the measured 20 Hz relative response separately from the calculated Lm threshold. If using the 1 dB analytical screen for comparison, do not omit uncertainty or describe a borderline nominal result as a robust pass.
+
+**Scope:** these additions are recordkeeping improvements only. They do not authorize mains/HV work or unapproved insulation testing and do not change any approved requirement or decision.
