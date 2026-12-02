@@ -66,3 +66,15 @@ The table's RCA output levels exceed the project's 5 V RMS connector test point 
 - No SPICE simulation, physical measurement, safety review or performance verification.
 
 **Disposition:** useful cross-stage analytical warning and comparison only. Complete full-band nonlinear verification, actual LL1941 loaded measurements, ECC99 thermal/tolerance review and volume-code analysis remain open. No circuit, ratio, load or gate is approved.
+
+## 7. Upstream input-network correction — affected cascade rows superseded (2026-12-02)
+
+The LL1941 complete-interface load model has been corrected to use the actual 49.3 kΩ connector resistor with the coupled 1 MΩ grid-return branch (approximately 47 kΩ effective at 1 kHz). The old Section 3 cascade rows for the following source cases are therefore superseded and must not be used as current results:
+- DL-103, 1:16 / 100 Ω;
+- Quintet Red, 1:16 / 40 Ω;
+- Quintet Red, 1:16 / 100 Ω;
+- Quintet Red, 1:32 / 40 Ω.
+
+The corrected upstream 5× phono output RMS values are 1.9951 V, 3.7624 V, 4.3080 V and 7.8854 V respectively. The D-026/ECC99 cascade has **not** been rerun at these four corrected source levels in this revision. The remaining cascade table rows retain their prior input levels. No downstream output or THD values are inferred by scaling the previous nonlinear results.
+
+The four affected cases must be rerun through the existing D-026/ECC99 nonlinear cascade before using their downstream RMS, distortion, tube dissipation or margin results. This correction does not change the qualitative solver-domain warning for 1:32 Quintet Red, but the numerical cascade table is not complete for the corrected input network. No SPICE simulation, physical measurement or gate closure is claimed.
