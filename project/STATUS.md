@@ -2039,5 +2039,5 @@ The exact terminal wiring drawing has not yet been created or independently chec
 
 - Completed the outstanding SUT-versus-active MC topology comparison as an engineering recommendation: LL1941 in 1:16 is the working candidate; corrected 100 Ω E96 network is the common nominal-load candidate for DL-103 and Quintet Red.
 - Updated D-009 to show that the comparison task is complete while formal user approval remains pending; added proposed D-028 with the technical rationale, limitations and residual evidence.
-- Re-fetched `project/DECISIONS.md` and verified D-009 and D-028; decision-register commit: `b700a693b73293336fee3c3b6f36ea2c7e2a4ae6`. This status update is recorded in commit `8c8445380e35c6f20a8343e292dbea374b994e21`.
+- Re-fetched `project/DECISIONS.md` and verified D-009 and D-028; the decision-register change is recorded in commit `b700a693b73293336fee3c3b6f36ea2c7e2a4ae6`.
 - No transformer measurement, SPICE simulation, physical test, requirement change or G2 gate closure is claimed. PH-003 loading remains proposed; actual LL1941 loaded response remains unverified.
