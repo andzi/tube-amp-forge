@@ -1,0 +1,125 @@
+# G2 — LL1941 1:16 MC Input and Secondary-Load Switching Proposal
+
+**Revision:** 0.1  
+**Recorded:** 2026-12-02  
+**Status:** Engineering implementation proposal; no load-selector or grounding approval  
+**Gate:** G2 PHONO — OPEN
+
+## 1. Objective and boundary
+
+Define the minimum practical input/load arrangement around the already-selected LL1941 transformer, using its 1:16 series-primary / series-secondary connection as the working MC candidate. This is an implementation proposal for the preamplifier—not a transformer-selection exercise, test-fixture design, or construction authorization.
+
+The proposal retains the existing shared MM/RIAA chain. It does not change the approved requirements baseline, approve PH-003's proposed 40–500 Ω range, freeze a relay part, or close G2.
+
+## 2. Manufacturer connection and grounding constraints
+
+Source: Lundahl, LL1941 datasheet R101123, one-page manufacturer drawing:
+https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf
+
+Use the manufacturer's **serial-primary / serial-secondary 1:16 drawing exactly**, viewed from the component side as labelled. Do not infer terminal orientation from a board-bottom view or lead colour.
+
+The manufacturer states for the 1:16 arrangement:
+- the cartridge is grounded through the primary centre tap;
+- for an unbalanced phono input, pins 9 and 8 are connected to input ground;
+- where the cartridge cable is unbalanced/coaxial, ground the cartridge through pin 2 and **not** through pins 1+4;
+- pin 8 is identified as can + core.
+
+These instructions are not permission to bond signal ground arbitrarily to chassis or protective earth. Pin 9 and pin 8 are connected to the designated low-level input-ground node as the datasheet specifies. The relationship between that node, chassis and PE must follow the preamplifier's single-point/controlled bonding plan. PE must remain protective and must never be lifted or used as an audio return.
+
+The datasheet's 3 kV winding-to-winding and 1.5 kV winding-to-core isolation statements are component data, not a system insulation/safety certification.
+
+## 3. Secondary-load network to be placed at the transformer secondary
+
+Use the existing complete-MM-interface model:
+- fixed 47.0 kΩ termination branch;
+- 50 pF fixed shunt allowance at the secondary node;
+- 2.2 µF coupling capacitor to the MM grid;
+- 1 MΩ grid return;
+- 31.24 pF E88CC input Miller estimate;
+- LL1941 1:16 nominal winding DCR: 1.6 Ω primary and 210 Ω secondary.
+
+The load resistors are connected across the secondary-side signal and return nodes, ahead of the 2.2 µF series coupling capacitor, as represented in the existing calculation model. Keep the physical resistor loop short and away from heater, rectifier, mains and digital/RF wiring. Do not add front-panel wiring to the high-impedance secondary node.
+
+### Candidate states
+
+| Mode | 47 kΩ branch | Additional branch | Calculated cartridge-referred load at 1 kHz |
+|---|---:|---:|---:|
+| MM input | connected | none | Existing 47 kΩ MM termination; LL1941 not in path |
+| MC, 40 Ω | connected | 12.1 kΩ | 39.650 − j0.181 Ω |
+| MC, 100 Ω | connected | 59.0 kΩ | 101.987 − j1.296 Ω |
+| MC, 500 Ω | disconnected | 147 kΩ | 500.915 − j32.616 Ω |
+
+The 40 Ω state is **not suitable for the Denon DL-103**, whose cited manufacturer recommendation is at least 100 Ω. It is only a possible setting for cartridges whose specified minimum load permits it. The 500 Ω value is a nominal 1 kHz target, not a broadband resistive impedance.
+
+At 20 Hz and 20 kHz, the current model gives:
+- 100 Ω state: 102.004 − j0.035 Ω at 20 Hz; 95.687 − j24.273 Ω at 20 kHz.
+- 500 Ω state: 503.048 − j0.887 Ω at 20 Hz; 187.028 − j241.536 Ω at 20 kHz.
+
+Thus the load labels describe nominal 1 kHz resistive targets. Cable and actual MM-input capacitance, cartridge impedance, and transformer parasitics alter the broadband complex load. These figures are calculations from the current 81.24 pF interface model, not measured cartridge-terminal impedance.
+
+## 4. Relay implementation proposal
+
+A four-contact load bank can realize the states without putting relay contacts in series with the cartridge signal path:
+
+- **K47:** one normally-closed contact connects the 47 kΩ termination. It is opened only for the 500 Ω state.
+- **K12:** one normally-open contact adds 12.1 kΩ for the 40 Ω state.
+- **K59:** one normally-open contact adds 59.0 kΩ for the 100 Ω state.
+- **K147:** one normally-open contact adds 147 kΩ for the 500 Ω state.
+
+All resistor returns connect to the same defined secondary return node. Only one of K12, K59 or K147 may be commanded closed at a time. K47 remains closed for MM, MC-40 and MC-100; K47 opens only when K147 is selected.
+
+| State | K47 (NC 47 kΩ) | K12 (NO 12.1 kΩ) | K59 (NO 59 kΩ) | K147 (NO 147 kΩ) |
+|---|---|---|---|---|
+| Power-off / default | closed | open | open | open |
+| MM | closed | open | open | open |
+| MC 40 Ω | closed | closed | open | open |
+| MC 100 Ω | closed | open | closed | open |
+| MC 500 Ω | open | open | open | closed |
+
+This gives a 47 kΩ-only default termination if relay control power is absent. It does not guarantee correct loading under welded/open contact faults; those remain ordinary functional failure modes to be assessed with the selected relay and control implementation.
+
+### Switching sequence
+
+Mute the audio path before changing MC load state and keep it muted until relay settling is complete. Enforce break-before-make between K12 and K59. For transitions to 500 Ω, open any 12.1 kΩ/59 kΩ branch before changing K47/K147. For transitions from 500 Ω, restore K47 before removing K147, then select the 40 Ω or 100 Ω shunt branch. This avoids an unintended high-impedance/open-secondary interval during normal commanded transitions.
+
+The relay contacts switch only shunt-load branches, not the cartridge signal conductor. Select sealed low-level signal relays with manufacturer-specified contact material suitable for dry-circuit service, low contact resistance, low capacitance and adequate lifetime. Exact relay model, coil drive, contact ratings and parasitic capacitance are not selected here.
+
+## 5. Tolerance and loading margin
+
+The existing complete-interface tolerance screen is the controlling calculation record:
+`analysis/phono/ll1941_complete_interface_load_tolerance.py` and `docs/G2_LL1941_COMPLETE_INTERFACE_LOAD_TOLERANCE_REV0_1.md`.
+
+For the 1:16 / 100 Ω candidate, the model's assumed worst-low 1 kHz corner (external resistors −1%, winding DCR −10% from 20 °C nominal, copper at 0 °C) gives 100.604 Ω real part. This leaves only 0.604 Ω margin over 100 Ω under those explicit assumptions. The ±10% winding-DCR range and 0–60 °C temperature envelope are sensitivity assumptions, not Lundahl specifications. The 1% resistor grade is therefore a minimum candidate, not a released component requirement.
+
+The same model gives a 20 kHz complex load of 94.478 − j23.832 Ω at that assumed worst-low corner (magnitude 97.438 Ω). This must not be silently compared with a manufacturer recommendation expressed as a nominal resistive load. The final acceptance definition must distinguish the 1 kHz resistive loading target from the broadband complex source/load interaction.
+
+## 6. Layout, grounding and implementation constraints
+
+1. Place LL1941 at the rear/input boundary, physically separated from mains transformer, rectifier, heater-current loops, indicator circuitry and digital/RF modules. Preserve orientation/spacing guidance from the manufacturer's mechanical drawing.
+2. Keep the cartridge primary loop short, twisted/shielded as appropriate, and away from magnetic-field sources. Do not route it alongside heater or rectifier wiring.
+3. Keep the secondary/load loop short. Place load resistors and the 2.2 µF coupling interface close enough to avoid adding uncontrolled capacitance; the actual capacitance budget must replace the current 50 pF + 31.24 pF estimates.
+4. Keep cartridge return, secondary return and MM input ground explicit in the schematic. Do not use the transformer can/core or chassis as an undocumented signal-current path.
+5. Connect pin 9 and pin 8 to the defined input-ground node as required by Lundahl. Define the node's chassis/PE bond elsewhere in the complete grounding plan.
+6. Maintain left/right channel symmetry: same relay topology, resistor series, placement, return routing and transformer orientation.
+7. Do not use the relay state to switch transformer ratio. This proposal is for 1:16 only.
+
+## 7. Engineering checks still required
+
+- Draw and review the complete two-channel schematic, including the actual LL1941 footprint/component-side pin orientation and manufacturer's 1:16 connection drawing. Do not release PCB wiring from this prose note alone.
+- Reconcile the MC load-bank state with the input-source selector and MM 47 kΩ termination so the MM input is not unintentionally double-loaded or left unterminated.
+- Verify control truth table, power-up/power-loss state, interlock, mute timing and relay contact failure behavior.
+- Recalculate the complete input capacitance with actual relay, PCB, connector, cable and tube contributions.
+- Re-run noise and overload with the final selected load state(s), then verify the full phono/RIAA response.
+- Obtain actual LL1941 loaded response for the intended 1:16 connection and 100 Ω state. The inferred 0.363 H scenario is not a measurement and does not establish loaded DL-103 response.
+- Review low-level grounding, magnetic pickup, hum and channel crosstalk in the completed chassis.
+- Obtain explicit user approval of PH-003 load range and the final load-bank proposal before freezing the circuit.
+
+## 8. Evidence classification and limitations
+
+- **Manufacturer specifications:** LL1941 winding DCR, turns ratio, pin layout and grounding instructions from Lundahl datasheet R101123.
+- **Calculated:** cartridge-referred complex loads and tolerance corners from the existing complete-MM-interface analytical model.
+- **Assumptions:** 50 pF fixed secondary shunt, 31.24 pF Miller estimate, 2.2 µF coupling, 1 MΩ grid return, winding-DCR tolerance and temperature stress envelope.
+- **Proposal:** relay truth table, physical placement and switching sequence.
+- **Not performed:** schematic capture, PCB/layout, SPICE simulation, physical transformer measurement, relay bench test, noise/hum test, overload test or safety review.
+
+G2 remains OPEN. This proposal advances the actual preamplifier input implementation; it does not authorize construction or claim the LL1941 loaded-response uncertainty has been resolved.
