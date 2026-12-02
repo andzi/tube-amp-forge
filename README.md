@@ -342,3 +342,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 [Reproducible corrected D-026/ECC99 cascade calculation](analysis/phono/d026_ecc99_corrected_source_cascade.py)
 
 [LL1941 1:16 input schematic and grounding integration](docs/G2_LL1941_INPUT_SCHEMATIC_GROUNDING_INTEGRATION_REV0_1.md)
+
+[Corrected D-026/ECC99 cascade rerun — revision 0.2, including C4 model-domain diagnosis](docs/G2_G3_D026_ECC99_CORRECTED_SOURCE_CASCADE_REV0_2.md)
+[Corrected D-026/ECC99 reproducible phase-domain calculation](analysis/phono/d026_ecc99_corrected_source_cascade.py)
+[LL1941 1:16 pin-level input and grounding integration — revision 0.2](docs/G2_LL1941_INPUT_SCHEMATIC_GROUNDING_INTEGRATION_REV0_2.md)
