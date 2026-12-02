@@ -3,7 +3,8 @@
 
 Calculates the primary-referred Lm required for <=1 dB additional loss at
 20 Hz relative to the same loaded circuit with Lm absent. The external
-secondary resistor arrangements include the 47 kOhm MM load where specified.
+secondary resistor arrangements use the 49.3 kOhm connector resistor where
+that branch remains connected; the 1 MOhm grid return is also included.
 This is a first-order lumped model, not an LL1941 measurement or full model.
 """
 from math import log10, pi
@@ -19,13 +20,13 @@ CARTRIDGES = {"Denon DL-103": 40.0, "Ortofon Quintet Red": 7.0}
 RATIOS = {
     16: {
         "primary_dcr_ohm": 1.6,
-        "loads": {40: 12.1e3 * 47e3 / (12.1e3 + 47e3),
-                  100: 59e3 * 47e3 / (59e3 + 47e3),
+        "loads": {40: 12.1e3 * 49.3e3 / (12.1e3 + 49.3e3),
+                  100: 59e3 * 49.3e3 / (59e3 + 49.3e3),
                   500: 147e3},
     },
     32: {
         "primary_dcr_ohm": 0.4,
-        "loads": {40: 402e3 * 47e3 / (402e3 + 47e3),
+        "loads": {40: 287e3 * 49.3e3 / (287e3 + 49.3e3),
                   100: 116e3, 500: 1.24e6},
     },
 }
