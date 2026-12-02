@@ -3,7 +3,7 @@
 
 Combines the Blencowe tube-noise and N1 RIAA-resistor noise calculations
 with a secondary-side LL1941 Thevenin source model. Supports both the
-47 kOhm baseline and E96 secondary-load options for 40/100/500 ohm
+49.3 kOhm connector resistor (approximately 47 kOhm effective at 1 kHz with the coupled 1 MOhm grid return) and E96 secondary-load options for 40/100/500 ohm
 cartridge-referred loads.
 
 This is a partial analytical estimate, not a complete MC noise/SNR model.
@@ -20,7 +20,7 @@ from mm_grid_reference_noise import calculate as calculate_grid_reference_noise
 
 K_B = 1.380649e-23
 TEMPERATURE_K = 293.15
-LOAD_OHM = 47_000.0
+LOAD_OHM = 49_300.0
 GRID_OHM = 1_000_000.0
 COUPLING_F = 2.2e-6
 FIXED_CAP_F = 50e-12
@@ -51,15 +51,16 @@ def parallel(a, b):
 LOAD_CASES = {
     # E96 arrangements corrected for the 1 MOhm grid return, 2.2 uF
     # coupling capacitor, 50 pF fixed shunt and 31.24 pF E88CC input.
-    # The 47 kOhm MM load is retained only for the 40/100 ohm low-load
-    # settings where it is in parallel with the added resistor.
+    # The 49.3 kOhm connector resistor is retained only for the 40/100 ohm
+    # settings where it is in parallel with the added resistor. The 1 MOhm
+    # grid-return branch is included separately in the complex network.
     16: (
-        (40.0, parallel(47e3, 12.1e3)),
-        (100.0, parallel(47e3, 59e3)),
+        (40.0, parallel(49.3e3, 12.1e3)),
+        (100.0, parallel(49.3e3, 59e3)),
         (500.0, 147e3),
     ),
     32: (
-        (40.0, parallel(47e3, 402e3)),
+        (40.0, parallel(49.3e3, 287e3)),
         (100.0, 116e3),
         (500.0, 1.24e6),
     ),
@@ -191,7 +192,7 @@ def report_case(cartridge, ratio, secondary_load_ohm, target_load,
     hgrid = signal_transfer_to_grid(1000.0, rth, secondary_load_ohm)
     output_signal = abs(voc * hgrid * stage_transfer(1000.0, output_load_ohm))
     partial_snr = 20.0 * log10(output_signal / (total_uV * 1e-6))
-    target_label = "fixed 47 kOhm baseline" if target_load is None else f"{target_load:.0f} ohm"
+    target_label = "49.3 kOhm connector termination (47 kOhm effective at 1 kHz)" if target_load is None else f"{target_load:.0f} ohm"
     secondary_label = (
         f"{secondary_load_ohm/1e3:.3f} kOhm"
         if secondary_load_ohm >= 1e3 else f"{secondary_load_ohm:.1f} ohm"
