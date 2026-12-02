@@ -2024,3 +2024,12 @@ These are proposed test-execution clarifications, not approved PHONO requirement
 - [x] Recorded unresolved terminal-specific wiring and instrument-inventory dependencies; indexed the proposal in README.md.
 
 This is a fixture architecture proposal only. No exact instrument/part selection, terminal wiring drawing, fixture build, measurement, simulation or physical test is claimed. G2 remains OPEN.
+
+
+### LL1941 manufacturer connection-drawing source check — 2026-12-02
+
+- [x] Opened the primary Lundahl LL1941 datasheet R101123 and inspected its component-side pin layout and separate 1:16 / 1:32 connection drawings.
+- [x] Confirmed the manufacturer gives different cartridge-grounding descriptions for the two ratios: primary centre tap for 1:16 and primary “cold” for 1:32; retained the separate unbalanced-input and coax-cartridge grounding notes.
+- [x] Added the source and grounding distinction to the low-voltage fixture architecture proposal.
+
+The exact terminal wiring drawing has not yet been created or independently checked against a physical fixture. No wiring has been built or energized. Datasheet connection instructions are not a substitute for fixture inspection or qualified review.
