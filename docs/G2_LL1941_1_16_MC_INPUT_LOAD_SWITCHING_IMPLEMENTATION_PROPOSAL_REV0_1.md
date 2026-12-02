@@ -44,10 +44,10 @@ The load resistors are connected across the secondary-side signal and return nod
 
 | Mode | 49.3 kΩ branch | Additional branch | Calculated cartridge-referred load at 1 kHz |
 |---|---:|---:|---:|
-| MM input | connected | none | 49.3 kΩ connector resistor plus coupled 1 MΩ grid return (approximately 49.3 kΩ effective at 1 kHz); LL1941 not in path |
+| MM input | connected | none | 49.3 kΩ connector resistor plus coupled 1 MΩ grid return (approximately 47.0 kΩ effective at 1 kHz); LL1941 not in path |
 | MC, 40 Ω | connected | 12.1 kΩ | 40.005 − j0.185 Ω |
 | MC, 100 Ω | connected | 59.0 kΩ | 104.571 − j1.364 Ω |
-| MC, 500 Ω | disconnected | 149.3 kΩ | 500.915 − j32.616 Ω |
+| MC, 500 Ω | disconnected | 147 kΩ | 500.915 − j32.616 Ω |
 
 The 40 Ω state is **not suitable for the Denon DL-103**, whose cited manufacturer recommendation is at least 100 Ω. It is only a possible setting for cartridges whose specified minimum load permits it. The 500 Ω value is a nominal 1 kHz target, not a broadband resistive impedance.
 
@@ -64,11 +64,11 @@ A four-contact load bank can realize the states without putting relay contacts i
 - **K49.3:** one normally-closed contact connects the 49.3 kΩ connector termination. It is opened only for the 500 Ω state.
 - **K12:** one normally-open contact adds 12.1 kΩ for the 40 Ω state.
 - **K59:** one normally-open contact adds 59.0 kΩ for the 100 Ω state.
-- **K147:** one normally-open contact adds 149.3 kΩ for the 500 Ω state.
+- **K147:** one normally-open contact adds 147 kΩ for the 500 Ω state.
 
 All resistor returns connect to the same defined secondary return node. Only one of K12, K59 or K147 may be commanded closed at a time. K49.3 remains closed for MM, MC-40 and MC-100; K49.3 opens only when K147 is selected.
 
-| State | K49.3 (NC 49.3 kΩ) | K12 (NO 12.1 kΩ) | K59 (NO 59 kΩ) | K147 (NO 149.3 kΩ) |
+| State | K49.3 (NC 49.3 kΩ) | K12 (NO 12.1 kΩ) | K59 (NO 59 kΩ) | K147 (NO 147 kΩ) |
 |---|---|---|---|---|
 | Power-off / default | closed | open | open | open |
 | MM | closed | open | open | open |
@@ -76,7 +76,7 @@ All resistor returns connect to the same defined secondary return node. Only one
 | MC 100 Ω | closed | open | closed | open |
 | MC 500 Ω | open | open | open | closed |
 
-This gives a 49.3 kΩ connector resistor plus the coupled 1 MΩ grid-return default termination (approximately 49.3 kΩ effective at 1 kHz) if relay control power is absent. It does not guarantee correct loading under welded/open contact faults; those remain ordinary functional failure modes to be assessed with the selected relay and control implementation.
+This gives a 49.3 kΩ connector resistor plus the coupled 1 MΩ grid-return default termination (approximately 47.0 kΩ effective at 1 kHz) if relay control power is absent. It does not guarantee correct loading under welded/open contact faults; those remain ordinary functional failure modes to be assessed with the selected relay and control implementation.
 
 ### Switching sequence
 
@@ -89,7 +89,7 @@ The relay contacts switch only shunt-load branches, not the cartridge signal con
 The existing complete-interface tolerance screen is the controlling calculation record:
 `analysis/phono/ll1941_complete_interface_load_tolerance.py` and `docs/G2_LL1941_COMPLETE_INTERFACE_LOAD_TOLERANCE_REV0_1.md`.
 
-For the 1:16 / 100 Ω candidate, the model's assumed worst-low 1 kHz corner (external resistors −1%, winding DCR −10% from 20 °C nominal, copper at 0 °C) gives 103.163 Ω real part. This leaves only 0.604 Ω margin over 100 Ω under those explicit assumptions. The ±10% winding-DCR range and 0–60 °C temperature envelope are sensitivity assumptions, not Lundahl specifications. The 1% resistor grade is therefore a minimum candidate, not a released component requirement.
+For the 1:16 / 100 Ω candidate, the model's assumed worst-low 1 kHz corner (external resistors −1%, winding DCR −10% from 20 °C nominal, copper at 0 °C) gives 103.163 Ω real part. This leaves 3.163 Ω margin over 100 Ω under those explicit assumptions. The ±10% winding-DCR range and 0–60 °C temperature envelope are sensitivity assumptions, not Lundahl specifications. The 1% resistor grade is therefore a minimum candidate, not a released component requirement.
 
 The same model gives a 20 kHz complex load of 96.570 − j25.004 Ω at that assumed worst-low corner (magnitude 99.754 Ω). This must not be silently compared with a manufacturer recommendation expressed as a nominal resistive load. The final acceptance definition must distinguish the 1 kHz resistive loading target from the broadband complex source/load interaction.
 
