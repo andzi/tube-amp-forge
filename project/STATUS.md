@@ -2015,3 +2015,12 @@ The 0.5 dB values are sensitivity calculations, not approved requirements. The s
 - [x] Extended the unfilled bench data-sheet template with winding symmetry, absolute transfer, primary-terminal voltage, V/f and uncertainty records.
 
 These are proposed test-execution clarifications, not approved PHONO requirements or pass/fail limits. No physical LL1941 characterization, mains/HV work, insulation test, or G2 gate closure is claimed.
+
+
+## G2 LL1941 low-voltage fixture architecture proposal — 2026-12-02
+
+- [x] Defined an instrument-agnostic low-voltage measurement architecture for source-impedance emulation, both primary connections, corrected secondary loads, complex transfer metrology, fixture correction and V/f-controlled level sweeps.
+- [x] Defined the minimum ten principal ratio/source/load combinations, with DL-103 40 Ω retained only as optional characterization.
+- [x] Recorded unresolved terminal-specific wiring and instrument-inventory dependencies; indexed the proposal in README.md.
+
+This is a fixture architecture proposal only. No exact instrument/part selection, terminal wiring drawing, fixture build, measurement, simulation or physical test is claimed. G2 remains OPEN.
