@@ -132,3 +132,25 @@ The corrected 1:32 DL-103 100 Ω/500 Ω settings are above 100 Ω real part at 1
 The 1:16 connection remains the preferred candidate because it is the only LL1941 connection with a published manufacturer low-frequency response condition. The corrected 5× four-triode screen additionally finds the 1:32 Quintet Red cases outside the current D-026 phase solver's solution domain at maximum volume; this is a model-domain warning, not a physical transformer failure. See `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md` and `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md`.
 
 **Disposition unchanged:** 1:16 remains the conservative default candidate; no ratio or cartridge load is approved. The 0.363 H and 0.09075 H values remain inferred/sensitivity scenarios, not measurements. G2 remains OPEN.
+
+
+## 8. Correction — actual compensated 49.3 kΩ MM input termination (2026-12-02)
+
+**Supersession:** The 2026-12-02 complete-interface table immediately above still used a 47 kΩ external shunt resistor while also including the 1 MΩ grid-return branch. The actual MM input candidate uses 49.3 kΩ at the common input node; together with the coupled 1 MΩ grid return this gives approximately 47 kΩ effective resistive termination at 1 kHz. The current LL1941 load, Lm and tolerance calculations use the corrected physical resistor and E96 branches.
+
+| Cartridge | Ratio | Load target | Corrected external network | Zcart at 1 kHz | Required primary Lm at 20 Hz |
+|---|---:|---:|---|---:|---:|
+| DL-103 | 1:16 | 100 Ω | 59 kΩ ∥ 49.3 kΩ | 104.571 − j1.364 Ω | 0.463302 H |
+| DL-103 | 1:16 | 500 Ω | 147 kΩ; 49.3 kΩ removed | 500.915 − j32.616 Ω | 0.600576 H |
+| DL-103 | 1:32 | 100 Ω | 116 kΩ; 49.3 kΩ removed | 101.827 − j5.371 Ω | 0.451833 H |
+| DL-103 | 1:32 | 500 Ω | 1.24 MΩ; 49.3 kΩ removed | 501.226 − j141.481 Ω | 0.587276 H |
+| Quintet Red | 1:16 | 40 Ω | 12.1 kΩ ∥ 49.3 kΩ | 40.005 − j0.185 Ω | 0.109882 H |
+| Quintet Red | 1:16 | 100 Ω | 59 kΩ ∥ 49.3 kΩ | 104.571 − j1.364 Ω | 0.124122 H |
+| Quintet Red | 1:16 | 500 Ω | 147 kΩ; 49.3 kΩ removed | 500.915 − j32.616 Ω | 0.132218 H |
+| Quintet Red | 1:32 | 40 Ω | 287 kΩ ∥ 49.3 kΩ | 40.016 − j0.812 Ω | 0.097502 H |
+| Quintet Red | 1:32 | 100 Ω | 116 kΩ; 49.3 kΩ removed | 101.827 − j5.371 Ω | 0.107858 H |
+| Quintet Red | 1:32 | 500 Ω | 1.24 MΩ; 49.3 kΩ removed | 501.226 − j141.481 Ω | 0.114142 H |
+
+The DL-103 40 Ω setting remains excluded from normal operation. The corrected 1:16 / 100 Ω candidate is 104.571 Ω real at 1 kHz and requires 0.463302 H for the stated ≤1 dB incremental-Lm-loss screen. At the hypothetical 0.363 H scenario, its modeled additional loss is −1.5284 dB. The 500 Ω threshold remains 0.600576 H.
+
+This correction does not change the ratio recommendation: 1:16 remains the more traceable working candidate because Lundahl publishes its low-frequency response condition only for 1:16. The loaded response of the actual LL1941 remains unmeasured; the 0.363 H scenario remains an inference, not a component specification. No ratio/load approval or G2 gate closure is implied.
