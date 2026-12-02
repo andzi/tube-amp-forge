@@ -2055,3 +2055,12 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - New common-input/load-bank proposal is indexed in README. It remains a proposal; no exact relay part, schematic/PCB release, physical transformer measurement, SPICE simulation, physical test or safety review is claimed. PH-003 and G2 remain open.
 
 - Added the PH-002 proposed 100 pF total-input-capacitance point to the LL1941 frequency sweep; actual cable/PCB/relay/tube capacitance remains unmeasured and 100 pF remains proposed.
+
+
+## G2/G3 corrected D-026/ECC99 cascade and LL1941 input integration — 2026-12-02
+
+- Reran the four source levels affected by the corrected 49.3 kΩ + coupled 1 MΩ phono input termination. Three D-026/ECC99 cases converged at 1024/2048 phase samples; the 1:32 Quintet Red / 40 Ω case remains a D-026 bounded-solver no-solution, not a physical clipping result.
+- Reproduced the existing 1.746541 V RMS source / 5 V RCA baseline to numerical precision in an independent analysis-runtime implementation. Added the repository rerun script and result report; the committed script has not been executed from a repository checkout in this session.
+- Added a functional LL1941 1:16 input/load/grounding integration sheet and indexed it in README. Manufacturer grounding instructions are recorded, including pins 9/8, pin 8 can/core, and the unbalanced-coax pin-2 exception.
+- **Still pending:** terminal-by-terminal CAD capture and independent pin/netlist check against Lundahl R101123; reconcile the local input-ground node to the system signal-ground/chassis bond plan before PCB release. The functional sheet is not a PCB-ready schematic.
+- No physical transformer measurement, SPICE simulation, PCB implementation, relay test, hum test, safety validation, load approval or G2 gate closure is claimed. G2 remains OPEN.
