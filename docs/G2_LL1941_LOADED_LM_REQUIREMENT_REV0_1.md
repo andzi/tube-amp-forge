@@ -185,3 +185,41 @@ The primary-referred transformer load is `Z_L=(R_s+Z_s)/n^2`; the cartridge sour
 This remains a first-order linear transformer model. It excludes leakage inductance, distributed winding capacitance, core loss/nonlinearity, frequency-dependent winding resistance, cartridge inductance/complex impedance, cable capacitance on the primary side, magnetic pickup and level-dependent core behavior. The 31.24 pF is a candidate estimate, not a measured total capacitance. No transformer was measured; no SPICE simulation or physical test was performed; no ratio/load selection or G2 gate closure is approved.
 
 **Reproducibility:** `analysis/phono/ll1941_loaded_lm_requirement.py` now implements the corrected complex-network calculation. Its output was executed in the analysis runtime before this repository update.
+
+
+## 10. Correction — 49.3 kΩ compensated MM termination (2026-12-02)
+
+**Supersession:** The Section 9 corrected complete-interface table still treated 47 kΩ as the external resistor. The actual MM input candidate uses 49.3 kΩ at the common phono input node; together with the 1 MΩ grid-return branch behind 2.2 µF this gives approximately 47 kΩ effective resistive termination at 1 kHz. The Section 9 low-load E96 network definitions and their Lm results are therefore superseded below. The 1:16/500 Ω, 1:32/100 Ω and 1:32/500 Ω networks remain unchanged because the 49.3 kΩ resistor is removed in those states.
+
+Corrected external networks:
+- 1:16: 12.1 kΩ ∥ 49.3 kΩ (40 Ω label); 59 kΩ ∥ 49.3 kΩ (100 Ω label); 147 kΩ with 49.3 kΩ removed (500 Ω label).
+- 1:32: 287 kΩ ∥ 49.3 kΩ (40 Ω label); 116 kΩ with 49.3 kΩ removed (100 Ω label); 1.24 MΩ with 49.3 kΩ removed (500 Ω label).
+
+### Corrected complete-interface Lm thresholds
+
+| Ratio | Cartridge | Load label | Calculated Zcart at 1 kHz | Required Lm for ≤1 dB additional loss at 20 Hz | Loss at hypothetical 0.363 H |
+|---|---|---:|---:|---:|---:|
+| 1:16 | DL-103 | 40 Ω* | 40.005 − j0.185 Ω | 0.312260 H | −0.7613 dB |
+| 1:16 | DL-103 | 100 Ω | 104.571 − j1.364 Ω | 0.463302 H | −1.5284 dB |
+| 1:16 | DL-103 | 500 Ω | 500.915 − j32.616 Ω | 0.600576 H | −2.3272 dB |
+| 1:16 | Quintet Red | 40 Ω | 40.005 − j0.185 Ω | 0.109882 H | −0.1018 dB |
+| 1:16 | Quintet Red | 100 Ω | 104.571 − j1.364 Ω | 0.124122 H | −0.1295 dB |
+| 1:16 | Quintet Red | 500 Ω | 500.915 − j32.616 Ω | 0.132218 H | −0.1467 dB |
+| 1:32 | DL-103 | 40 Ω* | 40.016 − j0.812 Ω | 0.312704 H | −0.7632 dB |
+| 1:32 | DL-103 | 100 Ω | 101.827 − j5.371 Ω | 0.451833 H | −1.4653 dB |
+| 1:32 | DL-103 | 500 Ω | 501.226 − j141.481 Ω | 0.587276 H | −2.2486 dB |
+| 1:32 | Quintet Red | 40 Ω | 40.016 − j0.812 Ω | 0.097502 H | −0.0803 dB |
+| 1:32 | Quintet Red | 100 Ω | 101.827 − j5.371 Ω | 0.107858 H | −0.0981 dB |
+| 1:32 | Quintet Red | 500 Ω | 501.226 − j141.481 Ω | 0.114142 H | −0.1097 dB |
+
+*The 40 Ω DL-103 rows remain characterization-only and are below its manufacturer-recommended minimum load.
+
+The exact-complex-network 0.5 dB sensitivity roots are:
+- DL-103, 1:16: 0.454846 H / 0.674837 H at 40 Ω / 100 Ω; 0.874762 H at 500 Ω.
+- Quintet Red, 1:16: 0.160064 H / 0.180805 H / 0.192599 H at 40 Ω / 100 Ω / 500 Ω.
+- DL-103, 1:32: 0.455406 H / 0.657951 H / 0.855085 H at 40 Ω / 100 Ω / 500 Ω.
+- Quintet Red, 1:32: 0.142022 H / 0.157104 H / 0.166256 H at 40 Ω / 100 Ω / 500 Ω.
+
+The 1:16 / 100 Ω DL-103 case remains the decisive shared 1:16 low-frequency condition: 0.463302 H is required for the stated 1 dB incremental-loss screen. The inferred 0.363 H scenario predicts −1.528 dB additional loss in this model; it remains an inference from the different manufacturer test condition, not a measured LL1941 value.
+
+The corrected script is analysis/phono/ll1941_loaded_lm_requirement.py. No physical LL1941 measurement, SPICE simulation, or G2 gate closure is claimed.
