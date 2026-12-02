@@ -334,3 +334,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [LL1941 critical bench-evidence review](docs/G2_LL1941_CRITICAL_BENCH_EVIDENCE_REVIEW_REV0_1.md)
 [Reproducible LL1941 loaded-Lm margin sensitivity](analysis/phono/ll1941_lm_margin_sensitivity.py)
+
+[LL1941 low-voltage characterization fixture architecture proposal](docs/G2_LL1941_LOW_VOLTAGE_FIXTURE_ARCHITECTURE_PROPOSAL_REV0_1.md)
