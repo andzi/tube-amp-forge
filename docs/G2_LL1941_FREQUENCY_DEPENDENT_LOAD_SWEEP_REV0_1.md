@@ -121,3 +121,21 @@ These follow-ons address only the stated first-order analytical scopes. They do 
 The corrected calculations confirm that the high-load settings remain strongly capacitive at high frequency. The 100 Ω and 500 Ω labels are nominal 1 kHz loading targets, not broadband real-impedance guarantees. Actual transformer parasitics and real cable/MM capacitance remain unmeasured.
 
 The corrected script is analysis/phono/ll1941_frequency_dependent_load_sweep.py. No transformer measurement, SPICE simulation or G2 gate closure is claimed.
+
+
+## 10. PH-002 proposed 100 pF input-capacitance point (2026-12-02)
+
+PH-002 records 47 kΩ // proposed 100 pF. The present baseline complex-load model includes 50 pF fixed shunt plus 31.24 pF estimated E88CC input capacitance, i.e. 81.24 pF total before actual cable, PCB and relay parasitics. To expose the effect of the proposed 100 pF total input capacitance, the reproducible sweep now includes a 100 pF point in addition to the 81.24 pF baseline and 150/300 pF stress points.
+
+Corrected 20 kHz cartridge-referred impedance at 100 pF total:
+
+| Ratio / label | 81.24 pF baseline | 100 pF total |
+|---|---:|---:|
+| 1:16 / 40 Ω | 39.647 − j3.657 Ω | 39.465 − j4.479 Ω |
+| 1:16 / 100 Ω | 97.790 − j25.465 Ω | 94.629 − j30.307 Ω |
+| 1:16 / 500 Ω | 187.028 − j241.536 Ω | 141.726 − j224.353 Ω |
+| 1:32 / 40 Ω | 34.307 − j13.891 Ω | 31.962 − j15.909 Ω |
+| 1:32 / 100 Ω | 48.350 − j50.664 Ω | 38.115 − j48.995 Ω |
+| 1:32 / 500 Ω | 17.018 − j92.754 Ω | 11.550 − j76.139 Ω |
+
+This is a capacitance sensitivity calculation, not a finding that the actual input is 100 pF. The 100 pF value remains proposed; actual total capacitance must include the cartridge cable, connectors, relay contacts, PCB and tube input contribution. The 1:16 / 100 Ω state remains the most reasonable shared loading candidate, but its high-frequency complex loading should be verified against the actual cartridge and measured transformer response. The updated calculation script is analysis/phono/ll1941_frequency_dependent_load_sweep.py.
