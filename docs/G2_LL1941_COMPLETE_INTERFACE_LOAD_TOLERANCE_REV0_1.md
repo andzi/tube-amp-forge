@@ -156,3 +156,39 @@ The original follow-on items have advanced as follows:
 4. **Measured LL1941 loaded response:** remains open and requires an actual transformer measurement under the specified load, ratio, level, frequency and temperature conditions.
 
 The analytical follow-ons do not close G2. No physical transformer test or hardware safety review has been performed.
+
+
+## 11. Correction — compensated 49.3 kΩ MM input resistor (2026-12-02)
+
+**Supersession:** The resistor networks and tolerance results in Sections 3–4 and the 1:16/1:32 low-load cases in Section 9 used a 47 kΩ external resistor. The actual MM input candidate uses 49.3 kΩ in parallel with the 1 MΩ grid-return branch through 2.2 µF, giving approximately 47 kΩ effective termination at 1 kHz. The external resistor in the complete-interface model must therefore be 49.3 kΩ, not 47 kΩ.
+
+Corrected network definitions:
+- 1:16 / 40 Ω: 49.3 kΩ ∥ 12.1 kΩ.
+- 1:16 / 100 Ω: 49.3 kΩ ∥ 59.0 kΩ.
+- 1:16 / 500 Ω: 147 kΩ; 49.3 kΩ removed.
+- 1:32 / 40 Ω: 49.3 kΩ ∥ 287 kΩ.
+- 1:32 / 100 Ω: 116 kΩ; 49.3 kΩ removed.
+- 1:32 / 500 Ω: 1.24 MΩ; 49.3 kΩ removed.
+
+### Corrected 1 kHz resistor-only tolerance corners
+
+| Ratio / label | Nominal real(Z) | ±1% resistor range | ±5% resistor range |
+|---|---:|---:|---:|
+| 1:16 / 40 Ω | 40.005 Ω | 39.633–40.377 Ω | 38.143–41.865 Ω |
+| 1:16 / 100 Ω | 104.571 Ω | 103.577–105.566 Ω | 99.593–109.537 Ω |
+| 1:16 / 500 Ω | 500.915 Ω | 496.600–505.218 Ω | 479.219–522.311 Ω |
+| 1:32 / 40 Ω | 40.016 Ω | 39.638–40.394 Ω | 38.123–41.902 Ω |
+| 1:32 / 100 Ω | 101.827 Ω | 100.924–102.728 Ω | 97.292–106.311 Ω |
+| 1:32 / 500 Ω | 501.226 Ω | 499.310–503.118 Ω | 491.381–510.444 Ω |
+
+### Corrected DCR/temperature stress corner
+
+Using the same explicit sensitivity assumptions as Section 9 (winding DCR −10% at 20 °C, copper coefficient 0.00393 K⁻¹, winding temperature 0 °C, external resistors −1%):
+- 1:16 / 100 Ω: 103.163 Ω real at 1 kHz.
+- 1:32 / 100 Ω: 100.821 Ω real at 1 kHz.
+
+The 1:16 / 100 Ω candidate therefore retains 3.163 Ω margin over the DL-103's 100 Ω minimum in this assumed 1 kHz corner. The ±5% resistor corner falls below 100 Ω; 1% is the minimum candidate tolerance grade under this model. This does not establish a component release because actual winding DCR, relay contact, parasitic and measurement uncertainties remain unresolved.
+
+At the corrected 1:16 / 100 Ω worst-low corner, the 20 kHz impedance is approximately 96.570 − j25.004 Ω (|Z| = 99.754 Ω). This complex high-frequency value is not directly equivalent to the cartridge manufacturer's nominal resistive-load recommendation.
+
+The corrected script is analysis/phono/ll1941_complete_interface_load_tolerance.py. All values remain deterministic analytical calculations, not measured transformer data or statistical yield estimates. No SPICE, physical test or G2 gate closure is claimed.
