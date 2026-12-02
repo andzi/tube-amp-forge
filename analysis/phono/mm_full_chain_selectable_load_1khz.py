@@ -17,8 +17,8 @@ TRANSFORMERS = {
     32: {"primary_dcr_ohm": 0.4, "secondary_dcr_ohm": 210.0},
 }
 LOADS = {
-    16: ((40, 12.1e3, 47e3), (100, 59e3, 47e3), (500, 147e3, None)),
-    32: ((40, 402e3, 47e3), (100, 116e3, None), (500, 1.24e6, None)),
+    16: ((40, 12.1e3, 49.3e3), (100, 59e3, 49.3e3), (500, 147e3, None)),
+    32: ((40, 287e3, 49.3e3), (100, 116e3, None), (500, 1.24e6, None)),
 }
 GRID_OHM, COUPLING_F = 1e6, 2.2e-6
 FIXED_CAP_F, MILLER_CAP_F = 50e-12, 31.24e-12
