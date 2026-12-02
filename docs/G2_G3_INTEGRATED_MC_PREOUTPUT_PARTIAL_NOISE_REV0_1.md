@@ -62,3 +62,16 @@ For the MNA response envelope and the nominal/stress G3 partial-noise scenarios,
 - No input-short PERF-006 calculation, full system S/N result, SPICE noise simulation, physical measurement or safety review is claimed.
 
 **Disposition:** useful cross-stage partial noise estimate only. Next calculate the exact frequency-dependent joint noise transfer, include RCA/XLR output-stage noise and repeat the specified input-short PERF-006 measurement model. No requirement verification or gate closure is claimed.
+
+## 6. Correction — compensated 49.3 kΩ input termination (2026-12-02)
+
+The affected Section 3 noise rows used the former 47 kΩ external-resistor MC network. The actual MM/MC input uses 49.3 kΩ with the coupled 1 MΩ grid-return branch, producing approximately 47 kΩ effective termination at 1 kHz. The G2 MC partial-noise model and its E96 load branches have been corrected.
+
+| Cartridge | Ratio | Load | Corrected phono partial noise (µV) | Phono noise at D-026 (µV) | Combined nominal (µV) | Combined stress (µV) | Partial S/N |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DL-103 | 1:16 | 100 Ω | 129.65 | 396.38 | 397.52 | 397.78 | 69.74 dB |
+| Quintet Red | 1:16 | 40 Ω | 108.69 | 332.30 | 333.66 | 333.98 | 76.77 dB |
+| Quintet Red | 1:16 | 100 Ω | 109.81 | 335.71 | 337.05 | 337.36 | 77.86 dB |
+| Quintet Red | 1:32 | 40 Ω | 125.76 | 384.46 | 385.64 | 385.91 | 81.95 dB |
+
+The remaining load rows are unchanged. These corrected values use the same scalar phono-to-D-026 transfer and common G3 noise groups as Section 2; they remain partial unweighted estimates, not PERF-006 verification. No joint frequency-dependent PSD propagation, SPICE noise simulation or physical measurement is claimed.
