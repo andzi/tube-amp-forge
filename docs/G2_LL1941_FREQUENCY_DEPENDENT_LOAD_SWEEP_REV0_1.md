@@ -88,3 +88,36 @@ The following previously identified follow-on calculations have now been recorde
 - Corrected E96-load four-triode 1 kHz overload screen: `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`.
 
 These follow-ons address only the stated first-order analytical scopes. They do not provide measured LL1941 response, full-band nonlinear overload, a complete noise floor, grid-current behavior, or approval of any load/ratio. The original Sections 1–7 remain valid for the defined ideal-ratio + nominal-DCR interface-impedance model.
+
+
+## 9. Correction — actual 49.3 kΩ connector resistor (2026-12-02)
+
+**Supersession:** The low-load network values in Sections 2–5 used 47 kΩ as the external MM termination while also including the 1 MΩ grid-return branch. The actual MM candidate uses 49.3 kΩ at the common input node; the 1 MΩ branch behind 2.2 µF brings its effective resistive load to approximately 47 kΩ at 1 kHz. The corrected resistor networks are:
+- 1:16: 12.1 kΩ ∥ 49.3 kΩ (40 Ω label); 59 kΩ ∥ 49.3 kΩ (100 Ω label); 147 kΩ with 49.3 kΩ removed (500 Ω label).
+- 1:32: 287 kΩ ∥ 49.3 kΩ (40 Ω label); 116 kΩ with 49.3 kΩ removed (100 Ω label); 1.24 MΩ with 49.3 kΩ removed (500 Ω label).
+
+### Corrected baseline complex loads
+
+| Ratio / label | 20 Hz, 81.24 pF | 20 kHz, 81.24 pF |
+|---|---:|---:|
+| 1:16 / 40 Ω | 40.006 − j0.005 Ω | 39.647 − j3.657 Ω |
+| 1:16 / 100 Ω | 104.590 − j0.037 Ω | 97.790 − j25.465 Ω |
+| 1:16 / 500 Ω | 503.048 − j0.887 Ω | 187.028 − j241.536 Ω |
+| 1:32 / 40 Ω | 40.033 − j0.022 Ω | 34.307 − j13.891 Ω |
+| 1:32 / 100 Ω | 102.112 − j0.146 Ω | 48.350 − j50.664 Ω |
+| 1:32 / 500 Ω | 541.183 − j4.137 Ω | 17.018 − j92.754 Ω |
+
+### Corrected 20 kHz capacitance stress values
+
+| Ratio / label | 81.24 pF | 150 pF total | 300 pF total |
+|---|---:|---:|---:|
+| 1:16 / 40 Ω | 39.647 − j3.657 Ω | 38.809 − j6.600 Ω | 35.636 − j12.049 Ω |
+| 1:16 / 100 Ω | 97.790 − j25.465 Ω | 84.612 − j40.522 Ω | 54.224 − j51.080 Ω |
+| 1:16 / 500 Ω | 187.028 − j241.536 Ω | 75.655 − j176.918 Ω | 22.985 − j99.360 Ω |
+| 1:32 / 40 Ω | 34.307 − j13.891 Ω | 25.573 − j19.001 Ω | 12.493 − j18.094 Ω |
+| 1:32 / 100 Ω | 48.350 − j50.664 Ω | 21.583 − j41.101 Ω | 6.812 − j24.320 Ω |
+| 1:32 / 500 Ω | 17.018 − j92.754 Ω | 5.525 − j51.337 Ω | 1.843 − j25.845 Ω |
+
+The corrected calculations confirm that the high-load settings remain strongly capacitive at high frequency. The 100 Ω and 500 Ω labels are nominal 1 kHz loading targets, not broadband real-impedance guarantees. Actual transformer parasitics and real cable/MM capacitance remain unmeasured.
+
+The corrected script is analysis/phono/ll1941_frequency_dependent_load_sweep.py. No transformer measurement, SPICE simulation or G2 gate closure is claimed.
