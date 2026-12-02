@@ -2053,3 +2053,5 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Recomputed the changed 1:16/40 Ω, 1:16/100 Ω and 1:32/40 Ω input cases independently in the analysis runtime. Full-chain 1 kHz outputs and noise values were recalculated; 4096/8192 phase convergence was checked for the affected four-triode full-chain cases.
 - **Still pending:** rerun the D-026/ECC99 downstream nonlinear cascade at the four corrected source levels identified in its report; the previous affected cascade rows are explicitly superseded and must not be used as current results.
 - New common-input/load-bank proposal is indexed in README. It remains a proposal; no exact relay part, schematic/PCB release, physical transformer measurement, SPICE simulation, physical test or safety review is claimed. PH-003 and G2 remain open.
+
+- Added the PH-002 proposed 100 pF total-input-capacitance point to the LL1941 frequency sweep; actual cable/PCB/relay/tube capacitance remains unmeasured and 100 pF remains proposed.
