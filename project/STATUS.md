@@ -2000,7 +2000,7 @@ The template is unfilled; no transformer measurement or hardware test has occurr
 ## G2 LL1941 critical bench-evidence review — 2026-12-02
 
 - [x] Critically reviewed the corrected complete-interface Lm thresholds, inferred 0.363 H scenario, low-voltage bench protocol and unfilled data-sheet template.
-- [x] Independently derived the 0.5 dB incremental-loss sensitivity multiplier (1.456714953) and corresponding 1:16 thresholds: DL-103 0.669937 H / 0.874868 H at 100/500 Ω; Quintet Red 0.180452 H / 0.192604 H.
+- [x] Independently derived the 0.5 dB incremental-loss sensitivity and solved the complete complex-network roots: 1:16 DL-103 0.669876 H / 0.874762 H and Quintet Red 0.180447 H / 0.192598 H at 100/500 Ω. The 1.456714953 multiplier is only the resistive one-pole approximation.
 - [x] Added `analysis/phono/ll1941_lm_margin_sensitivity.py` and `docs/G2_LL1941_CRITICAL_BENCH_EVIDENCE_REVIEW_REV0_1.md`; indexed both in README.md.
 - [x] Identified bench-protocol refinements: preserve absolute gain as well as normalized response; control low-frequency core flux using V/f; measure each primary winding before parallel connection; establish an uncertainty budget and guard-band; distinguish one-specimen characterization from production spread.
 
