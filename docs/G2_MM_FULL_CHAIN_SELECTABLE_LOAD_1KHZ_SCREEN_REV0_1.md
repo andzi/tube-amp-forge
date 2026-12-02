@@ -70,3 +70,21 @@ This is numerical convergence and independent analytical cross-checking, not SPI
 - No LTspice/SPICE run, transformer measurement, physical overload test or qualified safety review.
 
 **Disposition:** this is a conditional analytical full-chain screen only. It does not approve any ratio, load, circuit value or G2 gate closure.
+
+
+## 7. Correction — actual 49.3 kΩ connector resistor (2026-12-02)
+
+**Supersession:** The load networks in Sections 2–3 used 47 kΩ as the external MM termination. The actual input uses a 49.3 kΩ resistor with the 1 MΩ grid-return branch through 2.2 µF, giving approximately 47 kΩ effective termination at 1 kHz. The full-chain input-load constants are corrected in analysis/phono/mm_full_chain_selectable_load_1khz.py.
+
+The changed load networks are recalculated below. Other 1:16/500 Ω, 1:32/100 Ω and 1:32/500 Ω rows are unchanged.
+
+| Cartridge | Ratio | Load | Q1 grid at 1× (mV RMS) | Q3 max Vgk (V) | Q4 Vgk range (V) | Q4 max current (mA) | Q4 max Pd (W) | Q4 max Rk power (W) | Phono output (V RMS) | H2–H10 THD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DL-103 | 1:16 | 100 Ω | 3.3917 | −1.0063 | −0.8433 to −0.6873 | 2.1073 | 0.3507 | 0.1738 | 1.9951 | 0.08639% |
+| Quintet Red | 1:16 | 40 Ω | 6.3967 | −0.9680 | −0.9138 to −0.6195 | 2.1940 | 0.3597 | 0.1843 | 3.7624 | 0.16306% |
+| Quintet Red | 1:16 | 100 Ω | 7.3245 | −0.9562 | −0.9358 to −0.5987 | 2.2207 | 0.3623 | 0.1876 | 4.3080 | 0.18677% |
+| Quintet Red | 1:32 | 40 Ω | 13.4126 | −0.8787 | −1.0822 to −0.4642 | 2.3951 | 0.3788 | 0.2098 | 7.8854 | 0.34313% |
+
+The affected cases were recalculated with the same four-triode Koren quasi-static model at 4096 and 8192 phase samples. Output RMS agrees to numerical precision and the largest THD change is below 8.6×10⁻¹⁴ percentage points. The 1:16/100 Ω DL-103 phono output changes from 1.9801 V RMS to 1.9951 V RMS at the 5× stress assumption; the 1:16 Quintet Red 100 Ω output changes from 4.2986 V RMS to 4.3080 V RMS.
+
+The correction does not change the qualitative conclusion: the 1:32 Quintet Red cases remain high-drive cases requiring a separate downstream feasibility assessment; all full-chain results remain 1 kHz analytical stress screens, not validated overload limits. No SPICE simulation, transformer measurement, physical overload test or G2 gate closure is claimed.
