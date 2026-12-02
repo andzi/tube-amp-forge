@@ -337,3 +337,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 [Reproducible LL1941 loaded-Lm margin sensitivity](analysis/phono/ll1941_lm_margin_sensitivity.py)
 
 [LL1941 low-voltage characterization fixture architecture proposal](docs/G2_LL1941_LOW_VOLTAGE_FIXTURE_ARCHITECTURE_PROPOSAL_REV0_1.md)
+
+[Corrected D-026/ECC99 cascade at phono source levels](docs/G2_G3_D026_ECC99_CORRECTED_SOURCE_CASCADE_REV0_1.md)
+[Reproducible corrected D-026/ECC99 cascade calculation](analysis/phono/d026_ecc99_corrected_source_cascade.py)
