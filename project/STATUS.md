@@ -1995,3 +1995,13 @@ The ±10% LL1941 DCR tolerance and 0–60 °C winding temperature are assumption
 - [x] Indexed the template in README.md.
 
 The template is unfilled; no transformer measurement or hardware test has occurred. G2 remains OPEN pending measured LL1941 loaded response and explicit review/approval.
+
+
+## G2 LL1941 critical bench-evidence review — 2026-12-02
+
+- [x] Critically reviewed the corrected complete-interface Lm thresholds, inferred 0.363 H scenario, low-voltage bench protocol and unfilled data-sheet template.
+- [x] Independently derived the 0.5 dB incremental-loss sensitivity multiplier (1.456714953) and corresponding 1:16 thresholds: DL-103 0.669937 H / 0.874868 H at 100/500 Ω; Quintet Red 0.180452 H / 0.192604 H.
+- [x] Added `analysis/phono/ll1941_lm_margin_sensitivity.py` and `docs/G2_LL1941_CRITICAL_BENCH_EVIDENCE_REVIEW_REV0_1.md`; indexed both in README.md.
+- [x] Identified bench-protocol refinements: preserve absolute gain as well as normalized response; control low-frequency core flux using V/f; measure each primary winding before parallel connection; establish an uncertainty budget and guard-band; distinguish one-specimen characterization from production spread.
+
+The 0.5 dB values are sensitivity calculations, not approved requirements. The script reuses the current complete-interface model and regression-checks the 1 dB roots; it has not been executed from a repository checkout in this session. No LL1941 specimen, bench measurement, SPICE simulation, physical test, ratio/load approval or G2 gate closure is claimed. The bench data-sheet template remains unfilled and actual transformer loaded response remains the decisive external dependency.
