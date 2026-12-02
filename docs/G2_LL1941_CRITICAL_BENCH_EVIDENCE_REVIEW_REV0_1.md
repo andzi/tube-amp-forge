@@ -113,3 +113,19 @@ The current protocol appropriately restricts the work to isolated low-voltage ch
 **Not performed:** no transformer measurement, SPICE simulation, listening test, hardware modification, or safety certification. The calculation remains analytical. No cartridge load, ratio, PHONO requirement or G2 gate is approved by this review.
 
 **Next logical engineering stage:** execute the low-voltage characterization on the actual LL1941 when the specimen and competent test setup are available; then replace proxy-based SUT transfer assumptions with measured data and rerun the dependent G2 noise, overload and gain analyses.
+
+
+## 7. Corrected Lm guard-band values — 49.3 kΩ physical input resistor (2026-12-02)
+
+The previous numerical Lm table used a 47 kΩ external resistor while also including the 1 MΩ grid-return branch. The actual MM input candidate uses 49.3 kΩ, which compensates for that grid branch to give approximately 47 kΩ effective resistive termination at 1 kHz. The current model and sensitivity script now use the 49.3 kΩ physical resistor and corrected E96 branches.
+
+For the decisive DL-103 1:16 / 100 Ω label (59 kΩ ∥ 49.3 kΩ), the corrected primary-referred thresholds are:
+- ≤1.0 dB additional loss at 20 Hz: 0.463302 H;
+- ≤0.5 dB sensitivity at 20 Hz: 0.674837 H;
+- hypothetical 0.363 H scenario: −1.5284 dB additional loss at 20 Hz.
+
+For Quintet Red 1:16 / 100 Ω, the corresponding values are 0.124122 H (1 dB) and 0.180805 H (0.5 dB). The 1:16 / 500 Ω thresholds are unchanged at 0.600576 H / 0.874762 H for DL-103 and 0.132218 H / 0.192599 H for Quintet Red.
+
+The corrected 1:16 / 100 Ω network gives 104.571 − j1.364 Ω at 1 kHz and the assumed worst-low DCR/temperature/resistor corner gives 103.163 Ω real. The uncertainty budget and guard-band principles in Section 4.6 remain applicable; these deterministic corners are not a statistical production-yield estimate.
+
+The 0.363 H scenario remains an inference from the different manufacturer open-secondary test condition, not a measured transformer parameter. Actual loaded response remains the decisive evidence. No physical LL1941 measurement, SPICE simulation or G2 gate closure is claimed.
