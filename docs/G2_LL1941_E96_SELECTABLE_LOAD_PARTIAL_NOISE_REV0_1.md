@@ -71,3 +71,37 @@ The numerical calculations were independently evaluated in the analysis runtime 
 This remains an incomplete analytical noise budget. It excludes transformer core/magnetic pickup, hum, heater coupling, B+ ripple, VREF source noise/output impedance, remaining parasitic and grid-stopper noise, cartridge impedance variation with frequency, cartridge shot/noise behavior, transformer Lm/leakage/distributed capacitance and tube-to-tube noise variation. The Blencowe tube-noise model is historical empirical evidence, not JJ-specific noise characterization. The E88CC model mismatch remains material.
 
 The S/N values are unweighted and limited to 200 Hz–20 kHz; they are not complete phono S/N predictions and are not compared against an approved PHONO S/N requirement. No SPICE noise simulation, physical noise measurement, transformer test, ratio/load approval or G2 gate closure is claimed.
+
+
+## 8. Correction — actual 49.3 kΩ connector resistor (2026-12-02)
+
+**Supersession:** The E96 low-load networks in Sections 2 and 4 and the corresponding noise rows in Section 4 used a 47 kΩ external resistor while also including the 1 MΩ grid-return branch. The actual MM input candidate uses 49.3 kΩ at the common phono input node; with the coupled 1 MΩ grid-return branch this gives approximately 47 kΩ effective termination at 1 kHz. The integrated MC noise script and load cases have been corrected accordingly.
+
+Corrected networks:
+- 1:16: 12.1 kΩ ∥ 49.3 kΩ (40 Ω label); 59 kΩ ∥ 49.3 kΩ (100 Ω label); 147 kΩ with 49.3 kΩ removed (500 Ω label).
+- 1:32: 287 kΩ ∥ 49.3 kΩ (40 Ω label); 116 kΩ with 49.3 kΩ removed (100 Ω label); 1.24 MΩ with 49.3 kΩ removed (500 Ω label).
+
+### Corrected 100 kΩ Q4-load results
+
+| Cartridge | Ratio | Load label | SUT source + winding noise | External load noise | 1 MΩ grid noise | Input-network RSS | Partial total RSS | 1 kHz output | Partial S/N |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DL-103* | 1:16 | 40 Ω | 45.66 | 48.27 | 4.76 | 66.61 | 120.72 | 0.2653 V | 66.84 dB |
+| DL-103 | 1:16 | 100 Ω | 68.67 | 43.66 | 7.16 | 81.69 | 129.65 | 0.3991 V | 69.77 dB |
+| DL-103 | 1:16 | 500 Ω | 89.58 | 24.35 | 9.34 | 93.29 | 137.26 | 0.5206 V | 71.58 dB |
+| DL-103* | 1:32 | 40 Ω | 93.59 | 93.04 | 19.09 | 133.34 | 167.08 | 0.5564 V | 70.45 dB |
+| DL-103 | 1:32 | 100 Ω | 135.54 | 81.15 | 27.64 | 160.38 | 189.36 | 0.8067 V | 72.59 dB |
+| DL-103 | 1:32 | 500 Ω | 176.25 | 32.27 | 35.94 | 182.75 | 208.65 | 1.0504 V | 74.04 dB |
+| Quintet Red | 1:16 | 40 Ω | 36.62 | 18.25 | 1.80 | 40.95 | 108.69 | 0.7526 V | 76.81 dB |
+| Quintet Red | 1:16 | 100 Ω | 41.93 | 12.57 | 2.06 | 43.82 | 109.81 | 0.8618 V | 77.90 dB |
+| Quintet Red | 1:16 | 500 Ω | 44.95 | 5.76 | 2.21 | 45.37 | 110.44 | 0.9239 V | 78.45 dB |
+| Quintet Red | 1:32 | 40 Ω | 68.99 | 29.68 | 6.09 | 75.35 | 125.76 | 1.5781 V | 81.97 dB |
+| Quintet Red | 1:32 | 100 Ω | 76.56 | 19.84 | 6.76 | 79.37 | 128.21 | 1.7513 V | 82.71 dB |
+| Quintet Red | 1:32 | 500 Ω | 81.15 | 6.43 | 7.16 | 81.72 | 129.67 | 1.8564 V | 83.12 dB |
+
+*The 40 Ω DL-103 cases are characterization only and are below its manufacturer-recommended minimum load.
+
+The corrected fixed-termination 1:16 DL-103 baseline is 185.845 − j4.400 Ω at 1 kHz, with 78.93 / 37.04 / 8.23 µV input-network noise terms, 87.58 µV input-network RSS, 133.44 µV partial total noise and 0.4587 V 1 kHz phono output. The corresponding Quintet Red 1:16 baseline gives 44.67 µV input-network RSS, 110.15 µV partial total and 0.8953 V output. These replace the old fixed-47-kΩ cross-check values.
+
+The common MM/RIAA noise groups remain unchanged because their calculation is downstream of the input-load network. The corrected selectable-load values were independently re-evaluated in the analysis runtime using the same two-node source/load/grid noise equations, 100,001 logarithmic points over 200 Hz–20 kHz, and the same 100 kΩ Q4 output transfer. This is a calculation cross-check, not execution of the committed script from a repository checkout.
+
+The conclusions are unchanged: 500 Ω modestly improves the partial S/N but raises signal level and overload demand; this partial noise model does not select a load. No physical noise measurement, SPICE simulation or G2 gate closure is claimed.
