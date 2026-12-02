@@ -2064,3 +2064,13 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Added a functional LL1941 1:16 input/load/grounding integration sheet and indexed it in README. Manufacturer grounding instructions are recorded, including pins 9/8, pin 8 can/core, and the unbalanced-coax pin-2 exception.
 - **Still pending:** terminal-by-terminal CAD capture and independent pin/netlist check against Lundahl R101123; reconcile the local input-ground node to the system signal-ground/chassis bond plan before PCB release. The functional sheet is not a PCB-ready schematic.
 - No physical transformer measurement, SPICE simulation, PCB implementation, relay test, hum test, safety validation, load approval or G2 gate closure is claimed. G2 remains OPEN.
+
+
+## G2/G3 corrected D-026/ECC99 cascade and LL1941 pin-level input integration — 2026-12-03
+
+- Repeated all four corrected phono source-level cases with the existing D-026/ECC99 quasi-static Koren equations at 1024 and 2048 phases. C1–C3 reproduce the prior RCA RMS/THD results and remain within the negative-grid domain of the modeled stages.
+- Corrected the C4 disposition: the old +0.1 V first-cathode solver lower bound was an arbitrary numerical bound, not a physical constraint. Widening the bound to −1.0 V yields a mathematical solution; a −2.0 V sensitivity rerun agrees. However, the D-026 follower reaches +0.449 V grid-to-cathode and is positive for 29.05% of the 2048 samples. Since the model has no grid-current law, C4's computed 22.54 V RMS RCA / 0.09985% THD is diagnostic extrapolation only and is not a valid cascade prediction.
+- Added revision 0.2 calculation script/report with the widened solver domain and explicit positive-grid validity check. The calculations were independently executed in the analysis runtime; the committed script has not been run from a repository checkout in this session.
+- Inspected Lundahl LL1941 manufacturer drawing R101123 and transcribed the exact 1:16 pin links: pins 1–4 and 10–7; cartridge input pins 5/2; secondary output pins 6/9; pin 8 can/core. For unbalanced coax, pin 2 is the cartridge return and pins 1+4 are not additionally grounded; pins 9 and 8 connect to input ground.
+- Added the revision 0.2 pin-level input/grounding schedule. The local IGND_IN return topology is specified, but the system-wide signal-ground/chassis bond point remains unresolved in G1/G6 and is deliberately not invented. CAD capture, footprint orientation, netlist/ERC and final chassis isolation review remain pending.
+- No physical LL1941 measurement, SPICE simulation, PCB implementation, relay test, hum test or safety validation is claimed. No ratio/load approval or gate closure. G2 remains OPEN.
