@@ -330,3 +330,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 [Reproducible integrated MC phono / G3 noise calculation](analysis/phono/g2_g3_integrated_mc_preoutput_partial_noise.py)
 
 [LL1941 bench characterization data sheet template](docs/G2_LL1941_BENCH_DATA_SHEET_TEMPLATE_REV0_1.md)
+
+
+[LL1941 critical bench-evidence review](docs/G2_LL1941_CRITICAL_BENCH_EVIDENCE_REVIEW_REV0_1.md)
+[Reproducible LL1941 loaded-Lm margin sensitivity](analysis/phono/ll1941_lm_margin_sensitivity.py)
