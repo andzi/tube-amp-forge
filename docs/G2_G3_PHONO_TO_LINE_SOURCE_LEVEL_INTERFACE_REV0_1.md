@@ -59,3 +59,16 @@ DL-103 40 Ω settings are excluded because they violate its ≥100 Ω recommende
 - No SPICE simulation, physical measurement, requirement change, ratio/load approval or G2/G3 gate closure is claimed.
 
 **Disposition:** retain as a cross-stage level-budget warning. A full D-026/RCA cascade run with the actual phono-source envelope and volume setting is required before claiming overload margin.
+
+## 6. Correction — 49.3 kΩ compensated input termination (2026-12-02)
+
+The affected phono source levels in Section 3 used the superseded 47 kΩ external-resistor MC network. The actual input uses a 49.3 kΩ resistor with the coupled 1 MΩ grid return (approximately 47 kΩ effective at 1 kHz). The corrected four-triode outputs and attenuation to the 1.746541 V RMS D-026 reference are:
+
+| Cartridge | Ratio | Load | Corrected phono output at 5× (V RMS) | Corrected attenuation to reference (dB) |
+|---|---:|---:|---:|---:|
+| DL-103 | 1:16 | 100 Ω | 1.9951 | 1.16 |
+| Quintet Red | 1:16 | 40 Ω | 3.7624 | 6.67 |
+| Quintet Red | 1:16 | 100 Ω | 4.3080 | 7.84 |
+| Quintet Red | 1:32 | 40 Ω | 7.8854 | 13.09 |
+
+These rows were recalculated with the corrected input network and 4096/8192-phase full-chain model. All other Section 3 source rows are unchanged. The D-026 nonlinear cascade was not rerun at these corrected levels; attenuation remains a scalar comparison to the prior 5 V RCA characterization reference, not a new overload pass.
