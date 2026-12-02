@@ -413,3 +413,21 @@ The corrected 1:32 DL-103 networks present approximately 101.8 Ω real part at 1
 The corrected 1 kHz four-triode screen shows that the 1:32 Quintet Red cases at 5× stress produce 7.89–9.27 V RMS phono output and lie outside the current D-026 phase solver's solution domain at maximum volume. This is a numerical model-domain warning, not a physical transformer failure. See `docs/G2_MM_FULL_CHAIN_SELECTABLE_LOAD_1KHZ_SCREEN_REV0_1.md`, `docs/G2_G3_D026_PHONO_STRESS_FEASIBILITY_REV0_1.md` and `docs/G2_G3_G4_MC_PHONO_FULL_CASCADE_SCREEN_REV0_1.md`.
 
 **Disposition:** retain 1:16 as the conservative LL1941 candidate because it is the only connection with a published manufacturer low-frequency response condition. The 1:32 connection remains an unsubstantiated optional sensitivity case. No ratio or load is approved; G2 remains OPEN.
+
+## 19. Correction — actual 49.3 kΩ MM input resistor and current E96 networks (2026-12-02)
+
+The Section 18 complete-interface E96 table still used 47 kΩ as the external resistor while also including the 1 MΩ grid-return branch. The actual MM candidate uses a 49.3 kΩ connector resistor; the coupled 1 MΩ grid return brings the effective resistive termination to approximately 47 kΩ at 1 kHz. Therefore, the Section 18 low-load resistor arrangements and related values are superseded by the current correction.
+
+Current complete-interface networks:
+- 1:16: 12.1 kΩ ∥ 49.3 kΩ / 59 kΩ ∥ 49.3 kΩ / 147 kΩ with 49.3 kΩ removed.
+- 1:32: 287 kΩ ∥ 49.3 kΩ / 116 kΩ with 49.3 kΩ removed / 1.24 MΩ with 49.3 kΩ removed.
+
+The current authoritative complete-interface results are in:
+- docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md
+- docs/G2_LL1941_COMPLETE_INTERFACE_LOAD_TOLERANCE_REV0_1.md
+- docs/G2_LL1941_LOADED_LM_REQUIREMENT_REV0_1.md
+- docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md
+
+For DL-103 at 1:16 / 100 Ω label, the current result is 104.571 − j1.364 Ω at 1 kHz, 0.463302 H required primary-referred Lm for ≤1 dB additional loss at 20 Hz, and −1.5284 dB at the hypothetical 0.363 H scenario. This 0.363 H remains an inference, not a measured transformer value. The 1:16/500 Ω and 1:32/100 Ω and 500 Ω networks remain unchanged because the 49.3 kΩ resistor is removed in those states.
+
+The 1:16 connection remains the more traceable working candidate because it is the only LL1941 connection with a published low-frequency response condition. No ratio/load approval, transformer measurement, SPICE simulation or G2 gate closure is claimed.
