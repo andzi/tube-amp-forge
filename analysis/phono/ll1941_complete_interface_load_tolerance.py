@@ -20,13 +20,13 @@ MILLER_CAP_F = 31.24e-12
 
 CASES = {
     "1:16 / 40 ohm": {"n": 16, "rp": 1.6, "rs": 210.0,
-                      "resistors": (47e3, 12.1e3), "target": 40.0},
+                      "resistors": (49.3e3, 12.1e3), "target": 40.0},
     "1:16 / 100 ohm": {"n": 16, "rp": 1.6, "rs": 210.0,
-                       "resistors": (47e3, 59e3), "target": 100.0},
+                       "resistors": (49.3e3, 59e3), "target": 100.0},
     "1:16 / 500 ohm": {"n": 16, "rp": 1.6, "rs": 210.0,
                        "resistors": (147e3,), "target": 500.0},
     "1:32 / 40 ohm": {"n": 32, "rp": 0.4, "rs": 210.0,
-                      "resistors": (47e3, 402e3), "target": 40.0},
+                      "resistors": (49.3e3, 287e3), "target": 40.0},
     "1:32 / 100 ohm": {"n": 32, "rp": 0.4, "rs": 210.0,
                        "resistors": (116e3,), "target": 100.0},
     "1:32 / 500 ohm": {"n": 32, "rp": 0.4, "rs": 210.0,
