@@ -31,7 +31,7 @@ The datasheet's 3 kV winding-to-winding and 1.5 kV winding-to-core isolation sta
 ## 3. Secondary-load network to be placed at the transformer secondary
 
 Use the existing complete-MM-interface model:
-- fixed 47.0 kΩ termination branch;
+- 49.3 kΩ connector termination resistor; the 1 MΩ grid-return branch through 2.2 µF brings the effective resistive load to approximately 49.3 kΩ at 1 kHz;
 - 50 pF fixed shunt allowance at the secondary node;
 - 2.2 µF coupling capacitor to the MM grid;
 - 1 MΩ grid return;
@@ -42,17 +42,17 @@ The load resistors are connected across the secondary-side signal and return nod
 
 ### Candidate states
 
-| Mode | 47 kΩ branch | Additional branch | Calculated cartridge-referred load at 1 kHz |
+| Mode | 49.3 kΩ branch | Additional branch | Calculated cartridge-referred load at 1 kHz |
 |---|---:|---:|---:|
-| MM input | connected | none | Existing 47 kΩ MM termination; LL1941 not in path |
-| MC, 40 Ω | connected | 12.1 kΩ | 39.650 − j0.181 Ω |
-| MC, 100 Ω | connected | 59.0 kΩ | 101.987 − j1.296 Ω |
-| MC, 500 Ω | disconnected | 147 kΩ | 500.915 − j32.616 Ω |
+| MM input | connected | none | 49.3 kΩ connector resistor plus coupled 1 MΩ grid return (approximately 49.3 kΩ effective at 1 kHz); LL1941 not in path |
+| MC, 40 Ω | connected | 12.1 kΩ | 40.005 − j0.185 Ω |
+| MC, 100 Ω | connected | 59.0 kΩ | 104.571 − j1.364 Ω |
+| MC, 500 Ω | disconnected | 149.3 kΩ | 500.915 − j32.616 Ω |
 
 The 40 Ω state is **not suitable for the Denon DL-103**, whose cited manufacturer recommendation is at least 100 Ω. It is only a possible setting for cartridges whose specified minimum load permits it. The 500 Ω value is a nominal 1 kHz target, not a broadband resistive impedance.
 
 At 20 Hz and 20 kHz, the current model gives:
-- 100 Ω state: 102.004 − j0.035 Ω at 20 Hz; 95.687 − j24.273 Ω at 20 kHz.
+- 100 Ω state: 104.590 − j0.037 Ω at 20 Hz; 97.790 − j25.465 Ω at 20 kHz.
 - 500 Ω state: 503.048 − j0.887 Ω at 20 Hz; 187.028 − j241.536 Ω at 20 kHz.
 
 Thus the load labels describe nominal 1 kHz resistive targets. Cable and actual MM-input capacitance, cartridge impedance, and transformer parasitics alter the broadband complex load. These figures are calculations from the current 81.24 pF interface model, not measured cartridge-terminal impedance.
@@ -61,14 +61,14 @@ Thus the load labels describe nominal 1 kHz resistive targets. Cable and actual 
 
 A four-contact load bank can realize the states without putting relay contacts in series with the cartridge signal path:
 
-- **K47:** one normally-closed contact connects the 47 kΩ termination. It is opened only for the 500 Ω state.
+- **K49.3:** one normally-closed contact connects the 49.3 kΩ connector termination. It is opened only for the 500 Ω state.
 - **K12:** one normally-open contact adds 12.1 kΩ for the 40 Ω state.
 - **K59:** one normally-open contact adds 59.0 kΩ for the 100 Ω state.
-- **K147:** one normally-open contact adds 147 kΩ for the 500 Ω state.
+- **K147:** one normally-open contact adds 149.3 kΩ for the 500 Ω state.
 
-All resistor returns connect to the same defined secondary return node. Only one of K12, K59 or K147 may be commanded closed at a time. K47 remains closed for MM, MC-40 and MC-100; K47 opens only when K147 is selected.
+All resistor returns connect to the same defined secondary return node. Only one of K12, K59 or K147 may be commanded closed at a time. K49.3 remains closed for MM, MC-40 and MC-100; K49.3 opens only when K147 is selected.
 
-| State | K47 (NC 47 kΩ) | K12 (NO 12.1 kΩ) | K59 (NO 59 kΩ) | K147 (NO 147 kΩ) |
+| State | K49.3 (NC 49.3 kΩ) | K12 (NO 12.1 kΩ) | K59 (NO 59 kΩ) | K147 (NO 149.3 kΩ) |
 |---|---|---|---|---|
 | Power-off / default | closed | open | open | open |
 | MM | closed | open | open | open |
@@ -76,11 +76,11 @@ All resistor returns connect to the same defined secondary return node. Only one
 | MC 100 Ω | closed | open | closed | open |
 | MC 500 Ω | open | open | open | closed |
 
-This gives a 47 kΩ-only default termination if relay control power is absent. It does not guarantee correct loading under welded/open contact faults; those remain ordinary functional failure modes to be assessed with the selected relay and control implementation.
+This gives a 49.3 kΩ connector resistor plus the coupled 1 MΩ grid-return default termination (approximately 49.3 kΩ effective at 1 kHz) if relay control power is absent. It does not guarantee correct loading under welded/open contact faults; those remain ordinary functional failure modes to be assessed with the selected relay and control implementation.
 
 ### Switching sequence
 
-Mute the audio path before changing MC load state and keep it muted until relay settling is complete. Enforce break-before-make between K12 and K59. For transitions to 500 Ω, open any 12.1 kΩ/59 kΩ branch before changing K47/K147. For transitions from 500 Ω, restore K47 before removing K147, then select the 40 Ω or 100 Ω shunt branch. This avoids an unintended high-impedance/open-secondary interval during normal commanded transitions.
+Mute the audio path before changing MC load state and keep it muted until relay settling is complete. Enforce break-before-make between K12 and K59. For transitions to 500 Ω, open any 12.1 kΩ/59 kΩ branch before changing K49.3/K147. For transitions from 500 Ω, restore K49.3 before removing K147, then select the 40 Ω or 100 Ω shunt branch. This avoids an unintended high-impedance/open-secondary interval during normal commanded transitions.
 
 The relay contacts switch only shunt-load branches, not the cartridge signal conductor. Select sealed low-level signal relays with manufacturer-specified contact material suitable for dry-circuit service, low contact resistance, low capacitance and adequate lifetime. Exact relay model, coil drive, contact ratings and parasitic capacitance are not selected here.
 
@@ -89,9 +89,9 @@ The relay contacts switch only shunt-load branches, not the cartridge signal con
 The existing complete-interface tolerance screen is the controlling calculation record:
 `analysis/phono/ll1941_complete_interface_load_tolerance.py` and `docs/G2_LL1941_COMPLETE_INTERFACE_LOAD_TOLERANCE_REV0_1.md`.
 
-For the 1:16 / 100 Ω candidate, the model's assumed worst-low 1 kHz corner (external resistors −1%, winding DCR −10% from 20 °C nominal, copper at 0 °C) gives 100.604 Ω real part. This leaves only 0.604 Ω margin over 100 Ω under those explicit assumptions. The ±10% winding-DCR range and 0–60 °C temperature envelope are sensitivity assumptions, not Lundahl specifications. The 1% resistor grade is therefore a minimum candidate, not a released component requirement.
+For the 1:16 / 100 Ω candidate, the model's assumed worst-low 1 kHz corner (external resistors −1%, winding DCR −10% from 20 °C nominal, copper at 0 °C) gives 103.163 Ω real part. This leaves only 0.604 Ω margin over 100 Ω under those explicit assumptions. The ±10% winding-DCR range and 0–60 °C temperature envelope are sensitivity assumptions, not Lundahl specifications. The 1% resistor grade is therefore a minimum candidate, not a released component requirement.
 
-The same model gives a 20 kHz complex load of 94.478 − j23.832 Ω at that assumed worst-low corner (magnitude 97.438 Ω). This must not be silently compared with a manufacturer recommendation expressed as a nominal resistive load. The final acceptance definition must distinguish the 1 kHz resistive loading target from the broadband complex source/load interaction.
+The same model gives a 20 kHz complex load of 96.570 − j25.004 Ω at that assumed worst-low corner (magnitude 99.754 Ω). This must not be silently compared with a manufacturer recommendation expressed as a nominal resistive load. The final acceptance definition must distinguish the 1 kHz resistive loading target from the broadband complex source/load interaction.
 
 ## 6. Layout, grounding and implementation constraints
 
@@ -106,7 +106,7 @@ The same model gives a 20 kHz complex load of 94.478 − j23.832 Ω at that assu
 ## 7. Engineering checks still required
 
 - Draw and review the complete two-channel schematic, including the actual LL1941 footprint/component-side pin orientation and manufacturer's 1:16 connection drawing. Do not release PCB wiring from this prose note alone.
-- Reconcile the MC load-bank state with the input-source selector and MM 47 kΩ termination so the MM input is not unintentionally double-loaded or left unterminated.
+- Reconcile the MC load-bank state with the input-source selector and MM 49.3 kΩ termination so the MM input is not unintentionally double-loaded or left unterminated.
 - Verify control truth table, power-up/power-loss state, interlock, mute timing and relay contact failure behavior.
 - Recalculate the complete input capacitance with actual relay, PCB, connector, cable and tube contributions.
 - Re-run noise and overload with the final selected load state(s), then verify the full phono/RIAA response.
