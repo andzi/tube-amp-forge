@@ -67,3 +67,11 @@ The next material uncertainty remains the actual loaded LL1941 response and its 
 The nominal E96 networks and tolerance results in this revision were calculated using the resistive-only secondary load and winding DCR equation. They omit the 1 MΩ grid-return branch, 2.2 µF coupling capacitor, 50 pF fixed shunt and 31.24 pF E88CC input capacitance present in the integrated MM interface. Consequently, these tolerance figures are historical resistive-only results and must not be used as tolerance verification for the current candidate load network.
 
 The corrected nominal arrangements and complex 1 kHz cartridge-referred impedances are in `docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md`. A new deterministic tolerance analysis is required using those corrected networks and including winding DCR tolerance, relay contact resistance and layout parasitics when supported. No resistor grade or load selector is approved by either revision.
+
+## Corrected complete-MM-interface resistor networks — 2026-12-02
+
+The legacy E96 resistor arrangements above used 47 kΩ as the external resistor. The actual MM input candidate uses a 49.3 kΩ physical resistor with the 1 MΩ grid return behind 2.2 µF, giving approximately 47 kΩ effective termination at 1 kHz. Current complete-interface networks are:
+- 1:16: 12.1 kΩ ∥ 49.3 kΩ (40 Ω label); 59 kΩ ∥ 49.3 kΩ (100 Ω label); 147 kΩ with 49.3 kΩ removed (500 Ω label).
+- 1:32: 287 kΩ ∥ 49.3 kΩ (40 Ω label); 116 kΩ with 49.3 kΩ removed (100 Ω label); 1.24 MΩ with 49.3 kΩ removed (500 Ω label).
+
+For the 1:16 / 100 Ω label, the resulting cartridge-referred impedance is 104.571 − j1.364 Ω at 1 kHz; the assumed worst-low DCR/temperature/resistor corner is 103.163 Ω real. This is a nominal ≥100 Ω loading candidate, not an exact 100 Ω load. See docs/G2_LL1941_COMPLETE_MM_INTERFACE_LOAD_RECONCILIATION_REV0_1.md and docs/G2_LL1941_COMPLETE_INTERFACE_LOAD_TOLERANCE_REV0_1.md for the full model and corner calculations. The historical resistor-only calculations above are not the complete preamplifier load model.
