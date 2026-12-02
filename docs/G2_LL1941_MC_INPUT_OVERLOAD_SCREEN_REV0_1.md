@@ -90,3 +90,9 @@ Sections 2–5 remain a valid fixed-47-kΩ baseline screen only. They must not b
 - The 1:16 connection remains the conservative default candidate. The 1:32 connection remains conditional on measured LL1941 loaded response, complex cartridge loading, and a robust D-026/ECC99 full-chain overload result.
 
 The previous 1:32 positive-grid claim for Q2 remains withdrawn. The newer D-026 no-solution result is a separate numerical model-domain warning, not a physical hardware failure. No ratio, load or gate is approved by this addendum.
+
+## 9. Physical MM input termination clarification — 2026-12-02
+
+The fixed-47-kΩ comparison in Sections 2–5 is a historical sensitivity case, not the physical MM input resistor value. The candidate input uses 49.3 kΩ at the common phono input node; together with the coupled 1 MΩ grid-return branch through 2.2 µF this gives approximately 47 kΩ effective resistive termination at 1 kHz. The current selectable-load calculations use that physical 49.3 kΩ resistor and the corrected E96 branches. The 1:16 / 100 Ω label is 59 kΩ ∥ 49.3 kΩ, giving 104.571 − j1.364 Ω at 1 kHz; the corrected DL-103 1:16 / 100 Ω Lm requirement is 0.463302 H.
+
+Use the current corrected E96 reports for any design decision. The older fixed-47-kΩ signal result must not be used as the current 1:16 / 100 Ω input result. No new physical overload evidence is claimed.
