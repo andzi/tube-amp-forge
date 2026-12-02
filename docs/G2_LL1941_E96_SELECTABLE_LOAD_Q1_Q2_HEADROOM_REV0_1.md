@@ -77,3 +77,27 @@ These are analytical/numerical cross-checks, not SPICE or hardware validation.
 - No SPICE simulation, transformer measurement, physical overload test or safety review was performed.
 
 **Disposition:** analytical partial result only. No transformer ratio, MC load, circuit value or G2 gate closure is approved.
+
+
+## 8. Correction — actual 49.3 kΩ connector resistor (2026-12-02)
+
+**Supersession:** The Section 2/4 low-load E96 networks used 47 kΩ as the external MM termination. The actual input network uses 49.3 kΩ; the 1 MΩ grid-return branch through 2.2 µF brings the effective MM termination to approximately 47 kΩ at 1 kHz. The Q1/Q2 load-network constants are corrected in analysis/phono/e88cc_mm_selectable_load_headroom.py. Rows whose load networks changed are recalculated below; the other 1:16/500 Ω, 1:32/100 Ω and 1:32/500 Ω rows are unchanged.
+
+Corrected affected rows at 5×, 1 kHz:
+
+| Cartridge | Ratio | Load label | External secondary network | Zcart at 1 kHz (Ω) | Q1 grid at 1× (mV RMS) | Q1 max Vgk at 5× (V) | Q2 max Vgk at 5× (V) | Q2 min Vgk at 5× (V) | Q2 output (V RMS) | Q2 H2–H10 THD |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| DL-103* | 1:16 | 40 Ω | 12.1 kΩ ∥ 49.3 kΩ | 40.005 − j0.185 | 2.2549 | −2.4360 | −1.6320 | −1.6611 | 0.2050 | 0.01420% |
+| DL-103 | 1:16 | 100 Ω | 59 kΩ ∥ 49.3 kΩ | 104.571 − j1.364 | 3.3917 | −2.4305 | −1.6247 | −1.6684 | 0.3084 | 0.02135% |
+| DL-103* | 1:32 | 40 Ω | 287 kΩ ∥ 49.3 kΩ | 40.016 − j0.812 | 4.7291 | −2.4240 | −1.6161 | −1.6770 | 0.4300 | 0.02977% |
+| Quintet Red | 1:16 | 40 Ω | 12.1 kΩ ∥ 49.3 kΩ | 40.005 − j0.185 | 6.3967 | −2.4159 | −1.6054 | −1.6878 | 0.5816 | 0.04027% |
+| Quintet Red | 1:16 | 100 Ω | 59 kΩ ∥ 49.3 kΩ | 104.571 − j1.364 | 7.3245 | −2.4115 | −1.5994 | −1.6938 | 0.6659 | 0.04611% |
+| Quintet Red | 1:32 | 40 Ω | 287 kΩ ∥ 49.3 kΩ | 40.016 − j0.812 | 13.4126 | −2.3820 | −1.5605 | −1.7333 | 1.2194 | 0.08444% |
+
+*The 40 Ω DL-103 rows remain characterization only and are below its manufacturer-recommended minimum load.
+
+The six affected rows were recalculated with the same phase-resolved Koren Q1/Q2 model at 8192 phases. A 4096-phase repeat changed Q2 H2–H10 THD by less than 8.6×10⁻¹⁴ percentage points for these cases. This is numerical convergence, not SPICE or physical validation.
+
+The corrected 1:16 / 100 Ω network yields 104.571 Ω real at 1 kHz, providing 4.571 Ω nominal margin over the DL-103's 100 Ω minimum. The 1:16 / 100 Ω phono input signal increases slightly relative to the superseded network; downstream overload records must use the corrected phono source levels. The 1:32 / 40 Ω resistor changes from 402 kΩ to 287 kΩ while preserving approximately 40 Ω cartridge-referred loading.
+
+No grid-current model, physical overload test, transformer measurement, SPICE simulation or G2 gate closure is claimed.
