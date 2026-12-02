@@ -157,7 +157,7 @@ The 1.00 dB/20 Hz Lm table remains a first-order analytical comparison threshold
 ## 11. Unresolved fixture inputs
 
 The following cannot be responsibly frozen from repository information alone:
-- exact LL1941 terminal mapping and grounding implementation must be transcribed from the applicable manufacturer drawing and independently checked;
+- the Lundahl R101123 datasheet provides a component-side pin-layout and separate 1:16 / 1:32 connection drawings. Its application grounding instructions differ by ratio: 1:16 uses the primary centre tap; 1:32 uses the primary cold side. For an unbalanced phono input the datasheet specifies pins 9 and 8 to input ground; it also gives a separate coax-cartridge grounding note for the 1:16 connection. Transcribe the actual terminal wiring from the drawing and independently check it before energization; do not infer pin functions from lead colours;
 - available generator, driver, analyzer and LCR/DMM models and calibration status;
 - actual fixture and cable capacitance;
 - actual final MM input capacitance and grounding arrangement;
@@ -171,3 +171,12 @@ No exact part numbers or component ratings are selected in this proposal. Once i
 This is a low-voltage passive transformer fixture only. Use a competent test engineer, isolated source, appropriately rated instrumentation and an independently reviewed grounding arrangement. Never defeat protective earth. Do not connect this fixture to mains or a powered preamplifier. No hipot or insulation test is authorized by this document.
 
 **Status:** architecture proposed; no fixture built, simulated or measured. The next design step is to map the actual instrument inventory to these functional requirements and complete the terminal-specific wiring drawing after checking the manufacturer datasheet. G2 remains OPEN.
+
+
+## 13. Manufacturer drawing and grounding reference
+
+The primary source is the Lundahl LL1941 datasheet, document R101123, one page, manufacturer PDF: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf
+
+The datasheet provides the pin layout viewed from the component side, the two winding connection drawings, per-winding static resistances and the published 1:16 response condition. It states that the cartridge is grounded through the primary centre tap in the serial-serial 1:16 connection and through the primary “cold” in the parallel-serial 1:32 connection. It also specifies the unbalanced phono-input grounding connection and a distinct coax-cartridge grounding note for 1:16.
+
+These are connection-specific manufacturer instructions. Do not transplant the grounding arrangement from one ratio to the other. The terminal-specific fixture drawing must reproduce the relevant manufacturer diagram and receive an independent continuity/phase/grounding check before any signal is applied. This document intentionally does not substitute a guessed pin-by-pin wiring list for the manufacturer's drawing.
