@@ -2005,3 +2005,13 @@ The template is unfilled; no transformer measurement or hardware test has occurr
 - [x] Identified bench-protocol refinements: preserve absolute gain as well as normalized response; control low-frequency core flux using V/f; measure each primary winding before parallel connection; establish an uncertainty budget and guard-band; distinguish one-specimen characterization from production spread.
 
 The 0.5 dB values are sensitivity calculations, not approved requirements. The script reuses the current complete-interface model and regression-checks the 1 dB roots; it has not been executed from a repository checkout in this session. No LL1941 specimen, bench measurement, SPICE simulation, physical test, ratio/load approval or G2 gate closure is claimed. The bench data-sheet template remains unfilled and actual transformer loaded response remains the decisive external dependency.
+
+
+### LL1941 bench protocol and data-sheet execution clarifications — 2026-12-02
+
+- [x] Appended explicit primary-terminal voltage and absolute-transfer recording requirements to the LL1941 bench protocol.
+- [x] Added V/f-controlled low-frequency level guidance; equal primary voltage at 20 Hz produces approximately 50× the core flux of 1 kHz, and 10 Hz approximately 100×, in the linear sinusoidal approximation.
+- [x] Added individual primary-winding DCR/polarity checks before 1:32 paralleling, measurement uncertainty budgeting, and single-specimen versus production-spread boundaries.
+- [x] Extended the unfilled bench data-sheet template with winding symmetry, absolute transfer, primary-terminal voltage, V/f and uncertainty records.
+
+These are proposed test-execution clarifications, not approved PHONO requirements or pass/fail limits. No physical LL1941 characterization, mains/HV work, insulation test, or G2 gate closure is claimed.
