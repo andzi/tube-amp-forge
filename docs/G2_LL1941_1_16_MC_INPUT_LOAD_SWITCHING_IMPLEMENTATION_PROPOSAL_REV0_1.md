@@ -36,6 +36,7 @@ Use the existing complete-MM-interface model:
 - 2.2 µF coupling capacitor to the MM grid;
 - 1 MΩ grid return;
 - 31.24 pF E88CC input Miller estimate;
+- Current calculated capacitance baseline: 50 pF fixed + 31.24 pF estimated Miller = 81.24 pF, before cable/PCB/relay parasitics. PH-002's 100 pF input capacitance remains proposed, not approved; a separate 100 pF sensitivity sweep is recorded in docs/G2_LL1941_FREQUENCY_DEPENDENT_LOAD_SWEEP_REV0_1.md.
 - LL1941 1:16 nominal winding DCR: 1.6 Ω primary and 210 Ω secondary.
 
 The source selector routes either the MM cartridge input or the LL1941 secondary (MC mode) to one common low-level input node. The termination/load bank and 50 pF shunt are connected across that common node, ahead of the 2.2 µF series coupling capacitor. Thus the same 49.3 kΩ resistor supplies the MM termination in MM mode and the baseline secondary termination in MC mode; it is not duplicated as a second 47 kΩ resistor. Keep the physical resistor loop short and away from heater, rectifier, mains and digital/RF wiring. Do not add front-panel wiring to the high-impedance secondary node.
