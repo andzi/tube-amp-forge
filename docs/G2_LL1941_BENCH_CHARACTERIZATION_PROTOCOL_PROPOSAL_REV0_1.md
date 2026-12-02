@@ -159,3 +159,18 @@ These clarifications refine measurement execution and data interpretation; they 
 7. **Interpretation boundary:** The 1.00 dB/20 Hz Lm table is a first-order analytical comparison threshold for incremental shunt-Lm loss, not an approved PHONO response requirement. The optional 0.5 dB calculations in `docs/G2_LL1941_CRITICAL_BENCH_EVIDENCE_REVIEW_REV0_1.md` are sensitivity only. Neither substitutes for the measured complete loaded response.
 
 The low-voltage isolation and grounding restrictions in Section 9 remain in force. These clarifications do not authorize mains/HV work, live preamplifier probing, or unapproved insulation/hipot testing.
+
+## Corrected physical MC load networks — 2026-12-02
+
+The earlier load table in this protocol used a 47 kΩ external shunt resistor while also including the 1 MΩ grid-return branch through 2.2 µF. The actual MM input candidate uses a 49.3 kΩ connector resistor, which compensates for that grid branch to give approximately 47 kΩ effective resistive termination at 1 kHz. The actual loaded-response test must reproduce the 49.3 kΩ physical resistor and the 1 MΩ / 2.2 µF grid branch, not add a separate 47 kΩ resistor.
+
+Corrected nominal E96 networks for the complete MM interface:
+| Cartridge-referred target | 1:16 network | 1:16 calculated Zcart at 1 kHz | 1:32 network | 1:32 calculated Zcart at 1 kHz |
+|---:|---|---:|---|---:|
+| 40 Ω | 12.1 kΩ ∥ 49.3 kΩ | 40.005 − j0.185 Ω | 287 kΩ ∥ 49.3 kΩ | 40.016 − j0.812 Ω |
+| 100 Ω | 59 kΩ ∥ 49.3 kΩ | 104.571 − j1.364 Ω | 116 kΩ; 49.3 kΩ removed | 101.827 − j5.371 Ω |
+| 500 Ω | 147 kΩ; 49.3 kΩ removed | 500.915 − j32.616 Ω | 1.24 MΩ; 49.3 kΩ removed | 501.226 − j141.481 Ω |
+
+The 40 Ω DL-103 row remains characterization only, not a permitted operating load. The 1:16 / 100 Ω label is a nominal ≥100 Ω load candidate at 1 kHz, not an exact 100 Ω load. The test data sheet must record the actual physical network, resistor values/tolerances, full secondary complex impedance and absolute transfer; do not identify a load only by its nominal label.
+
+The existing fixture/test proposal must reproduce the real 2.2 µF coupling and 1 MΩ grid branch if it claims to characterize the complete preamplifier input. An external resistor-only fixture load is a separate test condition and must be labelled as such. No fixture build or physical measurement is claimed.
