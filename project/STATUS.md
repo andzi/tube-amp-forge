@@ -2215,3 +2215,11 @@ The failed-run legacy schematic/cache artifact was independently parsed against 
 - Run 47084538451 again reached Eeschema but no native schematic was saved. The final window list shows both KiCad Setup and untitled [Unsaved] — Schematic Editor still present under the Eeschema process. The default global Enter action did not dismiss the setup window; the editor remained behind the modal.
 - Commit f648d69 changes the helper to send Return directly to the setup window, then Escape and a window-close request if that same dialog remains. The Ctrl+S command is also sent directly to the editor window instead of relying on global keyboard focus. The native-file existence and S-expression header checks remain mandatory.
 - Next workflow run will test direct-window interaction. No native schematic/netlist/ERC/commit is claimed yet.
+
+
+### KiCad Setup window-close created a secondary confirmation — 2026-12-03
+
+- Run 47085100483 failed to save the native schematic. After the helper sent Return and Escape to the KiCad Setup window, it then sent WM_DELETE_WINDOW; the resulting visible window list contains a new Confirmation dialog and the editor still titled untitled [Unsaved]. The close request therefore created a secondary modal rather than completing setup.
+- Removed the window-close request. The helper now captures a root X11 screenshot (XWD) and full window tree if saving still fails; the CI artifact includes that screenshot for direct visual diagnosis. The setup and save keystrokes are sent to their target windows.
+- Commits 1f37223 and 7ad6e7f apply the helper and artifact changes. Next run will identify the actual setup dialog controls from the screenshot if the direct-key handling still fails.
+- No native schematic/netlist/ERC/commit is claimed.
