@@ -2152,3 +2152,8 @@ The exact terminal wiring drawing has not yet been created or independently chec
 ### Follow-up on the first Eeschema GUI attempt
 
 The uploaded artifact from run 47004178552 was downloaded and inspected. Its conversion log contains only a GTK accessibility/DBus warning; it contains no Eeschema parse/load error. The timeout therefore proves that the automation failed to identify a visible window, not that KiCad rejected the schematic. The diagnostic helper now records window class and PID and matches the Eeschema process PID, so the next run can distinguish a blank-titled editor window from the Xvfb root window. No schematic conversion is claimed from the failed attempt.
+
+
+### Legacy schematic generator output inspection
+
+The uploaded legacy schematic from run 47004178552 was inspected independently: KiCad legacy v4 header, 33 component instances, 82 net labels, two explicit no-connect markers, and seven custom symbol definitions in both TAF.lib and the qualified project cache. The expected IGND_IN, PHONO_SIG_GND_TRUNK, left/right RIAA input, MC hot and MM hot labels are present. This confirms generator output structure only; it does not prove that Eeschema loaded the file or that the pin coordinates form the intended netlist.
