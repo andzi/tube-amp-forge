@@ -2164,3 +2164,10 @@ The uploaded legacy schematic from run 47004178552 was inspected independently: 
 - Run 47004595601 installed KiCad 10.0.8 but stopped at the generator step. The MM relay-state annotation was inserted with a literal backslash-n in the Python tuple, causing a SyntaxError at line 132. No schematic was generated in that run; conversion, symbol migration, netlist, assertions and ERC were skipped.
 - Corrected the source to use a real line break in commit 531a5547b5ea574b838f52a4b7f6f8c7d852c2fc and re-opened the affected source lines to confirm the tuple syntax is now structurally correct.
 - New run 47004815089 is queued against the corrected generator. No CAD/netlist/ERC pass is claimed until this run or a subsequent run reaches and passes those checks.
+
+
+### Corrected-generator rerun and CI loop guard — 2026-12-03
+
+- The corrected generator source commit 531a5547 was queued as run 47004815089, but that run was cancelled during KiCad installation when the active workflow was updated.
+- Added [skip ci] to the generated-artifact commit message so the workflow's own CAD commit cannot recursively trigger another CAD run if KiCad's legacy-to-native conversion emits nondeterministic UUIDs. Workflow change: 115040834a0db63df1b38750d6abeb7a528c5891.
+- Latest run 47004899390 is queued against the corrected generator and loop-guarded workflow. Its generator, Eeschema conversion, symbol migration, netlist, assertions, ERC and commit stages have not yet run.
