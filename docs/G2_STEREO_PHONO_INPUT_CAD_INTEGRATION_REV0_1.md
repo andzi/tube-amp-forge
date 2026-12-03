@@ -14,6 +14,25 @@ Each channel contains one unbalanced MC RCA connector and one LL1941 transformer
 
 Left and right signal paths are separately named. Their input-ground returns use the common local IGND_IN node as specified by the current input-ground schedule. The input-ground trunk and chassis/PE remain distinct domains.
 
+## 1A. Existing MM/RIAA electrical interface cross-check
+
+The available RIAA implementation evidence is currently a **single-channel** LTspice-compatible candidate, `simulation/phono/mm_phono_candidate.cir`; the repository does not yet contain a stereo RIAA KiCad sheet or a two-channel RIAA schematic. The input CAD therefore defines matched left/right connector interfaces to the per-channel RIAA input, rather than claiming that a complete stereo RIAA CAD sheet already exists.
+
+The connector-level crosswalk to the existing per-channel candidate is:
+
+| Input CAD reference/net | Existing MM candidate node/component | Function |
+|---|---|---|
+| J_MM_L/R pin 1 → K_SRC_L/R pin 3 | VMM / Rcar → IN | MM cartridge source; cartridge impedance remains external to the preamplifier |
+| R49_L/R and K49_L/R | Rload IN 0 49.3 kΩ | 49.3 kΩ MM input termination when K49 is closed |
+| C_SH_L/R | Cinput IN 0 50 pF | Internal input-capacitance allowance |
+| C_IN_L/R pin 2 / PHONO_RIAA_IN_L/R | Cinput_couple IN G1 2.2 µF; node G1 | Coupled E88CC first-grid input |
+| R_GRID_L/R | Rgrid1 G1 0 1 MΩ | E88CC input-grid return |
+| J_RIAA_L/R pin 2 | Local 0 reference in the single-channel model | Local input/RIAA return, represented by IGND_IN in the CAD |
+
+For MM operation the intended load-bank state is K49 closed and K12/K59/K147 open, reproducing the candidate's 49.3 kΩ shunt. The 40 Ω, 100 Ω and 500 Ω states apply to the LL1941 SUT path and use the states in Section 3. Relay-control truth table, coil circuit, power-loss state and switching timing are not yet designed; the schematic shows contact abstractions only.
+
+This cross-check establishes the input-side component/value/node correspondence only. It does not establish a stereo RIAA schematic, tube-symbol pin mapping, complete power wiring, or end-to-end netlist continuity through the E88CC/ECC83S stages. Those require the actual stereo RIAA CAD capture and a generated top-level netlist. No SPICE run is claimed for the existing .cir candidate.
+
 ## 2. LL1941 pin assignment
 
 The schematic's custom 10-pin symbol preserves the manufacturer component-side numbering:
