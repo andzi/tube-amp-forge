@@ -29,7 +29,7 @@ jobs:
           # Pin the CAD application version; retry transient Launchpad 5xx fetch failures.
           for attempt in 1 2 3; do
             if sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 install -y \
-              "kicad=${KICAD_DEB_VERSION}" kicad-libraries kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
+              --install-recommends "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then
@@ -40,7 +40,11 @@ jobs:
           done
           kicad-cli version | tee /tmp/kicad-version.txt
           grep -Fq "10.0.8" /tmp/kicad-version.txt
-          # Require the standard KiCad symbol, footprint, template and 3D libraries.
+          # Require KiCad 10 library packages, not Ubuntu 24.04 stock-version libraries.
+          for package in kicad-symbols kicad-footprints kicad-templates kicad-packages3d; do
+            installed_version="$(dpkg-query -W -f='${Version}' "$package")"
+            test "$installed_version" = "$KICAD_DEB_VERSION"
+          done
           test -d /usr/share/kicad/symbols
           test -d /usr/share/kicad/footprints
           test -d /usr/share/kicad/template
