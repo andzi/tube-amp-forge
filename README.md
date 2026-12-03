@@ -352,5 +352,6 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [ Stereo LL1941/MM phono input CAD integration](docs/G2_STEREO_PHONO_INPUT_CAD_INTEGRATION_REV0_1.md)
 [G2 stereo phono input CAD integration](docs/G2_STEREO_PHONO_INPUT_CAD_INTEGRATION_REV0_1.md)
-[ Stereo phono input CAD generator](scripts/cad/generate_stereo_phono_input.py)
-[ Exported netlist pin-schedule checker](scripts/cad/check_stereo_phono_netlist.py)
+[Stereo phono input CAD generator](scripts/cad/generate_stereo_phono_input.py)
+[Legacy schematic conversion helper](scripts/cad/upgrade_legacy_schematic.py)
+[Exported netlist pin-schedule checker](scripts/cad/check_stereo_phono_netlist.py)
