@@ -2147,3 +2147,8 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Runs 47004389999 and 47004375804 were superseded/cancelled or failed during earlier workflow revisions; they did not produce CAD artifacts.
 
 **Disposition remains OPEN:** no generated native schematic, KiCad netlist, ERC report or generated-artifact commit exists yet. The workflow is not to be considered passed until a native schematic is actually saved, the netlist checker passes, ERC is reviewed, and the outputs are committed and re-opened.
+
+
+### Follow-up on the first Eeschema GUI attempt
+
+The uploaded artifact from run 47004178552 was downloaded and inspected. Its conversion log contains only a GTK accessibility/DBus warning; it contains no Eeschema parse/load error. The timeout therefore proves that the automation failed to identify a visible window, not that KiCad rejected the schematic. The diagnostic helper now records window class and PID and matches the Eeschema process PID, so the next run can distinguish a blank-titled editor window from the Xvfb root window. No schematic conversion is claimed from the failed attempt.
