@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Open a KiCad 5 legacy schematic in Eeschema and save its native .kicad_sch copy.
+
+Run under Xvfb. KiCad's CLI schematic upgrader handles S-expression formats,
+not legacy Eeschema v4 .sch files; legacy conversion is performed by opening
+and saving the file in the GUI, as specified by KiCad's migration workflow.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def run_xdotool(*args: str, check: bool = True) -> str:
+    result = subprocess.run(
+        ["xdotool", *args], check=check, capture_output=True, text=True
+    )
+    return result.stdout.strip()
+
+
+def visible_windows() -> list[tuple[str, str]]:
+    result = subprocess.run(
+        ["xdotool", "search", "--onlyvisible", "--name", ".*"],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        return []
+    found = []
+    for window_id in result.stdout.split():
+        title = subprocess.run(
+            ["xdotool", "getwindowname", window_id],
+            capture_output=True, text=True,
+        )
+        if title.returncode == 0:
+            found.append((window_id, title.stdout.strip()))
+    return found
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("usage: upgrade_legacy_schematic.py INPUT.sch", file=sys.stderr)
+        return 2
+
+    source = Path(sys.argv[1]).resolve()
+    native = source.with_suffix(".kicad_sch")
+    log = source.with_suffix(".eeschema-conversion.log")
+    if not source.is_file():
+        raise SystemExit(f"missing legacy schematic: {source}")
+    native.unlink(missing_ok=True)
+
+    with log.open("w", encoding="utf-8") as output:
+        process = subprocess.Popen(
+            ["eeschema", str(source)],
+            cwd=source.parent,
+            stdout=output,
+            stderr=subprocess.STDOUT,
+        )
+        try:
+            main_window = None
+            deadline = time.monotonic() + 90
+            while time.monotonic() < deadline:
+                windows = visible_windows()
+                # Dismiss first-run setup or the optional legacy symbol-rescue
+                # helper with its default action; do not dismiss arbitrary errors.
+                for window_id, title in windows:
+                    if any(token in title.lower() for token in
+                           ("configure kicad", "project rescue helper")):
+                        run_xdotool("windowactivate", "--sync", window_id, check=False)
+                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
+                        time.sleep(1)
+                for window_id, title in visible_windows():
+                    if source.stem.lower() in title.lower():
+                        main_window = window_id
+                        break
+                if main_window:
+                    break
+                if process.poll() is not None:
+                    raise RuntimeError(
+                        f"Eeschema exited before opening {source.name}; "
+                        f"visible windows: {visible_windows()}"
+                    )
+                time.sleep(1)
+
+            if not main_window:
+                raise TimeoutError(
+                    f"Eeschema window for {source.name} did not appear; "
+                    f"visible windows: {visible_windows()}"
+                )
+
+            run_xdotool("windowactivate", "--sync", main_window)
+            run_xdotool("key", "--clearmodifiers", "ctrl+s")
+            deadline = time.monotonic() + 60
+            while time.monotonic() < deadline:
+                if native.is_file() and native.stat().st_size > 0:
+                    break
+                # Handle a save confirmation dialog if one is presented.
+                for window_id, title in visible_windows():
+                    if "save" in title.lower() and window_id != main_window:
+                        run_xdotool("windowactivate", "--sync", window_id, check=False)
+                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
+                time.sleep(1)
+
+            if not native.is_file() or native.stat().st_size == 0:
+                raise RuntimeError(
+                    f"Saving legacy schematic did not create {native}; "
+                    f"visible windows: {visible_windows()}"
+                )
+            if not native.read_text(encoding="utf-8", errors="replace").lstrip().startswith("(kicad_sch"):
+                raise RuntimeError(f"native schematic has an unexpected header: {native}")
+
+            run_xdotool("windowactivate", "--sync", main_window, check=False)
+            run_xdotool("key", "--clearmodifiers", "ctrl+q", check=False)
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                process.terminate()
+                process.wait(timeout=5)
+            print(f"Converted {source.name} -> {native.name} ({native.stat().st_size} bytes)")
+            return 0
+        except Exception:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            raise
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
