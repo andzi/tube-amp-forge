@@ -102,8 +102,18 @@ def main() -> int:
                     if any(token in title.lower() for token in
                            ("configure kicad", "project rescue helper", "kicad setup")):
                         activate_window(window_id)
-                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
+                        # Target the setup dialog itself; relying on global
+                        # keyboard focus can leave a modal wizard in front.
+                        run_xdotool("key", "--window", window_id, "--clearmodifiers",
+                                    "Return", check=False)
                         time.sleep(1)
+                        if any(w[0] == window_id for w in visible_windows()):
+                            run_xdotool("key", "--window", window_id, "--clearmodifiers",
+                                        "Escape", check=False)
+                            time.sleep(0.5)
+                        if any(w[0] == window_id for w in visible_windows()):
+                            run_xdotool("windowclose", window_id, check=False)
+                            time.sleep(1)
                 for window_id, title, klass, pid in visible_windows():
                     lowered = title.lower()
                     if (source.stem.lower() in lowered or
@@ -141,7 +151,7 @@ def main() -> int:
                 )
 
             activate_window(main_window)
-            run_xdotool("key", "--clearmodifiers", "ctrl+s")
+            run_xdotool("key", "--window", main_window, "--clearmodifiers", "ctrl+s")
             deadline = time.monotonic() + 60
             while time.monotonic() < deadline:
                 if native.is_file() and native.stat().st_size > 0:
