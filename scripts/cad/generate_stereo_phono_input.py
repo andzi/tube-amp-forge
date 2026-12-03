@@ -39,6 +39,24 @@ symbol("NetTie2", "NT", [("1","IGND",-300,0,"R"),("2","TRUNK",300,0,"L")],
        ["S -100 100 100 -100 0 1 10 N"])
 lib.extend(["#", "#End Library"])
 (OUT/"TAF.lib").write_text("\n".join(lib)+"\n")
+
+# Legacy Eeschema cache entries are keyed by "nickname_symbol".
+# A byte-for-byte copy of TAF.lib therefore cannot resolve TAF:symbol IDs.
+symbol_names = {"LL1941_10PIN", "Terminal2", "R2", "C2",
+                "RelaySPDT", "RelayContact", "NetTie2"}
+cache = []
+for line in lib:
+    if line.startswith("# ") and line[2:] in symbol_names:
+        cache.append("# TAF_" + line[2:])
+    elif line.startswith("DEF "):
+        fields = line.split()
+        if fields[1] in symbol_names:
+            fields[1] = "TAF_" + fields[1]
+        cache.append(" ".join(fields))
+    else:
+        cache.append(line)
+(OUT/"stereo_phono_input-cache.lib").write_text("\n".join(cache)+"\n")
+
 (OUT/"sym-lib-table").write_text('(sym_lib_table\n (lib (name "TAF")(type "Legacy")(uri "${KIPRJMOD}/TAF.lib")(options "")(descr "Tube Amp Forge project symbols"))\n)\n')
 
 lines = [
