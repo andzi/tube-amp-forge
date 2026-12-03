@@ -347,5 +347,5 @@ This repository was initialized from the user's Lithuanian source prompt and its
 [Corrected D-026/ECC99 reproducible phase-domain calculation](analysis/phono/d026_ecc99_corrected_source_cascade.py)
 [LL1941 1:16 pin-level input and grounding integration — revision 0.2](docs/G2_LL1941_INPUT_SCHEMATIC_GROUNDING_INTEGRATION_REV0_2.md)
 
-[ D-026/ECC99 coupled Koren grid-current cascade report](docs/G2_G3_D026_ECC99_COUPLED_GRID_CURRENT_CASCADE_REV0_1.md)
+[D-026/ECC99 coupled Koren grid-current cascade report](docs/G2_G3_D026_ECC99_COUPLED_GRID_CURRENT_CASCADE_REV0_1.md)
 [Reproducible D-026/ECC99 coupled grid-current solver](analysis/phono/d026_ecc99_grid_current_coupled_cascade.py)
