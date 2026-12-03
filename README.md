@@ -349,3 +349,7 @@ This repository was initialized from the user's Lithuanian source prompt and its
 
 [D-026/ECC99 coupled Koren grid-current cascade report](docs/G2_G3_D026_ECC99_COUPLED_GRID_CURRENT_CASCADE_REV0_1.md)
 [Reproducible D-026/ECC99 coupled grid-current solver](analysis/phono/d026_ecc99_grid_current_coupled_cascade.py)
+
+[ Stereo LL1941/MM phono input CAD integration](docs/G2_STEREO_PHONO_INPUT_CAD_INTEGRATION_REV0_1.md)
+[ Stereo phono input CAD generator](scripts/cad/generate_stereo_phono_input.py)
+[ Exported netlist pin-schedule checker](scripts/cad/check_stereo_phono_netlist.py)
