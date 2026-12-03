@@ -22,8 +22,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y kicad xvfb xdotool
           kicad-cli version
-          kicad-cli sch upgrade --help
-          kicad-cli sym upgrade --help
       - name: Generate schematic and legacy cache
         run: |
           python3 scripts/cad/generate_stereo_phono_input.py
