@@ -101,7 +101,7 @@ def main() -> int:
                 for window_id, title, klass, pid in windows:
                     lowered_title = title.lower()
                     if any(token in lowered_title for token in
-                           ("configure kicad", "project rescue helper", "kicad setup")):
+                           ("configure kicad", "configure global symbol library table", "project rescue helper", "kicad setup")):
                         # These are modal wx dialogs. Send keys to the active
                         # application after activation; XSendEvent to the
                         # dialog window (--window) did not advance the wizard.
