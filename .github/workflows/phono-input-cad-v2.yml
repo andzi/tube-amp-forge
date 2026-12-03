@@ -66,4 +66,5 @@ jobs:
             hardware/phono_input/TAF.kicad_sym
             hardware/phono_input/stereo_phono_input-cache.lib
             hardware/phono_input/stereo_phono_input.eeschema-conversion.log
+            hardware/phono_input/eeschema-debug.xwd
           if-no-files-found: warn
