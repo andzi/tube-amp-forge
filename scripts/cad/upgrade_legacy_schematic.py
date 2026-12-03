@@ -111,9 +111,6 @@ def main() -> int:
                             run_xdotool("key", "--window", window_id, "--clearmodifiers",
                                         "Escape", check=False)
                             time.sleep(0.5)
-                        if any(w[0] == window_id for w in visible_windows()):
-                            run_xdotool("windowclose", window_id, check=False)
-                            time.sleep(1)
                 for window_id, title, klass, pid in visible_windows():
                     lowered = title.lower()
                     if (source.stem.lower() in lowered or
@@ -160,13 +157,23 @@ def main() -> int:
                 for window_id, title, klass, pid in visible_windows():
                     if "save" in title.lower() and window_id != main_window:
                         activate_window(window_id)
-                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
+                        run_xdotool("key", "--window", window_id, "--clearmodifiers", "Return", check=False)
                 time.sleep(1)
 
             if not native.is_file() or native.stat().st_size == 0:
+                screenshot = native.with_name("eeschema-debug.xwd")
+                subprocess.run(
+                    ["xwd", "-root", "-silent", "-out", str(screenshot)],
+                    capture_output=True, text=True, check=False,
+                )
+                tree = subprocess.run(
+                    ["xwininfo", "-root", "-tree"],
+                    capture_output=True, text=True,
+                )
                 raise RuntimeError(
                     f"Saving legacy schematic did not create {native}; "
                     f"visible windows: {visible_windows()}; "
+                    f"X11 tree: {tree.stdout[-5000:]}; "
                     f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
                 )
             if not native.read_text(encoding="utf-8", errors="replace").lstrip().startswith("(kicad_sch"):
