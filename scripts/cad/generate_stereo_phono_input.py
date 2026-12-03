@@ -129,7 +129,8 @@ for y,note in (
  (8800,"40 ohm label: K49 + K12. 100 ohm label: K49 + K59. 500 ohm label: K147 only (K49 open)."),
  (9100,"R49=49.3k; CSH=50pF model allowance; CIN=2.2uF; MM grid return=1M. Values remain candidate."),
  (9400,"J_GND_BOUNDARY exposes IGND_IN and PHONO_SIG_GND_TRUNK as separate terminals; no local link, chassis or PE connection is made."),
- (9700,"Transformer/connector footprints intentionally blank. Verify mechanical pin pitch/orientation before PCB assignment."),\n (10000,"MM mode: K49 closed; K12/K59/K147 open. This preserves the compensated 47k input termination.")):
+ (9700,"Transformer/connector footprints intentionally blank. Verify mechanical pin pitch/orientation before PCB assignment."),
+ (10000,"MM mode: K49 closed; K12/K59/K147 open. This preserves the compensated 47k input termination.")):
     lines.extend([f"Text Notes 1000 {y} 0    60   ~ 0",note])
 lines.append("$EndSCHEMATC")
 (OUT/"stereo_phono_input.sch").write_text("\n".join(lines)+"\n")
