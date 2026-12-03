@@ -100,14 +100,14 @@ def main() -> int:
                 # helper with its default action; do not dismiss arbitrary errors.
                 for window_id, title, klass, pid in windows:
                     if any(token in title.lower() for token in
-                           ("configure kicad", "project rescue helper")):
+                           ("configure kicad", "project rescue helper", "kicad setup")):
                         activate_window(window_id)
                         run_xdotool("key", "--clearmodifiers", "Return", check=False)
                         time.sleep(1)
                 for window_id, title, klass, pid in visible_windows():
                     lowered = title.lower()
                     if (source.stem.lower() in lowered or
-                            ("schematic editor" in lowered and "save" not in lowered) or
+                            ("schematic editor" in lowered) or
                             lowered.strip() == "eeschema" or
                             klass.lower() == "eeschema" or
                             pid == str(process.pid)):
