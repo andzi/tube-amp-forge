@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: stereo-phono-input-cad-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   kicad:
     runs-on: ubuntu-24.04
