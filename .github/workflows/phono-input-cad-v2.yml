@@ -53,7 +53,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           export PATH="$RUNNER_TEMP/kicad-ci-bin:$PATH"
           export BROWSER=/bin/true
-          xvfb-run -a dbus-run-session -- bash -lc 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
+          xvfb-run -a dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
           test -s hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Convert project symbol library to native format
         run: |
