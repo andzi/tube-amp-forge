@@ -2195,3 +2195,8 @@ Run 47004899390 has started against the corrected generator and the active CI lo
 - Artifact 15707531917 was downloaded and inspected: it contains the generated legacy schematic and symbol libraries, but no native schematic; the Eeschema stdout/stderr log is empty. The activation exception, not an Eeschema parse diagnostic, terminated the job.
 - The window search had been broadened to include unmapped X11 windows. This could select a hidden Eeschema-owned window that cannot be activated. Commit 247b4c1 restores the only-visible filter now that Openbox is present, while retaining window-manager activation with direct-focus fallback and expanded timeout diagnostics.
 - New run is queued against commit 247b4c1. Native conversion remains unproven until a non-empty S-expression .kicad_sch is produced and reopened by KiCad CLI for netlist/ERC.
+
+
+### Legacy source pin-coordinate cross-check
+
+The failed-run legacy schematic/cache artifact was independently parsed against its seven custom symbol definitions. All 84 declared symbol pins across 33 component instances resolve to exactly one generated net label or one explicit no-connect marker: 82 labelled pin positions plus the two intended LL1941 pin-3 no-connects. No unlabelled symbol pin positions were found. This is a generator-coordinate/source-file cross-check only; it is not a KiCad-exported electrical netlist and does not replace the required exact XML netlist assertions.
