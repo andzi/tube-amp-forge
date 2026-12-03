@@ -1,0 +1,69 @@
+# G2 — Stereo LL1941 / MM Input CAD Capture and RIAA Interface
+
+**Revision:** 0.1  
+**Recorded:** 2026-12-03  
+**Status:** CAD source generator and CI checks staged; native KiCad export/ERC result pending  
+**Requirements:** SYS-001, IN-002, IN-003, IN-006, PH-001–PH-005, EMC-001  
+**Gate:** G2 OPEN
+
+## 1. Scope and architecture
+
+This sheet integrates the stereo input boundary with the existing shared tube MM/RIAA chain. It does not redraw the downstream E88CC/ECC83S RIAA stages; it terminates at the PHONO_RIAA_IN_L and PHONO_RIAA_IN_R interfaces for those existing channels.
+
+Each channel contains one unbalanced MC RCA connector and one LL1941 transformer in the manufacturer's 1:16 series/series connection; one MM RCA input; a break-before-make MM/MC source-selection contact abstraction; the common input termination and selectable secondary-load branches; the 2.2 µF coupling capacitor and 1 MΩ grid-return branch to the existing E88CC MM/RIAA input; and a two-pin output interface to the existing RIAA stage.
+
+Left and right signal paths are separately named. Their input-ground returns use the common local IGND_IN node as specified by the current input-ground schedule. The input-ground trunk and chassis/PE remain distinct domains.
+
+## 2. LL1941 pin assignment
+
+The schematic's custom 10-pin symbol preserves the manufacturer component-side numbering:
+- Pin 1 linked to pin 4 (T1_PRI_CT_L/R); this primary series midpoint is not grounded.
+- Pin 2 to MC coax shell and IGND_IN.
+- Pin 5 to MC RCA centre.
+- Pin 6 to the MC source-selection contact.
+- Pins 10 and 7 linked as the secondary series connection.
+- Pins 9 and 8 (secondary cold and can/core) to IGND_IN.
+- Pin 3 explicitly marked no-connect in the current manufacturer connection schedule.
+
+The custom symbol is a terminal-map symbol, not a mechanical footprint. No LL1941 footprint is assigned because mounting pitch, body orientation and actual PCB land pattern have not yet been checked against the selected transformer hardware and its component-side drawing.
+
+**Primary source:** Lundahl LL1941 datasheet R101123, pin layout and 1:16 serial/serial drawing: https://www.lundahltransformers.com/wp-content/uploads/datasheets/1941.pdf
+
+## 3. Source selection and loading
+
+The sheet uses functional relay-contact abstractions; it does not select a relay manufacturer/part or claim that coil drive, timing, contact ratings or fail-safe state are complete.
+
+- K_SRC_L/R selects either MM RCA hot or LL1941 secondary pin 6 to the common INPUT_NODE.
+- The source selector is required to be break-before-make.
+- The 49.3 kΩ connector termination is in series with normally-closed K49.
+- 12.1 kΩ, 59.0 kΩ and 147 kΩ branches are each in series with normally-open K12, K59 and K147.
+- Only one selectable load branch may be active at a time.
+
+| Load label | K49 | K12 | K59 | K147 |
+|---|---|---|---|---|
+| 40 Ω | Closed | Closed | Open | Open |
+| 100 Ω | Closed | Open | Closed | Open |
+| 500 Ω | Open | Open | Open | Closed |
+
+The labels are cartridge-referred nominal targets for 1:16 and are not exact component values. The corrected complete-interface calculated values are 40.005 − j0.185 Ω, 104.571 − j1.364 Ω and 500.915 − j32.616 Ω at 1 kHz. These are model results, not measured loads or an approved PH-003 range.
+
+C_SH=50 pF is retained only as a model allowance, not a final physical capacitor. C_IN=2.2 µF and R_GRID=1 MΩ connect the shared MM/RIAA input interface. Cable, connector, relay, PCB and tube input capacitances still require final reconciliation.
+
+## 4. Explicit isolated ground boundary
+
+The schematic names the local input return IGND_IN. It is not connected on this sheet to PHONO_SIG_GND_TRUNK, chassis or protective earth (PE).
+
+J_GND_BOUNDARY exposes IGND_IN and PHONO_SIG_GND_TRUNK as two separate terminals. It intentionally does not short them. This preserves the unresolved system-level single-point signal-ground connection decision rather than guessing it in the phono input sheet. No local RCA-shell-to-chassis, transformer-can-to-chassis or IGND_IN-to-PE connection is added.
+
+This is an explicit interface boundary, not a claim that the complete product's signal-ground return is already closed. G1/G6 must define the signal-ground trunk connection and chassis bond before PCB release. PE remains directly bonded to chassis under the project safety architecture; this input sheet must not alter that requirement.
+
+## 5. CAD artifacts and checks
+
+The reproducible generator is scripts/cad/generate_stereo_phono_input.py. It emits:
+- hardware/phono_input/stereo_phono_input.sch — KiCad legacy schematic source, readable/importable by KiCad and convertible to the current native S-expression format;
+- hardware/phono_input/TAF.lib — project-local symbols;
+- hardware/phono_input/sym-lib-table — local legacy symbol-library mapping.
+
+scripts/cad/check_stereo_phono_netlist.py checks the exported KiCad XML netlist for the LL1941 pin map, both source paths, common load node, MM/RIAA output interface and isolated ground boundary. .github/workflows/phono-input-cad.yml installs KiCad CLI, generates the schematic, exports the netlist, runs these assertions and KiCad ERC, then commits the generated CAD and reports.
+
+**Release controls:** all footprints are intentionally blank; relay contacts are abstractions; no PCB is included. Native CAD generation, netlist export and ERC must be evidenced by the workflow report before any of those checks are called passed. No physical LL1941 measurement, SPICE simulation, relay timing test, hum test or safety validation is claimed.
