@@ -2200,3 +2200,11 @@ Run 47004899390 has started against the corrected generator and the active CI lo
 ### Legacy source pin-coordinate cross-check
 
 The failed-run legacy schematic/cache artifact was independently parsed against its seven custom symbol definitions. All 84 declared symbol pins across 33 component instances resolve to exactly one generated net label or one explicit no-connect marker: 82 labelled pin positions plus the two intended LL1941 pin-3 no-connects. No unlabelled symbol pin positions were found. This is a generator-coordinate/source-file cross-check only; it is not a KiCad-exported electrical netlist and does not replace the required exact XML netlist assertions.
+
+
+### First-run KiCad Setup dialog identified — 2026-12-03
+
+- Run 47083952719 reached Eeschema but timed out before creating the native schematic. Its captured X11 window list identifies the blocking first-run dialog as **KiCad Setup** and the editor title as **untitled [Unsaved] — Schematic Editor**.
+- The helper's dialog handler did not include the exact "KiCad Setup" title. Its editor-title test also incorrectly excluded the legitimate "Unsaved" title because it searched for the substring "save". These two automation defects explain why the editor did not receive the save command while the setup dialog remained open.
+- Commit 0e697c1 adds KiCad Setup to the first-run dialog default-action handler and recognizes any Eeschema Schematic Editor window regardless of the unsaved title marker. The helper still requires a real non-empty native .kicad_sch file with the correct S-expression header before succeeding.
+- The next workflow run will test this correction. No native schematic/netlist/ERC/commit is claimed yet.
