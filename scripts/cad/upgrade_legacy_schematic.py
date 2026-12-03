@@ -22,7 +22,7 @@ def run_xdotool(*args: str, check: bool = True) -> str:
 
 def visible_windows() -> list[tuple[str, str, str, str]]:
     result = subprocess.run(
-        ["xdotool", "search", "--onlyvisible", "--name", ".*"],
+        ["xdotool", "search", "--name", ".*"],
         capture_output=True, text=True,
     )
     if result.returncode:
@@ -102,9 +102,19 @@ def main() -> int:
                 time.sleep(1)
 
             if not main_window:
+                tree = subprocess.run(
+                    ["xwininfo", "-root", "-tree"],
+                    capture_output=True, text=True,
+                )
+                processes = subprocess.run(
+                    ["pgrep", "-af", "eeschema"],
+                    capture_output=True, text=True,
+                )
                 raise TimeoutError(
                     f"Eeschema window for {source.name} did not appear; "
-                    f"visible windows: {visible_windows()}; "
+                    f"windows: {visible_windows()}; "
+                    f"X11 tree: {tree.stdout[-5000:]}; "
+                    f"processes: {processes.stdout[-3000:]}; "
                     f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
                 )
 
