@@ -111,7 +111,7 @@ No SPICE simulation, transformer measurement, hardware noise/overload test, comp
 
 **Supersession:** The Section 5 1:16 and 1:32 low-load E96 networks and their associated cartridge-referred values are superseded by this section. The earlier calculation used a 47 kΩ external shunt resistor while also including the 1 MΩ grid-return branch behind 2.2 µF. That did not match the actual MM candidate netlist.
 
-The actual MM candidate (simulation/phono/mm_phono_candidate.cir) and its noise/loading models use a 49.3 kΩ resistor at the common phono input node. This is intentional compensation: with the 1 MΩ grid return behind 2.2 µF, the effective resistive termination at 1 kHz is approximately 46.957 kΩ (magnitude 46.970 kΩ), i.e. approximately the PH-002 47 kΩ load. The 49.3 kΩ resistor must not be replaced by 47 kΩ or paralleled with an additional 47 kΩ resistor.
+The actual MM candidate (simulation/phono/mm_phono_candidate.cir) and its noise/loading models use a 49.3 kΩ resistor at the common phono input node. This is intentional compensation: with the 1 MΩ grid return behind 2.2 µF, the 50 pF fixed shunt and the 31.24 pF E88CC Miller estimate (81.24 pF total input capacitance), the termination at 1 kHz is 46.957 kΩ real (magnitude 46.970 kΩ), i.e. approximately the PH-002 47 kΩ load. The 49.3 kΩ resistor must not be replaced by 47 kΩ or paralleled with an additional 47 kΩ resistor.
 
 The corrected E96 arrangements for the complete MM interface are:
 
