@@ -95,9 +95,9 @@ for channel, origin in (("L",500),("R",8000)):
     add("C_SH_"+channel,"C2","50pF model allowance",origin+5000,4100,
         {"1":"INPUT_NODE_"+channel,"2":"IGND_IN"},{"1":(-300,0),"2":(300,0)})
     add("C_IN_"+channel,"C2","2.2uF",origin+5000,4700,
-        {"1":"INPUT_NODE_"+channel,"2":"MM_GRID_"+channel},{"1":(-300,0),"2":(300,0)})
+        {"1":"INPUT_NODE_"+channel,"2":"PHONO_RIAA_IN_"+channel},{"1":(-300,0),"2":(300,0)})
     add("R_GRID_"+channel,"R2","1M",origin+6000,4700,
-        {"1":"MM_GRID_"+channel,"2":"IGND_IN"},{"1":(-300,0),"2":(300,0)})
+        {"1":"PHONO_RIAA_IN_"+channel,"2":"IGND_IN"},{"1":(-300,0),"2":(300,0)})
     add("J_RIAA_"+channel,"Terminal2","To existing E88CC MM / RIAA input",origin+7200,4700,
         {"1":"PHONO_RIAA_IN_"+channel,"2":"IGND_IN"},{"1":(-300,100),"2":(-300,-100)})
 
