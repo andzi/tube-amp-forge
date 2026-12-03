@@ -2208,3 +2208,10 @@ The failed-run legacy schematic/cache artifact was independently parsed against 
 - The helper's dialog handler did not include the exact "KiCad Setup" title. Its editor-title test also incorrectly excluded the legitimate "Unsaved" title because it searched for the substring "save". These two automation defects explain why the editor did not receive the save command while the setup dialog remained open.
 - Commit 0e697c1 adds KiCad Setup to the first-run dialog default-action handler and recognizes any Eeschema Schematic Editor window regardless of the unsaved title marker. The helper still requires a real non-empty native .kicad_sch file with the correct S-expression header before succeeding.
 - The next workflow run will test this correction. No native schematic/netlist/ERC/commit is claimed yet.
+
+
+### KiCad Setup modal remains active despite global Enter — 2026-12-03
+
+- Run 47084538451 again reached Eeschema but no native schematic was saved. The final window list shows both KiCad Setup and untitled [Unsaved] — Schematic Editor still present under the Eeschema process. The default global Enter action did not dismiss the setup window; the editor remained behind the modal.
+- Commit f648d69 changes the helper to send Return directly to the setup window, then Escape and a window-close request if that same dialog remains. The Ctrl+S command is also sent directly to the editor window instead of relying on global keyboard focus. The native-file existence and S-expression header checks remain mandatory.
+- Next workflow run will test direct-window interaction. No native schematic/netlist/ERC/commit is claimed yet.
