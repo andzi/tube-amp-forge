@@ -99,18 +99,21 @@ def main() -> int:
                 # Dismiss first-run setup or the optional legacy symbol-rescue
                 # helper with its default action; do not dismiss arbitrary errors.
                 for window_id, title, klass, pid in windows:
-                    if any(token in title.lower() for token in
+                    lowered_title = title.lower()
+                    if any(token in lowered_title for token in
                            ("configure kicad", "project rescue helper", "kicad setup")):
+                        # These are modal wx dialogs. Send keys to the active
+                        # application after activation; XSendEvent to the
+                        # dialog window (--window) did not advance the wizard.
                         activate_window(window_id)
-                        # Target the setup dialog itself; relying on global
-                        # keyboard focus can leave a modal wizard in front.
-                        run_xdotool("key", "--window", window_id, "--clearmodifiers",
-                                    "Return", check=False)
+                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
+                        time.sleep(2)
+                    elif "confirmation" in lowered_title:
+                        # The setup wizard may ask for confirmation after its
+                        # default action. Confirm only this known modal dialog.
+                        activate_window(window_id)
+                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
                         time.sleep(1)
-                        if any(w[0] == window_id for w in visible_windows()):
-                            run_xdotool("key", "--window", window_id, "--clearmodifiers",
-                                        "Escape", check=False)
-                            time.sleep(0.5)
                 for window_id, title, klass, pid in visible_windows():
                     lowered = title.lower()
                     if (source.stem.lower() in lowered or
