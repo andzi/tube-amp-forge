@@ -2187,3 +2187,11 @@ Run 47004899390 has started against the corrected generator and the active CI lo
 - Workflow run 47083487777 is queued/running against these changes. Await its actual conversion, netlist, assertion and ERC evidence before updating acceptance status.
 
 **Current disposition:** legacy source generation is repeatable; Eeschema native conversion remains unproven. Electrical netlist, ERC, generated-artifact commit, stereo RIAA top-level integration and G1/G6 signal-ground trunk closure remain pending. No simulation, physical measurement or safety validation is claimed.
+
+
+### Eeschema window activation failure and correction — 2026-12-03
+
+- Run 47083487777 confirms the Openbox/D-Bus environment resolved the original window-discovery timeout: Eeschema produced a candidate X11 window (ID 4194305) within 12 seconds. The helper then failed at window activation; no native .kicad_sch was saved, and all later checks were skipped.
+- Artifact 15707531917 was downloaded and inspected: it contains the generated legacy schematic and symbol libraries, but no native schematic; the Eeschema stdout/stderr log is empty. The activation exception, not an Eeschema parse diagnostic, terminated the job.
+- The window search had been broadened to include unmapped X11 windows. This could select a hidden Eeschema-owned window that cannot be activated. Commit 247b4c1 restores the only-visible filter now that Openbox is present, while retaining window-manager activation with direct-focus fallback and expanded timeout diagnostics.
+- New run is queued against commit 247b4c1. Native conversion remains unproven until a non-empty S-expression .kicad_sch is produced and reopened by KiCad CLI for netlist/ERC.
