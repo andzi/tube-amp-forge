@@ -2171,3 +2171,8 @@ The uploaded legacy schematic from run 47004178552 was inspected independently: 
 - The corrected generator source commit 531a5547 was queued as run 47004815089, but that run was cancelled during KiCad installation when the active workflow was updated.
 - Added [skip ci] to the generated-artifact commit message so the workflow's own CAD commit cannot recursively trigger another CAD run if KiCad's legacy-to-native conversion emits nondeterministic UUIDs. Workflow change: 115040834a0db63df1b38750d6abeb7a528c5891.
 - Latest run 47004899390 is queued against the corrected generator and loop-guarded workflow. Its generator, Eeschema conversion, symbol migration, netlist, assertions, ERC and commit stages have not yet run.
+
+
+### Latest CAD run state
+
+Run 47004899390 has started against the corrected generator and the active CI loop guard. At the latest check, checkout had completed and the KiCad 10.0.8 installation step was still running; schematic generation and all later checks had not yet started. README now also indexes the Eeschema conversion helper. No generated CAD artifact or verification result is claimed.
