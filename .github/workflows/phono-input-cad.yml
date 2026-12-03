@@ -23,6 +23,8 @@ jobs:
           kicad-cli version
       - name: Generate native schematic source
         run: python3 scripts/cad/generate_stereo_phono_input.py
+      - name: Supply legacy schematic cache library
+        run: cp hardware/phono_input/TAF.lib hardware/phono_input/stereo_phono_input-cache.lib
       - name: Export KiCad netlist
         run: kicad-cli sch export netlist --format kicadxml -o hardware/phono_input/stereo_phono_input.net hardware/phono_input/stereo_phono_input.sch
       - name: Verify exported pin-level connectivity
