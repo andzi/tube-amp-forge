@@ -31,6 +31,8 @@ The connector-level crosswalk to the existing per-channel candidate is:
 
 For MM operation the intended load-bank state is K49 closed and K12/K59/K147 open, reproducing the candidate's 49.3 kΩ shunt. The 40 Ω, 100 Ω and 500 Ω states apply to the LL1941 SUT path and use the states in Section 3. Relay-control truth table, coil circuit, power-loss state and switching timing are not yet designed; the schematic shows contact abstractions only.
 
+**47 kΩ requirement reconciliation:** PH-002 specifies a 47 kΩ MM load. The physical 49.3 kΩ resistor in the CAD is intentional, not an accidental substitution: with the 1 MΩ grid-return branch behind the 2.2 µF coupling capacitor, the calculated effective resistive termination at 1 kHz is approximately 46.957 kΩ (magnitude 46.970 kΩ). This compensation is already carried in the LL1941 complete-interface and MM loading analyses. Do not replace R49 with 47 kΩ or add another 47 kΩ shunt; either change would invalidate the existing load-network calculations. The 100 pF capacitance figure remains a proposal, not an approved PH-002 requirement; the 50 pF C_SH value is a model allowance and the actual total input capacitance remains dependent on tube and wiring capacitances.
+
 This cross-check establishes the input-side component/value/node correspondence only. It does not establish a stereo RIAA schematic, tube-symbol pin mapping, complete power wiring, or end-to-end netlist continuity through the E88CC/ECC83S stages. Those require the actual stereo RIAA CAD capture and a generated top-level netlist. No SPICE run is claimed for the existing .cir candidate.
 
 ## 2. LL1941 pin assignment
