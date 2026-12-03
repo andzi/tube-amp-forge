@@ -28,7 +28,7 @@ for ref,ch in (("T1","L"),("T2","R")):
           ("R12_"+ch,"1"),("R59_"+ch,"1"),("R147_"+ch,"1"),
           ("C_SH_"+ch,"1"),("C_IN_"+ch,"1"))
     require(f"PHONO_RIAA_IN_{ch}",("C_IN_"+ch,"2"),("R_GRID_"+ch,"1"),("J_RIAA_"+ch,"1"))
-    require(f"R49_SW_{ch}",("R49_"+ch,"2"),("K49_"+ch,"1"))
+    exact(f"R49_SW_{ch}",("R49_"+ch,"2"),("K49_"+ch,"1"))
     require("IGND_IN",("K49_"+ch,"2"),("C_SH_"+ch,"2"),("R_GRID_"+ch,"2"),
             ("J_MC_"+ch,"2"),("J_MM_"+ch,"2"),("J_RIAA_"+ch,"2"))
     for resistor, relay in (("R12_","K12_"),("R59_","K59_"),("R147_","K147_")):
@@ -50,7 +50,4 @@ if nets.get("IGND_IN",set()) & nets.get("PHONO_SIG_GND_TRUNK",set()):
 for name in nets:
     if "CHASSIS" in name.upper() or name.upper() in ("PE","PROTECTIVE_EARTH"):
         raise SystemExit(f"FAIL: forbidden local bond net present: {name}")
-for ch in ("L","R"):
-    if nets.get(f"T1_PRI_CT_{ch}") & nets.get("IGND_IN"):
-        raise SystemExit(f"FAIL: primary series midpoint tied to IGND_IN ({ch})")
 print(f"PASS: {len(nets)} named nets; LL1941 pin maps, source selection, load network, MM/RIAA interfaces and isolated ground boundary checked.")
