@@ -44,7 +44,7 @@ def activate_window(window_id: str) -> None:
 
 def visible_windows() -> list[tuple[str, str, str, str]]:
     result = subprocess.run(
-        ["xdotool", "search", "--name", ".*"],
+        ["xdotool", "search", "--onlyvisible", "--name", ".*"],
         capture_output=True, text=True,
     )
     if result.returncode:
