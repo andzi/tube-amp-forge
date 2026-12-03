@@ -19,12 +19,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install KiCad CLI
+      - name: Install pinned KiCad toolchain
+        env:
+          KICAD_DEB_VERSION: 10.0.8~ubuntu24.04.1
         run: |
+          set -euo pipefail
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          sudo apt-get update
-          sudo apt-get install -y kicad xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils
-          kicad-cli version
+          sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 update
+          # Pin the CAD application version; retry transient Launchpad 5xx fetch failures.
+          for attempt in 1 2 3; do
+            if sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 install -y \
+              "kicad=${KICAD_DEB_VERSION}" xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "KiCad installation failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 15))
+          done
+          kicad-cli version | tee /tmp/kicad-version.txt
+          grep -Fq "10.0.8" /tmp/kicad-version.txt
+          dpkg-query -W -f='${Package}=${Version}\\n' kicad kicad-common kicad-libraries kicad-symbols kicad-footprints | tee hardware-kicad-package-lock.txt
       - name: Generate schematic and legacy cache
         run: |
           python3 scripts/cad/generate_stereo_phono_input.py
