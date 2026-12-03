@@ -47,7 +47,7 @@ lines = [
  'Title "Tube Amp Forge — Stereo MM/MC Phono Input and LL1941 1:16"',
  'Date "2026-12-03"','Rev "0.1"','Comp "Tube Amp Forge"',
  'Comment1 "Functional stereo input capture; footprints intentionally unassigned pending hardware verification"',
- 'Comment2 "IGND_IN isolated from chassis/PE; single-point signal-ground interface boundary"',
+ 'Comment2 "IGND_IN isolated from PHONO_SIG_GND_TRUNK, chassis and PE at this boundary"',
  'Comment3 "Relay contacts are functional abstractions; coil/control implementation is outside this sheet"',
  'Comment4 "LL1941 pin numbers follow Lundahl R101123 component-side view"','$EndDescr'
 ]
@@ -101,8 +101,8 @@ for channel, origin in (("L",500),("R",8000)):
     add("J_RIAA_"+channel,"Terminal2","To existing E88CC MM / RIAA input",origin+7200,4700,
         {"1":"PHONO_RIAA_IN_"+channel,"2":"IGND_IN"},{"1":(-300,100),"2":(-300,-100)})
 
-add("NT_IGND","NetTie2","IGND_IN to PHONO_SIG_GND_TRUNK; no chassis/PE",7800,6500,
-    {"1":"IGND_IN","2":"PHONO_SIG_GND_TRUNK"},{"1":(-300,0),"2":(300,0)})
+add("J_GND_BOUNDARY","Terminal2","IGND_IN / PHONO_SIG_GND_TRUNK separate terminals",7800,6500,
+    {"1":"IGND_IN","2":"PHONO_SIG_GND_TRUNK"},{"1":(-300,100),"2":(-300,-100)})
 for y,note in (
  (7600,"STEREO INPUT / SIGNAL-GROUND INTERFACE"),
  (7900,"LL1941 per channel: pins 1-4 series link; pins 10-7 series link; pin 5 cartridge hot; pin 2 coax return; pin 6 secondary hot."),
@@ -110,7 +110,7 @@ for y,note in (
  (8500,"K_SRC is break-before-make. K49 NC; K12/K59/K147 NO and mutually exclusive."),
  (8800,"40 ohm label: K49 + K12. 100 ohm label: K49 + K59. 500 ohm label: K147 only (K49 open)."),
  (9100,"R49=49.3k; CSH=50pF model allowance; CIN=2.2uF; MM grid return=1M. Values remain candidate."),
- (9400,"NT_IGND marks the single-point IGND_IN-to-phono-signal-ground trunk boundary. No local chassis or PE connection."),
+ (9400,"J_GND_BOUNDARY exposes IGND_IN and PHONO_SIG_GND_TRUNK as separate terminals; no local link, chassis or PE connection is made."),
  (9700,"Transformer/connector footprints intentionally blank. Verify mechanical pin pitch/orientation before PCB assignment.")):
     lines.extend([f"Text Notes 1000 {y} 0    60   ~ 0",note])
 lines.append("$EndSCHEMATC")
