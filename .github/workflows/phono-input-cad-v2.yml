@@ -18,19 +18,26 @@ jobs:
           fetch-depth: 0
       - name: Install KiCad CLI
         run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
           sudo apt-get update
           sudo apt-get install -y kicad
           kicad-cli version
+          kicad-cli sch upgrade --help
       - name: Generate schematic and legacy cache
         run: |
           python3 scripts/cad/generate_stereo_phono_input.py
-          cp hardware/phono_input/TAF.lib hardware/phono_input/stereo_phono_input-cache.lib
+          test -s hardware/phono_input/stereo_phono_input-cache.lib
+          grep -q '^DEF TAF_LL1941_10PIN ' hardware/phono_input/stereo_phono_input-cache.lib
+      - name: Upgrade legacy schematic to native KiCad format
+        run: |
+          kicad-cli sch upgrade hardware/phono_input/stereo_phono_input.sch
+          test -s hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Export KiCad netlist
-        run: kicad-cli sch export netlist --format kicadxml -o hardware/phono_input/stereo_phono_input.net hardware/phono_input/stereo_phono_input.sch
+        run: kicad-cli sch export netlist --format kicadxml -o hardware/phono_input/stereo_phono_input.net hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Verify exported pin-level connectivity
         run: python3 scripts/cad/check_stereo_phono_netlist.py hardware/phono_input/stereo_phono_input.net
       - name: Run KiCad ERC
-        run: kicad-cli sch erc --exit-code-violations --severity-all -o hardware/phono_input/stereo_phono_input-erc.rpt hardware/phono_input/stereo_phono_input.sch
+        run: kicad-cli sch erc --exit-code-violations --severity-all -o hardware/phono_input/stereo_phono_input-erc.rpt hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Commit generated CAD and reports
         run: |
           git config user.name "github-actions[bot]"
@@ -48,6 +55,7 @@ jobs:
             hardware/phono_input/stereo_phono_input.net
             hardware/phono_input/stereo_phono_input-erc.rpt
             hardware/phono_input/stereo_phono_input.sch
+            hardware/phono_input/stereo_phono_input.kicad_sch
             hardware/phono_input/TAF.lib
             hardware/phono_input/stereo_phono_input-cache.lib
           if-no-files-found: warn
