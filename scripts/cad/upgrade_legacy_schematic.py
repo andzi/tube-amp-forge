@@ -115,7 +115,7 @@ def main() -> int:
                 if native.is_file() and native.stat().st_size > 0:
                     break
                 # Handle a save confirmation dialog if one is presented.
-                for window_id, title in visible_windows():
+                for window_id, title, klass, pid in visible_windows():
                     if "save" in title.lower() and window_id != main_window:
                         run_xdotool("windowfocus", "--sync", window_id, check=False)
                         run_xdotool("key", "--clearmodifiers", "Return", check=False)
