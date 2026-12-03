@@ -2176,3 +2176,14 @@ The uploaded legacy schematic from run 47004178552 was inspected independently: 
 ### Latest CAD run state
 
 Run 47004899390 has started against the corrected generator and the active CI loop guard. At the latest check, checkout had completed and the KiCad 10.0.8 installation step was still running; schematic generation and all later checks had not yet started. README now also indexes the Eeschema conversion helper. No generated CAD artifact or verification result is claimed.
+
+
+## Stereo phono CAD conversion — headless GUI remediation — 2026-12-03
+
+- Run 47004899390 completed with failure. KiCad 10.0.8 installed and the generator produced the legacy v4 schematic plus symbol cache. The conversion helper launched an Eeschema process, but the Xvfb session exposed only its root window (window ID 543, no title/class/PID); Eeschema produced no parse error, only a GTK accessibility-bus warning. The conversion step timed out after 90 s. No native schematic, netlist, ERC report or generated-artifact commit resulted.
+- The failed-run artifact (ID 15671199276) was downloaded and inspected. It contains the 13,640-byte legacy schematic, 2,253-byte project symbol library, 2,309-byte cache and a 206-byte Eeschema log. The generator output is present; native conversion is absent.
+- Remediation commit be008ea4 adds Openbox, a private D-Bus session and the accessibility bridge package to the CI image; conversion now runs Eeschema inside that managed virtual desktop with NO_AT_BRIDGE=1.
+- Remediation commit 0c091df changes window enumeration to include all X11 windows and expands timeout diagnostics to capture the X11 window tree and matching process list. It does not weaken the native-file header check or bypass Eeschema.
+- Workflow run 47083487777 is queued/running against these changes. Await its actual conversion, netlist, assertion and ERC evidence before updating acceptance status.
+
+**Current disposition:** legacy source generation is repeatable; Eeschema native conversion remains unproven. Electrical netlist, ERC, generated-artifact commit, stereo RIAA top-level integration and G1/G6 signal-ground trunk closure remain pending. No simulation, physical measurement or safety validation is claimed.
