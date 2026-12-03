@@ -20,18 +20,23 @@ jobs:
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
           sudo apt-get update
-          sudo apt-get install -y kicad
+          sudo apt-get install -y kicad xvfb xdotool
           kicad-cli version
           kicad-cli sch upgrade --help
+          kicad-cli sym upgrade --help
       - name: Generate schematic and legacy cache
         run: |
           python3 scripts/cad/generate_stereo_phono_input.py
           test -s hardware/phono_input/stereo_phono_input-cache.lib
           grep -q '^DEF TAF_LL1941_10PIN ' hardware/phono_input/stereo_phono_input-cache.lib
-      - name: Upgrade legacy schematic to native KiCad format
+      - name: Convert legacy schematic using Eeschema
         run: |
-          kicad-cli sch upgrade hardware/phono_input/stereo_phono_input.sch
+          xvfb-run -a python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch
           test -s hardware/phono_input/stereo_phono_input.kicad_sch
+      - name: Convert project symbol library to native format
+        run: |
+          kicad-cli sym upgrade hardware/phono_input/TAF.lib --output hardware/phono_input/TAF.kicad_sym
+          test -s hardware/phono_input/TAF.kicad_sym
       - name: Export KiCad netlist
         run: kicad-cli sch export netlist --format kicadxml -o hardware/phono_input/stereo_phono_input.net hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Verify exported pin-level connectivity
@@ -57,5 +62,7 @@ jobs:
             hardware/phono_input/stereo_phono_input.sch
             hardware/phono_input/stereo_phono_input.kicad_sch
             hardware/phono_input/TAF.lib
+            hardware/phono_input/TAF.kicad_sym
             hardware/phono_input/stereo_phono_input-cache.lib
+            hardware/phono_input/stereo_phono_input.eeschema-conversion.log
           if-no-files-found: warn
