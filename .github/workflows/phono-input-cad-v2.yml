@@ -49,7 +49,7 @@ jobs:
       - name: Convert legacy schematic using Eeschema
         run: |
           mkdir -p "$RUNNER_TEMP/kicad-ci-bin"
-          printf '#!/bin/sh\\nexit 0\\n' > "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
+          printf '#!/bin/sh\nexit 0\n' > "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           chmod +x "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           export PATH="$RUNNER_TEMP/kicad-ci-bin:$PATH"
           export BROWSER=/bin/true
