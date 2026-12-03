@@ -67,7 +67,7 @@ def main() -> int:
                 for window_id, title in windows:
                     if any(token in title.lower() for token in
                            ("configure kicad", "project rescue helper")):
-                        run_xdotool("windowactivate", "--sync", window_id, check=False)
+                        run_xdotool("windowfocus", "--sync", window_id, check=False)
                         run_xdotool("key", "--clearmodifiers", "Return", check=False)
                         time.sleep(1)
                 for window_id, title in visible_windows():
@@ -89,7 +89,7 @@ def main() -> int:
                     f"visible windows: {visible_windows()}"
                 )
 
-            run_xdotool("windowactivate", "--sync", main_window)
+            run_xdotool("windowfocus", "--sync", main_window)
             run_xdotool("key", "--clearmodifiers", "ctrl+s")
             deadline = time.monotonic() + 60
             while time.monotonic() < deadline:
@@ -98,7 +98,7 @@ def main() -> int:
                 # Handle a save confirmation dialog if one is presented.
                 for window_id, title in visible_windows():
                     if "save" in title.lower() and window_id != main_window:
-                        run_xdotool("windowactivate", "--sync", window_id, check=False)
+                        run_xdotool("windowfocus", "--sync", window_id, check=False)
                         run_xdotool("key", "--clearmodifiers", "Return", check=False)
                 time.sleep(1)
 
@@ -110,7 +110,7 @@ def main() -> int:
             if not native.read_text(encoding="utf-8", errors="replace").lstrip().startswith("(kicad_sch"):
                 raise RuntimeError(f"native schematic has an unexpected header: {native}")
 
-            run_xdotool("windowactivate", "--sync", main_window, check=False)
+            run_xdotool("windowfocus", "--sync", main_window, check=False)
             run_xdotool("key", "--clearmodifiers", "ctrl+q", check=False)
             try:
                 process.wait(timeout=15)
