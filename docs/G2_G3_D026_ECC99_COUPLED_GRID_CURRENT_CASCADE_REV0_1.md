@@ -76,7 +76,7 @@ At 2048 phases, the modeled ECC99 per-section average/peak plate dissipation is:
 - C1: 2.664/2.788 W;
 - C2: 2.645/2.866 W;
 - C3: 2.636/2.885 W;
-- C4: to be read from the reproducible script output; this report does not promote the previous grid-current-free dissipation value.
+- C4: 2.556/2.956 W.
 
 These are Koren model outputs only. They do not establish thermal margin or rating compliance under tolerance, tube/section spread, ageing or faults.
 
