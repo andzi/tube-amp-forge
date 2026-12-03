@@ -2223,3 +2223,8 @@ The failed-run legacy schematic/cache artifact was independently parsed against 
 - Removed the window-close request. The helper now captures a root X11 screenshot (XWD) and full window tree if saving still fails; the CI artifact includes that screenshot for direct visual diagnosis. The setup and save keystrokes are sent to their target windows.
 - Commits 1f37223 and 7ad6e7f apply the helper and artifact changes. Next run will identify the actual setup dialog controls from the screenshot if the direct-key handling still fails.
 - No native schematic/netlist/ERC/commit is claimed.
+
+
+### Independent recomputation of compensated MM termination — 2026-12-03
+
+The 46.957 kΩ real / 46.970 kΩ magnitude termination figure is correct for the full input model; a resistors-only parallel check is insufficient. Recomputed at 1 kHz from the actual network: R49 = 49.3 kΩ to IGND_IN in parallel with C_SH = 50 pF and the series 2.2 µF coupling capacitor followed by (1 MΩ ∥ 31.24 pF E88CC Miller estimate). The resulting complex input impedance is 46,956.751 − j1,126.302 Ω, magnitude 46,970.256 Ω. The 81.24 pF total capacitance is the 50 pF fixed allowance plus 31.24 pF Miller estimate. The calculation agrees with analysis/phono/mm_full_chain_selectable_load_1khz.py; no load-value correction is required. Updated the two G2 load-reconciliation paragraphs to state these capacitance assumptions explicitly.
