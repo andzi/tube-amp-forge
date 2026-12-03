@@ -2124,3 +2124,16 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Indexed the integration record in README. No requirements or approved decisions were changed.
 
 **Current disposition:** native KiCad schematic load/export, actual electrical netlist, netlist assertion execution, ERC, generated CAD/netlist/report commit and final top-level ground-return closure are still pending. G2 remains OPEN. No physical LL1941 measurement, SPICE simulation, PCB release, relay validation, hum test or safety validation is claimed.
+
+
+## G2 CAD conversion correction — legacy schematic requires Eeschema GUI save — 2026-12-03
+
+- Run 47003773451 installed KiCad 10.0.8 successfully. The CLI help confirmed sch upgrade exists, but applying it to the legacy Eeschema v4 file failed with "Expecting '(' ... line 1"; the command accepts S-expression schematic formats, not the pre-6.0 legacy .sch format. Netlist export, assertions and ERC were skipped. This is a format/tool boundary, not a confirmed electrical defect.
+- Added scripts/cad/upgrade_legacy_schematic.py to open the legacy schematic in Eeschema under Xvfb, save the modern .kicad_sch copy, and verify its native file header. The active workflow installs xvfb/xdotool for this conversion.
+- Added native symbol-library migration using kicad-cli sym upgrade, producing TAF.kicad_sym from the preserved TAF.lib source.
+- Strengthened the XML netlist checker to require exact membership for the transformer pin groups, source nodes, input nodes, selectable-load branches, coupled RIAA input and the complete IGND_IN return set. It also checks that the trunk boundary remains separate.
+- Added the compensated MM termination cross-check to the integration note: 49.3 kΩ physical resistor plus the 1 MΩ / 2.2 µF coupled grid-return branch gives approximately 46.957 kΩ effective resistive termination at 1 kHz. This preserves the PH-002 47 kΩ requirement and the existing LL1941 load calculations; do not substitute another 47 kΩ shunt.
+- The available MM/RIAA candidate is only a single-channel SPICE netlist; there is no stereo RIAA KiCad sheet in the repository. The input sheet therefore has documented left/right connector-level mapping to the per-channel G1 input, but a complete stereo top-level RIAA CAD/netlist integration remains open.
+- Current workflow attempt: run 47004389999, using the serialized active workflow. At this update it is still installing KiCad; GUI conversion, symbol-library migration, actual netlist, exact connectivity assertions, ERC and repository artifact commit remain pending.
+
+**Current disposition:** no actual KiCad netlist or ERC pass is yet established. No generated CAD artifact has been committed. G2 remains OPEN; the top-level stereo RIAA CAD and system ground-return closure remain outstanding. No SPICE simulation, physical LL1941 measurement or safety validation is claimed.
