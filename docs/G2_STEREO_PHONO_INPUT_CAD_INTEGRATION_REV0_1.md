@@ -57,7 +57,20 @@ J_GND_BOUNDARY exposes IGND_IN and PHONO_SIG_GND_TRUNK as two separate terminals
 
 This is an explicit interface boundary, not a claim that the complete product's signal-ground return is already closed. G1/G6 must define the signal-ground trunk connection and chassis bond before PCB release. PE remains directly bonded to chassis under the project safety architecture; this input sheet must not alter that requirement.
 
-## 5. CAD artifacts and checks
+## 5. Signal-ground interface reconciliation with G1/G6
+
+The current G1 architecture places the MM and MC front ends ahead of the common line-level source selector, but it does not approve a detailed phono signal-ground/chassis topology. G6 requires PE/chassis bonding to be independent of the audio signal-ground scheme and defers any intentional signal-ground-to-chassis connection or engineered network until the complete current-loop analysis.
+
+Accordingly, this sheet defines, but does not close, the system ground interface:
+
+- IGND_IN is the local low-level input return shared by the left/right input connectors, LL1941 secondary cold and can/core returns, selectable load branches, coupling-capacitor shunt allowance, 1 MΩ grid returns and the existing stereo RIAA input-return pins.
+- J_GND_BOUNDARY pin 1 exposes IGND_IN; pin 2 exposes PHONO_SIG_GND_TRUNK. They are separate nets on this sheet. This connector is an interface boundary, not a local net tie.
+- The top-level stereo architecture must carry PHONO_SIG_GND_TRUNK to the system signal-ground trunk and explicitly document the eventual return path. The point and implementation of any signal-ground-to-chassis connection remain open under G6 pending current-loop/EMC analysis.
+- Protective earth remains a separate safety conductor bonded directly to chassis under the project safety architecture. This phono sheet creates no PE or chassis connection and must not be used to lift or interrupt PE.
+
+This preserves the requested isolated IGND_IN boundary without inventing an unapproved G1/G6 grounding decision. The system-level signal-ground return and chassis bond are not yet closed; PCB release remains blocked on that integration and qualified G6 review.
+
+## 6. CAD artifacts and checks
 
 The reproducible generator is scripts/cad/generate_stereo_phono_input.py. It emits:
 - hardware/phono_input/stereo_phono_input.sch — KiCad legacy schematic source, readable/importable by KiCad and convertible to the current native S-expression format;
