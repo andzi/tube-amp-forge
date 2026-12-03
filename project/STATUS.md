@@ -2157,3 +2157,10 @@ The uploaded artifact from run 47004178552 was downloaded and inspected. Its con
 ### Legacy schematic generator output inspection
 
 The uploaded legacy schematic from run 47004178552 was inspected independently: KiCad legacy v4 header, 33 component instances, 82 net labels, two explicit no-connect markers, and seven custom symbol definitions in both TAF.lib and the qualified project cache. The expected IGND_IN, PHONO_SIG_GND_TRUNK, left/right RIAA input, MC hot and MM hot labels are present. This confirms generator output structure only; it does not prove that Eeschema loaded the file or that the pin coordinates form the intended netlist.
+
+
+### Generator syntax error and correction — 2026-12-03
+
+- Run 47004595601 installed KiCad 10.0.8 but stopped at the generator step. The MM relay-state annotation was inserted with a literal backslash-n in the Python tuple, causing a SyntaxError at line 132. No schematic was generated in that run; conversion, symbol migration, netlist, assertions and ERC were skipped.
+- Corrected the source to use a real line break in commit 531a5547b5ea574b838f52a4b7f6f8c7d852c2fc and re-opened the affected source lines to confirm the tuple syntax is now structurally correct.
+- New run 47004815089 is queued against the corrected generator. No CAD/netlist/ERC pass is claimed until this run or a subsequent run reaches and passes those checks.
