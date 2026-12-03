@@ -2082,3 +2082,20 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - This is the traceable project model candidate for replacing the plate-only C4 extrapolation. It is a third-party Koren implementation, not a JJ-endorsed model and not independently validated for this large-signal trajectory.
 - A coupled phase-domain solver including the external D-026 follower grid stopper, 1 MΩ grid-return branch, grid-current branch, stage-2 plate loading and follower cathode KCL is still required. A partial exploratory implementation was not converged across the full waveform and is not reported as a result.
 - C4 remains unresolved; no model-based C4 output/THD is accepted.
+
+
+## G2/G3 D-026/ECC99 coupled Koren grid-current cascade — 2026-12-03
+
+- Integrated the existing generic Koren D3/RGI branch into the phase-domain D-026 equations. The coupled solver includes the external 1.0 kΩ follower grid stopper, 1.0 MΩ grid return, stage-2 plate loading, stage-2 cathode-current balance, follower grid-node KCL and follower cathode KCL.
+- Used the project library values RGI=2.0 kΩ, diode IS=1 nA and RS=1 Ω, with an explicit 27 °C thermal-voltage assumption. CJO and TT remain omitted because this is quasi-static, not transient analysis.
+- Recomputed all four corrected phono source cases at 1024 and 2048 phases in an independent analysis-runtime implementation. C1–C3 remain negative-grid; C4 converges with 64.95 µA peak grid current and positive grid voltage for 28.955% of phase samples.
+- 2048-phase RCA results: C1 5.698665 V RMS / 0.0193136% H2–H10; C2 10.744340 V RMS / 0.0369566%; C3 12.301221 V RMS / 0.0426176%; C4 22.477507 V RMS / 0.1116866%. Phase-count differences are below 1e-7 V RMS and 2e-6 percentage points THD; maximum coupled KCL residual is below 1.3e-10 A.
+- Added `analysis/phono/d026_ecc99_grid_current_coupled_cascade.py` and `docs/G2_G3_D026_ECC99_COUPLED_GRID_CURRENT_CASCADE_REV0_1.md`; indexed both in README. Re-fetched the committed script/report and checked their contents. The committed script has not been executed from a repository checkout in this session; the stated results come from the independent analysis-runtime implementation of the same equations.
+- The previous C4 plate-only extrapolation is superseded. The new C4 result is a grid-current-inclusive model estimate, not a validated physical prediction: the generic diode is not a measured JJ ECC83S grid-current characteristic. No tube-specific grid-current validation, SPICE/transient simulation, physical measurement or safety validation is claimed. G2 remains OPEN.
+
+### LL1941 CAD and pin-level electrical audit disposition — 2026-12-03
+
+- Re-inspected the revision 0.2 pin-level schedule against the recorded Lundahl R101123 connection transcription. The scheduled 1:16 links and connections are internally consistent: pins 1–4 primary series link; pins 10–7 secondary series link; pin 5 cartridge hot; pin 2 coax return; pin 6 secondary hot; pins 9 and 8 to IGND_IN.
+- The coaxial grounding rule remains explicit: T1_PRI_CT (pins 1+4) is not bonded to IGND_IN; pin 2 is the cartridge return. The shared input/load branches return to IGND_IN. This is a document-level connectivity review only, not a CAD-generated netlist/ERC result.
+- Checked the available environment for KiCad/Eeschema command-line tools; neither is installed, and no existing KiCad schematic artifact was found in the repository index. Therefore native CAD capture, symbol/footprint orientation check, generated-netlist continuity audit and ERC have **not** been performed and are not claimed.
+- The system signal-ground/chassis bond location remains unresolved in G1/G6. Keep the existing HOLD: do not add a local IGND_IN-to-chassis bond. Relay part selection, contact ratings, fail-safe state, break-before-make timing and footprint checks also remain pending; no PCB release is authorized.
