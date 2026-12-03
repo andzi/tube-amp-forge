@@ -20,7 +20,7 @@ def run_xdotool(*args: str, check: bool = True) -> str:
     return result.stdout.strip()
 
 
-def visible_windows() -> list[tuple[str, str]]:
+def visible_windows() -> list[tuple[str, str, str, str]]:
     result = subprocess.run(
         ["xdotool", "search", "--onlyvisible", "--name", ".*"],
         capture_output=True, text=True,
@@ -33,8 +33,20 @@ def visible_windows() -> list[tuple[str, str]]:
             ["xdotool", "getwindowname", window_id],
             capture_output=True, text=True,
         )
+        klass = subprocess.run(
+            ["xdotool", "getwindowclassname", window_id],
+            capture_output=True, text=True,
+        )
+        pid = subprocess.run(
+            ["xdotool", "getwindowpid", window_id],
+            capture_output=True, text=True,
+        )
         if title.returncode == 0:
-            found.append((window_id, title.stdout.strip()))
+            found.append((
+                window_id, title.stdout.strip(),
+                klass.stdout.strip() if klass.returncode == 0 else "",
+                pid.stdout.strip() if pid.returncode == 0 else "",
+            ))
     return found
 
 
@@ -64,17 +76,19 @@ def main() -> int:
                 windows = visible_windows()
                 # Dismiss first-run setup or the optional legacy symbol-rescue
                 # helper with its default action; do not dismiss arbitrary errors.
-                for window_id, title in windows:
+                for window_id, title, klass, pid in windows:
                     if any(token in title.lower() for token in
                            ("configure kicad", "project rescue helper")):
                         run_xdotool("windowfocus", "--sync", window_id, check=False)
                         run_xdotool("key", "--clearmodifiers", "Return", check=False)
                         time.sleep(1)
-                for window_id, title in visible_windows():
+                for window_id, title, klass, pid in visible_windows():
                     lowered = title.lower()
                     if (source.stem.lower() in lowered or
                             ("schematic editor" in lowered and "save" not in lowered) or
-                            lowered.strip() == "eeschema"):
+                            lowered.strip() == "eeschema" or
+                            klass.lower() == "eeschema" or
+                            pid == str(process.pid)):
                         main_window = window_id
                         break
                 if main_window:
@@ -82,14 +96,16 @@ def main() -> int:
                 if process.poll() is not None:
                     raise RuntimeError(
                         f"Eeschema exited before opening {source.name}; "
-                        f"visible windows: {visible_windows()}"
+                        f"visible windows: {visible_windows()}; "
+                        f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
                     )
                 time.sleep(1)
 
             if not main_window:
                 raise TimeoutError(
                     f"Eeschema window for {source.name} did not appear; "
-                    f"visible windows: {visible_windows()}"
+                    f"visible windows: {visible_windows()}; "
+                    f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
                 )
 
             run_xdotool("windowfocus", "--sync", main_window)
@@ -108,7 +124,8 @@ def main() -> int:
             if not native.is_file() or native.stat().st_size == 0:
                 raise RuntimeError(
                     f"Saving legacy schematic did not create {native}; "
-                    f"visible windows: {visible_windows()}"
+                    f"visible windows: {visible_windows()}; "
+                    f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
                 )
             if not native.read_text(encoding="utf-8", errors="replace").lstrip().startswith("(kicad_sch"):
                 raise RuntimeError(f"native schematic has an unexpected header: {native}")
