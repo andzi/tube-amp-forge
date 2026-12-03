@@ -2137,3 +2137,13 @@ The exact terminal wiring drawing has not yet been created or independently chec
 - Current workflow attempt: run 47004389999, using the serialized active workflow. At this update it is still installing KiCad; GUI conversion, symbol-library migration, actual netlist, exact connectivity assertions, ERC and repository artifact commit remain pending.
 
 **Current disposition:** no actual KiCad netlist or ERC pass is yet established. No generated CAD artifact has been committed. G2 remains OPEN; the top-level stereo RIAA CAD and system ground-return closure remain outstanding. No SPICE simulation, physical LL1941 measurement or safety validation is claimed.
+
+
+## Headless Eeschema conversion diagnostic — 2026-12-03
+
+- First Xvfb/Eeschema conversion attempt (run 47004178552) failed after 90 s because the automation did not identify a visible Eeschema window; Xvfb reported one visible window with an empty title. No native .kicad_sch was produced, so symbol-library conversion, netlist export, assertions and ERC were skipped.
+- Updated scripts/cad/upgrade_legacy_schematic.py to capture window title, class and PID, accept Eeschema class/PID as well as title matching, and include the Eeschema startup log in failures. A tuple-iteration defect in that diagnostic update was corrected in commit f0e4924c191d6a0589ff1ff66c9e30e2efd44608.
+- Latest attempt is run 47004595601 using the corrected helper; it is pending. The GUI conversion itself is not yet demonstrated.
+- Runs 47004389999 and 47004375804 were superseded/cancelled or failed during earlier workflow revisions; they did not produce CAD artifacts.
+
+**Disposition remains OPEN:** no generated native schematic, KiCad netlist, ERC report or generated-artifact commit exists yet. The workflow is not to be considered passed until a native schematic is actually saved, the netlist checker passes, ERC is reviewed, and the outputs are committed and re-opened.
