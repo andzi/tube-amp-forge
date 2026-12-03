@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
           sudo apt-get update
-          sudo apt-get install -y kicad xvfb xdotool
+          sudo apt-get install -y kicad xvfb xdotool openbox dbus-x11 at-spi2-core
           kicad-cli version
       - name: Generate schematic and legacy cache
         run: |
@@ -32,7 +32,7 @@ jobs:
           grep -q '^DEF TAF_LL1941_10PIN ' hardware/phono_input/stereo_phono_input-cache.lib
       - name: Convert legacy schematic using Eeschema
         run: |
-          xvfb-run -a python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch
+          xvfb-run -a dbus-run-session -- bash -lc 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
           test -s hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Convert project symbol library to native format
         run: |
