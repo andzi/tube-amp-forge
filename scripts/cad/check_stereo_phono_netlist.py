@@ -24,8 +24,8 @@ for ref,ch in (("T1","L"),("T2","R")):
     require(f"MM_HOT_{ch}",("J_MM_"+ch,"1"),("K_SRC_"+ch,"3"))
     require(f"MM_GRID_{ch}",("C_IN_"+ch,"2"),("R_GRID_"+ch,"1"),("J_RIAA_"+ch,"1"))
     require("IGND_IN",("J_MC_"+ch,"2"),("J_MM_"+ch,"2"),("J_RIAA_"+ch,"2"))
-require("IGND_IN",("NT_IGND","1"))
-require("PHONO_SIG_GND_TRUNK",("NT_IGND","2"))
+require("IGND_IN",("J_GND_BOUNDARY","1"))
+require("PHONO_SIG_GND_TRUNK",("J_GND_BOUNDARY","2"))
 for forbidden in ("CHASSIS","PE","PROTECTIVE_EARTH"):
     if forbidden in nets:
         raise SystemExit(f"FAIL: forbidden local bond net present: {forbidden}")
