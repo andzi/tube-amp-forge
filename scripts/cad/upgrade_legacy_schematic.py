@@ -71,7 +71,10 @@ def main() -> int:
                         run_xdotool("key", "--clearmodifiers", "Return", check=False)
                         time.sleep(1)
                 for window_id, title in visible_windows():
-                    if source.stem.lower() in title.lower():
+                    lowered = title.lower()
+                    if (source.stem.lower() in lowered or
+                            ("schematic editor" in lowered and "save" not in lowered) or
+                            lowered.strip() == "eeschema"):
                         main_window = window_id
                         break
                 if main_window:
