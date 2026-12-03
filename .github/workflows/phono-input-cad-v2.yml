@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
           sudo apt-get update
-          sudo apt-get install -y kicad xvfb xdotool openbox dbus-x11 at-spi2-core
+          sudo apt-get install -y kicad xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps
           kicad-cli version
       - name: Generate schematic and legacy cache
         run: |
