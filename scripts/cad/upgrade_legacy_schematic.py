@@ -147,140 +147,124 @@ def main() -> int:
         if try_cli_conversion(source, native, output):
             return 0
 
-        # Start without a file: the first-run wizard can consume a file-open request.
-        process = subprocess.Popen(
+        # First launch initializes KiCad's profile. The file-open request on
+        # this launch is intentionally avoided: the first-run wizard consumes it.
+        bootstrap = subprocess.Popen(
             ["eeschema"],
             cwd=source.parent,
             stdout=output,
             stderr=subprocess.STDOUT,
         )
         try:
-            main_window = None
             setup_dismissed = False
+            editor_window = None
             deadline = time.monotonic() + 120
             while time.monotonic() < deadline:
                 windows = visible_windows()
                 for window_id, title, klass, pid in windows:
-                    if not is_blocking_dialog(title):
-                        continue
-                    activate_window(window_id)
-                    if "kicad setup" in title.lower():
-                        if not setup_dismissed:
-                            # The headless runner renders this wizard as a black
-                            # client area. Its WM close control is visible; close
-                            # only this modal, then verify Eeschema remains alive.
-                            output.write(
-                                f"Closing non-rendering KiCad Setup modal {window_id}.\n"
-                            )
-                            output.flush()
-                            run_xdotool("windowclose", window_id, check=False)
-                            setup_dismissed = True
-                            time.sleep(2)
-                            output.write(
-                                f"Windows after setup dismissal: {visible_windows()}\\n"
-                            )
-                            output.flush()
-                            tree_after_close = subprocess.run(
-                                ["xwininfo", "-root", "-tree"],
-                                capture_output=True, text=True
-                            )
-                            output.write(
-                                f"X11 tree after setup dismissal: {tree_after_close.stdout[-8000:]}\\n"
-                            )
-                            output.flush()
-                    else:
-                        run_xdotool(
-                            "key", "--window", window_id,
-                            "--clearmodifiers", "alt+n", check=False
-                        )
-                        time.sleep(1)
-
-                windows = visible_windows()
-                blocking = [
-                    (window_id, title) for window_id, title, _, _ in windows
-                    if is_blocking_dialog(title)
-                ]
-                if not blocking:
-                    for window_id, title, klass, pid in windows:
-                        lowered = title.lower()
-                        if (source.stem.lower() in lowered or
-                                "schematic editor" in lowered or
-                                lowered.strip() == "eeschema" or
-                                klass.lower() == "eeschema" or
-                                pid == str(process.pid)):
-                            main_window = window_id
-                            break
-                    if main_window:
+                    if is_blocking_dialog(title) and "kicad setup" in title.lower():
+                        activate_window(window_id)
+                        output.write(f"Closing first-run KiCad Setup modal {window_id}.\\n")
+                        output.flush()
+                        run_xdotool("windowclose", window_id, check=False)
+                        setup_dismissed = True
+                        time.sleep(2)
                         break
+                windows = visible_windows()
+                if setup_dismissed:
+                    for window_id, title, klass, pid in windows:
+                        if "schematic editor" in title.lower() or "untitled" in title.lower():
+                            editor_window = window_id
+                            break
+                    if editor_window:
+                        break
+                if bootstrap.poll() is not None:
+                    raise RuntimeError(
+                        f"KiCad bootstrap exited unexpectedly; windows={visible_windows()}"
+                    )
+                time.sleep(1)
 
+            if not setup_dismissed or not editor_window:
+                raise TimeoutError(
+                    f"KiCad first-run setup did not initialize; "
+                    f"windows={visible_windows()}"
+                )
+
+            # Closing the wizard causes KiCad to persist its profile. Confirm
+            # that the profile has been materialized before relaunching with a file.
+            config_file = Path.home() / ".config" / "kicad" / "10.0" / "kicad_common.json"
+            config_home = Path(__import__("os").environ.get("KICAD_CONFIG_HOME", ""))
+            if str(config_home):
+                config_file = config_home / "10.0" / "kicad_common.json"
+            deadline = time.monotonic() + 20
+            while time.monotonic() < deadline:
+                if config_file.is_file() and config_file.stat().st_size > 100:
+                    break
+                time.sleep(0.5)
+            if not config_file.is_file() or config_file.stat().st_size <= 100:
+                raise RuntimeError(
+                    f"KiCad did not persist initialized settings at {config_file}"
+                )
+
+            activate_window(editor_window)
+            run_xdotool("key", "--window", editor_window, "--clearmodifiers", "ctrl+q", check=False)
+            try:
+                bootstrap.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                bootstrap.terminate()
+                try:
+                    bootstrap.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    bootstrap.kill()
+                    bootstrap.wait()
+
+            # A fresh Eeschema process now sees a valid KiCad profile, so the
+            # command-line document-open request is no longer intercepted by
+            # the first-run wizard. This avoids GTK portal file chooser/FUSE
+            # dependencies in the headless runner.
+            process = subprocess.Popen(
+                ["eeschema", str(source)],
+                cwd=source.parent,
+                stdout=output,
+                stderr=subprocess.STDOUT,
+            )
+            deadline = time.monotonic() + 90
+            main_window = None
+            while time.monotonic() < deadline:
+                windows = visible_windows()
+                for window_id, title, klass, pid in windows:
+                    if source.stem.lower() in title.lower():
+                        main_window = window_id
+                        break
+                if main_window:
+                    break
                 if process.poll() is not None:
                     raise RuntimeError(
-                        f"Eeschema exited before opening {source.name}; "
-                        f"visible windows: {visible_windows()}; "
-                        f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
+                        f"Eeschema exited while loading {source}; windows={visible_windows()}"
                     )
                 time.sleep(1)
 
             if not main_window:
-                tree = subprocess.run(
-                    ["xwininfo", "-root", "-tree"],
-                    capture_output=True, text=True
-                )
-                processes = subprocess.run(
-                    ["pgrep", "-af", "eeschema"],
-                    capture_output=True, text=True
-                )
                 screenshot = native.with_name("eeschema-debug.xwd")
                 subprocess.run(
                     ["xwd", "-root", "-silent", "-out", str(screenshot)],
                     capture_output=True, text=True, check=False
                 )
+                tree = subprocess.run(
+                    ["xwininfo", "-root", "-tree"],
+                    capture_output=True, text=True
+                )
                 raise TimeoutError(
-                    f"Eeschema did not become ready for {source.name}; "
-                    f"visible windows: {visible_windows()}; "
-                    f"X11 tree: {tree.stdout[-5000:]}; "
-                    f"processes: {processes.stdout[-3000:]}; "
-                    f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
+                    f"Eeschema did not load {source}; windows={visible_windows()}; "
+                    f"X11 tree={tree.stdout[-5000:]}"
                 )
 
-            activate_window(main_window)
-            output.write(f"Editor window after setup: {visible_windows()}\\n")
-            output.flush()
-            run_xdotool("key", "--window", main_window, "--clearmodifiers", "ctrl+o")
-            time.sleep(2)
-            # wx/GTK file chooser: Ctrl+L focuses its location entry.
-            run_xdotool("key", "--clearmodifiers", "ctrl+l", check=False)
-            run_xdotool("type", "--clearmodifiers", "--delay", "1", str(source))
-            run_xdotool("key", "--clearmodifiers", "Return")
-            deadline = time.monotonic() + 60
-            opened = False
-            while time.monotonic() < deadline:
-                windows = visible_windows()
-                if any(source.stem.lower() in title.lower() for _, title, _, _ in windows):
-                    opened = True
-                    break
-                if process.poll() is not None:
-                    raise RuntimeError(f"Eeschema exited while opening {source}; visible windows: {windows}")
-                time.sleep(1)
-            if not opened:
-                raise TimeoutError(f"File-open request did not load {source}; visible windows: {visible_windows()}")
-            main_window = next(
-                window_id for window_id, title, _, _ in visible_windows()
-                if source.stem.lower() in title.lower()
-            )
             activate_window(main_window)
             run_xdotool("key", "--window", main_window, "--clearmodifiers", "ctrl+s")
             deadline = time.monotonic() + 60
             while time.monotonic() < deadline:
                 if native.is_file() and native.stat().st_size > 0:
                     break
-                for window_id, title, klass, pid in visible_windows():
-                    if "save" in title.lower() and window_id != main_window:
-                        activate_window(window_id)
-                        run_xdotool(
-                            "key", "--window", window_id,
-                            "--clearmodifiers", "Return", check=False
-                        )
                 time.sleep(1)
 
             if not native.is_file() or native.stat().st_size == 0:
@@ -289,15 +273,9 @@ def main() -> int:
                     ["xwd", "-root", "-silent", "-out", str(screenshot)],
                     capture_output=True, text=True, check=False
                 )
-                tree = subprocess.run(
-                    ["xwininfo", "-root", "-tree"],
-                    capture_output=True, text=True
-                )
                 raise RuntimeError(
                     f"Saving legacy schematic did not create {native}; "
-                    f"visible windows: {visible_windows()}; "
-                    f"X11 tree: {tree.stdout[-5000:]}; "
-                    f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
+                    f"visible windows: {visible_windows()}"
                 )
             if not native.read_text(encoding="utf-8", errors="replace").lstrip().startswith("(kicad_sch"):
                 raise RuntimeError(f"native schematic has an unexpected header: {native}")
