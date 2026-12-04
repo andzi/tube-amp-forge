@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Open a KiCad 5 legacy schematic in Eeschema and save its native .kicad_sch copy.
+"""Convert a KiCad 5 legacy schematic to native format.
 
-Run under Xvfb. KiCad's CLI schematic upgrader handles S-expression formats,
-not legacy Eeschema v4 .sch files; legacy conversion is performed by opening
-and saving the file in the GUI, as specified by KiCad's migration workflow.
+Prefer the KiCad CLI on an isolated copy. Fall back to Eeschema GUI only when
+the installed CLI cannot convert the legacy input. The original .sch/cache
+files are never passed to a potentially in-place CLI upgrade operation.
 """
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -21,8 +23,6 @@ def run_xdotool(*args: str, check: bool = True) -> str:
 
 
 def activate_window(window_id: str) -> None:
-    # With a window manager present, request EWMH activation first. Fall back
-    # to direct X input focus for window managers that do not implement it.
     activate = subprocess.run(
         ["xdotool", "windowactivate", "--sync", window_id],
         capture_output=True, text=True,
@@ -37,8 +37,7 @@ def activate_window(window_id: str) -> None:
         raise RuntimeError(
             f"cannot activate X11 window {window_id}: "
             f"windowactivate={activate.stderr.strip()}; "
-            f"windowfocus={focus.stderr.strip()}; "
-            f"windows={visible_windows()}"
+            f"windowfocus={focus.stderr.strip()}; windows={visible_windows()}"
         )
 
 
@@ -83,6 +82,55 @@ def is_blocking_dialog(title: str) -> bool:
     ))
 
 
+def try_cli_conversion(source: Path, native: Path, log) -> bool:
+    """Try sch upgrade on a temporary copy; accept only a native S-expression."""
+    cli = shutil.which("kicad-cli")
+    if not cli:
+        log.write("CLI conversion skipped: kicad-cli not found.\\n")
+        return False
+
+    with tempfile.TemporaryDirectory(prefix="taf-kicad-cli-") as temp_name:
+        temp_dir = Path(temp_name)
+        trial = temp_dir / source.name
+        shutil.copy2(source, trial)
+        cache = source.with_name(source.stem + "-cache.lib")
+        if cache.is_file():
+            shutil.copy2(cache, temp_dir / cache.name)
+
+        try:
+            result = subprocess.run(
+                [cli, "sch", "upgrade", str(trial)],
+                cwd=temp_dir, capture_output=True, text=True, timeout=60,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            log.write(f"CLI conversion could not complete: {exc}\\n")
+            return False
+
+        log.write("=== isolated kicad-cli sch upgrade attempt ===\\n")
+        log.write(f"command: {cli} sch upgrade {trial.name}\\n")
+        log.write(f"return code: {result.returncode}\\n")
+        log.write(f"stdout: {result.stdout[-4000:]}\\n")
+        log.write(f"stderr: {result.stderr[-4000:]}\\n")
+
+        candidates = (trial.with_suffix(".kicad_sch"), trial)
+        for candidate in candidates:
+            if candidate.is_file():
+                data = candidate.read_bytes()
+                if data.lstrip().startswith(b"(kicad_sch"):
+                    native.write_bytes(data)
+                    log.write(
+                        f"CLI conversion accepted: {candidate.name} -> "
+                        f"{native.name} ({len(data)} bytes)\\n"
+                    )
+                    return True
+
+        log.write(
+            "CLI did not produce a native (kicad_sch ...) document; "
+            "falling back to Eeschema GUI.\\n"
+        )
+        return False
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print("usage: upgrade_legacy_schematic.py INPUT.sch", file=sys.stderr)
@@ -96,6 +144,9 @@ def main() -> int:
     native.unlink(missing_ok=True)
 
     with log.open("w", encoding="utf-8") as output:
+        if try_cli_conversion(source, native, output):
+            return 0
+
         process = subprocess.Popen(
             ["eeschema", str(source)],
             cwd=source.parent,
@@ -107,10 +158,6 @@ def main() -> int:
             deadline = time.monotonic() + 120
             while time.monotonic() < deadline:
                 windows = visible_windows()
-
-                # Complete first-run setup and known migration dialogs before
-                # treating the editor window behind them as ready. Eeschema
-                # creates its main window before the setup wizard is dismissed.
                 for window_id, title, klass, pid in windows:
                     if is_blocking_dialog(title):
                         activate_window(window_id)
