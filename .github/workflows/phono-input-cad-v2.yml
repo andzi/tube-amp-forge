@@ -29,7 +29,7 @@ jobs:
           # Pin the CAD application version; retry transient Launchpad 5xx fetch failures.
           for attempt in 1 2 3; do
             if sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 install -y \
-              "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils strace; then
+              "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then
@@ -87,7 +87,7 @@ jobs:
           # headless GL driver/context failures in KiCad's wxWidgets windows.
           export LIBGL_ALWAYS_SOFTWARE=1
           export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
-          strace -ff -e trace=file -o hardware/phono_input/eeschema-file-trace xvfb-run -a -s '-screen 0 1600x1200x24 +extension GLX +render -noreset' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
+          xvfb-run -a -s '-screen 0 1600x1200x24 +extension GLX +render -noreset' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
           test -s hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Convert project symbol library to native format
         run: |
