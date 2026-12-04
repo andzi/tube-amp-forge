@@ -86,7 +86,7 @@ def try_cli_conversion(source: Path, native: Path, log) -> bool:
     """Try sch upgrade on a temporary copy; accept only a native S-expression."""
     cli = shutil.which("kicad-cli")
     if not cli:
-        log.write("CLI conversion skipped: kicad-cli not found.\\n")
+        log.write("CLI conversion skipped: kicad-cli not found.\n")
         return False
 
     with tempfile.TemporaryDirectory(prefix="taf-kicad-cli-") as temp_name:
@@ -103,14 +103,14 @@ def try_cli_conversion(source: Path, native: Path, log) -> bool:
                 cwd=temp_dir, capture_output=True, text=True, timeout=60,
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
-            log.write(f"CLI conversion could not complete: {exc}\\n")
+            log.write(f"CLI conversion could not complete: {exc}\n")
             return False
 
-        log.write("=== isolated kicad-cli sch upgrade attempt ===\\n")
-        log.write(f"command: {cli} sch upgrade {trial.name}\\n")
-        log.write(f"return code: {result.returncode}\\n")
-        log.write(f"stdout: {result.stdout[-4000:]}\\n")
-        log.write(f"stderr: {result.stderr[-4000:]}\\n")
+        log.write("=== isolated kicad-cli sch upgrade attempt ===\n")
+        log.write(f"command: {cli} sch upgrade {trial.name}\n")
+        log.write(f"return code: {result.returncode}\n")
+        log.write(f"stdout: {result.stdout[-4000:]}\n")
+        log.write(f"stderr: {result.stderr[-4000:]}\n")
 
         candidates = (trial.with_suffix(".kicad_sch"), trial)
         for candidate in candidates:
@@ -120,13 +120,13 @@ def try_cli_conversion(source: Path, native: Path, log) -> bool:
                     native.write_bytes(data)
                     log.write(
                         f"CLI conversion accepted: {candidate.name} -> "
-                        f"{native.name} ({len(data)} bytes)\\n"
+                        f"{native.name} ({len(data)} bytes)\n"
                     )
                     return True
 
         log.write(
             "CLI did not produce a native (kicad_sch ...) document; "
-            "falling back to Eeschema GUI.\\n"
+            "falling back to Eeschema GUI.\n"
         )
         return False
 
