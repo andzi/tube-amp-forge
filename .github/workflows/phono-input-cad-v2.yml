@@ -57,11 +57,26 @@ jobs:
           grep -q '^DEF TAF_LL1941_10PIN ' hardware/phono_input/stereo_phono_input-cache.lib
       - name: Convert legacy schematic using Eeschema
         run: |
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/kicad-ci-bin"
           printf '#!/bin/sh\nexit 0\n' > "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           chmod +x "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           export PATH="$RUNNER_TEMP/kicad-ci-bin:$PATH"
           export BROWSER=/bin/true
+          # KiCad 10's setup wizard is triggered when kicad_common.json is absent.
+          # Seed an isolated, default-settings profile and stock library tables so
+          # headless Eeschema starts without an interactive first-run wizard.
+          export KICAD_CONFIG_HOME="$RUNNER_TEMP/kicad-config"
+          settings_dir="$KICAD_CONFIG_HOME/10.0"
+          mkdir -p "$settings_dir"
+          printf '{}\n' > "$settings_dir/kicad_common.json"
+          test -s /usr/share/kicad/template/sym-lib-table
+          test -s /usr/share/kicad/template/fp-lib-table
+          cp /usr/share/kicad/template/sym-lib-table "$settings_dir/sym-lib-table"
+          cp /usr/share/kicad/template/fp-lib-table "$settings_dir/fp-lib-table"
+          test -s "$settings_dir/kicad_common.json"
+          test -s "$settings_dir/sym-lib-table"
+          test -s "$settings_dir/fp-lib-table"
           command -v xdg-open
           test "$(command -v xdg-open)" = "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           xdg-open https://example.invalid/ci-browser-suppression-check
