@@ -175,6 +175,18 @@ def main() -> int:
                             run_xdotool("windowclose", window_id, check=False)
                             setup_dismissed = True
                             time.sleep(2)
+                            output.write(
+                                f"Windows after setup dismissal: {visible_windows()}\\n"
+                            )
+                            output.flush()
+                            tree_after_close = subprocess.run(
+                                ["xwininfo", "-root", "-tree"],
+                                capture_output=True, text=True
+                            )
+                            output.write(
+                                f"X11 tree after setup dismissal: {tree_after_close.stdout[-8000:]}\\n"
+                            )
+                            output.flush()
                     else:
                         run_xdotool(
                             "key", "--window", window_id,
