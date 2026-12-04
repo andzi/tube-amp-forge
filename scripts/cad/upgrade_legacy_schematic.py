@@ -155,6 +155,7 @@ def main() -> int:
             stdout=output,
             stderr=subprocess.STDOUT,
         )
+        process = bootstrap
         try:
             setup_dismissed = False
             editor_window = None
@@ -193,9 +194,9 @@ def main() -> int:
             # Closing the wizard causes KiCad to persist its profile. Confirm
             # that the profile has been materialized before relaunching with a file.
             config_file = Path.home() / ".config" / "kicad" / "10.0" / "kicad_common.json"
-            config_home = Path(__import__("os").environ.get("KICAD_CONFIG_HOME", ""))
-            if str(config_home):
-                config_file = config_home / "10.0" / "kicad_common.json"
+            config_home_value = __import__("os").environ.get("KICAD_CONFIG_HOME")
+            if config_home_value:
+                config_file = Path(config_home_value) / "10.0" / "kicad_common.json"
             deadline = time.monotonic() + 20
             while time.monotonic() < deadline:
                 if config_file.is_file() and config_file.stat().st_size > 100:
