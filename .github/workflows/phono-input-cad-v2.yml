@@ -29,7 +29,7 @@ jobs:
           # Pin the CAD application version; retry transient Launchpad 5xx fetch failures.
           for attempt in 1 2 3; do
             if sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 install -y \
-              --install-recommends "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
+              "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then
