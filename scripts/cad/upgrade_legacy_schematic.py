@@ -147,8 +147,9 @@ def main() -> int:
         if try_cli_conversion(source, native, output):
             return 0
 
+        # Start without a file: the first-run wizard can consume a file-open request.
         process = subprocess.Popen(
-            ["eeschema", str(source)],
+            ["eeschema"],
             cwd=source.parent,
             stdout=output,
             stderr=subprocess.STDOUT,
@@ -242,6 +243,31 @@ def main() -> int:
                     f"log: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}"
                 )
 
+            activate_window(main_window)
+            output.write(f"Editor window after setup: {visible_windows()}\\n")
+            output.flush()
+            run_xdotool("key", "--window", main_window, "--clearmodifiers", "ctrl+o")
+            time.sleep(2)
+            # wx/GTK file chooser: Ctrl+L focuses its location entry.
+            run_xdotool("key", "--clearmodifiers", "ctrl+l", check=False)
+            run_xdotool("type", "--clearmodifiers", "--delay", "1", str(source))
+            run_xdotool("key", "--clearmodifiers", "Return")
+            deadline = time.monotonic() + 60
+            opened = False
+            while time.monotonic() < deadline:
+                windows = visible_windows()
+                if any(source.stem.lower() in title.lower() for _, title, _, _ in windows):
+                    opened = True
+                    break
+                if process.poll() is not None:
+                    raise RuntimeError(f"Eeschema exited while opening {source}; visible windows: {windows}")
+                time.sleep(1)
+            if not opened:
+                raise TimeoutError(f"File-open request did not load {source}; visible windows: {visible_windows()}")
+            main_window = next(
+                window_id for window_id, title, _, _ in visible_windows()
+                if source.stem.lower() in title.lower()
+            )
             activate_window(main_window)
             run_xdotool("key", "--window", main_window, "--clearmodifiers", "ctrl+s")
             deadline = time.monotonic() + 60
