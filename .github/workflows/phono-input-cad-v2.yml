@@ -63,9 +63,9 @@ jobs:
           chmod +x "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           export PATH="$RUNNER_TEMP/kicad-ci-bin:$PATH"
           export BROWSER=/bin/true
-          # KiCad 10's setup wizard is triggered when kicad_common.json is absent.
-          # Seed an isolated, default-settings profile and stock library tables so
-          # headless Eeschema starts without an interactive first-run wizard.
+          # Seed an isolated KiCad 10 profile and stock library tables.  The
+          # converter explicitly advances the multi-page setup wizard if KiCad
+          # still requests first-run initialization.
           export KICAD_CONFIG_HOME="$RUNNER_TEMP/kicad-config"
           settings_dir="$KICAD_CONFIG_HOME/10.0"
           mkdir -p "$settings_dir"
@@ -83,7 +83,11 @@ jobs:
           echo "KICAD_CONFIG_HOME=$KICAD_CONFIG_HOME"
           echo "Expected settings directory: $settings_dir"
           find "$KICAD_CONFIG_HOME" -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort
-          strace -ff -e trace=file -o hardware/phono_input/eeschema-file-trace xvfb-run -a dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
+          # Force Mesa software rendering in the virtual X server to avoid
+          # headless GL driver/context failures in KiCad's wxWidgets windows.
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+          strace -ff -e trace=file -o hardware/phono_input/eeschema-file-trace xvfb-run -a -s '-screen 0 1600x1200x24 +extension GLX +render -noreset' dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
           test -s hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Convert project symbol library to native format
         run: |
