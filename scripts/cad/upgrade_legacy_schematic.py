@@ -152,6 +152,11 @@ def main() -> int:
                     ["pgrep", "-af", "eeschema"],
                     capture_output=True, text=True
                 )
+                screenshot = native.with_name("eeschema-debug.xwd")
+                subprocess.run(
+                    ["xwd", "-root", "-silent", "-out", str(screenshot)],
+                    capture_output=True, text=True, check=False
+                )
                 raise TimeoutError(
                     f"Eeschema did not become ready for {source.name}; "
                     f"visible windows: {visible_windows()}; "
