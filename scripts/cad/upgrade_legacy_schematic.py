@@ -155,23 +155,32 @@ def main() -> int:
         )
         try:
             main_window = None
+            setup_dismissed = False
             deadline = time.monotonic() + 120
             while time.monotonic() < deadline:
                 windows = visible_windows()
                 for window_id, title, klass, pid in windows:
-                    if is_blocking_dialog(title):
-                        # KiCad Setup is a multi-page wizard.  Send the explicit
-                        # Next accelerator to that window; Return alone is not
-                        # reliable when the modal has not acquired keyboard focus.
-                        activate_window(window_id)
-                        run_xdotool(
-                            "windowfocus", "--sync", window_id, check=False
-                        )
+                    if not is_blocking_dialog(title):
+                        continue
+                    activate_window(window_id)
+                    if "kicad setup" in title.lower():
+                        if not setup_dismissed:
+                            # The headless runner renders this wizard as a black
+                            # client area. Its WM close control is visible; close
+                            # only this modal, then verify Eeschema remains alive.
+                            output.write(
+                                f"Closing non-rendering KiCad Setup modal {window_id}.\n"
+                            )
+                            output.flush()
+                            run_xdotool("windowclose", window_id, check=False)
+                            setup_dismissed = True
+                            time.sleep(2)
+                    else:
                         run_xdotool(
                             "key", "--window", window_id,
                             "--clearmodifiers", "alt+n", check=False
                         )
-                        time.sleep(1.5)
+                        time.sleep(1)
 
                 windows = visible_windows()
                 blocking = [
