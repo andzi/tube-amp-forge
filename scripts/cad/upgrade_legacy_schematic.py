@@ -160,9 +160,18 @@ def main() -> int:
                 windows = visible_windows()
                 for window_id, title, klass, pid in windows:
                     if is_blocking_dialog(title):
+                        # KiCad Setup is a multi-page wizard.  Send the explicit
+                        # Next accelerator to that window; Return alone is not
+                        # reliable when the modal has not acquired keyboard focus.
                         activate_window(window_id)
-                        run_xdotool("key", "--clearmodifiers", "Return", check=False)
-                        time.sleep(1)
+                        run_xdotool(
+                            "windowfocus", "--sync", window_id, check=False
+                        )
+                        run_xdotool(
+                            "key", "--window", window_id,
+                            "--clearmodifiers", "alt+n", check=False
+                        )
+                        time.sleep(1.5)
 
                 windows = visible_windows()
                 blocking = [
