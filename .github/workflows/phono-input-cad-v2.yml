@@ -29,7 +29,7 @@ jobs:
           # Pin the CAD application version; retry transient Launchpad 5xx fetch failures.
           for attempt in 1 2 3; do
             if sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 install -y \
-              "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils; then
+              "kicad=${KICAD_DEB_VERSION}" kicad-symbols kicad-footprints kicad-templates kicad-packages3d xvfb xdotool openbox dbus-x11 at-spi2-core x11-apps x11-utils strace; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then
@@ -80,7 +80,10 @@ jobs:
           command -v xdg-open
           test "$(command -v xdg-open)" = "$RUNNER_TEMP/kicad-ci-bin/xdg-open"
           xdg-open https://example.invalid/ci-browser-suppression-check
-          xvfb-run -a dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
+          echo "KICAD_CONFIG_HOME=$KICAD_CONFIG_HOME"
+          echo "Expected settings directory: $settings_dir"
+          find "$KICAD_CONFIG_HOME" -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort
+          strace -ff -e trace=file -o hardware/phono_input/eeschema-file-trace xvfb-run -a dbus-run-session -- bash -c 'openbox >/tmp/openbox.log 2>&1 & sleep 2; NO_AT_BRIDGE=1 python3 scripts/cad/upgrade_legacy_schematic.py hardware/phono_input/stereo_phono_input.sch'
           test -s hardware/phono_input/stereo_phono_input.kicad_sch
       - name: Convert project symbol library to native format
         run: |
@@ -115,4 +118,5 @@ jobs:
             hardware/phono_input/stereo_phono_input-cache.lib
             hardware/phono_input/stereo_phono_input.eeschema-conversion.log
             hardware/phono_input/eeschema-debug.xwd
+            hardware/phono_input/eeschema-file-trace*
           if-no-files-found: warn
